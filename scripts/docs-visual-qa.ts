@@ -2831,9 +2831,24 @@ export async function assertBlockInteraction(
     const pickerColumnCount = await gridColumnCount(picker)
     expect(pickerColumnCount).toBe(viewportWidth < 640 ? 2 : 4)
 
-    await demo
-      .getByRole("radio", { name: localized(path, "RGB 合成", "RGB composite"), exact: true })
-      .click()
+    const renderGroup = demo.getByRole("radiogroup", {
+      name: localized(path, "渲染方式", "Render mode"),
+      exact: true,
+    })
+    const singleRadio = renderGroup.getByRole("radio", {
+      name: localized(path, "单波段", "Single band"),
+      exact: true,
+    })
+    const rgbRadio = renderGroup.getByRole("radio", {
+      name: localized(path, "RGB 合成", "RGB composite"),
+      exact: true,
+    })
+    await singleRadio.focus()
+    await singleRadio.press("ArrowRight")
+    await expect(rgbRadio).toHaveAttribute("aria-checked", "true")
+    await expect(rgbRadio).toBeFocused()
+    const focusRing = await rgbRadio.evaluate((element) => getComputedStyle(element).boxShadow)
+    expect(focusRing).not.toBe("none")
     await expect(demo.locator('[data-demo-status="raster-style-panel"]')).toContainText(
       localized(path, "RGB 合成", "RGB composite"),
     )
@@ -2860,6 +2875,48 @@ export async function assertBlockInteraction(
     await expect(demo.locator('[data-demo-status="raster-style-panel"]')).toContainText(
       localized(path, "重置", "Reset"),
     )
+
+    const colormapMode = demo
+      .getByRole("radiogroup", { name: localized(path, "配色", "Colormap"), exact: true })
+      .first()
+    await colormapMode
+      .getByRole("radio", { name: localized(path, "自定义配色", "Custom"), exact: true })
+      .click()
+    const dialog = page.getByRole("dialog", {
+      name: localized(path, "自定义配色方案", "Custom colormap"),
+      exact: true,
+    })
+    await expect(dialog).toBeVisible()
+    let removeButtons = dialog.getByRole("button", {
+      name: localized(path, "删除色停", "Remove stop"),
+      exact: true,
+    })
+    await expect(removeButtons).toHaveCount(2)
+    for (const button of await removeButtons.all()) await expect(button).toBeDisabled()
+    await dialog
+      .getByRole("button", { name: localized(path, "添加色停", "Add stop"), exact: true })
+      .click()
+    removeButtons = dialog.getByRole("button", {
+      name: localized(path, "删除色停", "Remove stop"),
+      exact: true,
+    })
+    await expect(removeButtons).toHaveCount(3)
+    await expect(removeButtons.first()).toBeEnabled()
+    const removeBox = await removeButtons.first().boundingBox()
+    expect(Math.round(removeBox?.width ?? 0)).toBe(24)
+    expect(Math.round(removeBox?.height ?? 0)).toBe(24)
+    await removeButtons.first().hover()
+    const removeHoverBackground = await removeButtons
+      .first()
+      .evaluate((element) => getComputedStyle(element).backgroundColor)
+    expect(removeHoverBackground).not.toBe("rgba(0, 0, 0, 0)")
+    await removeButtons.first().click()
+    removeButtons = dialog.getByRole("button", {
+      name: localized(path, "删除色停", "Remove stop"),
+      exact: true,
+    })
+    await expect(removeButtons).toHaveCount(2)
+    for (const button of await removeButtons.all()) await expect(button).toBeDisabled()
   }
 
   if (block === "style-color-input") {

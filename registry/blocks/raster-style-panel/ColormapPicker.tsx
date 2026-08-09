@@ -1,4 +1,4 @@
-import { Radio as RadioPrimitive, RadioGroup as RadioGroupPrimitive } from "@base-ui/react"
+import { RadioGroup as RadioGroupPrimitive, Radio as RadioPrimitive } from "@base-ui/react"
 import type { CSSProperties } from "react"
 import { cn } from "@/lib/utils"
 import { COLORMAP_GRADIENTS, NAMED_COLORMAPS } from "./colormaps"

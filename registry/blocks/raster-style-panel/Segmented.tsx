@@ -49,10 +49,7 @@ export function Segmented<T extends string>({
       onValueChange={(next) => onChange(next as T)}
       size="xs"
       variant="soft"
-      className={cn(
-        grid && "grid",
-        className,
-      )}
+      className={cn(grid && "grid", className)}
       style={grid ? { gridTemplateColumns: `repeat(${columns}, 1fr)` } : undefined}
     >
       {options.map((opt) => {

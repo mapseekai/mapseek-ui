@@ -93,11 +93,7 @@ describe("StretchControl", () => {
 
   it("describes an invalid standard-deviation draft inline", () => {
     const html = renderToStaticMarkup(
-      <StretchControl
-        value={{ mode: "stddev", sigma: 0 }}
-        labels={labels}
-        onChange={() => {}}
-      />,
+      <StretchControl value={{ mode: "stddev", sigma: 0 }} labels={labels} onChange={() => {}} />,
     )
 
     const input = inputTag(html, "Sigma copy") ?? ""

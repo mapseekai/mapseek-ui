@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useId, useRef, useState } from "react"
 import { Button } from "@/components/ui/button"
 import { ButtonRadioGroup, ButtonRadioGroupItem } from "@/components/ui/button-radio-group"
+import { Field, FieldError } from "@/components/ui/field"
 import { Input } from "@/components/ui/input"
 import {
   Select,
@@ -66,6 +67,8 @@ function DraftInput({
   value,
   report,
   validate,
+  errorMessage,
+  disabled,
   onValid,
 }: {
   id: string
@@ -73,9 +76,13 @@ function DraftInput({
   value: string
   report: DraftReporter
   validate: (raw: string) => boolean
+  errorMessage: string
+  disabled?: boolean
   onValid: (raw: string) => void
 }) {
   const [raw, setRaw] = useState(value)
+  const [invalid, setInvalid] = useState(() => !validate(value))
+  const errorId = `${useId()}-error`
   const reportRef = useRef(report)
   const validateRef = useRef(validate)
   useEffect(() => {
@@ -84,21 +91,30 @@ function DraftInput({
   })
   useEffect(() => {
     setRaw(value)
-    reportRef.current(id, validateRef.current(value))
+    const valid = validateRef.current(value)
+    setInvalid(!valid)
+    reportRef.current(id, valid)
     return () => reportRef.current(id, null)
   }, [id, value])
   return (
-    <Input
-      aria-label={label}
-      value={raw}
-      onChange={(event) => {
-        const next = event.target.value
-        setRaw(next)
-        const valid = validate(next)
-        report(id, valid)
-        if (valid) onValid(next)
-      }}
-    />
+    <Field data-invalid={invalid || undefined} className="gap-1">
+      <Input
+        aria-label={label}
+        aria-invalid={invalid || undefined}
+        aria-describedby={invalid ? errorId : undefined}
+        disabled={disabled}
+        value={raw}
+        onChange={(event) => {
+          const next = event.target.value
+          setRaw(next)
+          const valid = validate(next)
+          setInvalid(!valid)
+          report(id, valid)
+          if (valid) onValid(next)
+        }}
+      />
+      {invalid ? <FieldError id={errorId}>{errorMessage}</FieldError> : null}
+    </Field>
   )
 }
 
@@ -376,6 +392,9 @@ export function RasterStylePanel({
                         key={`value-${resetKey ?? "initial"}`}
                         id={`cmap-value-${index}`}
                         label={resolvedLabels.colormapStopValue(index + 1)}
+                        errorMessage={resolvedLabels.invalidNumber(
+                          resolvedLabels.colormapStopValue(index + 1),
+                        )}
                         decrementLabel={resolvedLabels.decrementValue(
                           resolvedLabels.colormapStopValue(index + 1),
                         )}
@@ -393,6 +412,9 @@ export function RasterStylePanel({
                         key={`color-${resetKey ?? "initial"}`}
                         id={`cmap-color-${index}`}
                         label={resolvedLabels.colormapStopColor(index + 1)}
+                        errorMessage={resolvedLabels.invalidColor(
+                          resolvedLabels.colormapStopColor(index + 1),
+                        )}
                         value={entry.color}
                         report={report}
                         validate={(raw) => colorPattern.test(raw)}
@@ -448,6 +470,7 @@ export function RasterStylePanel({
                     key={`nodata-color-${resetKey ?? "initial"}`}
                     id="cmap-nodata"
                     label={resolvedLabels.colormapNoDataColor}
+                    errorMessage={resolvedLabels.invalidColor(resolvedLabels.colormapNoDataColor)}
                     value={custom.nodataColor ?? ""}
                     report={report}
                     validate={(raw) => raw === "" || colorPattern.test(raw)}
@@ -497,6 +520,7 @@ export function RasterStylePanel({
           key={`nodata-${resetKey ?? "initial"}`}
           id="nodata"
           label={resolvedLabels.customNoData}
+          errorMessage={resolvedLabels.invalidNumber(resolvedLabels.customNoData)}
           value={
             value.nodata?.kind === "custom"
               ? String(value.nodata.custom)

@@ -8,6 +8,7 @@ vi.mock(
 )
 vi.mock("@/components/ui/input", async () => await import("../../ui/input"))
 vi.mock("@/components/ui/input-number", async () => await import("../../ui/input-number"))
+vi.mock("@/components/ui/field", async () => await import("../../ui/field"))
 vi.mock("@/components/ui/select", async () => await import("../../ui/select"))
 vi.mock("@/components/ui/tooltip", async () => await import("../../ui/tooltip"))
 vi.mock("@/lib/mapseek-labels", async () => await import("../../lib/labels"))
@@ -284,5 +285,33 @@ describe("RasterStylePanel", () => {
     expect(mosaicGroup).toBeDefined()
     expect(html.match(/role="radio"/g)?.length).toBeGreaterThanOrEqual(5)
     expect(html.match(/aria-checked="true"/g)?.length).toBeGreaterThanOrEqual(1)
+  })
+
+  it("describes invalid colormap number and color drafts inline", () => {
+    const html = renderToStaticMarkup(
+      <RasterStylePanel
+        value={{
+          ...value,
+          colormap: {
+            kind: "custom",
+            value: {
+              entries: [
+                { value: 200, color: "invalid-color" },
+                { value: 1, color: "#ffffff" },
+              ],
+            },
+          },
+        }}
+        dataRange={[0, 100]}
+        labels={{ ...labels, ...panelCopy }}
+        onChange={() => {}}
+      />,
+    )
+
+    expect(html.match(/aria-invalid="true"/g)?.length).toBeGreaterThanOrEqual(2)
+    expect(html.match(/aria-describedby="[^"]+"/g)?.length).toBeGreaterThanOrEqual(2)
+    expect(html.match(/data-slot="field-error"/g)?.length).toBeGreaterThanOrEqual(2)
+    expect(html).toContain("invalid number copy")
+    expect(html).toContain("invalid color copy")
   })
 })

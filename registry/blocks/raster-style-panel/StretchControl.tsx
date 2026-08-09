@@ -1,5 +1,6 @@
 import { useEffect, useId, useRef, useState } from "react"
 import { ButtonRadioGroup, ButtonRadioGroupItem } from "@/components/ui/button-radio-group"
+import { Field, FieldError } from "@/components/ui/field"
 import { InputNumber } from "@/components/ui/input-number"
 import { cn } from "@/lib/utils"
 import { DEFAULT_RASTER_STYLE_PANEL_LABELS } from "./defaults"
@@ -75,12 +76,18 @@ function CustomRangesDraft({
   dataRange?: RasterDataRange
   labels: Pick<
     Required<StretchControlLabels>,
-    "customMinimum" | "customMaximum" | "decrementValue" | "incrementValue"
+    | "customMinimum"
+    | "customMaximum"
+    | "invalidNumber"
+    | "decrementValue"
+    | "incrementValue"
   >
   report?: StretchControlProps["reportDraft"]
   onValid: (value: [number, number][]) => void
 }) {
   const [raw, setRaw] = useState(() => toRangeValues(value))
+  const [invalid, setInvalid] = useState(() => !validateRangeValues(toRangeValues(value), dataRange))
+  const errorId = `${useId()}-error`
   const rawRef = useRef(raw)
   const reportRef = useRef(report)
   const onValidRef = useRef(onValid)
@@ -93,7 +100,9 @@ function CustomRangesDraft({
     const next = toRangeValues(value)
     rawRef.current = next
     setRaw(next)
-    reportRef.current?.("stretch-custom", validateRangeValues(next, dataRange))
+    const valid = validateRangeValues(next, dataRange)
+    setInvalid(!valid)
+    reportRef.current?.("stretch-custom", valid)
     return () => reportRef.current?.("stretch-custom", null)
   }, [dataRange, value])
   useEffect(() => {
@@ -103,6 +112,7 @@ function CustomRangesDraft({
     rawRef.current = next
     setRaw(next)
     const valid = validateRangeValues(next, dataRange)
+    setInvalid(!valid)
     reportRef.current?.("stretch-custom", valid)
     if (outputCount < previous.length && valid) {
       onValidRef.current(next.filter(isFinitePair))
@@ -114,40 +124,54 @@ function CustomRangesDraft({
     rawRef.current = ranges
     setRaw(ranges)
     const valid = validateRangeValues(ranges, dataRange)
+    setInvalid(!valid)
     report?.("stretch-custom", valid)
     if (valid) onValid(ranges.filter(isFinitePair))
   }
   return (
-    <div className="flex flex-col gap-1">
-      {raw.map((range, index) => (
-        <div key={rangeIds[index]} className="grid grid-cols-2 gap-1">
-          <InputNumber
-            allowOutOfRange
-            min={dataRange?.[0]}
-            max={dataRange?.[1]}
-            aria-label={labels.customMinimum(index + 1)}
-            className={RASTER_INPUT_NUMBER_CLASS}
-            decrementLabel={labels.decrementValue(labels.customMinimum(index + 1))}
-            incrementLabel={labels.incrementValue(labels.customMinimum(index + 1))}
-            value={range[0]}
-            step="any"
-            onValueChange={(next) => update(index, 0, next)}
-          />
-          <InputNumber
-            allowOutOfRange
-            min={dataRange?.[0]}
-            max={dataRange?.[1]}
-            aria-label={labels.customMaximum(index + 1)}
-            className={RASTER_INPUT_NUMBER_CLASS}
-            decrementLabel={labels.decrementValue(labels.customMaximum(index + 1))}
-            incrementLabel={labels.incrementValue(labels.customMaximum(index + 1))}
-            value={range[1]}
-            step="any"
-            onValueChange={(next) => update(index, 1, next)}
-          />
-        </div>
-      ))}
-    </div>
+    <Field data-invalid={invalid || undefined} className="gap-1">
+      <div className="flex flex-col gap-1">
+        {raw.map((range, index) => (
+          <div key={rangeIds[index]} className="grid grid-cols-2 gap-1">
+            <InputNumber
+              allowOutOfRange
+              min={dataRange?.[0]}
+              max={dataRange?.[1]}
+              aria-label={labels.customMinimum(index + 1)}
+              aria-invalid={invalid || undefined}
+              aria-describedby={invalid ? errorId : undefined}
+              className={RASTER_INPUT_NUMBER_CLASS}
+              decrementLabel={labels.decrementValue(labels.customMinimum(index + 1))}
+              incrementLabel={labels.incrementValue(labels.customMinimum(index + 1))}
+              value={range[0]}
+              step="any"
+              onValueChange={(next) => update(index, 0, next)}
+            />
+            <InputNumber
+              allowOutOfRange
+              min={dataRange?.[0]}
+              max={dataRange?.[1]}
+              aria-label={labels.customMaximum(index + 1)}
+              aria-invalid={invalid || undefined}
+              aria-describedby={invalid ? errorId : undefined}
+              className={RASTER_INPUT_NUMBER_CLASS}
+              decrementLabel={labels.decrementValue(labels.customMaximum(index + 1))}
+              incrementLabel={labels.incrementValue(labels.customMaximum(index + 1))}
+              value={range[1]}
+              step="any"
+              onValueChange={(next) => update(index, 1, next)}
+            />
+          </div>
+        ))}
+      </div>
+      {invalid ? (
+        <FieldError id={errorId}>
+          {labels.invalidNumber(
+            `${labels.customMinimum(1)} / ${labels.customMaximum(Math.max(1, raw.length))}`,
+          )}
+        </FieldError>
+      ) : null}
+    </Field>
   )
 }
 
@@ -160,13 +184,19 @@ function PercentDraft({
   value: [number, number]
   labels: Pick<
     Required<StretchControlLabels>,
-    "percentileLow" | "percentileHigh" | "decrementValue" | "incrementValue"
+    | "percentileLow"
+    | "percentileHigh"
+    | "invalidNumber"
+    | "decrementValue"
+    | "incrementValue"
   >
   report?: StretchControlProps["reportDraft"]
   onValid: (value: [number, number]) => void
 }) {
   const [low, high] = value
   const [raw, setRaw] = useState<DraftPair>([value[0], value[1]])
+  const [invalid, setInvalid] = useState(() => !validatePercentValues([value[0], value[1]]))
+  const errorId = `${useId()}-error`
   const rawRef = useRef(raw)
   const reportRef = useRef(report)
   useEffect(() => {
@@ -176,7 +206,9 @@ function PercentDraft({
     const next: DraftPair = [low, high]
     rawRef.current = next
     setRaw(next)
-    reportRef.current?.("stretch-percent", validatePercentValues(next))
+    const valid = validatePercentValues(next)
+    setInvalid(!valid)
+    reportRef.current?.("stretch-percent", valid)
     return () => reportRef.current?.("stretch-percent", null)
   }, [high, low])
   const update = (position: 0 | 1, next: number | null) => {
@@ -185,36 +217,48 @@ function PercentDraft({
     rawRef.current = pair
     setRaw(pair)
     const valid = validatePercentValues(pair)
+    setInvalid(!valid)
     report?.("stretch-percent", valid)
     if (valid && isFinitePair(pair)) onValid(pair)
   }
   return (
-    <div className="grid grid-cols-2 gap-1">
-      <InputNumber
-        allowOutOfRange
-        min={0}
-        max={100}
-        aria-label={labels.percentileLow}
-        className={RASTER_INPUT_NUMBER_CLASS}
-        decrementLabel={labels.decrementValue(labels.percentileLow)}
-        incrementLabel={labels.incrementValue(labels.percentileLow)}
-        value={raw[0]}
-        step="any"
-        onValueChange={(next) => update(0, next)}
-      />
-      <InputNumber
-        allowOutOfRange
-        min={0}
-        max={100}
-        aria-label={labels.percentileHigh}
-        className={RASTER_INPUT_NUMBER_CLASS}
-        decrementLabel={labels.decrementValue(labels.percentileHigh)}
-        incrementLabel={labels.incrementValue(labels.percentileHigh)}
-        value={raw[1]}
-        step="any"
-        onValueChange={(next) => update(1, next)}
-      />
-    </div>
+    <Field data-invalid={invalid || undefined} className="gap-1">
+      <div className="grid grid-cols-2 gap-1">
+        <InputNumber
+          allowOutOfRange
+          min={0}
+          max={100}
+          aria-label={labels.percentileLow}
+          aria-invalid={invalid || undefined}
+          aria-describedby={invalid ? errorId : undefined}
+          className={RASTER_INPUT_NUMBER_CLASS}
+          decrementLabel={labels.decrementValue(labels.percentileLow)}
+          incrementLabel={labels.incrementValue(labels.percentileLow)}
+          value={raw[0]}
+          step="any"
+          onValueChange={(next) => update(0, next)}
+        />
+        <InputNumber
+          allowOutOfRange
+          min={0}
+          max={100}
+          aria-label={labels.percentileHigh}
+          aria-invalid={invalid || undefined}
+          aria-describedby={invalid ? errorId : undefined}
+          className={RASTER_INPUT_NUMBER_CLASS}
+          decrementLabel={labels.decrementValue(labels.percentileHigh)}
+          incrementLabel={labels.incrementValue(labels.percentileHigh)}
+          value={raw[1]}
+          step="any"
+          onValueChange={(next) => update(1, next)}
+        />
+      </div>
+      {invalid ? (
+        <FieldError id={errorId}>
+          {labels.invalidNumber(`${labels.percentileLow} / ${labels.percentileHigh}`)}
+        </FieldError>
+      ) : null}
+    </Field>
   )
 }
 
@@ -289,6 +333,7 @@ export function StretchControl({
           id="stretch-sigma"
           key={`sigma-${resetKey ?? "initial"}`}
           label={controlLabels.standardDeviation}
+          errorMessage={controlLabels.invalidNumber(controlLabels.standardDeviation)}
           decrementLabel={controlLabels.decrementValue(controlLabels.standardDeviation)}
           incrementLabel={controlLabels.incrementValue(controlLabels.standardDeviation)}
           value={value.sigma ?? 2}

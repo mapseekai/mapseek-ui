@@ -7,6 +7,7 @@ vi.mock(
 )
 vi.mock("@/components/ui/input", async () => await import("../../ui/input"))
 vi.mock("@/components/ui/input-number", async () => await import("../../ui/input-number"))
+vi.mock("@/components/ui/field", async () => await import("../../ui/field"))
 vi.mock("@/lib/utils", async () => await import("../../lib/utils"))
 vi.mock("@/registry/lib/utils", async () => await import("../../lib/utils"))
 
@@ -88,5 +89,22 @@ describe("StretchControl", () => {
     expect(maximum).toContain('data-slot="input-number-input"')
     expect(html.match(/data-slot="input-number"/g) ?? []).toHaveLength(2)
     expect(html.match(/data-step="any"/g) ?? []).toHaveLength(2)
+  })
+
+  it("describes an invalid standard-deviation draft inline", () => {
+    const html = renderToStaticMarkup(
+      <StretchControl
+        value={{ mode: "stddev", sigma: 0 }}
+        labels={labels}
+        onChange={() => {}}
+      />,
+    )
+
+    const input = inputTag(html, "Sigma copy") ?? ""
+    expect(input).toContain('aria-invalid="true"')
+    expect(input).toMatch(/aria-describedby="[^"]+"/)
+    expect(html).toContain('data-slot="field-error"')
+    expect(html).toContain('role="alert"')
+    expect(html).toContain("Sigma copy is invalid")
   })
 })

@@ -2282,9 +2282,7 @@ export async function assertBlockInteraction(
     await expect(next).toBeDisabled()
     await next.evaluate((button) => (button as HTMLButtonElement).click())
     await expect(status).toContainText(localized(path, "像元 3", "Pixel 3"))
-    await demo
-      .getByRole("button", { name: localized(path, "关闭", "Close"), exact: true })
-      .click()
+    await demo.getByRole("button", { name: localized(path, "关闭", "Close"), exact: true }).click()
     await demo
       .getByRole("button", { name: localized(path, "重新打开", "Reopen"), exact: true })
       .click()
@@ -2798,16 +2796,63 @@ export async function assertBlockInteraction(
 
   if (block === "raster-style-panel") {
     const demo = page.locator('[data-demo="raster-style-panel"]')
+    const panel = demo.locator('[data-slot="field-group"]')
+    const viewportWidth = page.viewportSize()?.width ?? 0
+    const gridColumnCount = (locator: Locator) =>
+      locator.evaluate((element) => {
+        const template = getComputedStyle(element).gridTemplateColumns.trim()
+        let count = 0
+        let depth = 0
+        let inTrack = false
+        for (const character of template) {
+          if (/\s/u.test(character) && depth === 0) {
+            inTrack = false
+            continue
+          }
+          if (!inTrack) {
+            count += 1
+            inTrack = true
+          }
+          if (character === "(") depth += 1
+          if (character === ")") depth -= 1
+        }
+        return count
+      })
+
+    await expect(panel).toBeVisible()
     await assertNoHorizontalOverflow(demo, `${path} raster style panel`)
-    await expect(demo).toContainText(localized(path, "波段数", "BANDS"))
-    await expect(demo).toContainText(localized(path, "尺寸", "SIZE"))
-    await expect(demo).toContainText(localized(path, "最小值", "MIN"))
-    await expect(demo).toContainText(localized(path, "最大值", "MAX"))
-    await demo.getByRole("button", { name: localized(path, "RGB 合成", "RGB composite") }).click()
+    const firstFieldColumnCount = await gridColumnCount(
+      panel.locator(':scope > [data-slot="field"]').first(),
+    )
+    expect(firstFieldColumnCount).toBe(viewportWidth < 640 ? 1 : 2)
+    const picker = demo
+      .getByRole("radiogroup", { name: localized(path, "配色", "Colormap"), exact: true })
+      .last()
+    const pickerColumnCount = await gridColumnCount(picker)
+    expect(pickerColumnCount).toBe(viewportWidth < 640 ? 2 : 4)
+
+    await demo
+      .getByRole("radio", { name: localized(path, "RGB 合成", "RGB composite"), exact: true })
+      .click()
     await expect(demo.locator('[data-demo-status="raster-style-panel"]')).toContainText(
       localized(path, "RGB 合成", "RGB composite"),
     )
-    await demo.locator('[data-demo-action="raster-style-panel-save"]').click()
+    const sigma = demo.getByRole("textbox", {
+      name: localized(path, "拉伸标准差", "Stretch standard deviation"),
+      exact: true,
+    })
+    const save = demo.locator('[data-demo-action="raster-style-panel-save"]')
+    await sigma.click()
+    await sigma.press("ControlOrMeta+A")
+    await sigma.press("0")
+    await expect(sigma).toHaveValue("0")
+    await expect(sigma).toHaveAttribute("aria-invalid", "true")
+    await expect(save).toBeDisabled()
+    await sigma.press("ControlOrMeta+A")
+    await sigma.press("2")
+    await expect(sigma).toHaveValue("2")
+    await expect(save).toBeEnabled()
+    await save.click()
     await expect(demo.locator('[data-demo-status="raster-style-panel"]')).toContainText(
       localized(path, "已保存样式", "Saved style"),
     )

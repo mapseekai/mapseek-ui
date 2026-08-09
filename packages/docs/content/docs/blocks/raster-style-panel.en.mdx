@@ -32,19 +32,21 @@ import {
 
 ## Usage
 
-Keep `value` in caller state and write drafts back through `onChange`. Pass `bandCount`, `autoRange`, and complete `labels` so the panel can switch available controls for single-band and RGB rendering. The panel is dedicated to style settings and does not render raster metadata. Pass `dataRange` when custom stretch and inline custom-colormap values need authoritative minimum and maximum bounds; numeric fields use the shared `InputNumber`, while NoData intentionally remains outside that range contract.
+Keep `value` in caller state and write drafts back through `onChange`. Pass `bandCount`, `autoRange`, and `labels` so the panel can switch available controls for single-band and RGB rendering. The panel is dedicated to style settings and does not render raster metadata. Pass `dataRange` when custom stretch and inline custom-colormap values need authoritative minimum and maximum bounds; numeric fields use the shared `InputNumber`, while NoData intentionally remains outside that range contract.
+
+Setting `disabled` natively disables selects, radio items, inputs, steppers, and colormap actions so neither keyboard nor pointer input can change the draft. The component provides Chinese fallback copy; override fields and generator functions from `RasterStylePanelLabels` to localize colormap stops, stretch ranges, errors, and increment/decrement names. Field rows collapse to one column below 640px, while colormap choices switch to two columns.
 
 ## Public Exports and Props
 
-Exports include `RasterStylePanel`, `ColormapPicker`, `StretchControl`, colormap helpers, default presets, and types such as `RasterStyleValue`, `RasterStyleLabels`, and `RasterStylePanelProps`.
+Exports include `RasterStylePanel`, `ColormapPicker`, `StretchControl`, colormap helpers, default presets, and types such as `RasterStyleValue`, `RasterStyleLabels`, `RasterStylePanelLabels`, and `RasterStylePanelProps`. Use `RasterStylePanelProps.disabled` to disable the complete editor.
 
 ## Loading, Empty, Error, and Status
 
-The block does not fetch raster metadata. The wrapper owns loading and error states. Use `onValidityChange` to disable save controls and `resetKey` to reset draft inputs when authoritative data changes.
+The block does not fetch raster metadata. The wrapper owns loading and error states. Invalid drafts render a `FieldError` beside the affected control and link it through `aria-invalid` and `aria-describedby`; `onValidityChange` remains available for disabling save controls. Use `resetKey` to reset draft inputs when authoritative data changes.
 
 ## Accessibility
 
-Provide localized labels for every form control. Validation should not be color-only; pair it with visible status text or disabled save semantics.
+Fields use `FieldGroup`, `FieldLabel`, or `FieldLegend` for clickable and announced relationships. Render mode, mosaic-pixel selection, and colormap selection expose radio-group semantics, including selected state and keyboard focus without relying on color. All internal copy is injectable. When the wrapper reports save or reset results, announce them through one polite live region.
 
 ## Dependencies
 

@@ -12,3 +12,13 @@ it("gives raster fields and colormap options responsive columns", async () => {
   expect(picker).toContain("flex h-auto min-w-0 cursor-pointer flex-col gap-1")
   expect(picker).toContain("border border-transparent p-1")
 })
+
+it("keeps raster status in one polite atomic live region", async () => {
+  const showcase = await readFile("showcase/src/showcases/RasterStylePanelShowcase.tsx", "utf8")
+
+  expect(showcase).toContain('aria-live="polite"')
+  expect(showcase).toContain("aria-atomic")
+  expect(showcase.match(/aria-live=/g)).toHaveLength(1)
+  expect(showcase).toContain("colormapStopValue")
+  expect(showcase).toContain("stretchStandardDeviation")
+})

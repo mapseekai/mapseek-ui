@@ -51,8 +51,8 @@ const labels = {
       percentHint: "pc =",
       sigmaHint: "sigma =",
       sigmaSuffix: "mean +/- sigma",
-      auto: "Auto",
-      nodata: "NoData",
+      auto: "自动",
+      nodata: "无数据值",
       resampling: "重采样",
       resamplingModes: {
         nearest: "近邻",
@@ -66,10 +66,33 @@ const labels = {
       tileSize: "瓦片",
       format: "格式",
       formatModes: { png: "PNG", webp: "WebP", jpeg: "JPEG" },
-      multibandNote: "RGB 合成不使用 colormap",
+      multibandNote: "RGB 合成不使用配色",
+      mosaicSelection: "像素选择",
+      mosaicSelectionModes: {
+        first: "首个",
+        highest: "最高",
+        lowest: "最低",
+        mean: "平均值",
+        median: "中位数",
+      },
       colormapNone: "无配色",
       colormapNamed: "预设配色",
       colormapCustom: "自定义配色",
+      colormapStopValue: (position: number) => `色带节点 ${position} 数值`,
+      colormapStopColor: (position: number) => `色带节点 ${position} 颜色`,
+      addColormapStop: "添加色带节点",
+      removeColormapStop: (position: number) => `删除色带节点 ${position}`,
+      colormapNoDataColor: "色带无数据颜色",
+      customNoData: "自定义无数据值",
+      customStretchMinimum: (position: number) => `自定义拉伸 ${position} 最小值`,
+      customStretchMaximum: (position: number) => `自定义拉伸 ${position} 最大值`,
+      stretchPercentileLow: "拉伸百分位下限",
+      stretchPercentileHigh: "拉伸百分位上限",
+      stretchStandardDeviation: "拉伸标准差",
+      invalidNumber: (label: string) => `${label}不是有效数值`,
+      invalidColor: (label: string) => `${label}不是有效颜色`,
+      decrementValue: (label: string) => `减小${label}`,
+      incrementValue: (label: string) => `增大${label}`,
     } satisfies RasterStyleLabels & Partial<RasterStylePanelLabels>,
   },
   en: {
@@ -111,9 +134,32 @@ const labels = {
       format: "Format",
       formatModes: { png: "PNG", webp: "WebP", jpeg: "JPEG" },
       multibandNote: "RGB composites do not use a colormap",
+      mosaicSelection: "Pixel selection",
+      mosaicSelectionModes: {
+        first: "First",
+        highest: "Highest",
+        lowest: "Lowest",
+        mean: "Mean",
+        median: "Median",
+      },
       colormapNone: "No colormap",
       colormapNamed: "Preset",
       colormapCustom: "Custom",
+      colormapStopValue: (position: number) => `Colormap stop ${position} value`,
+      colormapStopColor: (position: number) => `Colormap stop ${position} color`,
+      addColormapStop: "Add colormap stop",
+      removeColormapStop: (position: number) => `Remove colormap stop ${position}`,
+      colormapNoDataColor: "Colormap NoData color",
+      customNoData: "Custom NoData value",
+      customStretchMinimum: (position: number) => `Custom stretch ${position} minimum`,
+      customStretchMaximum: (position: number) => `Custom stretch ${position} maximum`,
+      stretchPercentileLow: "Stretch percentile low",
+      stretchPercentileHigh: "Stretch percentile high",
+      stretchStandardDeviation: "Stretch standard deviation",
+      invalidNumber: (label: string) => `${label} is not a valid number`,
+      invalidColor: (label: string) => `${label} is not a valid color`,
+      decrementValue: (label: string) => `Decrease ${label}`,
+      incrementValue: (label: string) => `Increase ${label}`,
     } satisfies RasterStyleLabels & Partial<RasterStylePanelLabels>,
   },
 }
@@ -131,6 +177,9 @@ export function RasterStylePanelDemo({ locale = "zh-CN" }: LocalizedDemoProps) {
 
   return (
     <section className="grid gap-3 lg:grid-cols-[380px_1fr]">
+      <span className="sr-only" role="status" aria-live="polite" aria-atomic="true">
+        {valid ? demoLabels.valid : demoLabels.invalid}. {status}
+      </span>
       <div className="self-start border border-border bg-card">
         <div className="flex h-10 items-center justify-between border-b border-border px-3">
           <h3 className="m-0 text-xs font-semibold">{demoLabels.title}</h3>

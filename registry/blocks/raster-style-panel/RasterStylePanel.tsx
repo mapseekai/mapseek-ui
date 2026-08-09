@@ -270,6 +270,7 @@ export function RasterStylePanel({
           <>
             <div className={labelCls}>{labels.mosaicSelection}</div>
             <Segmented
+              ariaLabel={labels.mosaicSelection}
               className="flex-wrap"
               options={MOSAIC_SELECTIONS.map((x) => ({
                 value: x,
@@ -354,6 +355,7 @@ export function RasterStylePanel({
               </ButtonRadioGroup>
               {value.colormap.kind === "named" ? (
                 <ColormapPicker
+                  ariaLabel={labels.colormap}
                   value={value.colormap.name}
                   onChange={(name) => name !== "custom" && setColormap({ kind: "named", name })}
                   customLabel={labels.customColormap}

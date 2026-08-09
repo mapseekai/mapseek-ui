@@ -258,4 +258,31 @@ describe("RasterStylePanel", () => {
     expect(html).not.toContain('aria-label="Colormap stop 1 value"')
     expect(html).not.toContain('aria-label="Custom NoData"')
   })
+
+  it("exposes mosaic selection as a labelled radio group", () => {
+    const html = renderToStaticMarkup(
+      <RasterStylePanel
+        value={{ ...value, mode: "MOSAIC" }}
+        labels={{
+          ...labels,
+          mosaicSelection: "Mosaic selection",
+          mosaicSelectionModes: {
+            first: "First",
+            highest: "Highest",
+            lowest: "Lowest",
+            mean: "Mean",
+            median: "Median",
+          },
+        }}
+        mosaic={{ pixelSelection: "mean", onPixelSelectionChange: () => {} }}
+        onChange={() => {}}
+      />,
+    )
+
+    const groups = html.match(/<[^>]*role="radiogroup"[^>]*>/g) ?? []
+    const mosaicGroup = groups.find((tag) => tag.includes('aria-label="Mosaic selection"'))
+    expect(mosaicGroup).toBeDefined()
+    expect(html.match(/role="radio"/g)?.length).toBeGreaterThanOrEqual(5)
+    expect(html.match(/aria-checked="true"/g)?.length).toBeGreaterThanOrEqual(1)
+  })
 })

@@ -1,5 +1,5 @@
 import type { Icon as TablerIcon } from "@tabler/icons-react"
-import { Button } from "@/components/ui/button"
+import { ButtonRadioGroup, ButtonRadioGroupItem } from "@/components/ui/button-radio-group"
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip"
 import { cn } from "@/lib/utils"
 
@@ -19,6 +19,7 @@ interface SegmentedProps<T extends string> {
   /** Flex-row items fill equally (default true; ignored in grid mode). */
   grow?: boolean
   disabled?: boolean
+  ariaLabel?: string
   buttonClassName?: string
   className?: string
 }
@@ -35,54 +36,51 @@ export function Segmented<T extends string>({
   columns,
   grow = true,
   disabled,
+  ariaLabel,
   buttonClassName,
   className,
 }: SegmentedProps<T>) {
   const grid = columns != null
   return (
-    <div
+    <ButtonRadioGroup
+      aria-label={ariaLabel}
+      disabled={disabled}
+      value={value}
+      onValueChange={(next) => onChange(next as T)}
+      size="xs"
+      variant="soft"
       className={cn(
-        grid ? "grid border-t border-l border-border" : "flex",
-        disabled && "pointer-events-none opacity-50",
+        grid && "grid",
         className,
       )}
       style={grid ? { gridTemplateColumns: `repeat(${columns}, 1fr)` } : undefined}
     >
       {options.map((opt) => {
         const Icon = opt.icon
-        const active = opt.value === value
-        const btn = (
-          <Button
-            variant="ghost"
-            size="sm"
+        const item = (
+          <ButtonRadioGroupItem
             key={opt.value}
-            type="button"
-            onClick={() => onChange(opt.value)}
-            data-active={active}
+            value={opt.value}
+            disabled={disabled}
             className={cn(
-              "inline-flex h-6 cursor-pointer items-center justify-center gap-1 bg-background px-2 font-mono text-body-sm text-foreground",
-              grid
-                ? "min-w-0 border-r border-b border-border"
-                : "-ml-px border border-border first:ml-0",
+              "min-w-0 font-mono text-body-sm",
               !grid && grow && "flex-1",
-              active &&
-                "relative z-[1] bg-selection-bg text-primary hover:bg-selection-bg hover:text-primary",
               buttonClassName,
             )}
           >
-            {Icon && <Icon size={11} stroke={1.75} />}
+            {Icon && <Icon aria-hidden="true" data-icon="inline-start" />}
             {opt.label}
-          </Button>
+          </ButtonRadioGroupItem>
         )
         return opt.tip ? (
           <Tooltip key={opt.value}>
-            <TooltipTrigger render={btn} />
+            <TooltipTrigger render={item} />
             <TooltipContent>{opt.tip}</TooltipContent>
           </Tooltip>
         ) : (
-          btn
+          item
         )
       })}
-    </div>
+    </ButtonRadioGroup>
   )
 }

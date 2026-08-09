@@ -15,6 +15,8 @@ export interface NumberDraftInputProps {
   validate?: (value: number) => boolean
   min?: number
   max?: number
+  decrementLabel?: string
+  incrementLabel?: string
 }
 
 export function NumberDraftInput({
@@ -26,6 +28,8 @@ export function NumberDraftInput({
   validate = (next) => Number.isFinite(next),
   min,
   max,
+  decrementLabel,
+  incrementLabel,
 }: NumberDraftInputProps) {
   const [draft, setDraft] = useState<number | null>(value)
   const reportRef = useRef(report)
@@ -49,6 +53,8 @@ export function NumberDraftInput({
       allowOutOfRange
       aria-label={label}
       className={RASTER_INPUT_NUMBER_CLASS}
+      decrementLabel={decrementLabel}
+      incrementLabel={incrementLabel}
       max={max}
       min={min}
       step="any"

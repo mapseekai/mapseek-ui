@@ -2,6 +2,7 @@ import { useEffect, useId, useRef, useState } from "react"
 import { ButtonRadioGroup, ButtonRadioGroupItem } from "@/components/ui/button-radio-group"
 import { InputNumber } from "@/components/ui/input-number"
 import { cn } from "@/lib/utils"
+import { DEFAULT_RASTER_STYLE_PANEL_LABELS } from "./defaults"
 import { NumberDraftInput, RASTER_INPUT_NUMBER_CLASS } from "./NumberDraftInput"
 import { isInDataRange, normalizeDataRange } from "./numeric-range"
 import type { RasterDataRange, RasterStretch, StretchMode } from "./types"
@@ -39,6 +40,14 @@ export interface StretchControlLabels {
   sigmaHint: string
   sigmaSuffix: string
   auto: string
+  customMinimum?: (position: number) => string
+  customMaximum?: (position: number) => string
+  percentileLow?: string
+  percentileHigh?: string
+  standardDeviation?: string
+  invalidNumber?: (label: string) => string
+  decrementValue?: (label: string) => string
+  incrementValue?: (label: string) => string
 }
 export interface StretchControlProps {
   value: RasterStretch
@@ -57,12 +66,17 @@ function CustomRangesDraft({
   value,
   outputCount,
   dataRange,
+  labels,
   report,
   onValid,
 }: {
   value: [number, number][]
   outputCount: number
   dataRange?: RasterDataRange
+  labels: Pick<
+    Required<StretchControlLabels>,
+    "customMinimum" | "customMaximum" | "decrementValue" | "incrementValue"
+  >
   report?: StretchControlProps["reportDraft"]
   onValid: (value: [number, number][]) => void
 }) {
@@ -111,8 +125,10 @@ function CustomRangesDraft({
             allowOutOfRange
             min={dataRange?.[0]}
             max={dataRange?.[1]}
-            aria-label={`Custom stretch ${index + 1} minimum`}
+            aria-label={labels.customMinimum(index + 1)}
             className={RASTER_INPUT_NUMBER_CLASS}
+            decrementLabel={labels.decrementValue(labels.customMinimum(index + 1))}
+            incrementLabel={labels.incrementValue(labels.customMinimum(index + 1))}
             value={range[0]}
             step="any"
             onValueChange={(next) => update(index, 0, next)}
@@ -121,8 +137,10 @@ function CustomRangesDraft({
             allowOutOfRange
             min={dataRange?.[0]}
             max={dataRange?.[1]}
-            aria-label={`Custom stretch ${index + 1} maximum`}
+            aria-label={labels.customMaximum(index + 1)}
             className={RASTER_INPUT_NUMBER_CLASS}
+            decrementLabel={labels.decrementValue(labels.customMaximum(index + 1))}
+            incrementLabel={labels.incrementValue(labels.customMaximum(index + 1))}
             value={range[1]}
             step="any"
             onValueChange={(next) => update(index, 1, next)}
@@ -135,10 +153,15 @@ function CustomRangesDraft({
 
 function PercentDraft({
   value,
+  labels,
   report,
   onValid,
 }: {
   value: [number, number]
+  labels: Pick<
+    Required<StretchControlLabels>,
+    "percentileLow" | "percentileHigh" | "decrementValue" | "incrementValue"
+  >
   report?: StretchControlProps["reportDraft"]
   onValid: (value: [number, number]) => void
 }) {
@@ -171,8 +194,10 @@ function PercentDraft({
         allowOutOfRange
         min={0}
         max={100}
-        aria-label="Stretch percentile low"
+        aria-label={labels.percentileLow}
         className={RASTER_INPUT_NUMBER_CLASS}
+        decrementLabel={labels.decrementValue(labels.percentileLow)}
+        incrementLabel={labels.incrementValue(labels.percentileLow)}
         value={raw[0]}
         step="any"
         onValueChange={(next) => update(0, next)}
@@ -181,8 +206,10 @@ function PercentDraft({
         allowOutOfRange
         min={0}
         max={100}
-        aria-label="Stretch percentile high"
+        aria-label={labels.percentileHigh}
         className={RASTER_INPUT_NUMBER_CLASS}
+        decrementLabel={labels.decrementValue(labels.percentileHigh)}
+        incrementLabel={labels.incrementValue(labels.percentileHigh)}
         value={raw[1]}
         step="any"
         onValueChange={(next) => update(1, next)}
@@ -206,6 +233,18 @@ export function StretchControl({
   const mode = value.mode
   const percent = value.percent ?? [2, 98]
   const normalizedDataRange = normalizeDataRange(dataRange)
+  const controlLabels = {
+    customMinimum: labels.customMinimum ?? DEFAULT_RASTER_STYLE_PANEL_LABELS.customStretchMinimum,
+    customMaximum: labels.customMaximum ?? DEFAULT_RASTER_STYLE_PANEL_LABELS.customStretchMaximum,
+    percentileLow: labels.percentileLow ?? DEFAULT_RASTER_STYLE_PANEL_LABELS.stretchPercentileLow,
+    percentileHigh:
+      labels.percentileHigh ?? DEFAULT_RASTER_STYLE_PANEL_LABELS.stretchPercentileHigh,
+    standardDeviation:
+      labels.standardDeviation ?? DEFAULT_RASTER_STYLE_PANEL_LABELS.stretchStandardDeviation,
+    invalidNumber: labels.invalidNumber ?? DEFAULT_RASTER_STYLE_PANEL_LABELS.invalidNumber,
+    decrementValue: labels.decrementValue ?? DEFAULT_RASTER_STYLE_PANEL_LABELS.decrementValue,
+    incrementValue: labels.incrementValue ?? DEFAULT_RASTER_STYLE_PANEL_LABELS.incrementValue,
+  }
   return (
     <div className={cn("flex flex-col gap-1.5", className)}>
       <ButtonRadioGroup
@@ -240,6 +279,7 @@ export function StretchControl({
         <PercentDraft
           key={`percent-${resetKey ?? "initial"}`}
           value={percent}
+          labels={controlLabels}
           report={reportDraft}
           onValid={(next) => onChange({ ...value, mode: "percent", percent: next })}
         />
@@ -248,7 +288,9 @@ export function StretchControl({
         <NumberDraftInput
           id="stretch-sigma"
           key={`sigma-${resetKey ?? "initial"}`}
-          label="Stretch standard deviation"
+          label={controlLabels.standardDeviation}
+          decrementLabel={controlLabels.decrementValue(controlLabels.standardDeviation)}
+          incrementLabel={controlLabels.incrementValue(controlLabels.standardDeviation)}
           value={value.sigma ?? 2}
           report={reportDraft}
           validate={(sigma) => sigma > 0}
@@ -262,6 +304,7 @@ export function StretchControl({
           value={value.ranges ?? Array.from({ length: outputCount }, () => autoRange ?? [0, 1])}
           outputCount={outputCount}
           dataRange={normalizedDataRange}
+          labels={controlLabels}
           report={reportDraft}
           onValid={(ranges) => onChange({ mode: "custom", ranges })}
         />

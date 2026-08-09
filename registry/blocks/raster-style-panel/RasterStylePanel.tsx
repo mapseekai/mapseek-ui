@@ -280,9 +280,9 @@ export function RasterStylePanel({
             />
           </>
         ) : null}
-        <div className={labelCls}>{labels.renderMode ?? "Render"}</div>
+        <div className={labelCls}>{labels.renderMode ?? resolvedLabels.renderMode}</div>
         <ButtonRadioGroup
-          aria-label={labels.renderMode ?? "Render"}
+          aria-label={labels.renderMode ?? resolvedLabels.renderMode}
           className="grid grid-cols-2"
           size="xs"
           variant="soft"
@@ -290,10 +290,10 @@ export function RasterStylePanel({
           onValueChange={(raw) => switchSelector(raw as "single" | "rgb")}
         >
           <ButtonRadioGroupItem value="single" className="min-w-0 whitespace-nowrap">
-            {labels.renderSingle ?? "Single"}
+            {labels.renderSingle ?? resolvedLabels.renderSingle}
           </ButtonRadioGroupItem>
           <ButtonRadioGroupItem value="rgb" className="min-w-0 whitespace-nowrap">
-            {labels.renderRgb ?? "RGB"}
+            {labels.renderRgb ?? resolvedLabels.renderRgb}
           </ButtonRadioGroupItem>
         </ButtonRadioGroup>
         <div className={labelCls}>{labels.band}</div>
@@ -373,7 +373,13 @@ export function RasterStylePanel({
                       <NumberDraftInput
                         key={`value-${resetKey ?? "initial"}`}
                         id={`cmap-value-${index}`}
-                        label={`Colormap stop ${index + 1} value`}
+                        label={resolvedLabels.colormapStopValue(index + 1)}
+                        decrementLabel={resolvedLabels.decrementValue(
+                          resolvedLabels.colormapStopValue(index + 1),
+                        )}
+                        incrementLabel={resolvedLabels.incrementValue(
+                          resolvedLabels.colormapStopValue(index + 1),
+                        )}
                         value={entry.value}
                         report={report}
                         min={normalizedDataRange?.[0]}
@@ -384,7 +390,7 @@ export function RasterStylePanel({
                       <DraftInput
                         key={`color-${resetKey ?? "initial"}`}
                         id={`cmap-color-${index}`}
-                        label={`Colormap stop ${index + 1} color`}
+                        label={resolvedLabels.colormapStopColor(index + 1)}
                         value={entry.color}
                         report={report}
                         validate={(raw) => colorPattern.test(raw)}
@@ -394,6 +400,7 @@ export function RasterStylePanel({
                   ))}
                   <div className="flex gap-1">
                     <Button
+                      aria-label={resolvedLabels.addColormapStop}
                       variant="outline"
                       size="sm"
                       type="button"
@@ -413,10 +420,11 @@ export function RasterStylePanel({
                         })
                       }
                     >
-                      Add stop
+                      {resolvedLabels.addColormapStop}
                     </Button>
                     {custom.entries.length > 1 ? (
                       <Button
+                        aria-label={resolvedLabels.removeColormapStop(custom.entries.length)}
                         variant="outline"
                         size="sm"
                         type="button"
@@ -430,14 +438,14 @@ export function RasterStylePanel({
                           })
                         }
                       >
-                        Remove stop
+                        {resolvedLabels.removeColormapStop(custom.entries.length)}
                       </Button>
                     ) : null}
                   </div>
                   <DraftInput
                     key={`nodata-color-${resetKey ?? "initial"}`}
                     id="cmap-nodata"
-                    label="Colormap NoData color"
+                    label={resolvedLabels.colormapNoDataColor}
                     value={custom.nodataColor ?? ""}
                     report={report}
                     validate={(raw) => raw === "" || colorPattern.test(raw)}
@@ -468,6 +476,14 @@ export function RasterStylePanel({
             sigmaHint: labels.sigmaHint,
             sigmaSuffix: labels.sigmaSuffix,
             auto: labels.auto,
+            customMinimum: resolvedLabels.customStretchMinimum,
+            customMaximum: resolvedLabels.customStretchMaximum,
+            percentileLow: resolvedLabels.stretchPercentileLow,
+            percentileHigh: resolvedLabels.stretchPercentileHigh,
+            standardDeviation: resolvedLabels.stretchStandardDeviation,
+            invalidNumber: resolvedLabels.invalidNumber,
+            decrementValue: resolvedLabels.decrementValue,
+            incrementValue: resolvedLabels.incrementValue,
           }}
           ariaLabel={labels.stretch}
           resetKey={resetKey}
@@ -478,7 +494,7 @@ export function RasterStylePanel({
         <DraftInput
           key={`nodata-${resetKey ?? "initial"}`}
           id="nodata"
-          label="Custom NoData"
+          label={resolvedLabels.customNoData}
           value={
             value.nodata?.kind === "custom"
               ? String(value.nodata.custom)

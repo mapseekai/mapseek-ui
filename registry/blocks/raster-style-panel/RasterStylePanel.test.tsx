@@ -15,6 +15,7 @@ vi.mock("@/lib/utils", async () => await import("../../lib/utils"))
 vi.mock("@/registry/lib/utils", async () => await import("../../lib/utils"))
 
 import { RasterStylePanel } from "./RasterStylePanel"
+import type { RasterStylePanelLabels } from "./labels"
 import type { RasterStyleLabels, RasterStyleValue } from "./types"
 
 const value: RasterStyleValue = {
@@ -61,6 +62,30 @@ const labels: RasterStyleLabels = {
   format: "Format",
   formatModes: { png: "PNG", webp: "WebP", jpeg: "JPEG" },
   multibandNote: "RGB composites do not use a colormap",
+}
+
+const panelCopy: RasterStylePanelLabels = {
+  colormapNone: "None copy",
+  colormapNamed: "Named copy",
+  colormapCustom: "Custom copy",
+  renderMode: "Render copy",
+  renderSingle: "Single copy",
+  renderRgb: "RGB copy",
+  colormapStopValue: (position) => `Stop ${position} value copy`,
+  colormapStopColor: (position) => `Stop ${position} color copy`,
+  addColormapStop: "Add stop copy",
+  removeColormapStop: (position) => `Remove stop ${position} copy`,
+  colormapNoDataColor: "NoData color copy",
+  customNoData: "Custom NoData copy",
+  customStretchMinimum: (position) => `Range ${position} minimum copy`,
+  customStretchMaximum: (position) => `Range ${position} maximum copy`,
+  stretchPercentileLow: "Percentile low copy",
+  stretchPercentileHigh: "Percentile high copy",
+  stretchStandardDeviation: "Sigma copy",
+  invalidNumber: (label) => `${label} invalid number copy`,
+  invalidColor: (label) => `${label} invalid color copy`,
+  decrementValue: (label) => `Decrease ${label}`,
+  incrementValue: (label) => `Increase ${label}`,
 }
 
 const inputTag = (html: string, label: string) =>
@@ -189,13 +214,13 @@ describe("RasterStylePanel", () => {
           nodata: { kind: "custom", custom: -9999 },
         }}
         dataRange={[-18.4, 3842]}
-        labels={labels}
+        labels={{ ...labels, ...panelCopy }}
         onChange={() => {}}
       />,
     )
 
-    const stopValue = inputTag(html, "Colormap stop 1 value")
-    const noData = inputTag(html, "Custom NoData")
+    const stopValue = inputTag(html, "Stop 1 value copy")
+    const noData = inputTag(html, "Custom NoData copy")
 
     expect(stopValue).toContain('data-slot="input-number-input"')
     expect(html).toContain('data-slot="input-number"')
@@ -203,5 +228,34 @@ describe("RasterStylePanel", () => {
     expect(noData).not.toContain('type="number"')
     expect(noData).not.toContain("min=")
     expect(noData).not.toContain("max=")
+  })
+
+  it("uses injected copy for every internal raster control label", () => {
+    const html = renderToStaticMarkup(
+      <RasterStylePanel
+        value={{
+          ...value,
+          colormap: {
+            kind: "custom",
+            value: {
+              entries: [
+                { value: 0, color: "#000000" },
+                { value: 1, color: "#ffffff" },
+              ],
+            },
+          },
+          nodata: { kind: "custom", custom: -9999 },
+        }}
+        labels={{ ...labels, ...panelCopy }}
+        onChange={() => {}}
+      />,
+    )
+
+    expect(html).toContain('aria-label="Stop 1 value copy"')
+    expect(html).toContain('aria-label="Stop 1 color copy"')
+    expect(html).toContain('aria-label="Custom NoData copy"')
+    expect(html).toContain('aria-label="Add stop copy"')
+    expect(html).not.toContain('aria-label="Colormap stop 1 value"')
+    expect(html).not.toContain('aria-label="Custom NoData"')
   })
 })

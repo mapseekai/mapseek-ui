@@ -15,8 +15,8 @@ vi.mock("@/lib/mapseek-labels", async () => await import("../../lib/labels"))
 vi.mock("@/lib/utils", async () => await import("../../lib/utils"))
 vi.mock("@/registry/lib/utils", async () => await import("../../lib/utils"))
 
-import { RasterStylePanel } from "./RasterStylePanel"
 import type { RasterStylePanelLabels } from "./labels"
+import { RasterStylePanel } from "./RasterStylePanel"
 import type { RasterStyleLabels, RasterStyleValue } from "./types"
 
 const value: RasterStyleValue = {
@@ -66,6 +66,14 @@ const labels: RasterStyleLabels = {
 }
 
 const panelCopy: RasterStylePanelLabels = {
+  mosaicSelection: "Mosaic selection copy",
+  mosaicSelectionModes: {
+    first: "First copy",
+    highest: "Highest copy",
+    lowest: "Lowest copy",
+    mean: "Mean copy",
+    median: "Median copy",
+  },
   colormapNone: "None copy",
   colormapNamed: "Named copy",
   colormapCustom: "Custom copy",
@@ -313,5 +321,52 @@ describe("RasterStylePanel", () => {
     expect(html.match(/data-slot="field-error"/g)?.length).toBeGreaterThanOrEqual(2)
     expect(html).toContain("invalid number copy")
     expect(html).toContain("invalid color copy")
+  })
+
+  it("composes visible labels and controls with responsive Field rows", () => {
+    const html = renderToStaticMarkup(
+      <RasterStylePanel value={value} labels={labels} onChange={() => {}} />,
+    )
+
+    expect(html).toContain('data-slot="field-group"')
+    expect(html).toContain('data-slot="field"')
+    expect(html).toContain('data-slot="field-label"')
+    expect(html).toContain("grid-cols-1")
+    expect(html).toContain("sm:grid-cols-[72px_minmax(0,1fr)]")
+    expect(html).toMatch(/<label[^>]+for="[^"]+"[^>]*>Band<\/label>/)
+    expect(html).toMatch(/<button[^>]+id="[^"]+"[^>]+aria-label="Band"/)
+  })
+
+  it("propagates disabled state to every rendered interaction", () => {
+    const html = renderToStaticMarkup(
+      <RasterStylePanel
+        disabled
+        value={{
+          ...value,
+          colormap: {
+            kind: "custom",
+            value: {
+              entries: [
+                { value: 0, color: "#000000" },
+                { value: 1, color: "#ffffff" },
+              ],
+            },
+          },
+          nodata: { kind: "custom", custom: -9999 },
+        }}
+        labels={{ ...labels, ...panelCopy }}
+        onChange={() => {}}
+      />,
+    )
+
+    expect(html).toContain('data-disabled="true"')
+    const interactiveTags = (html.match(/<(?:button|input)[^>]*>/g) ?? []).filter(
+      (tag) => !tag.includes('type="hidden"'),
+    )
+    expect(interactiveTags.length).toBeGreaterThan(0)
+    for (const tag of interactiveTags) expect(tag).toContain("disabled")
+    for (const radio of html.match(/<[^>]+role="radio"[^>]*>/g) ?? []) {
+      expect(radio).toContain("data-disabled")
+    }
   })
 })

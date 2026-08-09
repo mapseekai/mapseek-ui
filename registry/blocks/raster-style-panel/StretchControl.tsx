@@ -54,6 +54,7 @@ export interface StretchControlProps {
   value: RasterStretch
   onChange: (next: RasterStretch) => void
   labels: StretchControlLabels
+  disabled?: boolean
   autoRange?: [number, number]
   dataRange?: RasterDataRange
   outputCount?: number
@@ -69,6 +70,7 @@ function CustomRangesDraft({
   dataRange,
   labels,
   report,
+  disabled,
   onValid,
 }: {
   value: [number, number][]
@@ -76,17 +78,16 @@ function CustomRangesDraft({
   dataRange?: RasterDataRange
   labels: Pick<
     Required<StretchControlLabels>,
-    | "customMinimum"
-    | "customMaximum"
-    | "invalidNumber"
-    | "decrementValue"
-    | "incrementValue"
+    "customMinimum" | "customMaximum" | "invalidNumber" | "decrementValue" | "incrementValue"
   >
   report?: StretchControlProps["reportDraft"]
+  disabled?: boolean
   onValid: (value: [number, number][]) => void
 }) {
   const [raw, setRaw] = useState(() => toRangeValues(value))
-  const [invalid, setInvalid] = useState(() => !validateRangeValues(toRangeValues(value), dataRange))
+  const [invalid, setInvalid] = useState(
+    () => !validateRangeValues(toRangeValues(value), dataRange),
+  )
   const errorId = `${useId()}-error`
   const rawRef = useRef(raw)
   const reportRef = useRef(report)
@@ -129,11 +130,16 @@ function CustomRangesDraft({
     if (valid) onValid(ranges.filter(isFinitePair))
   }
   return (
-    <Field data-invalid={invalid || undefined} className="gap-1">
+    <Field
+      data-disabled={disabled || undefined}
+      data-invalid={invalid || undefined}
+      className="gap-1"
+    >
       <div className="flex flex-col gap-1">
         {raw.map((range, index) => (
           <div key={rangeIds[index]} className="grid grid-cols-2 gap-1">
             <InputNumber
+              disabled={disabled}
               allowOutOfRange
               min={dataRange?.[0]}
               max={dataRange?.[1]}
@@ -148,6 +154,7 @@ function CustomRangesDraft({
               onValueChange={(next) => update(index, 0, next)}
             />
             <InputNumber
+              disabled={disabled}
               allowOutOfRange
               min={dataRange?.[0]}
               max={dataRange?.[1]}
@@ -179,18 +186,16 @@ function PercentDraft({
   value,
   labels,
   report,
+  disabled,
   onValid,
 }: {
   value: [number, number]
   labels: Pick<
     Required<StretchControlLabels>,
-    | "percentileLow"
-    | "percentileHigh"
-    | "invalidNumber"
-    | "decrementValue"
-    | "incrementValue"
+    "percentileLow" | "percentileHigh" | "invalidNumber" | "decrementValue" | "incrementValue"
   >
   report?: StretchControlProps["reportDraft"]
+  disabled?: boolean
   onValid: (value: [number, number]) => void
 }) {
   const [low, high] = value
@@ -222,9 +227,14 @@ function PercentDraft({
     if (valid && isFinitePair(pair)) onValid(pair)
   }
   return (
-    <Field data-invalid={invalid || undefined} className="gap-1">
+    <Field
+      data-disabled={disabled || undefined}
+      data-invalid={invalid || undefined}
+      className="gap-1"
+    >
       <div className="grid grid-cols-2 gap-1">
         <InputNumber
+          disabled={disabled}
           allowOutOfRange
           min={0}
           max={100}
@@ -239,6 +249,7 @@ function PercentDraft({
           onValueChange={(next) => update(0, next)}
         />
         <InputNumber
+          disabled={disabled}
           allowOutOfRange
           min={0}
           max={100}
@@ -273,6 +284,7 @@ export function StretchControl({
   autoRange,
   dataRange,
   outputCount = 1,
+  disabled,
 }: StretchControlProps) {
   const mode = value.mode
   const percent = value.percent ?? [2, 98]
@@ -292,6 +304,7 @@ export function StretchControl({
   return (
     <div className={cn("flex flex-col gap-1.5", className)}>
       <ButtonRadioGroup
+        disabled={disabled}
         aria-label={ariaLabel}
         className="grid grid-cols-2"
         size="xs"
@@ -314,13 +327,14 @@ export function StretchControl({
         }}
       >
         {MODES.map((item) => (
-          <ButtonRadioGroupItem key={item} value={item} className="min-w-0">
+          <ButtonRadioGroupItem disabled={disabled} key={item} value={item} className="min-w-0">
             {labels.modes[item]}
           </ButtonRadioGroupItem>
         ))}
       </ButtonRadioGroup>
       {mode === "percent" ? (
         <PercentDraft
+          disabled={disabled}
           key={`percent-${resetKey ?? "initial"}`}
           value={percent}
           labels={controlLabels}
@@ -331,6 +345,7 @@ export function StretchControl({
       {mode === "stddev" ? (
         <NumberDraftInput
           id="stretch-sigma"
+          disabled={disabled}
           key={`sigma-${resetKey ?? "initial"}`}
           label={controlLabels.standardDeviation}
           errorMessage={controlLabels.invalidNumber(controlLabels.standardDeviation)}
@@ -345,6 +360,7 @@ export function StretchControl({
       ) : null}
       {mode === "custom" ? (
         <CustomRangesDraft
+          disabled={disabled}
           key={`custom-${resetKey ?? "initial"}`}
           value={value.ranges ?? Array.from({ length: outputCount }, () => autoRange ?? [0, 1])}
           outputCount={outputCount}

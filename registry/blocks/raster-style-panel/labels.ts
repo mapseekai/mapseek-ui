@@ -1,4 +1,8 @@
 export interface RasterStylePanelLabels {
+  readonly mosaicSelection: string
+  readonly mosaicSelectionModes: Readonly<
+    Record<"first" | "highest" | "lowest" | "mean" | "median", string>
+  >
   readonly colormapNone: string
   readonly colormapNamed: string
   readonly colormapCustom: string

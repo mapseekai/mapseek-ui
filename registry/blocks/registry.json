@@ -993,6 +993,7 @@
         "@mapseek/button",
         "@mapseek/button-radio-group",
         "@mapseek/color-input",
+        "@mapseek/field",
         "@mapseek/input",
         "@mapseek/input-number",
         "@mapseek/select",
@@ -1057,6 +1058,11 @@
           "target": "@components/blocks/raster-style-panel/labels.ts"
         },
         {
+          "path": "raster-style-panel/numeric-range.ts",
+          "type": "registry:block",
+          "target": "@components/blocks/raster-style-panel/numeric-range.ts"
+        },
+        {
           "path": "raster-style-panel/presets.ts",
           "type": "registry:block",
           "target": "@components/blocks/raster-style-panel/presets.ts"
@@ -1067,7 +1073,7 @@
           "target": "@components/blocks/raster-style-panel/types.ts"
         }
       ],
-      "dependencies": ["@tabler/icons-react"]
+      "dependencies": ["@base-ui/react", "@tabler/icons-react"]
     },
     {
       "name": "resource-detail-drawer",

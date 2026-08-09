@@ -2,6 +2,14 @@ import type { RasterStylePanelLabels } from "./labels"
 import type { ColormapPreset } from "./types"
 
 export const DEFAULT_RASTER_STYLE_PANEL_LABELS = {
+  mosaicSelection: "像素选择",
+  mosaicSelectionModes: {
+    first: "首个",
+    highest: "最高",
+    lowest: "最低",
+    mean: "平均值",
+    median: "中位数",
+  },
   colormapNone: "无配色",
   colormapNamed: "预设配色",
   colormapCustom: "自定义配色",

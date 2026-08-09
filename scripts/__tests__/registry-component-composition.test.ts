@@ -91,6 +91,13 @@ describe("registry component composition", () => {
     )
   })
 
+  it("publishes RasterStylePanel with its direct Field dependency", async () => {
+    const item = await blockRegistryItem("raster-style-panel")
+
+    expect(item.registryDependencies).toEqual(expect.arrayContaining(["@mapseek/field"]))
+    expect(item.files.map((file) => file.path)).toContain("raster-style-panel/numeric-range.ts")
+  })
+
   it("uses one typography style for add-field form labels", async () => {
     const addFieldForm = await readFile("registry/blocks/add-field-form/AddFieldForm.tsx", "utf8")
 

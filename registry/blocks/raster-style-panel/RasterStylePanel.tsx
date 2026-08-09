@@ -1,7 +1,14 @@
-import { useCallback, useEffect, useId, useRef, useState } from "react"
+import { type ReactNode, useCallback, useEffect, useId, useRef, useState } from "react"
 import { Button } from "@/components/ui/button"
 import { ButtonRadioGroup, ButtonRadioGroupItem } from "@/components/ui/button-radio-group"
-import { Field, FieldError } from "@/components/ui/field"
+import {
+  Field,
+  FieldContent,
+  FieldError,
+  FieldGroup,
+  FieldLabel,
+  FieldLegend,
+} from "@/components/ui/field"
 import { Input } from "@/components/ui/input"
 import {
   Select,
@@ -51,10 +58,37 @@ function normalizeSelector(selector: RasterSelector): Extract<RasterSelector, { 
   return { kind: "bands", bands: [band], assignments: {} }
 }
 
-const labelCls = "self-center font-sans text-body-md uppercase text-muted-foreground"
+const labelCls = "font-sans text-body-md uppercase text-muted-foreground sm:self-center"
 const colorPattern = /^#(?:[0-9a-f]{6}|[0-9a-f]{8})$/i
 
 type DraftReporter = (key: string, valid: boolean | null) => void
+
+interface RasterFieldProps {
+  label: string
+  controlId?: string
+  disabled?: boolean
+  children: ReactNode
+}
+
+function RasterField({ label, controlId, disabled, children }: RasterFieldProps) {
+  return (
+    <Field
+      data-disabled={disabled || undefined}
+      className="grid grid-cols-1 gap-1 sm:grid-cols-[72px_minmax(0,1fr)] sm:gap-x-3 sm:gap-y-0"
+    >
+      {controlId ? (
+        <FieldLabel htmlFor={controlId} className={labelCls}>
+          {label}
+        </FieldLabel>
+      ) : (
+        <FieldLegend variant="label" className={cn(labelCls, "mb-0")}>
+          {label}
+        </FieldLegend>
+      )}
+      <FieldContent className="min-w-0">{children}</FieldContent>
+    </Field>
+  )
+}
 
 function useStableIds(count: number, prefix: string) {
   const scope = useId()
@@ -97,8 +131,13 @@ function DraftInput({
     return () => reportRef.current(id, null)
   }, [id, value])
   return (
-    <Field data-invalid={invalid || undefined} className="gap-1">
+    <Field
+      data-disabled={disabled || undefined}
+      data-invalid={invalid || undefined}
+      className="gap-1"
+    >
       <Input
+        id={id}
         aria-label={label}
         aria-invalid={invalid || undefined}
         aria-describedby={invalid ? errorId : undefined}
@@ -121,10 +160,12 @@ function DraftInput({
 function CustomColormapPreview({
   value,
   label,
+  disabled,
   onEdit,
 }: {
   value: RasterCustomColormap
   label: string
+  disabled?: boolean
   onEdit?: () => void
 }) {
   const gradient = buildColormapGradient({
@@ -160,6 +201,7 @@ function CustomColormapPreview({
       variant="ghost"
       size="sm"
       type="button"
+      disabled={disabled}
       onClick={onEdit}
       className="flex h-auto cursor-pointer flex-col gap-1 border border-transparent p-1 text-left bg-selection-bg text-primary hover:bg-selection-bg hover:text-primary"
     >
@@ -185,6 +227,7 @@ export function RasterStylePanel({
   autoRange,
   dataRange,
   mosaic,
+  disabled,
   className,
 }: RasterStylePanelProps) {
   const resolvedLabels = resolveLabels(DEFAULT_RASTER_STYLE_PANEL_LABELS, labels)
@@ -213,6 +256,12 @@ export function RasterStylePanel({
   const isSingleBand = !isRgb
   const selectorMode = isRgb ? "rgb" : "single"
   const bands = Array.from({ length: Math.max(1, bandCount) }, (_, i) => i + 1)
+  const fieldIdPrefix = useId()
+  const bandFieldId = `${fieldIdPrefix}-band`
+  const nodataFieldId = `${fieldIdPrefix}-nodata`
+  const resamplingFieldId = `${fieldIdPrefix}-resampling`
+  const formatFieldId = `${fieldIdPrefix}-format`
+  const tileSizeFieldId = `${fieldIdPrefix}-tile-size`
   const updateSelector = (next: Extract<RasterSelector, { kind: "bands" }>) => {
     setSelector(next)
     const valid = selectorComplete(next)
@@ -220,12 +269,17 @@ export function RasterStylePanel({
     if (valid) onChange({ ...panelValue, selector: next })
   }
   const selectBand = (
+    id: string,
     label: string,
     selected: number | undefined,
     onSelect: (band: number) => void,
   ) => (
-    <Select value={selected ? String(selected) : ""} onValueChange={(raw) => onSelect(Number(raw))}>
-      <SelectTrigger aria-label={label}>
+    <Select
+      disabled={disabled}
+      value={selected ? String(selected) : ""}
+      onValueChange={(raw) => onSelect(Number(raw))}
+    >
+      <SelectTrigger id={id} aria-label={label}>
         <SelectValue />
       </SelectTrigger>
       <SelectContent>
@@ -280,25 +334,30 @@ export function RasterStylePanel({
       },
     })
   return (
-    <div className={cn("flex flex-col", className)}>
-      <div className="grid grid-cols-[72px_minmax(0,1fr)] gap-x-3 gap-y-2.5">
-        {mosaic ? (
-          <>
-            <div className={labelCls}>{labels.mosaicSelection}</div>
-            <Segmented
-              ariaLabel={labels.mosaicSelection}
-              className="flex-wrap"
-              options={MOSAIC_SELECTIONS.map((x) => ({
-                value: x,
-                label: labels.mosaicSelectionModes?.[x] ?? x,
-              }))}
-              value={mosaic.pixelSelection}
-              onChange={mosaic.onPixelSelectionChange}
-            />
-          </>
-        ) : null}
-        <div className={labelCls}>{labels.renderMode ?? resolvedLabels.renderMode}</div>
+    <FieldGroup className={cn("gap-2.5", className)}>
+      {mosaic ? (
+        <RasterField
+          label={labels.mosaicSelection ?? resolvedLabels.mosaicSelection}
+          disabled={disabled}
+        >
+          <Segmented
+            disabled={disabled}
+            ariaLabel={labels.mosaicSelection ?? resolvedLabels.mosaicSelection}
+            className="flex-wrap"
+            options={MOSAIC_SELECTIONS.map((selection) => ({
+              value: selection,
+              label:
+                labels.mosaicSelectionModes?.[selection] ??
+                resolvedLabels.mosaicSelectionModes[selection],
+            }))}
+            value={mosaic.pixelSelection}
+            onChange={mosaic.onPixelSelectionChange}
+          />
+        </RasterField>
+      ) : null}
+      <RasterField label={labels.renderMode ?? resolvedLabels.renderMode} disabled={disabled}>
         <ButtonRadioGroup
+          disabled={disabled}
           aria-label={labels.renderMode ?? resolvedLabels.renderMode}
           className="grid grid-cols-2"
           size="xs"
@@ -306,14 +365,27 @@ export function RasterStylePanel({
           value={selectorMode}
           onValueChange={(raw) => switchSelector(raw as "single" | "rgb")}
         >
-          <ButtonRadioGroupItem value="single" className="min-w-0 whitespace-nowrap">
+          <ButtonRadioGroupItem
+            disabled={disabled}
+            value="single"
+            className="min-w-0 whitespace-nowrap"
+          >
             {labels.renderSingle ?? resolvedLabels.renderSingle}
           </ButtonRadioGroupItem>
-          <ButtonRadioGroupItem value="rgb" className="min-w-0 whitespace-nowrap">
+          <ButtonRadioGroupItem
+            disabled={disabled}
+            value="rgb"
+            className="min-w-0 whitespace-nowrap"
+          >
             {labels.renderRgb ?? resolvedLabels.renderRgb}
           </ButtonRadioGroupItem>
         </ButtonRadioGroup>
-        <div className={labelCls}>{labels.band}</div>
+      </RasterField>
+      <RasterField
+        label={labels.band}
+        controlId={isRgb ? undefined : bandFieldId}
+        disabled={disabled}
+      >
         {isRgb ? (
           <div className="flex flex-col gap-1.5">
             {CHANNELS.map((key) => {
@@ -321,110 +393,158 @@ export function RasterStylePanel({
               return (
                 <div key={key} className="grid grid-cols-[42px_minmax(0,1fr)] items-center gap-1">
                   <span className="font-mono text-[10px]">{channelLabel}</span>
-                  {selectBand(`${channelLabel} ${labels.band}`, assignments[key], (band) => {
-                    const next = { ...assignments, [key]: band }
-                    const rgbBands = CHANNELS.map((channel) => next[channel]).filter(
-                      (value): value is number => value !== undefined,
-                    )
-                    if (rgbBands.length !== CHANNELS.length) return
-                    updateSelector({
-                      kind: "bands",
-                      bands: rgbBands,
-                      assignments: next,
-                    })
-                  })}
+                  {selectBand(
+                    `${fieldIdPrefix}-${key}-band`,
+                    `${channelLabel} ${labels.band}`,
+                    assignments[key],
+                    (band) => {
+                      const next = { ...assignments, [key]: band }
+                      const rgbBands = CHANNELS.map((channel) => next[channel]).filter(
+                        (value): value is number => value !== undefined,
+                      )
+                      if (rgbBands.length !== CHANNELS.length) return
+                      updateSelector({
+                        kind: "bands",
+                        bands: rgbBands,
+                        assignments: next,
+                      })
+                    },
+                  )}
                 </div>
               )
             })}
           </div>
         ) : (
-          selectBand(labels.band, selector.bands[0], (band) =>
+          selectBand(bandFieldId, labels.band, selector.bands[0], (band) =>
             updateSelector({ kind: "bands", bands: [band], assignments: {} }),
           )
         )}
-        {isSingleBand && (
-          <>
-            <div className={labelCls}>{labels.colormap}</div>
-            <div className="flex flex-col gap-1">
-              <ButtonRadioGroup
-                aria-label={labels.colormap}
-                className="grid grid-cols-3"
-                size="xs"
-                variant="soft"
-                value={value.colormap.kind}
-                onValueChange={(raw) => {
-                  const kind = raw as "none" | "named" | "custom"
-                  if (kind === "none") setColormap({ kind: "none" })
-                  else if (kind === "named") setColormap({ kind: "named", name: "viridis" })
-                  else editCustomColormap()
-                }}
+      </RasterField>
+      {isSingleBand && (
+        <RasterField label={labels.colormap} disabled={disabled}>
+          <div className="flex min-w-0 flex-col gap-1">
+            <ButtonRadioGroup
+              disabled={disabled}
+              aria-label={labels.colormap}
+              className="grid grid-cols-3"
+              size="xs"
+              variant="soft"
+              value={value.colormap.kind}
+              onValueChange={(raw) => {
+                const kind = raw as "none" | "named" | "custom"
+                if (kind === "none") setColormap({ kind: "none" })
+                else if (kind === "named") setColormap({ kind: "named", name: "viridis" })
+                else editCustomColormap()
+              }}
+            >
+              <ButtonRadioGroupItem
+                disabled={disabled}
+                value="none"
+                className="min-w-0 whitespace-nowrap"
               >
-                <ButtonRadioGroupItem value="none" className="min-w-0 whitespace-nowrap">
-                  {resolvedLabels.colormapNone}
-                </ButtonRadioGroupItem>
-                <ButtonRadioGroupItem value="named" className="min-w-0 whitespace-nowrap">
-                  {resolvedLabels.colormapNamed}
-                </ButtonRadioGroupItem>
-                <ButtonRadioGroupItem value="custom" className="min-w-0 whitespace-nowrap">
-                  {resolvedLabels.colormapCustom}
-                </ButtonRadioGroupItem>
-              </ButtonRadioGroup>
-              {value.colormap.kind === "named" ? (
-                <ColormapPicker
-                  ariaLabel={labels.colormap}
-                  value={value.colormap.name}
-                  onChange={(name) => name !== "custom" && setColormap({ kind: "named", name })}
-                  customLabel={labels.customColormap}
-                />
-              ) : null}
-              {custom ? (
-                <CustomColormapPreview
-                  value={custom}
-                  label={resolvedLabels.colormapCustom}
-                  onEdit={onEditCustomColormap ? editCustomColormap : undefined}
-                />
-              ) : null}
-              {custom && !onEditCustomColormap ? (
-                <>
-                  {custom.entries.map((entry, index) => (
-                    <div key={customEntryIds[index]} className="grid grid-cols-2 gap-1">
-                      <NumberDraftInput
-                        key={`value-${resetKey ?? "initial"}`}
-                        id={`cmap-value-${index}`}
-                        label={resolvedLabels.colormapStopValue(index + 1)}
-                        errorMessage={resolvedLabels.invalidNumber(
-                          resolvedLabels.colormapStopValue(index + 1),
-                        )}
-                        decrementLabel={resolvedLabels.decrementValue(
-                          resolvedLabels.colormapStopValue(index + 1),
-                        )}
-                        incrementLabel={resolvedLabels.incrementValue(
-                          resolvedLabels.colormapStopValue(index + 1),
-                        )}
-                        value={entry.value}
-                        report={report}
-                        min={normalizedDataRange?.[0]}
-                        max={normalizedDataRange?.[1]}
-                        validate={(next) => isInDataRange(next, normalizedDataRange)}
-                        onValid={(next) => updateEntry(index, { value: next })}
-                      />
-                      <DraftInput
-                        key={`color-${resetKey ?? "initial"}`}
-                        id={`cmap-color-${index}`}
-                        label={resolvedLabels.colormapStopColor(index + 1)}
-                        errorMessage={resolvedLabels.invalidColor(
-                          resolvedLabels.colormapStopColor(index + 1),
-                        )}
-                        value={entry.color}
-                        report={report}
-                        validate={(raw) => colorPattern.test(raw)}
-                        onValid={(color) => updateEntry(index, { color })}
-                      />
-                    </div>
-                  ))}
-                  <div className="flex gap-1">
+                {resolvedLabels.colormapNone}
+              </ButtonRadioGroupItem>
+              <ButtonRadioGroupItem
+                disabled={disabled}
+                value="named"
+                className="min-w-0 whitespace-nowrap"
+              >
+                {resolvedLabels.colormapNamed}
+              </ButtonRadioGroupItem>
+              <ButtonRadioGroupItem
+                disabled={disabled}
+                value="custom"
+                className="min-w-0 whitespace-nowrap"
+              >
+                {resolvedLabels.colormapCustom}
+              </ButtonRadioGroupItem>
+            </ButtonRadioGroup>
+            {value.colormap.kind === "named" ? (
+              <ColormapPicker
+                disabled={disabled}
+                ariaLabel={labels.colormap}
+                value={value.colormap.name}
+                onChange={(name) => name !== "custom" && setColormap({ kind: "named", name })}
+                customLabel={labels.customColormap}
+              />
+            ) : null}
+            {custom ? (
+              <CustomColormapPreview
+                disabled={disabled}
+                value={custom}
+                label={resolvedLabels.colormapCustom}
+                onEdit={onEditCustomColormap ? editCustomColormap : undefined}
+              />
+            ) : null}
+            {custom && !onEditCustomColormap ? (
+              <>
+                {custom.entries.map((entry, index) => (
+                  <div key={customEntryIds[index]} className="grid grid-cols-2 gap-1">
+                    <NumberDraftInput
+                      key={`value-${resetKey ?? "initial"}`}
+                      id={`cmap-value-${index}`}
+                      disabled={disabled}
+                      label={resolvedLabels.colormapStopValue(index + 1)}
+                      errorMessage={resolvedLabels.invalidNumber(
+                        resolvedLabels.colormapStopValue(index + 1),
+                      )}
+                      decrementLabel={resolvedLabels.decrementValue(
+                        resolvedLabels.colormapStopValue(index + 1),
+                      )}
+                      incrementLabel={resolvedLabels.incrementValue(
+                        resolvedLabels.colormapStopValue(index + 1),
+                      )}
+                      value={entry.value}
+                      report={report}
+                      min={normalizedDataRange?.[0]}
+                      max={normalizedDataRange?.[1]}
+                      validate={(next) => isInDataRange(next, normalizedDataRange)}
+                      onValid={(next) => updateEntry(index, { value: next })}
+                    />
+                    <DraftInput
+                      key={`color-${resetKey ?? "initial"}`}
+                      id={`cmap-color-${index}`}
+                      disabled={disabled}
+                      label={resolvedLabels.colormapStopColor(index + 1)}
+                      errorMessage={resolvedLabels.invalidColor(
+                        resolvedLabels.colormapStopColor(index + 1),
+                      )}
+                      value={entry.color}
+                      report={report}
+                      validate={(raw) => colorPattern.test(raw)}
+                      onValid={(color) => updateEntry(index, { color })}
+                    />
+                  </div>
+                ))}
+                <div className="flex gap-1">
+                  <Button
+                    aria-label={resolvedLabels.addColormapStop}
+                    disabled={disabled}
+                    variant="outline"
+                    size="sm"
+                    type="button"
+                    onClick={() =>
+                      setColormap({
+                        kind: "custom",
+                        value: {
+                          ...custom,
+                          entries: [
+                            ...custom.entries,
+                            {
+                              value: custom.entries[custom.entries.length - 1]?.value ?? 0,
+                              color: "#ffffff",
+                            },
+                          ],
+                        },
+                      })
+                    }
+                  >
+                    {resolvedLabels.addColormapStop}
+                  </Button>
+                  {custom.entries.length > 1 ? (
                     <Button
-                      aria-label={resolvedLabels.addColormapStop}
+                      aria-label={resolvedLabels.removeColormapStop(custom.entries.length)}
+                      disabled={disabled}
                       variant="outline"
                       size="sm"
                       type="button"
@@ -433,64 +553,42 @@ export function RasterStylePanel({
                           kind: "custom",
                           value: {
                             ...custom,
-                            entries: [
-                              ...custom.entries,
-                              {
-                                value: custom.entries[custom.entries.length - 1]?.value ?? 0,
-                                color: "#ffffff",
-                              },
-                            ],
+                            entries: custom.entries.slice(0, -1),
                           },
                         })
                       }
                     >
-                      {resolvedLabels.addColormapStop}
+                      {resolvedLabels.removeColormapStop(custom.entries.length)}
                     </Button>
-                    {custom.entries.length > 1 ? (
-                      <Button
-                        aria-label={resolvedLabels.removeColormapStop(custom.entries.length)}
-                        variant="outline"
-                        size="sm"
-                        type="button"
-                        onClick={() =>
-                          setColormap({
-                            kind: "custom",
-                            value: {
-                              ...custom,
-                              entries: custom.entries.slice(0, -1),
-                            },
-                          })
-                        }
-                      >
-                        {resolvedLabels.removeColormapStop(custom.entries.length)}
-                      </Button>
-                    ) : null}
-                  </div>
-                  <DraftInput
-                    key={`nodata-color-${resetKey ?? "initial"}`}
-                    id="cmap-nodata"
-                    label={resolvedLabels.colormapNoDataColor}
-                    errorMessage={resolvedLabels.invalidColor(resolvedLabels.colormapNoDataColor)}
-                    value={custom.nodataColor ?? ""}
-                    report={report}
-                    validate={(raw) => raw === "" || colorPattern.test(raw)}
-                    onValid={(color) =>
-                      setColormap({
-                        kind: "custom",
-                        value: {
-                          ...custom,
-                          ...(color ? { nodataColor: color } : { nodataColor: undefined }),
-                        },
-                      })
-                    }
-                  />
-                </>
-              ) : null}
-            </div>
-          </>
-        )}
-        <div className={labelCls}>{labels.stretch}</div>
+                  ) : null}
+                </div>
+                <DraftInput
+                  key={`nodata-color-${resetKey ?? "initial"}`}
+                  id="cmap-nodata"
+                  disabled={disabled}
+                  label={resolvedLabels.colormapNoDataColor}
+                  errorMessage={resolvedLabels.invalidColor(resolvedLabels.colormapNoDataColor)}
+                  value={custom.nodataColor ?? ""}
+                  report={report}
+                  validate={(raw) => raw === "" || colorPattern.test(raw)}
+                  onValid={(color) =>
+                    setColormap({
+                      kind: "custom",
+                      value: {
+                        ...custom,
+                        ...(color ? { nodataColor: color } : { nodataColor: undefined }),
+                      },
+                    })
+                  }
+                />
+              </>
+            ) : null}
+          </div>
+        </RasterField>
+      )}
+      <RasterField label={labels.stretch} disabled={disabled}>
         <StretchControl
+          disabled={disabled}
           value={value.stretch ?? { mode: "minmax" }}
           onChange={(stretch) => onChange({ ...panelValue, stretch })}
           autoRange={autoRange}
@@ -515,10 +613,12 @@ export function RasterStylePanel({
           reportDraft={report}
           outputCount={selector.bands.length}
         />
-        <div className={labelCls}>{labels.nodata}</div>
+      </RasterField>
+      <RasterField label={labels.nodata} controlId={nodataFieldId} disabled={disabled}>
         <DraftInput
           key={`nodata-${resetKey ?? "initial"}`}
-          id="nodata"
+          id={nodataFieldId}
+          disabled={disabled}
           label={resolvedLabels.customNoData}
           errorMessage={resolvedLabels.invalidNumber(resolvedLabels.customNoData)}
           value={
@@ -544,14 +644,16 @@ export function RasterStylePanel({
             })
           }
         />
-        <div className={labelCls}>{labels.resampling}</div>
+      </RasterField>
+      <RasterField label={labels.resampling} controlId={resamplingFieldId} disabled={disabled}>
         <Select
+          disabled={disabled}
           value={value.resampling}
           onValueChange={(resampling) =>
             onChange({ ...panelValue, resampling: resampling as Resampling })
           }
         >
-          <SelectTrigger aria-label={labels.resampling}>
+          <SelectTrigger id={resamplingFieldId} aria-label={labels.resampling}>
             <SelectValue>
               {(resampling: Resampling | null) =>
                 resampling ? labels.resamplingModes[resampling] : null
@@ -568,14 +670,16 @@ export function RasterStylePanel({
             </SelectGroup>
           </SelectContent>
         </Select>
-        <div className={labelCls}>{labels.format}</div>
+      </RasterField>
+      <RasterField label={labels.format} controlId={formatFieldId} disabled={disabled}>
         <Select
+          disabled={disabled}
           value={value.format}
           onValueChange={(format) =>
             onChange({ ...panelValue, format: format as RasterFormatValue })
           }
         >
-          <SelectTrigger aria-label={labels.format}>
+          <SelectTrigger id={formatFieldId} aria-label={labels.format}>
             <SelectValue>
               {(format: RasterFormatValue | null) => (format ? labels.formatModes[format] : null)}
             </SelectValue>
@@ -590,12 +694,14 @@ export function RasterStylePanel({
             </SelectGroup>
           </SelectContent>
         </Select>
-        <div className={labelCls}>{labels.tileSize}</div>
+      </RasterField>
+      <RasterField label={labels.tileSize} controlId={tileSizeFieldId} disabled={disabled}>
         <Select
+          disabled={disabled}
           value={String(value.tileSize)}
           onValueChange={(raw) => onChange({ ...panelValue, tileSize: Number(raw) as TileSize })}
         >
-          <SelectTrigger aria-label={labels.tileSize}>
+          <SelectTrigger id={tileSizeFieldId} aria-label={labels.tileSize}>
             <SelectValue />
           </SelectTrigger>
           <SelectContent>
@@ -608,7 +714,7 @@ export function RasterStylePanel({
             </SelectGroup>
           </SelectContent>
         </Select>
-      </div>
-    </div>
+      </RasterField>
+    </FieldGroup>
   )
 }

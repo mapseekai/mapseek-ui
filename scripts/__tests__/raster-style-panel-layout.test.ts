@@ -1,10 +1,14 @@
 import { readFile } from "node:fs/promises"
 import { expect, it } from "vitest"
 
-it("gives raster colormap options balanced vertical spacing", async () => {
+it("gives raster fields and colormap options responsive columns", async () => {
+  const panel = await readFile("registry/blocks/raster-style-panel/RasterStylePanel.tsx", "utf8")
   const picker = await readFile("registry/blocks/raster-style-panel/ColormapPicker.tsx", "utf8")
 
-  expect(picker).toContain('cn("grid gap-1"')
-  expect(picker).toContain("flex h-auto cursor-pointer flex-col gap-1")
+  expect(panel).toContain("grid-cols-1")
+  expect(panel).toContain("sm:grid-cols-[72px_minmax(0,1fr)]")
+  expect(picker).toContain("grid-cols-2")
+  expect(picker).toContain("sm:grid-cols-[repeat(var(--colormap-columns),minmax(0,1fr))]")
+  expect(picker).toContain("flex h-auto min-w-0 cursor-pointer flex-col gap-1")
   expect(picker).toContain("border border-transparent p-1")
 })

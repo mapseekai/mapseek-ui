@@ -53,6 +53,7 @@ export function CustomColormapEditor({
   presets = DEFAULT_COLORMAP_PRESETS,
   labels,
   minStops = 2,
+  disabled,
   className,
 }: CustomColormapEditorProps) {
   const { stops } = value
@@ -80,7 +81,7 @@ export function CustomColormapEditor({
   const updateStop = (i: number, color: string) =>
     set({ stops: stops.map((c, j) => (j === i ? color : c)) })
   const removeStop = (i: number) => {
-    if (!canRemove) return
+    if (disabled || !canRemove) return
     setStopIds((current) => current.filter((id) => id !== current[i]))
     set({ stops: stops.filter((_, j) => j !== i) })
   }
@@ -119,6 +120,7 @@ export function CustomColormapEditor({
             <span key={stopIds[i] ?? color} className="group/stop relative size-7 shrink-0">
               <div className="size-7 [&_button]:size-7">
                 <ColorInput
+                  disabled={disabled}
                   mode="button"
                   value={color}
                   aria-label={`${labels.stops} ${i + 1}`}
@@ -126,25 +128,22 @@ export function CustomColormapEditor({
                   onTextChange={(nextColor) => updateStop(i, nextColor)}
                 />
               </div>
-              {canRemove && (
-                <Button
-                  size="icon-xs"
-                  variant="ghost"
-                  type="button"
-                  aria-label={labels.removeStop}
-                  title={labels.removeStop}
-                  onClick={() => removeStop(i)}
-                  className="group/delete absolute -top-1.5 left-1/2 z-10 grid size-3.5 -translate-x-1/2 place-items-center rounded-full border border-border bg-background p-0 opacity-0 transition-opacity group-hover/stop:opacity-100 hover:border-destructive"
-                >
-                  <IconX
-                    aria-hidden="true"
-                    className="text-muted-foreground group-hover/delete:text-destructive"
-                  />
-                </Button>
-              )}
+              <Button
+                size="icon-xs"
+                variant="ghost"
+                type="button"
+                disabled={disabled || !canRemove}
+                aria-label={labels.removeStop}
+                title={labels.removeStop}
+                onClick={() => removeStop(i)}
+                className="absolute -top-2 left-1/2 size-6 -translate-x-1/2 border border-border bg-background p-0 text-muted-foreground hover:border-destructive hover:bg-destructive hover:text-destructive-foreground"
+              >
+                <IconX aria-hidden="true" />
+              </Button>
             </span>
           ))}
           <Button
+            disabled={disabled}
             variant="ghost"
             size="icon-sm"
             type="button"
@@ -162,6 +161,7 @@ export function CustomColormapEditor({
       <section className="flex flex-col gap-1.5">
         <SectionHead icon={IconWaveSine} title={labels.interpolation} />
         <ButtonRadioGroup
+          disabled={disabled}
           aria-label={labels.interpolation}
           size="xs"
           variant="soft"
@@ -171,7 +171,7 @@ export function CustomColormapEditor({
           }
         >
           {INTERPOLATIONS.map((interpolation) => (
-            <ButtonRadioGroupItem key={interpolation} value={interpolation}>
+            <ButtonRadioGroupItem disabled={disabled} key={interpolation} value={interpolation}>
               {labels.interpolationModes[interpolation]}
             </ButtonRadioGroupItem>
           ))}
@@ -186,6 +186,7 @@ export function CustomColormapEditor({
           trailing={<span className="font-sans normal-case">{labels.colorSpaceHint}</span>}
         />
         <ButtonRadioGroup
+          disabled={disabled}
           aria-label={labels.colorSpace}
           size="xs"
           variant="soft"
@@ -193,7 +194,7 @@ export function CustomColormapEditor({
           onValueChange={(colorSpace) => set({ colorSpace: colorSpace as ColormapColorSpace })}
         >
           {COLOR_SPACES.map((colorSpace) => (
-            <ButtonRadioGroupItem key={colorSpace} value={colorSpace}>
+            <ButtonRadioGroupItem disabled={disabled} key={colorSpace} value={colorSpace}>
               {labels.colorSpaceModes[colorSpace]}
             </ButtonRadioGroupItem>
           ))}
@@ -213,6 +214,7 @@ export function CustomColormapEditor({
         >
           {presets.map((p) => (
             <Button
+              disabled={disabled}
               variant="outline"
               size="sm"
               key={p.id}

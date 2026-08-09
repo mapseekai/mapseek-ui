@@ -200,6 +200,7 @@ export interface CustomColormapLabels {
 export interface CustomColormapEditorProps {
   value: CustomColormap
   onChange: (next: CustomColormap) => void
+  disabled?: boolean
   /** Preset gradients shown under "import"; defaults to DEFAULT_COLORMAP_PRESETS. */
   presets?: ColormapPreset[]
   labels: CustomColormapLabels

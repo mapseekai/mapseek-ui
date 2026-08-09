@@ -99,7 +99,7 @@ describe("CustomColormap", () => {
 })
 
 describe("CustomColormapEditor", () => {
-  it("renders compact circular remove controls that appear when a stop is hovered", () => {
+  it("renders accessible square remove controls without hover-only hiding", () => {
     const html = renderToStaticMarkup(
       <CustomColormapEditor
         value={DEFAULT_CUSTOM_COLORMAP}
@@ -112,10 +112,11 @@ describe("CustomColormapEditor", () => {
     expect(removeButtons).toHaveLength(3)
     expect(html.match(/class="group\/stop relative size-7 shrink-0"/g)).toHaveLength(3)
     for (const button of removeButtons) {
-      expect(button).toContain("size-3.5")
-      expect(button).toContain("rounded-full")
-      expect(button).toContain("opacity-0")
-      expect(button).toContain("group-hover/stop:opacity-100")
+      expect(button).toContain("size-6")
+      expect(button).toContain("bg-background")
+      expect(button).toContain("hover:bg-destructive")
+      expect(button).not.toContain("rounded-full")
+      expect(button).not.toContain("opacity-0")
     }
   })
 

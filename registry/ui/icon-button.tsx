@@ -30,7 +30,7 @@ function iconButtonVariants({
   danger?: boolean
 } = {}) {
   return cn(
-    "grid place-items-center rounded-none border border-transparent transition-colors [&_svg]:pointer-events-none [&_svg]:shrink-0",
+    "grid place-items-center rounded-md border border-transparent transition-colors [&_svg]:pointer-events-none [&_svg]:shrink-0",
     "cursor-pointer outline-none focus-visible:border-ring focus-visible:ring-(length:--focus-ring-width) focus-visible:ring-ring/20",
     sizeClasses[size],
     danger
@@ -42,6 +42,7 @@ function iconButtonVariants({
 }
 
 function IconButton({
+  variant = "ghost",
   className,
   label,
   tooltip,
@@ -49,12 +50,22 @@ function IconButton({
   danger,
   type = "button",
   ...props
-}: IconButtonProps) {
+}: IconButtonProps & { variant?: "ghost" | "outline" | "primary" }) {
+  const classes = (extra?: string) =>
+    cn(
+      iconButtonVariants({ size, danger }),
+      variant === "outline" && "border-border text-foreground",
+      variant === "primary" &&
+        "bg-primary text-primary-foreground hover:bg-primary/80 hover:text-primary-foreground",
+      extra,
+    )
   const button = (
     <ButtonPrimitive
       type={type}
       data-slot="icon-button"
-      className={cn(iconButtonVariants({ size, danger }), className)}
+      className={
+        typeof className === "function" ? (state) => classes(className(state)) : classes(className)
+      }
       {...props}
       aria-label={label}
     />

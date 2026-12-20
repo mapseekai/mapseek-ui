@@ -1,5 +1,6 @@
 import { readFile } from "node:fs/promises"
 import { fileURLToPath } from "node:url"
+import { compile } from "tailwindcss"
 import { describe, expect, it } from "vitest"
 import { loadCatalog } from "../registry-model"
 
@@ -111,14 +112,14 @@ const overlayDataAndFeedbackNpmDependencies = {
   tag: ["class-variance-authority"],
   "alert-dialog": ["@base-ui/react"],
   "aspect-ratio": [],
-  breadcrumb: ["@tabler/icons-react"],
-  "button-group": ["class-variance-authority"],
+  breadcrumb: ["@base-ui/react", "@tabler/icons-react"],
+  "button-group": ["@base-ui/react", "class-variance-authority"],
   "hover-card": ["@base-ui/react"],
-  item: ["class-variance-authority"],
+  item: ["@base-ui/react", "class-variance-authority"],
   kbd: [],
   menubar: ["@base-ui/react"],
   "native-select": ["@tabler/icons-react"],
-  "navigation-menu": ["@base-ui/react", "@tabler/icons-react"],
+  "navigation-menu": ["@base-ui/react", "@tabler/icons-react", "class-variance-authority"],
   "scroll-area": ["@base-ui/react"],
   spinner: ["@tabler/icons-react"],
 } as const
@@ -127,6 +128,11 @@ const basePrimitives = [
   ...foundationalPrimitives,
   ...inputAndSelectionPrimitives,
   ...overlayDataAndFeedbackPrimitives,
+  "message",
+  "bubble",
+  "attachment",
+  "marker",
+  "message-scroller",
 ] as const
 
 const inputAndSelectionDependencies = {
@@ -185,26 +191,19 @@ const inputAndSelectionNpmDependencies = {
 
 const applicationShellStatusAndResourceBlocks = [
   "app-top-bar",
-  "layout",
   "loading-screen",
-  "product-logo",
   "placeholder-glyph",
   "notification-center",
   "processing-timeline",
-  "service-status",
   "service-endpoint-row",
   "resource-status",
   "resource-grid",
-  "resource-sidebar",
   "resource-detail-drawer",
-  "linked-ref-list",
 ] as const
 
 const applicationShellStatusAndResourceDependencies = {
   "app-top-bar": ["@mapseek/button", "@mapseek/tooltip", "@mapseek/utils"],
-  layout: ["@mapseek/label", "@mapseek/utils"],
   "loading-screen": ["@mapseek/utils", "@mapseek/labels"],
-  "product-logo": ["@mapseek/utils"],
   "placeholder-glyph": ["@mapseek/utils"],
   "notification-center": [
     "@mapseek/button",
@@ -216,7 +215,6 @@ const applicationShellStatusAndResourceDependencies = {
     "@mapseek/utils",
   ],
   "processing-timeline": ["@mapseek/button", "@mapseek/empty", "@mapseek/tag", "@mapseek/utils"],
-  "service-status": ["@mapseek/switch", "@mapseek/utils", "@mapseek/labels"],
   "service-endpoint-row": [
     "@mapseek/copy-button",
     "@mapseek/icon-button",
@@ -232,12 +230,6 @@ const applicationShellStatusAndResourceDependencies = {
     "@mapseek/placeholder-glyph",
     "@mapseek/labels",
   ],
-  "resource-sidebar": [
-    "@mapseek/button",
-    "@mapseek/separator",
-    "@mapseek/tooltip",
-    "@mapseek/utils",
-  ],
   "resource-detail-drawer": [
     "@mapseek/button",
     "@mapseek/checkbox",
@@ -249,12 +241,6 @@ const applicationShellStatusAndResourceDependencies = {
     "@mapseek/utils",
     "@mapseek/placeholder-glyph",
     "@mapseek/resource-grid",
-  ],
-  "linked-ref-list": [
-    "@mapseek/card-tabs",
-    "@mapseek/icon-button",
-    "@mapseek/tag",
-    "@mapseek/utils",
   ],
 } as const
 
@@ -305,20 +291,19 @@ describe("input and selection primitive inventory", () => {
 })
 
 describe("orientation-dependent primitive styles", () => {
-  it("uses the generated shadcn orientation variants", async () => {
-    const files = ["separator", "slider", "tabs", "toggle-group"]
-
-    for (const file of files) {
+  it.each(["separator", "slider", "tabs", "card-tabs", "toggle-group", "field"])(
+    "compiles %s orientation styles without global variant aliases",
+    async (file) => {
       const source = await readFile(`${repoRoot}/registry/ui/${file}.tsx`, "utf8")
+      const compiler = await compile("@theme { --spacing: 0.25rem; } @tailwind utilities;")
+      const candidates = source.split(/[\s"']+/).filter((token) => token.includes("orientation"))
+      const css = compiler.build(candidates)
 
-      expect(source, `${file} must use shadcn orientation variants`).not.toContain(
-        "data-[orientation=",
-      )
-      expect(source, `${file} must include an orientation variant`).toMatch(
-        /(?:group-)?data-(?:horizontal|vertical)/,
-      )
-    }
-  })
+      expect(source).not.toMatch(/data-(horizontal|vertical)[:/]/)
+      expect(css).toContain('[data-orientation="horizontal"]')
+      if (file !== "field") expect(css).toContain('[data-orientation="vertical"]')
+    },
+  )
 })
 
 describe("base primitive inventory", () => {

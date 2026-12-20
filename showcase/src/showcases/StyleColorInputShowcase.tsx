@@ -64,7 +64,7 @@ export function StyleColorInputDemo({ locale = "zh-CN" }: LocalizedDemoProps) {
       {demoLabels.rows.map((row) => (
         <div
           key={row.id}
-          className="grid grid-cols-[132px_minmax(0,1fr)] items-center gap-3 border border-border bg-card p-3"
+          className="grid grid-cols-[132px_minmax(0,1fr)] items-center gap-3 rounded-md border border-border bg-card p-3"
         >
           <span className="font-mono text-xs text-muted-foreground">{row.label}</span>
           <StyleColorInput

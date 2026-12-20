@@ -7,7 +7,7 @@ showcase: calendar
 ---
 
 import { ShowcaseDemo } from "@/components/ShowcaseDemo"
-import { RegistryDependencies, RegistryInstall } from "@/components/RegistryItem"
+import { RegistryInstall } from "@/components/RegistryItem"
 
 
 Calendar is built on react-day-picker for single-date selection, date-range selection, and popover date pickers. It keeps react-day-picker keyboard navigation and aria semantics while using Mapseek square, border-first state styling.
@@ -37,7 +37,3 @@ Selection state is maintained through react-day-picker controlled mode: `mode="s
 ## Accessibility
 
 Calendar ships with roving-tabindex keyboard navigation: arrow keys move the focused day, Enter/Space selects. When composed with Popover, the trigger button should show a readable date label instead of relying on placeholder styling to express selection.
-
-## Dependencies
-
-<RegistryDependencies registryName="calendar" />

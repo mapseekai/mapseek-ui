@@ -1,0 +1,30 @@
+---
+title: "AI Message"
+registryName: ai-message
+category: primitive
+stability: stable
+showcase: ai-message
+---
+
+import { ShowcaseDemo } from "@/components/ShowcaseDemo"
+import { RegistryInstall } from "@/components/RegistryItem"
+
+呈现用户、助手和系统消息。
+
+## 安装
+
+<RegistryInstall registryName="ai-message" />
+
+## 示例
+
+<ShowcaseDemo registryName="ai-message" demo="overview" title="AI Message" description="查看提问和回复的对齐方式。" />
+
+## 用法
+
+将 `Message` 的 `from` 设为 `user`、`assistant` 或 `system`，并将正文放入 `MessageContent`。
+
+要展示多条备选回复，请在 `MessageBranch` 的 `MessageBranchContent` 中放入各条回复。默认仅渲染当前选中的回复。回复被选中后，即使切换到其他回复，也会保持挂载并保留自身状态。若回复顺序可能变化，请为每条回复设置稳定的 React `key`。
+
+如果需要立即渲染所有回复，包括服务端渲染时，请为 `MessageBranchContent` 设置 `forceMount`。
+
+要让服务端直接输出页码和导航，请将一个 `MessageBranchContent` 直接放在 `MessageBranch` 内。嵌套包装组件中的内容会在挂载后注册数量。受控模式下，`onBranchChange` 只请求切换，实际显示由 `branch` 决定。请让服务端和客户端首次渲染使用相同的分支顺序和索引。

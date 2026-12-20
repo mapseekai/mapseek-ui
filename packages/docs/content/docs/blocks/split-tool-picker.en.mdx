@@ -7,7 +7,7 @@ showcase: split-tool-picker
 ---
 
 import { ShowcaseDemo } from "@/components/ShowcaseDemo"
-import { RegistryDependencies, RegistryInstall } from "@/components/RegistryItem"
+import { RegistryInstall } from "@/components/RegistryItem"
 
 
 SplitToolPicker is a split tool button: the primary button runs the current tool, and the dropdown menu switches tools. It fits selection, drawing, measurement, and similar map tool groups; active tool state, tool actions, and toolbar layout stay with the caller.
@@ -47,8 +47,3 @@ The component can keep the current tool from `defaultValue`, or be fully control
 ## Accessibility
 
 The primary button uses the current tool label as `aria-label` and reports active state through `aria-pressed`. The menu trigger combines the tool group label with menu copy for its accessible name. Menu items use `role="option"` and `aria-selected`; tool hints should not be the only label.
-
-## Dependencies
-
-<RegistryDependencies registryName="split-tool-picker" />
-

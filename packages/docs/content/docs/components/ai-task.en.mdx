@@ -1,0 +1,38 @@
+---
+title: "AI Task"
+registryName: ai-task
+category: primitive
+stability: stable
+showcase: ai-task
+---
+
+import { ShowcaseDemo } from "@/components/ShowcaseDemo"
+import { RegistryInstall } from "@/components/RegistryItem"
+
+Show the status, details, and resources for a workflow step. Each task opens independently, which suits validation records and tool results.
+
+## Installation
+
+<RegistryInstall registryName="ai-task" />
+
+## Example
+
+<ShowcaseDemo registryName="ai-task" demo="overview" title="AI Task" description="Open the road layer task to inspect its input file. Complete validation to see the resulting report." />
+
+## Usage
+
+Place `TaskTrigger` and `TaskContent` inside `Task`. Use `TaskItem` for descriptions or results and `TaskItemFile` for related resources.
+
+Pass the execution state to `TaskTrigger`. The application supplies the state and details and runs any actions.
+
+When adapting a Vercel AI Elements example with a custom trigger button, pass that button to `TaskTrigger` through `render`. Use `children` to customize the title inside the default button.
+
+## Props
+
+| Component | Prop | Usage |
+| --- | --- | --- |
+| `Task` | `defaultOpen` | Sets the initial disclosure state in uncontrolled mode. Defaults to `true`. |
+| `Task` | `open`, `onOpenChange` | Let the application control whether the task is open. |
+| `TaskTrigger` | `title` | Sets the task title. Pass `children` to customize the title content. |
+| `TaskTrigger` | `status` | Optional. Accepts `pending`, `running`, `completed`, and `failed`. |
+| `TaskTrigger` | `statusLabel` | Overrides the default English status text. Supply a localized label here. |

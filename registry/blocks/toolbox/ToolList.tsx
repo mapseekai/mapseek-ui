@@ -3,11 +3,7 @@ import { Button } from "@/components/ui/button"
 import { Empty, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle } from "@/components/ui/empty"
 import { InputGroup, InputGroupAddon, InputGroupInput } from "@/components/ui/input-group"
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group"
-import { cn } from "@/lib/utils"
 import type { ToolboxLabels, ToolboxTab, ToolboxTool } from "./types"
-
-const selectedToggleClass =
-  "aria-pressed:border-primary aria-pressed:bg-primary aria-pressed:text-primary-foreground aria-pressed:hover:bg-primary aria-pressed:hover:text-primary-foreground data-[state=on]:border-primary data-[state=on]:bg-primary data-[state=on]:text-primary-foreground data-[state=on]:hover:bg-primary data-[state=on]:hover:text-primary-foreground"
 
 type FavoriteButtonProps = {
   readonly tool: ToolboxTool
@@ -20,15 +16,15 @@ function FavoriteButton({ tool, favored, labels, onFavoriteChange }: FavoriteBut
   const Star = favored ? IconStarFilled : IconStar
   return (
     <Button
+      tone={favored ? "primary" : "muted"}
       variant="ghost"
       size="icon-xs"
       type="button"
       aria-label={favored ? labels.unfavorite(tool.label) : labels.favorite(tool.label)}
       aria-pressed={favored}
-      className={favored ? "text-primary" : "text-muted-foreground"}
       onClick={() => onFavoriteChange(tool.id, !favored)}
     >
-      <Star className={cn(favored && "fill-current")} aria-hidden="true" />
+      <Star className={favored ? "fill-current" : undefined} aria-hidden="true" />
     </Button>
   )
 }
@@ -99,7 +95,7 @@ export function ToolList({
           spacing={1}
         >
           {(["all", "favorites", "recent"] as const).map((id) => (
-            <ToggleGroupItem key={id} value={id} className={selectedToggleClass}>
+            <ToggleGroupItem selection="solid" key={id} value={id}>
               {labels.tabs[id]}
             </ToggleGroupItem>
           ))}
@@ -116,17 +112,17 @@ export function ToolList({
                 return (
                   <div
                     key={tool.id}
-                    className="border border-border p-2.5 transition-colors hover:border-primary hover:bg-primary/5 motion-reduce:transition-none"
+                    className="rounded-md border border-border p-2.5 transition-colors hover:border-primary hover:bg-primary/5 motion-reduce:transition-none"
                   >
                     <div className="mb-2 flex items-center gap-2">
                       <Button
-                        variant="link"
-                        size="sm"
+                        variant="plain"
+                        size="content"
                         type="button"
-                        className="h-auto min-w-0 flex-1 justify-start gap-2 rounded-none p-0 text-start text-foreground hover:no-underline"
+                        className="h-auto min-w-0 flex-1 justify-start text-start"
                         onClick={() => onOpenTool(tool.id)}
                       >
-                        <span className="flex size-7 items-center justify-center bg-muted text-muted-foreground">
+                        <span className="flex size-7 items-center justify-center rounded-md bg-muted text-muted-foreground">
                           <ToolIcon className="size-3.5" aria-hidden="true" />
                         </span>
                         <span className="truncate text-body-md-strong" title={tool.label}>
@@ -171,13 +167,13 @@ export function ToolList({
                   className="flex items-center gap-2 border border-transparent px-2 py-1.5 transition-colors hover:bg-accent/50 motion-reduce:transition-none"
                 >
                   <Button
-                    variant="link"
-                    size="sm"
+                    variant="plain"
+                    size="content"
                     type="button"
-                    className="h-auto min-w-0 flex-1 justify-start gap-2 rounded-none p-0 text-start text-foreground hover:no-underline"
+                    className="h-auto min-w-0 flex-1 justify-start text-start"
                     onClick={() => onOpenTool(tool.id)}
                   >
-                    <span className="flex size-6 items-center justify-center bg-muted text-muted-foreground">
+                    <span className="flex size-6 items-center justify-center rounded-sm bg-muted text-muted-foreground">
                       <ToolIcon className="size-3.5" aria-hidden="true" />
                     </span>
                     <span className="min-w-0 flex-1">
@@ -202,7 +198,7 @@ export function ToolList({
               )
             })}
             {tools.length === 0 && (
-              <Empty className="min-h-32 border-0 p-4">
+              <Empty size="sm" className="min-h-32">
                 <EmptyHeader>
                   <EmptyMedia variant="icon">
                     <IconTools aria-hidden="true" />

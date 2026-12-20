@@ -51,7 +51,10 @@ export function AttrInspector({
     <div
       data-testid="attr-inspector"
       data-mode={mode}
-      className={cn("flex flex-col border border-border bg-card", className)}
+      className={cn(
+        "flex flex-col overflow-hidden rounded-lg border border-border bg-card",
+        className,
+      )}
     >
       {/* Header */}
       <div className="flex shrink-0 items-center border-b border-border">
@@ -64,12 +67,13 @@ export function AttrInspector({
             <TooltipTrigger
               render={
                 <Button
+                  tone="muted"
                   variant="ghost"
                   size="icon"
                   onClick={onClose}
                   aria-label={labels.close}
                   title={labels.close}
-                  className="mr-1 size-8 rounded-none text-muted-foreground"
+                  className="mr-1 size-8"
                 >
                   <IconX />
                 </Button>

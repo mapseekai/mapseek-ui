@@ -335,7 +335,7 @@ export function ResourceDetailDrawerDemo({ locale = "zh-CN" }: LocalizedDemoProp
           {status}
         </span>
       </div>
-      <div className="min-h-[260px] border border-border bg-muted/20 p-4 text-xs text-muted-foreground">
+      <div className="min-h-[260px] rounded-lg border border-border bg-muted/20 p-4 text-xs text-muted-foreground">
         {detail?.subtitle ?? drawerState?.description}
       </div>
       {(detail || drawerState) && (

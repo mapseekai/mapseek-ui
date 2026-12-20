@@ -1,0 +1,26 @@
+---
+title: "AI Suggestion"
+registryName: ai-suggestion
+category: primitive
+stability: stable
+showcase: ai-suggestion
+---
+
+import { ShowcaseDemo } from "@/components/ShowcaseDemo"
+import { RegistryInstall } from "@/components/RegistryItem"
+
+提供可选用和编辑的提问建议，帮助用户发起或继续对话。
+
+## 安装
+
+<RegistryInstall registryName="ai-suggestion" />
+
+## 示例
+
+<ShowcaseDemo registryName="ai-suggestion" demo="overview" title="AI Suggestion" description="选择一条地图提问建议，将它填入可编辑的输入框。" />
+
+## 用法
+
+将提示词文本传给 `suggestion`。用户激活按钮时，`onClick` 会接收该文本。通过子元素可以显示简短文案或图标。仅显示图标时，请为按钮提供无障碍名称。`Suggestion` 支持 Mapseek Button 的尺寸、变体和禁用属性。
+
+用 `Suggestions` 包裹多个按钮，在空间不足时横向滚动。用 `aria-label` 为这一组建议命名。键盘用户可以通过 Tab 切换按钮，通过 Enter 或空格激活。

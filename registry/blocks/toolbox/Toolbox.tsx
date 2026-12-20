@@ -78,7 +78,7 @@ export function Toolbox({
       data-slot="toolbox"
       aria-label={labels.title}
       className={cn(
-        "flex h-[560px] w-[360px] min-w-0 max-w-full flex-col overflow-hidden border border-border bg-card",
+        "flex h-[560px] w-[360px] min-w-0 max-w-full flex-col overflow-hidden rounded-lg border border-border bg-card",
         className,
       )}
     >

@@ -37,15 +37,15 @@ export function CheckboxOverviewDemo({ locale = "zh-CN" }: LocalizedDemoProps) {
         </h4>
         <div className="grid gap-3">
           <div className="flex items-center gap-2">
-            <Checkbox id="docs-checkbox-unchecked" checked={false} />
+            <Checkbox id="docs-checkbox-unchecked" checked={false} readOnly />
             <Label htmlFor="docs-checkbox-unchecked">{demoLabels.unchecked}</Label>
           </div>
           <div className="flex items-center gap-2">
-            <Checkbox id="docs-checkbox-checked" checked />
+            <Checkbox id="docs-checkbox-checked" checked readOnly />
             <Label htmlFor="docs-checkbox-checked">{demoLabels.checked}</Label>
           </div>
           <div className="flex items-center gap-2">
-            <Checkbox id="docs-checkbox-invalid" aria-invalid checked />
+            <Checkbox id="docs-checkbox-invalid" aria-invalid checked readOnly />
             <Label htmlFor="docs-checkbox-invalid">{demoLabels.invalidSelected}</Label>
           </div>
           <div className="flex items-center gap-2">

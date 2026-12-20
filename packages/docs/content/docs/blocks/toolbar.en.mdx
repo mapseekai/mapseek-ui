@@ -7,7 +7,7 @@ showcase: toolbar
 ---
 
 import { ShowcaseDemo } from "@/components/ShowcaseDemo"
-import { RegistryDependencies, RegistryInstall } from "@/components/RegistryItem"
+import { RegistryInstall } from "@/components/RegistryItem"
 
 Toolbar is a controlled map-editing toolbar that composes editing state, tool groups, snapping, save, and undo/redo controls.
 
@@ -28,7 +28,3 @@ import { Toolbar, type ToolbarGroup } from "@/components/blocks/toolbar"
 ## Tool model
 
 Each tool provides an `id`, `label`, `icon`, and optional shortcut. Tools marked `editOnly` are disabled outside editing mode. The product owns persistence, history, and map interaction.
-
-## Dependencies
-
-<RegistryDependencies registryName="toolbar" />

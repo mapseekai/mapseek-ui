@@ -7,7 +7,7 @@ showcase: icon-button
 ---
 
 import { ShowcaseDemo } from "@/components/ShowcaseDemo"
-import { RegistryDependencies, RegistryInstall } from "@/components/RegistryItem"
+import { RegistryInstall } from "@/components/RegistryItem"
 
 
 IconButton is for icon-only tool actions such as edit, download, refresh, and delete. It is always square; `label` supplies the required accessible name, and `danger` expresses destructive actions.
@@ -47,7 +47,3 @@ Default buttons use muted hover styles; `danger` uses destructive foreground and
 ## Accessibility
 
 `label` is the required accessible name and maps directly to `aria-label`. `tooltip` is off by default; `true` shows `label`, while a string supplies custom text. Enable it only when the symbol is not self-evident; destructive actions still need confirmation or undo at the workflow layer.
-
-## Dependencies
-
-<RegistryDependencies registryName="icon-button" />

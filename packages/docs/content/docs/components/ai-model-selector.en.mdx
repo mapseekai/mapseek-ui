@@ -1,0 +1,28 @@
+---
+title: "AI Model Selector"
+registryName: ai-model-selector
+category: primitive
+stability: stable
+showcase: ai-model-selector
+---
+
+import { ShowcaseDemo } from "@/components/ShowcaseDemo"
+import { RegistryInstall } from "@/components/RegistryItem"
+
+Choose a model for a chat or analysis task in a searchable dialog.
+
+## Installation
+
+<RegistryInstall registryName="ai-model-selector" />
+
+## Example
+
+<ShowcaseDemo registryName="ai-model-selector" demo="overview" title="AI Model Selector" description="Open the selector, search for a model, then choose it with the arrow keys and Enter." />
+
+## Usage
+
+Pass the options in `models` and the selected model ID in `value`. Update your application state in `onValueChange`. With `value` omitted, the trigger shows `labels.placeholder` or the dialog title.
+
+Each model has a unique `id` and a visible `name`. Use `provider`, `description`, and `keywords` to add search terms. Pass your own icon in `logo`. Use `disabled` on a model or on the selector. Use `labels` to localize the title, placeholder, search field, empty state, selection indicator, and close button.
+
+Typing highlights the first enabled match. If `models` changes while the dialog is open, the highlight stays on the same model while it still matches and is enabled. Otherwise, the highlight moves to the first enabled match. Press Enter to choose the highlighted model.

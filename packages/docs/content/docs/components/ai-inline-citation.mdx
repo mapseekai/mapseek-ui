@@ -1,0 +1,28 @@
+---
+title: "AI Inline Citation"
+registryName: ai-inline-citation
+category: primitive
+stability: stable
+showcase: ai-inline-citation
+---
+
+import { ShowcaseDemo } from "@/components/ShowcaseDemo"
+import { RegistryInstall } from "@/components/RegistryItem"
+
+在 AI 回复的句子旁展示引用，读者可以查看来源摘要并打开原文。
+
+## 安装
+
+<RegistryInstall registryName="ai-inline-citation" />
+
+## 示例
+
+<ShowcaseDemo registryName="ai-inline-citation" demo="overview" title="AI Inline Citation" description="点按引用，切换两个来源并打开它们的链接。" />
+
+## 用法
+
+将句子放在 `InlineCitation` 的子元素中。用 `sources` 传入引用列表。每个来源应包含 `title` 和绝对 HTTP(S) 地址 `href`，还可以提供 `description` 和 `quote`。
+
+有多个来源时，弹层中的上一个和下一个按钮会循环切换。来源为空时，仅显示子元素。地址无效时，标题、摘要和引文仍可查看。用 `labels` 本地化弹层标题、切换按钮和打开链接的文案。
+
+弹层打开时，调整 `sources` 的顺序或增删其他来源会保留当前预览。组件优先按 `id` 识别来源。省略时，前后两份列表中均唯一的链接可保留选中状态，即使标题更新也能跟随。相同链接按标题、摘要和引文区分。如果多个来源的内容相同，或者同链接的引文会更新，请为每个来源提供在列表内唯一且稳定的 `id`。移除当前来源后，弹层显示原位置上的来源。原位置超出列表时，弹层显示末尾的来源。

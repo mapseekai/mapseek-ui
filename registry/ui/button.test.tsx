@@ -8,9 +8,17 @@ vi.mock("@/registry/lib/utils", () => ({
 import { Button, buttonVariants } from "./button"
 
 const expandedVariantClasses = {
-  outline: ["aria-expanded:bg-accent/50", "aria-expanded:text-foreground"],
-  secondary: ["aria-expanded:bg-accent/50"],
-  ghost: ["aria-expanded:bg-accent/50", "aria-expanded:text-foreground"],
+  outline: [
+    "aria-expanded:border-primary/55",
+    "aria-expanded:bg-selection-bg",
+    "aria-expanded:text-primary",
+  ],
+  secondary: [
+    "aria-expanded:border-primary/45",
+    "aria-expanded:bg-selection-bg",
+    "aria-expanded:text-primary",
+  ],
+  ghost: ["aria-expanded:bg-selection-bg", "aria-expanded:text-primary"],
 } as const
 
 function expandedClasses(variant: keyof typeof expandedVariantClasses) {
@@ -27,15 +35,14 @@ function expandedClasses(variant: keyof typeof expandedVariantClasses) {
 
 describe("Button expanded state", () => {
   it.each(Object.entries(expandedVariantClasses))(
-    "uses the hover treatment when %s is expanded",
+    "uses crisp selection emphasis when %s is expanded",
     (variant, expectedClasses) => {
       const classes = expandedClasses(variant as keyof typeof expandedVariantClasses)
 
       for (const expectedClass of expectedClasses) {
         expect(classes).toContain(expectedClass)
       }
-      expect(classes).not.toContain("aria-expanded:bg-selection-bg")
-      expect(classes).not.toContain("aria-expanded:text-primary")
+      expect(classes).not.toContain("aria-expanded:bg-accent/50")
     },
   )
 })

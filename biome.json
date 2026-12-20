@@ -17,6 +17,7 @@
       "!test-results",
       "!**/*.test-d.ts",
       "!.codegraph",
+      "!!**/.gitnexus",
       "!.omx",
       "!.mapseek-vite-theme-*"
     ]

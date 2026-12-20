@@ -59,12 +59,7 @@ export function JsonEditorDemo({ locale = "zh-CN" }: LocalizedDemoProps) {
           spacing={0}
         >
           {themeOptions.map((option) => (
-            <ToggleGroupItem
-              key={option}
-              value={option}
-              data-demo-action={`theme-${option}`}
-              className="font-mono uppercase"
-            >
+            <ToggleGroupItem key={option} value={option} data-demo-action={`theme-${option}`}>
               {option}
             </ToggleGroupItem>
           ))}
@@ -99,7 +94,7 @@ export function JsonEditorDemo({ locale = "zh-CN" }: LocalizedDemoProps) {
           </div>
         </div>
       </div>
-      <pre className="m-0 max-h-[180px] min-w-0 max-w-full !overflow-auto border border-border bg-muted/30 p-2 font-mono text-body-sm !leading-4">
+      <pre className="m-0 max-h-[180px] min-w-0 max-w-full !overflow-auto rounded-md border border-border bg-muted/30 p-2 font-mono text-body-sm !leading-4">
         {JSON.stringify(value, null, 2)}
       </pre>
     </div>

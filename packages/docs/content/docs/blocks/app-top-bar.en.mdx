@@ -7,7 +7,7 @@ showcase: app-top-bar
 ---
 
 import { ShowcaseDemo } from "@/components/ShowcaseDemo"
-import { RegistryDependencies, RegistryInstall } from "@/components/RegistryItem"
+import { RegistryInstall } from "@/components/RegistryItem"
 
 
 AppTopBar is the application chrome for map editors. It owns the layout for back, brand, project name, save, and action slots; the caller provides branding, save status, snapshot actions, routing, and persistence behavior.
@@ -65,7 +65,3 @@ Save state belongs to the caller. In the example, Save clears dirty state, Save 
 ## Accessibility
 
 The back button uses `labels.back` as its accessible name, and the save button uses `labels.save`. When passing action slots, prefer native `button` or the project Button and provide `aria-label` or clear text for icon-only controls. `status` text should be readable and not rely on color alone.
-
-## Dependencies
-
-<RegistryDependencies registryName="app-top-bar" />

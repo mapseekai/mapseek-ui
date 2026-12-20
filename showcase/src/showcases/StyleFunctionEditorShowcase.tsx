@@ -78,7 +78,7 @@ const labels = {
 
 function FieldRow({ label, children }: { readonly label: string; readonly children: ReactNode }) {
   return (
-    <Label className="grid grid-cols-[88px_minmax(0,1fr)] items-center gap-3">
+    <Label spacing="wide" className="grid grid-cols-[88px_minmax(0,1fr)] items-center">
       <span className="text-xs font-medium text-muted-foreground">{label}</span>
       {children}
     </Label>
@@ -101,7 +101,7 @@ export function StyleFunctionEditorDemo({ locale = "zh-CN" }: LocalizedDemoProps
   }
 
   return (
-    <section className="max-w-xl border border-border bg-card p-4">
+    <section className="max-w-xl rounded-lg border border-border bg-card p-4">
       <StyleFunctionPanel title={demoLabels.title}>
         <FieldRow label={demoLabels.functionLabel}>
           <Select value="interpolate" onValueChange={() => undefined}>

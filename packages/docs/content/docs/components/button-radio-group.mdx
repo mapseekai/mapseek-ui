@@ -7,7 +7,7 @@ showcase: button-radio-group
 ---
 
 import { ShowcaseDemo } from "@/components/ShowcaseDemo"
-import { RegistryDependencies, RegistryInstall } from "@/components/RegistryItem"
+import { RegistryInstall } from "@/components/RegistryItem"
 
 Button Radio Group 是紧密连接的单选按钮组。它保留 Base UI 的 Radio Group 键盘、焦点和表单语义，支持图标、四档高度，并能在空间不足时自动换行。
 
@@ -39,7 +39,3 @@ import { ButtonRadioGroup, ButtonRadioGroupItem } from "@/components/ui/button-r
 ## 无障碍
 
 为 `ButtonRadioGroup` 提供 `aria-label` 或 `aria-labelledby`。仅显示图标的 `ButtonRadioGroupItem` 还必须提供描述该选项的 `aria-label`；传入的图标本身按装饰元素处理。`ButtonRadioGroupItem` 保持 radio 角色，支持方向键导航，且再次点击当前项不会取消选择。
-
-## 依赖
-
-<RegistryDependencies registryName="button-radio-group" />

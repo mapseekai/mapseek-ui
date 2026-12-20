@@ -1,0 +1,28 @@
+---
+title: "AI Prompt Input"
+registryName: ai-prompt-input
+category: primitive
+stability: stable
+showcase: ai-prompt-input
+---
+
+import { ShowcaseDemo } from "@/components/ShowcaseDemo"
+import { RegistryInstall } from "@/components/RegistryItem"
+
+为 AI 对话提供支持文本和文件的输入表单。
+
+## 安装
+
+<RegistryInstall registryName="ai-prompt-input" />
+
+## 示例
+
+<ShowcaseDemo registryName="ai-prompt-input" demo="overview" title="AI Prompt Input" description="输入问题并发送，查看提交结果。" />
+
+## 用法
+
+在 `PromptInput` 内组合 `PromptInputTextarea` 和 `PromptInputSubmit`。`onSubmit` 接收 `{ text, files }`，由应用处理该数据。
+
+提交成功后，表单只清除已提交且未再编辑的非受控草稿和已发送的附件。如果直接向 `PromptInputTextarea` 传入 `value`，由应用管理清空时机。如果通过 `PromptInputProvider` 控制草稿，用 `onValueChange` 同步 `value`。
+
+将生成状态传给 `PromptInput` 的 `status`，并在 `PromptInputSubmit` 上提供 `onStop` 以支持停止生成。通过 `labels` 覆盖按钮、无障碍名称和错误提示。

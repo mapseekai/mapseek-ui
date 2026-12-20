@@ -7,7 +7,7 @@ showcase: add-field-form
 ---
 
 import { ShowcaseDemo } from "@/components/ShowcaseDemo"
-import { RegistryDependencies, RegistryInstall } from "@/components/RegistryItem"
+import { RegistryInstall } from "@/components/RegistryItem"
 
 
 AddFieldForm is the controlled body for adding an attribute field. It handles field name, type, type-aware default value, nullable, and description inputs; dialog chrome, footer submission, schema writes, and validation policy stay with the caller.
@@ -49,7 +49,3 @@ The block does not submit, show errors, or deduplicate names by itself. It keeps
 ## Accessibility
 
 Fields use readable labels and input controls. Type choices are buttons; the date picker pairs a focusable trigger with Calendar, and nullable is a checkbox paired with a label. Outer submit UI should expose error text, dialog title, description, and disabled submit state to keyboard and screen reader users.
-
-## Dependencies
-
-<RegistryDependencies registryName="add-field-form" />

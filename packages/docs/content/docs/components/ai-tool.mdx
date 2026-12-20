@@ -1,0 +1,24 @@
+---
+title: "AI Tool"
+registryName: ai-tool
+category: primitive
+stability: stable
+showcase: ai-tool
+---
+
+import { ShowcaseDemo } from "@/components/ShowcaseDemo"
+import { RegistryInstall } from "@/components/RegistryItem"
+
+展示 AI 工具调用的状态和结果。
+
+## 安装
+
+<RegistryInstall registryName="ai-tool" />
+
+## 示例
+
+<ShowcaseDemo registryName="ai-tool" demo="overview" title="AI Tool" description="展开已完成的地块查询，查看结果。" />
+
+## 用法
+
+`ToolHeader` 接收工具调用的 `type` 和 `state`。把 `ToolOutput` 放在 `ToolContent` 中，传入返回值 `output` 或错误文本 `errorText`。

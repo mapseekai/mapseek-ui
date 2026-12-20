@@ -2,7 +2,7 @@ import { blockShowcases } from "./block-catalog"
 import { primitiveShowcases } from "./primitive-catalog"
 import type { ShowcaseEntry } from "./types"
 
-const hiddenStandaloneShowcaseIds = new Set(["style-editor-modal"])
+const hiddenStandaloneShowcaseIds = new Set<string>()
 
 export const showcaseEntries = [
   ...primitiveShowcases,

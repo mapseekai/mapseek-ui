@@ -810,7 +810,7 @@
       "description": "Hierarchical navigation trail.",
       "categories": ["navigation"],
       "registryDependencies": ["@mapseek/theme", "@mapseek/utils"],
-      "dependencies": ["@tabler/icons-react"],
+      "dependencies": ["@base-ui/react", "@tabler/icons-react"],
       "files": [{ "path": "breadcrumb.tsx", "type": "registry:ui", "target": "@ui/breadcrumb.tsx" }]
     },
     {
@@ -820,7 +820,7 @@
       "description": "Adjacent controls treated as one compact group.",
       "categories": ["input"],
       "registryDependencies": ["@mapseek/theme", "@mapseek/utils", "@mapseek/separator"],
-      "dependencies": ["class-variance-authority"],
+      "dependencies": ["@base-ui/react", "class-variance-authority"],
       "files": [
         { "path": "button-group.tsx", "type": "registry:ui", "target": "@ui/button-group.tsx" }
       ]
@@ -842,7 +842,7 @@
       "description": "Composable compact list item layout.",
       "categories": ["display"],
       "registryDependencies": ["@mapseek/theme", "@mapseek/utils", "@mapseek/separator"],
-      "dependencies": ["class-variance-authority"],
+      "dependencies": ["@base-ui/react", "class-variance-authority"],
       "files": [{ "path": "item.tsx", "type": "registry:ui", "target": "@ui/item.tsx" }]
     },
     {
@@ -883,7 +883,7 @@
       "description": "Disclosure navigation for grouped destinations.",
       "categories": ["navigation"],
       "registryDependencies": ["@mapseek/theme", "@mapseek/utils"],
-      "dependencies": ["@base-ui/react", "@tabler/icons-react"],
+      "dependencies": ["@base-ui/react", "@tabler/icons-react", "class-variance-authority"],
       "files": [
         {
           "path": "navigation-menu.tsx",
@@ -913,6 +913,61 @@
       "registryDependencies": ["@mapseek/theme", "@mapseek/utils"],
       "dependencies": ["@tabler/icons-react"],
       "files": [{ "path": "spinner.tsx", "type": "registry:ui", "target": "@ui/spinner.tsx" }]
+    },
+    {
+      "name": "message",
+      "type": "registry:ui",
+      "title": "Message",
+      "description": "Chat message with author, content and actions.",
+      "categories": ["chat"],
+      "registryDependencies": ["@mapseek/theme", "@mapseek/utils"],
+      "files": [{ "path": "message.tsx", "type": "registry:ui", "target": "@ui/message.tsx" }]
+    },
+    {
+      "name": "bubble",
+      "type": "registry:ui",
+      "title": "Bubble",
+      "description": "Directional chat bubbles and reactions.",
+      "categories": ["chat"],
+      "registryDependencies": ["@mapseek/theme", "@mapseek/utils"],
+      "dependencies": ["@base-ui/react", "class-variance-authority"],
+      "files": [{ "path": "bubble.tsx", "type": "registry:ui", "target": "@ui/bubble.tsx" }]
+    },
+    {
+      "name": "attachment",
+      "type": "registry:ui",
+      "title": "Attachment",
+      "description": "File preview with independent actions.",
+      "categories": ["chat"],
+      "registryDependencies": ["@mapseek/theme", "@mapseek/utils", "@mapseek/button"],
+      "dependencies": ["@base-ui/react", "class-variance-authority"],
+      "files": [{ "path": "attachment.tsx", "type": "registry:ui", "target": "@ui/attachment.tsx" }]
+    },
+    {
+      "name": "marker",
+      "type": "registry:ui",
+      "title": "Marker",
+      "description": "Conversation separator or event label.",
+      "categories": ["chat"],
+      "registryDependencies": ["@mapseek/theme", "@mapseek/utils"],
+      "dependencies": ["@base-ui/react", "class-variance-authority"],
+      "files": [{ "path": "marker.tsx", "type": "registry:ui", "target": "@ui/marker.tsx" }]
+    },
+    {
+      "name": "message-scroller",
+      "type": "registry:ui",
+      "title": "Message Scroller",
+      "description": "Anchored scrolling for streaming messages.",
+      "categories": ["chat"],
+      "registryDependencies": ["@mapseek/theme", "@mapseek/utils", "@mapseek/button"],
+      "dependencies": ["@shadcn/react", "@tabler/icons-react"],
+      "files": [
+        {
+          "path": "message-scroller.tsx",
+          "type": "registry:ui",
+          "target": "@ui/message-scroller.tsx"
+        }
+      ]
     }
   ]
 }

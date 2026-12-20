@@ -53,20 +53,18 @@ export function Segmented<T extends string>({
         const active = opt.value === value
         const btn = (
           <Button
-            variant="ghost"
-            size="sm"
+            selected={active}
+            variant={grid ? "segment-grid" : "outline"}
+            size="xs"
             key={opt.value}
             type="button"
             onClick={() => onChange(opt.value)}
             data-active={active}
             className={cn(
-              "inline-flex h-6 cursor-pointer items-center justify-center gap-1 bg-background px-2 font-mono text-body-sm text-foreground",
-              grid
-                ? "min-w-0 border-r border-b border-border"
-                : "-ml-px border border-border first:ml-0",
+              "inline-flex h-6 cursor-pointer items-center justify-center",
+              grid ? "min-w-0" : "-ml-px first:ml-0",
               !grid && grow && "flex-1",
-              active &&
-                "relative z-[1] bg-selection-bg text-primary hover:bg-selection-bg hover:text-primary",
+              active && "relative z-[1]",
               buttonClassName,
             )}
           >

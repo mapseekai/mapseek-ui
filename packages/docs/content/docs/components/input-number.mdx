@@ -7,7 +7,7 @@ showcase: input-number
 ---
 
 import { ShowcaseDemo } from "@/components/ShowcaseDemo"
-import { RegistryDependencies, RegistryInstall } from "@/components/RegistryItem"
+import { RegistryInstall } from "@/components/RegistryItem"
 
 Input Number 是带步进控制的数字输入组件。未聚焦时，它在最右侧显示单位；聚焦后，单位切换为减号和加号按钮。
 
@@ -52,7 +52,3 @@ const [distance, setDistance] = useState<number | null>(12)
 ## 无障碍
 
 使用关联的 `label`、`aria-label` 或 `aria-labelledby` 为输入框提供名称。不要只依赖单位说明输入含义。只读值使用 `readOnly`，完全不可交互的值使用 `disabled`。
-
-## 依赖
-
-<RegistryDependencies registryName="input-number" />

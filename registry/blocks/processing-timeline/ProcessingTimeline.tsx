@@ -16,7 +16,7 @@ import type { ProcessingTimelineProps, TimelineEvent, TimelineStep } from "./typ
 const MARKER_STATE: Record<NonNullable<TimelineStep["state"]>, string> = {
   done: "bg-primary text-primary-foreground",
   active:
-    "animate-pulse border border-primary/30 bg-primary/10 text-primary motion-reduce:animate-none",
+    "animate-pulse rounded-sm border border-primary/30 bg-primary/10 text-primary motion-reduce:animate-none",
   failed: "bg-destructive text-destructive-foreground",
   pending: "bg-border text-muted-foreground",
 }
@@ -36,7 +36,7 @@ const MARKER_ICON: Record<NonNullable<TimelineStep["state"]>, typeof IconCheck> 
 export function ProcessingTimeline({ steps, labels, onLogClick }: ProcessingTimelineProps) {
   if (steps.length === 0) {
     return (
-      <Empty className="border border-border p-4">
+      <Empty size="sm" variant="bordered">
         <EmptyHeader>
           <EmptyMedia variant="icon">
             <IconListDetails aria-hidden="true" size={16} stroke={1.5} />
@@ -52,7 +52,7 @@ export function ProcessingTimeline({ steps, labels, onLogClick }: ProcessingTime
     <ol className="flex w-full min-w-0 flex-col gap-4">
       {steps.map((step, i) => {
         const state = step.state ?? "done"
-        const MarkerIcon = MARKER_ICON[state]
+        const StepStatusIcon = MARKER_ICON[state]
         const eventRows = getEventRows(step.events)
         return (
           <li key={step.key} className="flex min-w-0 gap-3">
@@ -65,7 +65,7 @@ export function ProcessingTimeline({ steps, labels, onLogClick }: ProcessingTime
                   MARKER_STATE[state],
                 )}
               >
-                <MarkerIcon
+                <StepStatusIcon
                   aria-hidden="true"
                   className={
                     state === "active" ? "animate-spin motion-reduce:animate-none" : undefined
@@ -85,7 +85,8 @@ export function ProcessingTimeline({ steps, labels, onLogClick }: ProcessingTime
                 </span>
                 {step.status && (
                   <Tag
-                    className="min-w-0 max-w-full shrink truncate"
+                    truncate={true}
+                    className="min-w-0 max-w-full shrink"
                     color="green"
                     size="sm"
                     title={step.status}
@@ -96,7 +97,8 @@ export function ProcessingTimeline({ steps, labels, onLogClick }: ProcessingTime
                 )}
                 {step.retry && (
                   <Tag
-                    className="min-w-0 max-w-full shrink truncate"
+                    truncate={true}
+                    className="min-w-0 max-w-full shrink"
                     color="yellow"
                     size="sm"
                     title={step.retry}
@@ -162,7 +164,7 @@ function ProgressDetail({ step }: { step: TimelineStep }) {
   return (
     <div className="mt-2 flex flex-col gap-1.5">
       {step.message && (
-        <div className="min-w-0 break-words text-body-md text-muted-foreground [overflow-wrap:anywhere]">
+        <div className="min-w-0 break-words text-body-md text-muted-foreground wrap-anywhere">
           {step.message}
         </div>
       )}
@@ -174,7 +176,7 @@ function ProgressDetail({ step }: { step: TimelineStep }) {
             aria-valuemin={0}
             aria-valuemax={100}
             aria-valuenow={percent}
-            className="h-1.5 min-w-0 flex-1 overflow-hidden bg-muted"
+            className="h-1.5 min-w-0 flex-1 overflow-hidden rounded-sm bg-muted"
           >
             <div
               className="h-full bg-primary transition-[width] motion-reduce:transition-none"
@@ -191,7 +193,7 @@ function ProgressDetail({ step }: { step: TimelineStep }) {
           role="progressbar"
           aria-label={step.label}
           aria-valuetext={progressMessage}
-          className="h-1.5 min-w-0 overflow-hidden bg-muted"
+          className="h-1.5 min-w-0 overflow-hidden rounded-sm bg-muted"
         >
           <div className="h-full w-1/3 bg-primary animate-pulse motion-reduce:animate-none" />
         </div>
@@ -213,7 +215,7 @@ function EventCard({
 
   if (event.tone === "error") {
     return (
-      <div className="flex min-w-0 flex-col gap-3 border border-destructive/30 bg-destructive/5 p-3 sm:flex-row">
+      <div className="flex min-w-0 flex-col gap-3 rounded-md border border-destructive/30 bg-destructive/5 p-3 sm:flex-row">
         {event.icon && <span className="mt-0.5 shrink-0 text-destructive">{event.icon}</span>}
         <div className="min-w-0 flex-1">
           {event.title && (
@@ -231,7 +233,7 @@ function EventCard({
         <div className="flex min-w-0 flex-wrap items-center justify-between gap-2 sm:ml-auto sm:w-auto sm:shrink-0 sm:flex-col sm:items-end">
           {event.time && (
             <span
-              className="mono min-w-0 break-words text-body-sm text-muted-foreground [overflow-wrap:anywhere]"
+              className="mono min-w-0 break-words text-body-sm text-muted-foreground wrap-anywhere"
               title={event.time}
             >
               {event.time}
@@ -248,7 +250,7 @@ function EventCard({
   }
 
   return (
-    <div className="flex min-w-0 flex-col gap-2 border border-border p-3 sm:flex-row sm:gap-3">
+    <div className="flex min-w-0 flex-col gap-2 rounded-md border border-border p-3 sm:flex-row sm:gap-3">
       {event.icon && <span className="mt-0.5 shrink-0 text-muted-foreground">{event.icon}</span>}
       <div className="min-w-0 flex-1">
         {event.title && <EventText className="text-body-md">{event.title}</EventText>}
@@ -258,7 +260,7 @@ function EventCard({
       </div>
       {event.time && (
         <span
-          className="mono min-w-0 break-words text-body-sm text-muted-foreground sm:shrink-0 [overflow-wrap:anywhere]"
+          className="mono min-w-0 break-words text-body-sm text-muted-foreground sm:shrink-0 wrap-anywhere"
           title={event.time}
         >
           {event.time}
@@ -271,7 +273,7 @@ function EventCard({
 function EventText({ children, className }: { children: ReactNode; className?: string }) {
   return (
     <div
-      className={cn("min-w-0 break-words [overflow-wrap:anywhere]", className)}
+      className={cn("min-w-0 break-words wrap-anywhere", className)}
       title={typeof children === "string" ? children : undefined}
     >
       {children}

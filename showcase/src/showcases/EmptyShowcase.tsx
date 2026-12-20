@@ -9,9 +9,18 @@ import {
 } from "@registry/ui/empty"
 import { Separator } from "@registry/ui/separator"
 import { IconBox, IconMap2, IconSearch } from "@tabler/icons-react"
+import { useState } from "react"
 import type { LocalizedDemoProps } from "./types"
 
-export function EmptyOverviewDemo(_props: LocalizedDemoProps) {
+const PROJECT_LABELS = {
+  "zh-CN": { title: "未命名项目", description: "已创建示例项目。", reset: "重置" },
+  en: { title: "Untitled project", description: "Demo project created.", reset: "Reset" },
+}
+
+export function EmptyOverviewDemo({ locale = "zh-CN" }: LocalizedDemoProps) {
+  const [hasProject, setHasProject] = useState(false)
+  const projectLabels = PROJECT_LABELS[locale]
+
   return (
     <div className="grid w-full max-w-xl">
       <Empty data-demo="empty-default">
@@ -31,11 +40,24 @@ export function EmptyOverviewDemo(_props: LocalizedDemoProps) {
           <EmptyMedia variant="icon">
             <IconMap2 size={16} stroke={1.5} />
           </EmptyMedia>
-          <EmptyTitle>No projects yet</EmptyTitle>
-          <EmptyDescription>Create a new project or open an existing one.</EmptyDescription>
+          <EmptyTitle>{hasProject ? projectLabels.title : "No projects yet"}</EmptyTitle>
+          <EmptyDescription>
+            <output>
+              {hasProject
+                ? projectLabels.description
+                : "Create a new project or open an existing one."}
+            </output>
+          </EmptyDescription>
         </EmptyHeader>
         <EmptyContent>
-          <Button size="sm">New project</Button>
+          <Button
+            size="sm"
+            onClick={() => {
+              setHasProject((value) => !value)
+            }}
+          >
+            {hasProject ? projectLabels.reset : "New project"}
+          </Button>
         </EmptyContent>
       </Empty>
 

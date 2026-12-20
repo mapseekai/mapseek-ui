@@ -7,7 +7,7 @@ showcase: json-viewer
 ---
 
 import { ShowcaseDemo } from "@/components/ShowcaseDemo"
-import { RegistryDependencies, RegistryInstall } from "@/components/RegistryItem"
+import { RegistryInstall } from "@/components/RegistryItem"
 
 
 JsonViewer 用于在文档、调试面板和数据详情中阅读结构化 JSON。它支持折叠节点、展开全部、收起全部、复制和可选缩进色。
@@ -37,7 +37,3 @@ import { JsonViewer } from "@/components/ui/json-viewer"
 ## 无障碍
 
 为 JSON 区域提供清晰标题。折叠按钮提供 `aria-expanded` 和关联内容，复制按钮需要可读文案；所有交互控件使用统一 24px 高度和设计系统 focus ring。结构很深时，页面附近应说明数据来源和关键字段。
-
-## 依赖
-
-<RegistryDependencies registryName="json-viewer" />

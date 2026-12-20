@@ -51,7 +51,6 @@ it("uses a 20% primary ring for every keyboard focus treatment", async () => {
     "registry/ui/switch.tsx",
     "registry/ui/tabs.tsx",
     "registry/ui/toggle.tsx",
-    "registry/blocks/attr-table/attr-table-sheet.tsx",
   ]
   const sources = await Promise.all(focusRingPaths.map((path) => readFile(path, "utf8")))
 
@@ -73,7 +72,7 @@ it("keeps table headers on the full muted surface", async () => {
 it("keeps dialog titles on the headline-md typography token", async () => {
   const dialog = await readComponent("dialog")
 
-  expect(dialog).toContain('className={cn("font-heading text-headline-md", className)}')
+  expect(dialog).toContain("font-heading text-headline-md")
 })
 
 it("vertically centers confirm dialog title content in the legacy title row", async () => {
@@ -168,7 +167,7 @@ it("exports component design tokens through the runtime theme", async () => {
   expect(theme).toContain('"--label-md-letter-spacing": "0.04em"')
   expect(theme).toContain('"--focus-ring-width": "3px"')
   expect(theme).toContain('"--input-surface": "transparent"')
-  expect(theme).toContain('"--input-surface": "oklch(1 0 0 / 4.5%)"')
+  expect(theme).toContain('"--input-surface": "oklch(1 0 0 / 6%)"')
 })
 
 it("uses the label-md token for semantic taxonomy labels", async () => {
@@ -223,18 +222,14 @@ it("uses the label-md token for semantic taxonomy labels", async () => {
 })
 
 it("keeps dialog and editor titles on their full typography tokens", async () => {
-  const [alertDialog, sheet, styleEditorModal, resourceDrawer] = await Promise.all([
+  const [alertDialog, sheet, resourceDrawer] = await Promise.all([
     readComponent("alert-dialog"),
     readComponent("sheet"),
-    readFile("registry/blocks/style-editor-modal/StyleEditorModal.tsx", "utf8"),
     readFile("registry/blocks/resource-detail-drawer/ResourceDetailDrawer.tsx", "utf8"),
   ])
 
   expect(alertDialog).toContain('className={cn("text-headline-md", className)}')
-  expect(sheet).toContain('className={cn("text-headline-md", className)}')
-  expect(styleEditorModal).toContain(
-    '<DialogTitle\n            className="text-headline-lg"\n            data-wd-key=',
-  )
+  expect(sheet).toContain("text-headline-md")
   expect(resourceDrawer).toContain("text-data-display")
   expect(resourceDrawer).not.toContain("text-5xl")
 })

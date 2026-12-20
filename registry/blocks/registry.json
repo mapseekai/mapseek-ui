@@ -5,9 +5,15 @@
       "name": "add-field-form",
       "type": "registry:block",
       "registryDependencies": [
+        "@mapseek/button",
+        "@mapseek/calendar",
         "@mapseek/checkbox",
         "@mapseek/field",
         "@mapseek/input",
+        "@mapseek/input-number",
+        "@mapseek/popover",
+        "@mapseek/select",
+        "@mapseek/textarea",
         "@mapseek/toggle-group",
         "@mapseek/utils"
       ],
@@ -162,7 +168,7 @@
     {
       "name": "band-stat",
       "type": "registry:block",
-      "registryDependencies": ["@mapseek/chart"],
+      "registryDependencies": ["@mapseek/chart", "@mapseek/tag"],
       "dependencies": ["recharts"],
       "files": [
         {
@@ -328,66 +334,6 @@
       "dependencies": ["@tabler/icons-react"]
     },
     {
-      "name": "form-inputs",
-      "type": "registry:block",
-      "registryDependencies": [
-        "@mapseek/checkbox",
-        "@mapseek/combobox",
-        "@mapseek/input",
-        "@mapseek/number-range-input",
-        "@mapseek/select",
-        "@mapseek/textarea",
-        "@mapseek/utils"
-      ],
-      "files": [
-        {
-          "path": "form-inputs/InputAutocomplete.tsx",
-          "type": "registry:block",
-          "target": "@components/blocks/form-inputs/InputAutocomplete.tsx"
-        },
-        {
-          "path": "form-inputs/InputCheckbox.tsx",
-          "type": "registry:block",
-          "target": "@components/blocks/form-inputs/InputCheckbox.tsx"
-        },
-        {
-          "path": "form-inputs/InputEnum.tsx",
-          "type": "registry:block",
-          "target": "@components/blocks/form-inputs/InputEnum.tsx"
-        },
-        {
-          "path": "form-inputs/InputFont.tsx",
-          "type": "registry:block",
-          "target": "@components/blocks/form-inputs/InputFont.tsx"
-        },
-        {
-          "path": "form-inputs/InputMultiInput.tsx",
-          "type": "registry:block",
-          "target": "@components/blocks/form-inputs/InputMultiInput.tsx"
-        },
-        {
-          "path": "form-inputs/InputNumber.tsx",
-          "type": "registry:block",
-          "target": "@components/blocks/form-inputs/InputNumber.tsx"
-        },
-        {
-          "path": "form-inputs/InputSelect.tsx",
-          "type": "registry:block",
-          "target": "@components/blocks/form-inputs/InputSelect.tsx"
-        },
-        {
-          "path": "form-inputs/InputString.tsx",
-          "type": "registry:block",
-          "target": "@components/blocks/form-inputs/InputString.tsx"
-        },
-        {
-          "path": "form-inputs/index.ts",
-          "type": "registry:block",
-          "target": "@components/blocks/form-inputs/index.ts"
-        }
-      ]
-    },
-    {
       "name": "geojson-view",
       "type": "registry:block",
       "registryDependencies": ["@mapseek/json-viewer", "@mapseek/utils", "@mapseek/labels"],
@@ -428,6 +374,11 @@
           "path": "json-editor/JsonEditor.tsx",
           "type": "registry:block",
           "target": "@components/blocks/json-editor/JsonEditor.tsx"
+        },
+        {
+          "path": "json-editor/echo-tracker.ts",
+          "type": "registry:block",
+          "target": "@components/blocks/json-editor/echo-tracker.ts"
         },
         {
           "path": "json-editor/index.ts",
@@ -546,67 +497,6 @@
           "path": "layer-style-editor/types.ts",
           "type": "registry:block",
           "target": "@components/blocks/layer-style-editor/types.ts"
-        }
-      ],
-      "dependencies": ["@tabler/icons-react"]
-    },
-    {
-      "name": "layout",
-      "type": "registry:block",
-      "registryDependencies": ["@mapseek/label", "@mapseek/utils"],
-      "files": [
-        {
-          "path": "layout/Block.tsx",
-          "type": "registry:block",
-          "target": "@components/blocks/layout/Block.tsx"
-        },
-        {
-          "path": "layout/Collapser.tsx",
-          "type": "registry:block",
-          "target": "@components/blocks/layout/Collapser.tsx"
-        },
-        {
-          "path": "layout/Fieldset.tsx",
-          "type": "registry:block",
-          "target": "@components/blocks/layout/Fieldset.tsx"
-        },
-        {
-          "path": "layout/ScrollContainer.tsx",
-          "type": "registry:block",
-          "target": "@components/blocks/layout/ScrollContainer.tsx"
-        },
-        {
-          "path": "layout/index.ts",
-          "type": "registry:block",
-          "target": "@components/blocks/layout/index.ts"
-        }
-      ],
-      "dependencies": ["@tabler/icons-react"]
-    },
-    {
-      "name": "linked-ref-list",
-      "type": "registry:block",
-      "registryDependencies": [
-        "@mapseek/card-tabs",
-        "@mapseek/icon-button",
-        "@mapseek/tag",
-        "@mapseek/utils"
-      ],
-      "files": [
-        {
-          "path": "linked-ref-list/LinkedRefList.tsx",
-          "type": "registry:block",
-          "target": "@components/blocks/linked-ref-list/LinkedRefList.tsx"
-        },
-        {
-          "path": "linked-ref-list/index.ts",
-          "type": "registry:block",
-          "target": "@components/blocks/linked-ref-list/index.ts"
-        },
-        {
-          "path": "linked-ref-list/types.ts",
-          "type": "registry:block",
-          "target": "@components/blocks/linked-ref-list/types.ts"
         }
       ],
       "dependencies": ["@tabler/icons-react"]
@@ -743,10 +633,11 @@
       "type": "registry:block",
       "registryDependencies": [
         "@mapseek/button",
-        "@mapseek/popover",
-        "@mapseek/utils",
+        "@mapseek/crs-picker",
         "@mapseek/labels",
-        "@mapseek/crs-picker"
+        "@mapseek/popover",
+        "@mapseek/tag",
+        "@mapseek/utils"
       ],
       "files": [
         {
@@ -977,23 +868,6 @@
       "dependencies": ["@tabler/icons-react"]
     },
     {
-      "name": "product-logo",
-      "type": "registry:block",
-      "registryDependencies": ["@mapseek/utils"],
-      "files": [
-        {
-          "path": "product-logo/ProductLogo.tsx",
-          "type": "registry:block",
-          "target": "@components/blocks/product-logo/ProductLogo.tsx"
-        },
-        {
-          "path": "product-logo/index.ts",
-          "type": "registry:block",
-          "target": "@components/blocks/product-logo/index.ts"
-        }
-      ]
-    },
-    {
       "name": "raster-style-panel",
       "type": "registry:block",
       "registryDependencies": [
@@ -1062,6 +936,11 @@
           "path": "raster-style-panel/labels.ts",
           "type": "registry:block",
           "target": "@components/blocks/raster-style-panel/labels.ts"
+        },
+        {
+          "path": "raster-style-panel/numeric-range.ts",
+          "type": "registry:block",
+          "target": "@components/blocks/raster-style-panel/numeric-range.ts"
         },
         {
           "path": "raster-style-panel/presets.ts",
@@ -1151,34 +1030,6 @@
       "dependencies": ["@tabler/icons-react"]
     },
     {
-      "name": "resource-sidebar",
-      "type": "registry:block",
-      "registryDependencies": [
-        "@mapseek/button",
-        "@mapseek/separator",
-        "@mapseek/tooltip",
-        "@mapseek/utils"
-      ],
-      "files": [
-        {
-          "path": "resource-sidebar/ResourceSidebar.tsx",
-          "type": "registry:block",
-          "target": "@components/blocks/resource-sidebar/ResourceSidebar.tsx"
-        },
-        {
-          "path": "resource-sidebar/index.ts",
-          "type": "registry:block",
-          "target": "@components/blocks/resource-sidebar/index.ts"
-        },
-        {
-          "path": "resource-sidebar/types.ts",
-          "type": "registry:block",
-          "target": "@components/blocks/resource-sidebar/types.ts"
-        }
-      ],
-      "dependencies": ["@tabler/icons-react"]
-    },
-    {
       "name": "resource-status",
       "type": "registry:block",
       "registryDependencies": ["@mapseek/utils"],
@@ -1262,33 +1113,6 @@
         }
       ],
       "dependencies": ["@tabler/icons-react"]
-    },
-    {
-      "name": "service-status",
-      "type": "registry:block",
-      "registryDependencies": ["@mapseek/switch", "@mapseek/utils", "@mapseek/labels"],
-      "files": [
-        {
-          "path": "service-status/ServiceStatus.tsx",
-          "type": "registry:block",
-          "target": "@components/blocks/service-status/ServiceStatus.tsx"
-        },
-        {
-          "path": "service-status/defaults.ts",
-          "type": "registry:block",
-          "target": "@components/blocks/service-status/defaults.ts"
-        },
-        {
-          "path": "service-status/index.ts",
-          "type": "registry:block",
-          "target": "@components/blocks/service-status/index.ts"
-        },
-        {
-          "path": "service-status/labels.ts",
-          "type": "registry:block",
-          "target": "@components/blocks/service-status/labels.ts"
-        }
-      ]
     },
     {
       "name": "split-tool-picker",
@@ -1408,50 +1232,6 @@
       ]
     },
     {
-      "name": "style-editor-modal",
-      "type": "registry:block",
-      "registryDependencies": ["@mapseek/dialog", "@mapseek/utils"],
-      "files": [
-        {
-          "path": "style-editor-modal/StyleEditorModal.tsx",
-          "type": "registry:block",
-          "target": "@components/blocks/style-editor-modal/StyleEditorModal.tsx"
-        },
-        {
-          "path": "style-editor-modal/index.ts",
-          "type": "registry:block",
-          "target": "@components/blocks/style-editor-modal/index.ts"
-        },
-        {
-          "path": "style-editor-modal/types.ts",
-          "type": "registry:block",
-          "target": "@components/blocks/style-editor-modal/types.ts"
-        }
-      ]
-    },
-    {
-      "name": "style-editor-panel",
-      "type": "registry:block",
-      "registryDependencies": ["@mapseek/layout", "@mapseek/utils"],
-      "files": [
-        {
-          "path": "style-editor-panel/StyleEditorPanel.tsx",
-          "type": "registry:block",
-          "target": "@components/blocks/style-editor-panel/StyleEditorPanel.tsx"
-        },
-        {
-          "path": "style-editor-panel/index.ts",
-          "type": "registry:block",
-          "target": "@components/blocks/style-editor-panel/index.ts"
-        },
-        {
-          "path": "style-editor-panel/types.ts",
-          "type": "registry:block",
-          "target": "@components/blocks/style-editor-panel/types.ts"
-        }
-      ]
-    },
-    {
       "name": "style-filter-editor",
       "type": "registry:block",
       "registryDependencies": ["@mapseek/utils"],
@@ -1496,86 +1276,15 @@
       ]
     },
     {
-      "name": "style-panel",
-      "type": "registry:block",
-      "registryDependencies": [
-        "@mapseek/labels",
-        "@mapseek/layer-panel",
-        "@mapseek/slider",
-        "@mapseek/utils"
-      ],
-      "files": [
-        {
-          "path": "style-panel/StylePanel.tsx",
-          "type": "registry:block",
-          "target": "@components/blocks/style-panel/StylePanel.tsx"
-        },
-        {
-          "path": "style-panel/defaults.ts",
-          "type": "registry:block",
-          "target": "@components/blocks/style-panel/defaults.ts"
-        },
-        {
-          "path": "style-panel/index.ts",
-          "type": "registry:block",
-          "target": "@components/blocks/style-panel/index.ts"
-        },
-        {
-          "path": "style-panel/labels.ts",
-          "type": "registry:block",
-          "target": "@components/blocks/style-panel/labels.ts"
-        },
-        {
-          "path": "style-panel/types.ts",
-          "type": "registry:block",
-          "target": "@components/blocks/style-panel/types.ts"
-        }
-      ]
-    },
-    {
-      "name": "style-source-picker-dialog",
-      "type": "registry:block",
-      "registryDependencies": [
-        "@mapseek/badge",
-        "@mapseek/button",
-        "@mapseek/dialog",
-        "@mapseek/input",
-        "@mapseek/toggle-group",
-        "@mapseek/utils"
-      ],
-      "files": [
-        {
-          "path": "style-source-picker-dialog/StyleSourcePickerDialog.tsx",
-          "type": "registry:block",
-          "target": "@components/blocks/style-source-picker-dialog/StyleSourcePickerDialog.tsx"
-        },
-        {
-          "path": "style-source-picker-dialog/index.ts",
-          "type": "registry:block",
-          "target": "@components/blocks/style-source-picker-dialog/index.ts"
-        },
-        {
-          "path": "style-source-picker-dialog/types.ts",
-          "type": "registry:block",
-          "target": "@components/blocks/style-source-picker-dialog/types.ts"
-        },
-        {
-          "path": "style-source-picker-dialog/utils.ts",
-          "type": "registry:block",
-          "target": "@components/blocks/style-source-picker-dialog/utils.ts"
-        }
-      ],
-      "dependencies": ["@tabler/icons-react"]
-    },
-    {
       "name": "toggle-config-popover",
       "type": "registry:block",
       "registryDependencies": [
         "@mapseek/button",
+        "@mapseek/labels",
         "@mapseek/popover",
+        "@mapseek/switch",
         "@mapseek/tooltip",
-        "@mapseek/utils",
-        "@mapseek/labels"
+        "@mapseek/utils"
       ],
       "files": [
         {

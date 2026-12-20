@@ -1,4 +1,5 @@
 import { IconDotsVertical, IconX } from "@tabler/icons-react"
+import { useState } from "react"
 import { Button } from "@/components/ui/button"
 import {
   DropdownMenu,
@@ -11,7 +12,28 @@ import { Separator } from "@/components/ui/separator"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { cn } from "@/lib/utils"
 import { LayerEditorGroup } from "../layer-editor-group"
-import type { LayerStyleEditorProps } from "./types"
+import type { LayerStyleEditorProps, LayerStyleEditorTab } from "./types"
+
+function LayerStyleEditorPanel({ tab }: { tab: LayerStyleEditorTab }) {
+  const [hasMounted, setHasMounted] = useState(false)
+
+  return (
+    <TabsContent
+      value={tab.id}
+      className={cn("mt-0 h-full", tab.contentClassName)}
+      keepMounted={tab.keepMounted && hasMounted}
+      ref={
+        tab.keepMounted && !hasMounted
+          ? (panel) => {
+              if (panel) setHasMounted(true)
+            }
+          : undefined
+      }
+    >
+      <LayerEditorGroup key={tab.groupKey ?? tab.id} sections={tab.sections} />
+    </TabsContent>
+  )
+}
 
 export function LayerStyleEditor({
   title,
@@ -35,7 +57,10 @@ export function LayerStyleEditor({
       data-wd-key={dataWdKey}
       role={ariaLabel ? "main" : undefined}
       aria-label={ariaLabel}
-      className={cn("flex h-full w-full flex-col bg-card text-card-foreground", className)}
+      className={cn(
+        "flex h-full w-full flex-col overflow-hidden rounded-lg bg-card text-card-foreground",
+        className,
+      )}
     >
       <header
         data-slot="layer-style-editor-header"
@@ -104,13 +129,7 @@ export function LayerStyleEditor({
           style={{ scrollbarGutter: "stable" }}
         >
           {tabs.map((tab) => (
-            <TabsContent
-              key={tab.id}
-              value={tab.id}
-              className={cn("mt-0 h-full", tab.contentClassName)}
-            >
-              <LayerEditorGroup key={tab.groupKey ?? tab.id} sections={tab.sections} />
-            </TabsContent>
+            <LayerStyleEditorPanel key={tab.id} tab={tab} />
           ))}
         </div>
 
@@ -120,21 +139,14 @@ export function LayerStyleEditor({
           className={cn("shrink-0 bg-card px-2 py-1", footerClassName)}
         >
           <TabsList
-            className="grid h-8 w-full bg-muted p-0.5"
+            variant="primary"
+            className="grid h-8 w-full"
             style={{
               gridTemplateColumns: `repeat(${tabs.length}, minmax(0, 1fr))`,
             }}
           >
             {tabs.map((tab) => (
-              <TabsTrigger
-                key={tab.id}
-                value={tab.id}
-                className={cn(
-                  "h-7 text-body-md-medium text-muted-foreground",
-                  "hover:text-foreground active:border-primary active:bg-primary active:text-primary-foreground",
-                  "data-active:border-primary data-active:bg-primary data-active:font-semibold data-active:text-primary-foreground data-active:hover:text-primary-foreground",
-                )}
-              >
+              <TabsTrigger key={tab.id} value={tab.id} className={"h-7"}>
                 {tab.label}
               </TabsTrigger>
             ))}

@@ -7,7 +7,7 @@ showcase: resource-detail-drawer
 ---
 
 import { ShowcaseDemo } from "@/components/ShowcaseDemo"
-import { RegistryDependencies, RegistryInstall } from "@/components/RegistryItem"
+import { RegistryInstall } from "@/components/RegistryItem"
 
 
 ResourceDetailDrawer is the resource-library detail drawer for icon, sprite, and font details, including font slicing configuration.
@@ -48,7 +48,3 @@ The demo explicitly opens loading, empty, and error feedback as well as all thre
 ## Accessibility
 
 The drawer inherits Sheet portal behavior, focus trapping, and Escape close. The font-slice disclosure exposes `aria-expanded` and its controlled region, and the custom-character field has an associated label. Long titles and metadata truncate while retaining a full-value hint; narrow screens retain a 16px viewport inset and stack actions. Motion respects the system reduced-motion preference.
-
-## Dependencies
-
-<RegistryDependencies registryName="resource-detail-drawer" />

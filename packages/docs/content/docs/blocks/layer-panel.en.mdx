@@ -7,7 +7,7 @@ showcase: layer-panel
 ---
 
 import { ShowcaseDemo } from "@/components/ShowcaseDemo"
-import { RegistryDependencies, RegistryInstall } from "@/components/RegistryItem"
+import { RegistryInstall } from "@/components/RegistryItem"
 
 LayerPanel is a controlled layer panel for map projects with grouping, search, visibility filtering, current-layer selection, and panel collapse state.
 
@@ -23,14 +23,8 @@ import { LayerPanel, type LayerData } from "@/components/blocks/layer-panel"
 
 ## Project layers
 
-<div className="max-w-lg">
-  <ShowcaseDemo registryName="layer-panel" title="Project layers" description="The caller controls search, filters, group collapse, selection, and visibility." minHeight={620} />
-</div>
+<ShowcaseDemo registryName="layer-panel" title="Project layers" description="The caller controls search, filters, group collapse, selection, and visibility." minHeight={620} />
 
 ## Controlled state
 
 Connect project state through `layers`, `selectedId`, `query`, `visibleOnly`, `collapsedGroups`, and the matching handlers. Each `LayerData` item supplies its group, geometry, feature count, and visibility. All visible copy is injectable through `labels`.
-
-## Dependencies
-
-<RegistryDependencies registryName="layer-panel" />

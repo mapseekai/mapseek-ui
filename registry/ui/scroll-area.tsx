@@ -8,7 +8,12 @@ function ScrollArea({ className, children, ...props }: ScrollAreaPrimitive.Root.
   return (
     <ScrollAreaPrimitive.Root
       data-slot="scroll-area"
-      className={cn("relative overflow-hidden", className)}
+      className={(state) =>
+        cn(
+          "relative overflow-hidden",
+          typeof className === "function" ? className(state) : className,
+        )
+      }
       {...props}
     >
       <ScrollAreaPrimitive.Viewport
@@ -31,6 +36,7 @@ function ScrollBar({
   return (
     <ScrollAreaPrimitive.Scrollbar
       data-slot="scroll-area-scrollbar"
+      data-orientation={orientation}
       orientation={orientation}
       className={cn(
         "flex touch-none bg-muted p-px transition-colors select-none data-[orientation=vertical]:h-full data-[orientation=vertical]:w-2 data-[orientation=horizontal]:h-2 data-[orientation=horizontal]:w-full",

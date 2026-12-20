@@ -7,7 +7,7 @@ showcase: radio-group
 ---
 
 import { ShowcaseDemo } from "@/components/ShowcaseDemo"
-import { RegistryDependencies, RegistryInstall } from "@/components/RegistryItem"
+import { RegistryInstall } from "@/components/RegistryItem"
 
 Radio Group 用于从一组互斥选项中选择一个值，保留 Base UI 的键盘、焦点与表单语义，并提供 Mapseek 的选择状态样式。
 
@@ -33,6 +33,4 @@ import { Radio, RadioGroup } from "@/components/ui/radio-group"
 
 为 `RadioGroup` 提供组标签，并使用原生 `label` 或其他可访问名称标注每个选项。互斥选项应支持方向键导航。
 
-## 依赖
-
-<RegistryDependencies registryName="radio-group" />
+`RadioGroupItem` 和 `Radio` 指向同一个组件。已有表单可以继续使用 `Radio`。

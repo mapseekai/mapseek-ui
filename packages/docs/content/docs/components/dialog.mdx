@@ -7,7 +7,7 @@ showcase: dialog
 ---
 
 import { ShowcaseDemo } from "@/components/ShowcaseDemo"
-import { RegistryDependencies, RegistryInstall } from "@/components/RegistryItem"
+import { RegistryInstall } from "@/components/RegistryItem"
 
 export const basicLabels = {
   uncontrolledTrigger: "打开对话框",
@@ -121,8 +121,3 @@ Dialog 适合短确认、少量字段和必须阻塞当前流程的任务。长�
 ## 无障碍
 
 触发按钮应清楚说明会打开什么。关闭、取消、保存和危险操作都应使用真实 `button` 或 `DialogClose`。不要在 Dialog 内隐藏主要说明，也不要用颜色作为唯一状态提示。
-
-## 依赖
-
-<RegistryDependencies registryName="dialog" />
-

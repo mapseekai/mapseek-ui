@@ -220,13 +220,14 @@ export function NumberRangeInput(props: NumberRangeInputProps) {
         onValueChange={handleSliderChange}
       />
       <Input
+        numeric={true}
         id={id}
         aria-label={ariaLabel}
         aria-labelledby={ariaLabelledBy}
         aria-describedby={ariaDescribedBy}
         aria-invalid={effectiveInvalid}
         autoComplete={autoComplete ?? "off"}
-        className={cn("shrink-0 text-body-md tabular-nums", inputClassName)}
+        className={cn("shrink-0", inputClassName)}
         data-wd-key={dataWdKey ? `${dataWdKey}-text` : undefined}
         disabled={disabled}
         inputMode="decimal"

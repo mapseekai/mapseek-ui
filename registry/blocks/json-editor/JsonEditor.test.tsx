@@ -1,6 +1,8 @@
 import { readFile } from "node:fs/promises"
+import { undo } from "@codemirror/commands"
 import { EditorState, type Extension, StateField } from "@codemirror/state"
 import { EditorView } from "@codemirror/view"
+import { ExternalChange } from "@uiw/react-codemirror"
 import { renderToStaticMarkup } from "react-dom/server"
 import { beforeEach, describe, expect, expectTypeOf, it, vi } from "vitest"
 
@@ -11,7 +13,8 @@ interface CapturedCodeMirrorProps {
 
 const codeMirrorProps = vi.hoisted(() => [] as CapturedCodeMirrorProps[])
 
-vi.mock("@uiw/react-codemirror", () => ({
+vi.mock("@uiw/react-codemirror", async (importOriginal) => ({
+  ExternalChange: (await importOriginal<typeof import("@uiw/react-codemirror")>()).ExternalChange,
   default: (props: CapturedCodeMirrorProps) => {
     codeMirrorProps.push(props)
     return <div data-slot="code-mirror" />
@@ -44,6 +47,28 @@ function contentAttributes() {
 describe("JsonEditor", () => {
   beforeEach(() => {
     codeMirrorProps.length = 0
+  })
+
+  it("undoes external replacements separately from rapid local edits", () => {
+    renderEditor()
+    let state = editorState()
+    for (const insert of ["1", "2", "3"]) {
+      state = state.update({
+        changes: { from: 0, to: state.doc.length, insert },
+        annotations: insert === "2" ? ExternalChange.of(true) : undefined,
+      }).state
+    }
+    for (const expected of ["2", "1", ""]) {
+      expect(
+        undo({
+          state,
+          dispatch: (tr) => {
+            state = tr.state
+          },
+        }),
+      ).toBe(true)
+      expect(state.doc.toString()).toBe(expected)
+    }
   })
 
   it("labels an untitled fieldset and CodeMirror textbox with ariaLabel", () => {

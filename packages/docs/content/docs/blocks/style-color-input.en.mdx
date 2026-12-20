@@ -7,7 +7,7 @@ showcase: style-color-input
 ---
 
 import { ShowcaseDemo } from "@/components/ShowcaseDemo"
-import { RegistryDependencies, RegistryInstall } from "@/components/RegistryItem"
+import { RegistryInstall } from "@/components/RegistryItem"
 
 
 StyleColorInput builds on the foundational `ColorInput` and provides compatibility names and exports for style-domain code.
@@ -44,7 +44,3 @@ The block does not validate color syntax. Callers should validate before saving 
 ## Accessibility
 
 Pass `aria-label` for the text field and `swatchLabel` for the swatch trigger. After the popover closes, focus should remain in the same editing context.
-
-## Dependencies
-
-<RegistryDependencies registryName="style-color-input" />

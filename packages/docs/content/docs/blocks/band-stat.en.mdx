@@ -7,7 +7,7 @@ showcase: band-stat
 ---
 
 import { ShowcaseDemo } from "@/components/ShowcaseDemo"
-import { RegistryDependencies, RegistryInstall } from "@/components/RegistryItem"
+import { RegistryInstall } from "@/components/RegistryItem"
 
 
 BandStat displays min, max, mean, stddev, and a 64-bin histogram for one raster band, suited to raster detail, pixel diagnostics, and processing result views.
@@ -46,8 +46,3 @@ The block renders available data only; loading, empty, and error branches should
 ## Accessibility
 
 The histogram uses the Recharts accessibility layer. Keep numeric values paired with clear labels, and do not distinguish bands by color alone.
-
-## Dependencies
-
-<RegistryDependencies registryName="band-stat" />
-

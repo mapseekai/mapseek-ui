@@ -1,7 +1,6 @@
 import { IconCalendar, IconLock } from "@tabler/icons-react"
-import { useState } from "react"
+import { useEffect, useRef, useState } from "react"
 import { Button } from "@/components/ui/button"
-import { Calendar } from "@/components/ui/calendar"
 import { Input } from "@/components/ui/input"
 import {
   InputGroup,
@@ -25,7 +24,9 @@ import { cn } from "@/lib/utils"
 import { inferAttrFieldKind } from "./infer-hint"
 import type { AttrFieldKind, AttrFieldMeta } from "./types"
 
-const inputBase = "w-full rounded-none border-input bg-input-surface px-2.5 text-body-md"
+type CalendarModule = typeof import("@/components/ui/calendar")
+
+const inputBase = "w-full"
 
 type Resolved = {
   kind: AttrFieldKind
@@ -95,35 +96,89 @@ function DateEditField({
   onChange: (key: string, value: unknown) => void
 }) {
   const [open, setOpen] = useState(false)
+  const [calendar, setCalendar] = useState<CalendarModule | "loading" | "failed">()
+  const popupRef = useRef<HTMLDivElement>(null)
+  const openedByTouch = useRef(false)
   const selectedDate = parseDateValue(value)
+  const loading = calendar === "loading"
+  const Calendar = typeof calendar === "object" ? calendar.Calendar : undefined
+
+  useEffect(() => {
+    if (!open || !calendar || calendar === "loading" || openedByTouch.current) return
+    const popup = popupRef.current
+    if (popup && popup.ownerDocument.activeElement === popup) {
+      popup
+        .querySelector<HTMLElement>(
+          'input[type="date"], button:not(:disabled):not([tabindex="-1"])',
+        )
+        ?.focus({ preventScroll: true })
+    }
+  }, [open, calendar])
+
+  function handleOpenChange(nextOpen: boolean) {
+    setOpen(nextOpen)
+    if (nextOpen && (calendar === undefined || calendar === "failed")) {
+      setCalendar("loading")
+      void import("@/components/ui/calendar").then(setCalendar, () => setCalendar("failed"))
+    }
+  }
 
   return (
-    <Popover open={open} onOpenChange={setOpen}>
+    <Popover open={open} onOpenChange={handleOpenChange}>
       <PopoverTrigger
         render={
           <Button
             type="button"
-            variant="outline"
+            variant="field"
             size="default"
             aria-label={name}
-            className={cn(inputBase, "justify-between font-mono font-normal")}
+            className={cn(inputBase, "justify-between")}
           >
             <span>{value || "—"}</span>
             <IconCalendar data-icon="inline-end" />
           </Button>
         }
       />
-      <PopoverContent align="start" className="w-auto p-0">
-        <Calendar
-          mode="single"
-          required
-          selected={selectedDate}
-          defaultMonth={selectedDate}
-          onSelect={(date) => {
-            onChange(name, formatDateValue(date))
-            setOpen(false)
-          }}
-        />
+      <PopoverContent
+        ref={popupRef}
+        variant="flush"
+        align="start"
+        className={loading ? "grid h-64 w-52 place-items-center" : "w-auto"}
+        aria-busy={loading || undefined}
+        initialFocus={(interaction) => {
+          openedByTouch.current = interaction === "touch"
+          return openedByTouch.current ? popupRef.current : true
+        }}
+      >
+        {loading && (
+          <IconCalendar
+            aria-hidden="true"
+            className="size-5 text-muted-foreground motion-safe:animate-pulse"
+          />
+        )}
+        {Calendar && (
+          <Calendar
+            mode="single"
+            required
+            selected={selectedDate}
+            defaultMonth={selectedDate}
+            onSelect={(date) => {
+              onChange(name, formatDateValue(date))
+              setOpen(false)
+            }}
+          />
+        )}
+        {calendar === "failed" && (
+          <Input
+            type="date"
+            aria-label={name}
+            value={selectedDate ? formatDateValue(selectedDate) : ""}
+            onChange={(event) => {
+              const nextValue = event.currentTarget.value
+              if (nextValue) onChange(name, nextValue)
+            }}
+          />
+        )}
       </PopoverContent>
     </Popover>
   )
@@ -149,11 +204,7 @@ function FieldHeader({
       {readOnly && <span className="flex-1" />}
       {readOnly && (
         <Tooltip>
-          <TooltipTrigger
-            render={
-              <IconLock aria-label={primaryKeyLabel} size={11} className="text-muted-foreground" />
-            }
-          />
+          <TooltipTrigger render={<IconLock aria-label={primaryKeyLabel} size={11} />} />
           <TooltipContent>{primaryKeyLabel}</TooltipContent>
         </Tooltip>
       )}
@@ -173,9 +224,7 @@ export function ReadField({
   primaryKeyLabel: string
 }) {
   const { kind, readOnly, unit, badge } = resolve(name, value, meta)
-  const mono = kind !== "text"
   const readValue = formatReadValue(kind, value)
-  const readInputClassName = cn(mono && "font-mono tabular-nums")
   return (
     <div>
       <FieldHeader
@@ -186,18 +235,13 @@ export function ReadField({
       />
       {unit && value != null && value !== "" ? (
         <InputGroup>
-          <InputGroupInput
-            aria-label={name}
-            className={readInputClassName}
-            disabled
-            value={readValue}
-          />
+          <InputGroupInput numeric={kind !== "text"} aria-label={name} disabled value={readValue} />
           <InputGroupAddon align="inline-end" disabled>
-            <InputGroupText className="font-mono">{unit}</InputGroupText>
+            <InputGroupText>{unit}</InputGroupText>
           </InputGroupAddon>
         </InputGroup>
       ) : (
-        <Input aria-label={name} className={readInputClassName} disabled value={readValue} />
+        <Input numeric={kind !== "text"} aria-label={name} disabled value={readValue} />
       )}
     </div>
   )
@@ -231,15 +275,10 @@ export function EditField({
         primaryKeyLabel={primaryKeyLabel}
       />
       {readOnly ? (
-        <Input
-          aria-label={name}
-          className={cn(inputBase, "font-mono text-muted-foreground")}
-          value={strVal}
-          disabled
-        />
+        <Input tone="muted" aria-label={name} className={inputBase} value={strVal} disabled />
       ) : isEnum ? (
         <Select value={strVal} onValueChange={(val) => onChange(name, val)}>
-          <SelectTrigger aria-label={name} className={cn(inputBase, "font-normal")}>
+          <SelectTrigger aria-label={name} className={inputBase}>
             <SelectValue />
           </SelectTrigger>
           <SelectContent>
@@ -257,15 +296,15 @@ export function EditField({
       ) : kind === "number" ? (
         <InputNumber
           aria-label={name}
-          className="font-mono tabular-nums"
           unit={unit}
           value={toInputNumberValue(value)}
           onValueChange={(next) => onChange(name, next)}
         />
       ) : kind === "code" ? (
         <Input
+          tone="code"
           aria-label={name}
-          className={cn(inputBase, "font-mono uppercase tracking-[0.04em]")}
+          className={inputBase}
           value={strVal}
           maxLength={8}
           onChange={(e) => onChange(name, e.target.value)}

@@ -3,30 +3,47 @@ import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@registry/u
 import { useState } from "react"
 import type { LocalizedDemoProps } from "./types"
 
-export function CollapsibleOverviewDemo(_props: LocalizedDemoProps) {
+const labels = {
+  "zh-CN": {
+    title: "数据集详情",
+    meta: "EPSG:4326 · 2,847 个要素",
+    expand: "展开",
+    collapse: "收起",
+    detail: "最后更新：2026-07-31 · 数据格式：GeoJSON",
+  },
+  en: {
+    title: "Dataset details",
+    meta: "EPSG:4326 · 2,847 features",
+    expand: "Expand",
+    collapse: "Collapse",
+    detail: "Last updated: 2026-07-31 · Data format: GeoJSON",
+  },
+} as const
+
+export function CollapsibleOverviewDemo({ locale = "zh-CN" }: LocalizedDemoProps) {
   const [open, setOpen] = useState(false)
+  const demoLabels = labels[locale]
   return (
-    <Collapsible open={open} onOpenChange={setOpen} className="max-w-xl border border-border">
-      <div className="flex items-center justify-between gap-4 p-3">
-        <div>
-          <div className="text-sm font-medium">Dataset details</div>
-          <div className="text-xs text-muted-foreground">EPSG:4326 · 2,847 features</div>
+    <div className="max-w-xl overflow-hidden rounded-lg border border-border bg-card shadow-2xs">
+      <Collapsible open={open} onOpenChange={setOpen}>
+        <div className="flex items-center justify-between gap-4 p-3">
+          <div>
+            <div className="text-sm font-medium">{demoLabels.title}</div>
+            <div className="text-xs text-muted-foreground">{demoLabels.meta}</div>
+          </div>
+          <CollapsibleTrigger
+            render={<Button data-demo="collapsible-trigger" variant="outline" size="sm" />}
+          >
+            {open ? demoLabels.collapse : demoLabels.expand}
+          </CollapsibleTrigger>
         </div>
-        <CollapsibleTrigger
-          render={<Button data-demo="collapsible-trigger" variant="outline" size="sm" />}
-        >
-          {open ? "Collapse" : "Expand"}
-        </CollapsibleTrigger>
-      </div>
-      <CollapsibleContent
-        className="border-t border-border bg-muted p-3 text-xs"
-        data-demo="collapsible-content"
-      >
-        Last updated: 2026-07-31 · Data format: GeoJSON
-      </CollapsibleContent>
-      <span className="sr-only" data-demo="collapsible-state">
-        {open ? "open" : "closed"}
-      </span>
-    </Collapsible>
+        <CollapsibleContent data-demo="collapsible-content">
+          <div className="border-t border-border bg-muted p-3 text-xs">{demoLabels.detail}</div>
+        </CollapsibleContent>
+        <span className="sr-only" data-demo="collapsible-state">
+          {open ? "open" : "closed"}
+        </span>
+      </Collapsible>
+    </div>
   )
 }

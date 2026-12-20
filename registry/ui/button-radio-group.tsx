@@ -23,7 +23,7 @@ function ButtonRadioGroup({
       data-variant={variant}
       required={required}
       className={cn(
-        "group/button-radio-group flex flex-wrap overflow-hidden border-t border-l border-border",
+        "group/button-radio-group flex flex-wrap overflow-hidden rounded-md border-t border-l border-border",
         className,
       )}
       {...props}

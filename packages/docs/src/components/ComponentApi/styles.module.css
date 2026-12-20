@@ -1,0 +1,245 @@
+.root {
+  display: grid;
+  gap: 1.5rem;
+  margin-top: 3rem;
+  padding-top: 2rem;
+  border-top: 1px solid var(--border);
+}
+
+.header {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.heading {
+  margin: 0;
+  color: var(--foreground);
+  font-size: 1.35rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.subtitle {
+  margin: 0;
+  color: var(--muted-foreground);
+  font-size: 0.875rem;
+  line-height: 1.6;
+}
+
+.quickNav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-top: 0.45rem;
+}
+
+.quickChip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  height: 1.75rem;
+  padding: 0 0.6rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--card);
+  color: var(--foreground);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 500;
+  text-decoration: none;
+  transition:
+    border-color var(--dur-fast) var(--ease-out),
+    background-color var(--dur-fast) var(--ease-out),
+    color var(--dur-fast) var(--ease-out);
+}
+
+.quickChip:hover {
+  border-color: var(--primary);
+  background: var(--selection-bg);
+  color: var(--primary);
+  text-decoration: none;
+}
+
+.chipCount {
+  color: var(--muted-foreground);
+  font-size: 0.68rem;
+}
+
+.tables {
+  display: grid;
+  gap: 1.75rem;
+}
+
+.block {
+  display: grid;
+  gap: 0.7rem;
+  scroll-margin-top: 5rem;
+}
+
+.blockHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.blockTitle {
+  margin: 0;
+  color: var(--foreground);
+  font-family: var(--font-mono);
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.propCount {
+  padding: 0.1rem 0.45rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--muted);
+  color: var(--muted-foreground);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+}
+
+.tableWrap {
+  width: 100%;
+  overflow-x: auto;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--card);
+  box-shadow: var(--shadow-2xs);
+}
+
+.table {
+  width: 100%;
+  min-width: 42rem;
+  margin: 0;
+  border-collapse: collapse;
+  font-size: 0.8125rem;
+  line-height: 1.5;
+}
+
+.table thead tr {
+  background: color-mix(in oklch, var(--muted) 65%, var(--card));
+  border-bottom: 1px solid var(--border);
+}
+
+.table th {
+  padding: 0.7rem 0.9rem;
+  border: 0;
+  color: var(--foreground);
+  font-size: 0.78rem;
+  font-weight: 600;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.table tbody tr {
+  border-bottom: 1px solid var(--border);
+  transition: background-color var(--dur-fast) var(--ease-out);
+}
+
+.table tbody tr:last-child {
+  border-bottom: 0;
+}
+
+.table tbody tr:hover {
+  background: color-mix(in oklch, var(--accent) 45%, transparent);
+}
+
+.table td {
+  padding: 0.7rem 0.9rem;
+  border: 0;
+  vertical-align: top;
+}
+
+.colProp {
+  width: 18%;
+  white-space: nowrap;
+}
+
+.colDesc {
+  width: 30%;
+  color: var(--muted-foreground);
+}
+
+.colType {
+  width: 38%;
+}
+
+.colDefault {
+  width: 14%;
+  white-space: nowrap;
+}
+
+.propName {
+  border: 0;
+  background: transparent;
+  padding: 0;
+  color: var(--foreground);
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
+.requiredMark {
+  margin-left: 0.2rem;
+  color: var(--destructive);
+  font-weight: 700;
+}
+
+.enumList {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.28rem;
+}
+
+.enumTag {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.1rem 0.4rem;
+  border: 1px solid color-mix(in oklch, var(--primary) 28%, var(--border));
+  border-radius: var(--radius-sm);
+  background: color-mix(in oklch, var(--selection-bg) 55%, var(--card));
+  color: var(--primary);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  line-height: 1.35;
+  white-space: nowrap;
+}
+
+.typeCode {
+  display: inline-block;
+  padding: 0.1rem 0.35rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: color-mix(in oklch, var(--muted) 55%, var(--card));
+  color: var(--foreground);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  overflow-wrap: anywhere;
+}
+
+.defaultCode {
+  padding: 0.1rem 0.35rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--muted);
+  color: var(--foreground);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+}
+
+.emptyDash {
+  color: var(--muted-foreground);
+}
+
+.emptyNote {
+  margin: 0;
+  padding: 0.85rem 1rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: color-mix(in oklch, var(--muted) 35%, var(--card));
+  color: var(--muted-foreground);
+  font-size: 0.8125rem;
+}

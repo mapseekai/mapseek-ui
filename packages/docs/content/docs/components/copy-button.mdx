@@ -7,7 +7,7 @@ showcase: copy-button
 ---
 
 import { ShowcaseDemo } from "@/components/ShowcaseDemo"
-import { RegistryDependencies, RegistryInstall } from "@/components/RegistryItem"
+import { RegistryInstall } from "@/components/RegistryItem"
 
 
 CopyButton 用于复制标识、路径等短文本，提供图标、有边框文字和无边框文字三种形态。复制成功后切换为对勾确认态，并在短暂延时后恢复。
@@ -37,7 +37,3 @@ import { CopyButton } from "@/components/ui/copy-button"
 ## 无障碍
 
 图标形态必须提供 `aria-label` 说明复制目标；确认态同时更新可访问名称，屏幕阅读器可感知复制结果。
-
-## 依赖
-
-<RegistryDependencies registryName="copy-button" />

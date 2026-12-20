@@ -7,7 +7,7 @@ showcase: attr-inspector
 ---
 
 import { ShowcaseDemo } from "@/components/ShowcaseDemo"
-import { RegistryDependencies, RegistryInstall } from "@/components/RegistryItem"
+import { RegistryInstall } from "@/components/RegistryItem"
 
 
 AttrInspector 是单个要素的浮动属性面板。它支持只读和编辑模式、字段元数据、枚举编辑、主键只读提示、确认/取消、删除、关闭、查看 GeoJSON 和添加字段入口。
@@ -47,8 +47,3 @@ import {
 ## 无障碍
 
 面板按钮使用原生 `button`，关闭、删除、确认和取消由 `labels` 提供可读文本。作为浮动面板使用时，外层应管理焦点进入、Esc 关闭和地图画布快捷键冲突。
-
-## 依赖
-
-<RegistryDependencies registryName="attr-inspector" />
-

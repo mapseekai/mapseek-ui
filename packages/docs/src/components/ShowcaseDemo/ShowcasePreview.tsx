@@ -24,7 +24,8 @@ export function ShowcasePreview({
   description,
   minHeight,
   source,
-}: ShowcaseDemoProps & { readonly source: string }) {
+  extras,
+}: ShowcaseDemoProps & { readonly source: string; readonly extras?: readonly string[] }) {
   const params = useParams()
   const segs = (params.slug as string[] | undefined) ?? []
   const locale = (segs[0] === "en" ? "en" : "zh-CN") satisfies DemoLocale
@@ -51,7 +52,13 @@ export function ShowcasePreview({
   }
 
   return (
-    <ComponentDemo title={title} description={description} source={source} minHeight={minHeight}>
+    <ComponentDemo
+      title={title}
+      description={description}
+      source={source}
+      extras={extras}
+      minHeight={minHeight}
+    >
       <Suspense fallback={<p className="m-0 text-xs text-muted-foreground">Loading…</p>}>
         <div data-demo={demoId}>
           <ActiveDemo locale={locale} />

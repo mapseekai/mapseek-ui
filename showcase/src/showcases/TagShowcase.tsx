@@ -35,6 +35,8 @@ const labels = {
     purple: "紫色",
     cyan: "青色",
     gray: "灰色",
+    info: "信息",
+    destructive: "危险",
     sizes: "尺寸刻度",
     xs: "极小",
     sm: "小",
@@ -60,6 +62,8 @@ const labels = {
     purple: "Purple",
     cyan: "Cyan",
     gray: "Gray",
+    info: "Info",
+    destructive: "Destructive",
     sizes: "Size scale",
     xs: "XS",
     sm: "SM",
@@ -115,6 +119,14 @@ export function TagOverviewDemo({ locale = "zh-CN" }: LocalizedDemoProps) {
             <IconArchive {...iconProps} />
             {demoLabels.gray}
           </Tag>
+          <Tag color="info" data-demo="tag-info">
+            <IconMap {...iconProps} />
+            {demoLabels.info}
+          </Tag>
+          <Tag color="destructive" data-demo="tag-destructive">
+            <IconAlertTriangle {...iconProps} />
+            {demoLabels.destructive}
+          </Tag>
         </div>
       </section>
       <section className="flex flex-col gap-3">
@@ -149,6 +161,14 @@ export function TagOverviewDemo({ locale = "zh-CN" }: LocalizedDemoProps) {
           <Tag color="gray" data-demo="tag-solid-gray" variant="solid">
             <IconArchive {...iconProps} />
             {demoLabels.gray}
+          </Tag>
+          <Tag color="info" data-demo="tag-solid-info" variant="solid">
+            <IconMap {...iconProps} />
+            {demoLabels.info}
+          </Tag>
+          <Tag color="destructive" data-demo="tag-solid-destructive" variant="solid">
+            <IconAlertTriangle {...iconProps} />
+            {demoLabels.destructive}
           </Tag>
         </div>
       </section>

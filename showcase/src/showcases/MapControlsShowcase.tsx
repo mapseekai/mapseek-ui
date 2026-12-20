@@ -33,7 +33,7 @@ export function MapControlsDemo({ locale = "zh-CN" }: LocalizedDemoProps) {
 
   return (
     <div className="flex w-full flex-col gap-2">
-      <div className="relative h-[320px] overflow-hidden border border-border bg-muted/20">
+      <div className="relative h-[320px] overflow-hidden rounded-lg border border-border bg-muted/20">
         <div className="absolute inset-0 bg-[linear-gradient(to_right,var(--border)_1px,transparent_1px),linear-gradient(to_bottom,var(--border)_1px,transparent_1px)] bg-[size:32px_32px] opacity-50" />
         <span className="absolute top-3 left-3 font-mono text-[10px] text-muted-foreground">
           {demoLabels.mapPlaceholder}

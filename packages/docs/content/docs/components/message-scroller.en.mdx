@@ -1,0 +1,26 @@
+---
+title: "Message Scroller"
+registryName: message-scroller
+category: primitive
+stability: stable
+showcase: message-scroller
+---
+
+import { ShowcaseDemo } from "@/components/ShowcaseDemo"
+import { RegistryInstall } from "@/components/RegistryItem"
+
+Provide a scrollable viewport with jump controls for messages or activity history.
+
+## Installation
+
+<RegistryInstall registryName="message-scroller" />
+
+This component uses `@shadcn/react` and requires React 19 or later. For TypeScript, use the matching version of `@types/react`.
+
+## Example
+
+<ShowcaseDemo registryName="message-scroller" demo="overview" title="Message Scroller" description="Scroll the export history and use the button to jump to the latest entry." />
+
+## Usage
+
+Wrap `MessageScroller` in `MessageScrollerProvider` and constrain the container height. Put `MessageScrollerContent` and its `MessageScrollerItem` children inside `MessageScrollerViewport`. Place `MessageScrollerButton` next to the viewport.

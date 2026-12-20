@@ -7,7 +7,7 @@ showcase: coordinate-system-combobox
 ---
 
 import { ShowcaseDemo } from "@/components/ShowcaseDemo"
-import { RegistryDependencies, RegistryInstall } from "@/components/RegistryItem"
+import { RegistryInstall } from "@/components/RegistryItem"
 
 
 CoordinateSystemCombobox is a single-select coordinate-system business component built on the standard Combobox. Its input echoes only the selected EPSG code, while options present the EPSG code and coordinate-system name on two lines. The base component provides search and keyboard navigation; reprojection, capability checks, and map-engine reloads remain with the caller.
@@ -49,7 +49,3 @@ For controlled mode, provide `value` and `onValueChange`; the callback returns a
 ## Accessibility
 
 The input is named with `labels.inputLabel`; the search placeholder, empty-result message, and group titles can all be overridden through `labels`. Search matches both EPSG codes and names, and the standard Combobox supplies keyboard interaction and single-selection semantics.
-
-## Dependencies
-
-<RegistryDependencies registryName="coordinate-system-combobox" />

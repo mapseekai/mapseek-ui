@@ -7,7 +7,7 @@ showcase: storage-meter
 ---
 
 import { ShowcaseDemo } from "@/components/ShowcaseDemo"
-import { RegistryDependencies, RegistryInstall } from "@/components/RegistryItem"
+import { RegistryInstall } from "@/components/RegistryItem"
 
 
 StorageMeter 是本地存储用量 chip，展开后显示 OPFS、IndexedDB、Caches 等明细。
@@ -47,8 +47,3 @@ import {
 ## 无障碍
 
 触发按钮的 aria-label 包含已用、配额和百分比；unsupported 分支通过 tooltip 解释原因。
-
-## 依赖
-
-<RegistryDependencies registryName="storage-meter" />
-

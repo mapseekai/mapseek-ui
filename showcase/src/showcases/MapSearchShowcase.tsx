@@ -126,7 +126,7 @@ export function MapSearchDemo({ locale = "zh-CN" }: LocalizedDemoProps) {
       />
       <output
         data-demo-status="map-search"
-        className="border border-border bg-muted/30 p-2 font-mono text-xs"
+        className="rounded-md border border-border bg-muted/30 p-2 font-mono text-xs"
       >
         {status}
       </output>

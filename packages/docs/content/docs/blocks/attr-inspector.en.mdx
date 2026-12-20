@@ -7,7 +7,7 @@ showcase: attr-inspector
 ---
 
 import { ShowcaseDemo } from "@/components/ShowcaseDemo"
-import { RegistryDependencies, RegistryInstall } from "@/components/RegistryItem"
+import { RegistryInstall } from "@/components/RegistryItem"
 
 
 AttrInspector is a floating attribute panel for one feature. It supports read and edit modes, field metadata, enum editing, read-only primary key hints, confirm/cancel, delete, close, view GeoJSON, and add-field actions.
@@ -47,8 +47,3 @@ The block does not persist feature data. Draft values override `feature.properti
 ## Accessibility
 
 Panel actions are native buttons with label text. When used as a floating map panel, the outer app should manage initial focus, Escape close behavior, and conflicts with map canvas shortcuts.
-
-## Dependencies
-
-<RegistryDependencies registryName="attr-inspector" />
-

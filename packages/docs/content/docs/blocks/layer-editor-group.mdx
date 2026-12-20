@@ -7,7 +7,7 @@ showcase: layer-editor-group
 ---
 
 import { ShowcaseDemo } from "@/components/ShowcaseDemo"
-import { RegistryDependencies, RegistryInstall } from "@/components/RegistryItem"
+import { RegistryInstall } from "@/components/RegistryItem"
 
 
 LayerEditorGroup 是样式编辑器中的 sticky 分组容器。它负责 Accordion 分组、图标标题、sticky header 和滚动结构；每个分组里的表单、JSON、过滤器和业务状态都由调用方传入。
@@ -45,8 +45,3 @@ import {
 ## 无障碍
 
 每个 section 标题会成为 Accordion trigger 的可读文本。图标只是视觉辅助，不替代标题。传入复杂 children 时继续使用可读 label、原生输入和明确按钮文案；长内容应放在有滚动边界的外层区域。
-
-## 依赖
-
-<RegistryDependencies registryName="layer-editor-group" />
-

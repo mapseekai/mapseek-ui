@@ -47,7 +47,7 @@ describe("ServiceEndpointRow", () => {
     expect(html).toContain('translate="no"')
     expect(html).toContain(`aria-label="${baseProps.url}"`)
     expect(html).toContain(`title="${baseProps.url}"`)
-    expect(html).toMatch(/<code[^>]*data-slot="service-endpoint-url"[^>]*class="[^"]*rounded-none/)
+    expect(html).toMatch(/<code[^>]*data-slot="service-endpoint-url"[^>]*class="[^"]*rounded-md/)
     expect(html).not.toContain("<fieldset")
   })
 

@@ -120,7 +120,7 @@ export function StorageMeterDemo({ locale = "zh-CN" }: LocalizedDemoProps) {
           {status}
         </span>
       </div>
-      <div className="flex h-[260px] items-start justify-end border border-border bg-muted/20 p-3">
+      <div className="flex h-[260px] items-start justify-end rounded-lg border border-border bg-muted/20 p-3">
         <StorageMeter
           data={samples[mode]}
           labels={demoLabels}

@@ -1,0 +1,24 @@
+---
+title: "Attachment"
+registryName: attachment
+category: primitive
+stability: stable
+showcase: attachment
+---
+
+import { ShowcaseDemo } from "@/components/ShowcaseDemo"
+import { RegistryInstall } from "@/components/RegistryItem"
+
+Display a file name, attachment status, and available actions.
+
+## Installation
+
+<RegistryInstall registryName="attachment" />
+
+## Example
+
+<ShowcaseDemo registryName="attachment" demo="overview" title="Attachment" description="Compare a completed and failed upload, then remove the failed file." />
+
+## Usage
+
+Set `state` on `Attachment` to style uploading, processing, error, or completed files. Use `AttachmentMedia` for an icon or thumbnail and put action buttons in `AttachmentActions`.

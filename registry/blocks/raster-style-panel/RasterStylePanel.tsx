@@ -119,7 +119,7 @@ function CustomColormapPreview({
   const content = (
     <>
       <span
-        className="h-3.5 w-full border border-primary ring-1 ring-primary"
+        className="h-3.5 w-full rounded-sm border border-primary ring-1 ring-primary"
         style={{ background: gradient }}
       />
       <span className="font-mono text-[10px] tracking-[0.04em] text-primary">{label}</span>
@@ -130,7 +130,7 @@ function CustomColormapPreview({
     return (
       <div
         data-slot="custom-colormap-preview"
-        className="flex h-auto flex-col gap-1 border border-transparent p-1"
+        className="flex h-auto flex-col gap-1 rounded-sm border border-transparent p-1"
       >
         {content}
       </div>
@@ -139,13 +139,14 @@ function CustomColormapPreview({
 
   return (
     <Button
+      selected={true}
       aria-label={label}
       data-slot="custom-colormap-preview"
       variant="ghost"
-      size="sm"
+      size="tile"
       type="button"
       onClick={onEdit}
-      className="flex h-auto cursor-pointer flex-col gap-1 border border-transparent p-1 text-left bg-selection-bg text-primary hover:bg-selection-bg hover:text-primary"
+      className="flex h-auto cursor-pointer flex-col text-left"
     >
       {content}
     </Button>

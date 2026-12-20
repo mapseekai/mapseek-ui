@@ -1,0 +1,70 @@
+---
+title: "AI Markdown"
+registryName: ai-markdown
+category: primitive
+stability: stable
+showcase: ai-markdown
+---
+
+import { ShowcaseDemo } from "@/components/ShowcaseDemo"
+import { RegistryInstall } from "@/components/RegistryItem"
+
+渲染 AI 消息中的 Markdown，包含标题、列表和行内代码。
+
+## 安装
+
+<RegistryInstall registryName="ai-markdown" />
+
+此项会一并安装 `mdast-util-to-markdown@^2.2.6`，供 CJK 插件使用。已有项目若锁定了 2.1.2，请检查依赖覆盖规则，确保插件解析到兼容版本。
+
+## 示例
+
+<ShowcaseDemo registryName="ai-markdown" demo="overview" title="AI Markdown" description="查看地块检查结果的排版。" />
+
+## 用法
+
+从 `@/components/ai-elements/markdown` 导入 `MessageResponse`，并将 Markdown 字符串作为子元素传入。使用 Tailwind CSS 时，在主样式表中添加下面两条 `@source`，并按样式表的位置调整相对路径。
+
+```css
+@source "../node_modules/streamdown/dist/*.js";
+@source "../node_modules/@streamdown/cjk/dist/*.js";
+```
+
+## 按需渲染
+
+首屏需要完整 HTML 时，继续使用 `MessageResponse`。只有部分消息需要富文本时，从独立入口导入 `LazyMessageResponse`，用条件渲染控制首次下载。它接受相同的属性，保留中文排版和流式更新。避免在首屏同时静态导入 `markdown`，否则解析器仍会提前加载。
+
+```tsx
+import { LazyMessageResponse } from "@/components/ai-elements/lazy-markdown"
+
+export function Reply({ text, rich }: { text: string; rich: boolean }) {
+  if (!rich) return <p>{text}</p>
+  return <LazyMessageResponse mode="streaming">{text}</LazyMessageResponse>
+}
+```
+
+按需入口在服务端和首次水合时输出转义后的原文，水合后再加载解析器。需要首屏富文本 HTML 时，请从 `markdown` 同步导入 `MessageResponse`。
+
+Markdown 模块加载失败时，`LazyMessageResponse` 以纯文本显示当前内容和后续更新。网络恢复后点击 `Retry Markdown`，即可在当前页面重新请求模块。加载期间保留原文，不会触发外层 `Suspense` 的加载占位。同一模块的所有消息共享加载结果。任一回复重试成功后，其他回复也会用各自最新的内容重新渲染。
+
+原文转为富文本时，列表、表格和长行换行都可能改变高度。内容尺寸可预测时，可按页面需要传入 `className="min-h-48"`，在原文和富文本阶段都预留空间。内容超过最小高度时仍会撑开。首屏内容不固定且要求布局稳定时，请在服务端同步渲染 `MessageResponse`。
+
+## Vite 8
+
+如果要单独缓存 Markdown 解析器，将 `markdown-parser` 分组追加到现有 Vite 配置。首次渲染富文本时仍会加载 parse5。此配置适用于 Vite 8。
+
+```ts
+import { defineConfig } from "vite"
+
+export default defineConfig({
+  build: {
+    rolldownOptions: {
+      output: {
+        codeSplitting: {
+          groups: [{ name: "markdown-parser", test: /node_modules[\\/]parse5[\\/]/ }],
+        },
+      },
+    },
+  },
+})
+```

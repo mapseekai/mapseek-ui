@@ -7,7 +7,7 @@ showcase: breadcrumb
 ---
 
 import { ShowcaseDemo } from "@/components/ShowcaseDemo"
-import { RegistryDependencies, RegistryInstall } from "@/components/RegistryItem"
+import { RegistryInstall } from "@/components/RegistryItem"
 
 Breadcrumb navigation for showing the current location and its parent hierarchy.
 
@@ -19,6 +19,4 @@ Breadcrumb navigation for showing the current location and its parent hierarchy.
 
 <ShowcaseDemo registryName="breadcrumb" demo="overview" title="Breadcrumb" description="Breadcrumb navigation for showing the current location and its parent hierarchy." />
 
-## Dependencies
-
-<RegistryDependencies registryName="breadcrumb" />
+`BreadcrumbLink` renders an anchor by default. Pass a router link through `render` and forward its props and ref.

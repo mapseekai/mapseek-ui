@@ -42,13 +42,14 @@ function coordinateError(
 function PlaceResult({ place }: { place: PlaceSearchResult }) {
   return (
     <ComboboxItem
+      density="compact"
       value={place}
       aria-label={
         place.description
           ? `${place.name}, ${place.description}`
           : `${place.name}, ${place.longitude}, ${place.latitude}`
       }
-      className="h-7 justify-start px-3 py-1 text-start data-selected:bg-selection-bg data-selected:text-primary data-selected:hover:bg-selection-bg data-selected:hover:text-primary data-selected:data-highlighted:bg-selection-bg"
+      className="h-7 justify-start text-start"
     >
       <span className="flex min-w-0 flex-1 items-baseline gap-3">
         <span className="min-w-0 truncate font-medium" title={place.name}>
@@ -234,6 +235,7 @@ function MapSearch({
 
   return (
     <Tabs
+      variant="panel"
       data-slot="map-search"
       value={tab}
       onValueChange={(value) => {
@@ -245,13 +247,10 @@ function MapSearch({
           setTab(value)
         }
       }}
-      className={cn(
-        "@container/map-search relative w-full max-w-sm gap-0 border border-border bg-card text-card-foreground",
-        className,
-      )}
+      className={cn("@container/map-search relative w-full max-w-sm", className)}
     >
-      <div className="flex h-9 items-center border-b border-border px-2">
-        <TabsList variant="line" className="h-9 min-w-0 flex-1 border-0 p-0">
+      <div className="flex items-center gap-1.5 border-b border-border px-2 py-1.5">
+        <TabsList variant="primary" className="h-7 min-w-0 flex-1">
           <TabsTrigger value="place">{labels.placeTab}</TabsTrigger>
           <TabsTrigger value="coordinates">{labels.coordinatesTab}</TabsTrigger>
         </TabsList>
@@ -269,7 +268,7 @@ function MapSearch({
         </IconButton>
       </div>
 
-      <TabsContent value="place" className="flex flex-col gap-1.5 p-2">
+      <TabsContent density="compact" value="place" className="flex flex-col">
         <Field>
           <FieldLabel htmlFor={placeInputId} className="sr-only">
             {labels.placeInputLabel}
@@ -340,21 +339,21 @@ function MapSearch({
                 }}
               />
               <IconButton
+                variant="outline"
                 size="md"
                 label={labels.clearPlace}
                 tooltip
-                className="border-border text-foreground"
                 onClick={clearPlace}
               >
                 <IconX />
               </IconButton>
               <IconButton
+                variant="primary"
                 size="md"
                 label={labels.locatePlace}
                 tooltip
                 aria-busy={locateState === "loading"}
                 disabled={!query.trim() || locateState === "loading"}
-                className="bg-primary text-primary-foreground hover:bg-primary/80 hover:text-primary-foreground"
                 onClick={locatePlace}
               >
                 {locateState === "loading" ? <Spinner /> : <IconMapPin />}
@@ -388,15 +387,18 @@ function MapSearch({
         ) : null}
       </TabsContent>
 
-      <TabsContent value="coordinates" className="flex flex-col gap-1.5 p-2">
-        <FieldGroup className="grid grid-cols-[minmax(0,1fr)_minmax(0,1fr)_auto_auto] items-start gap-1">
+      <TabsContent density="compact" value="coordinates" className="flex flex-col">
+        <FieldGroup
+          density="tight"
+          className="grid grid-cols-[minmax(0,1fr)_minmax(0,1fr)_auto_auto] items-start"
+        >
           <Field data-invalid={Boolean(longitudeError)}>
             <FieldLabel htmlFor={longitudeInputId} className="sr-only">
               {labels.longitudeLabel}
             </FieldLabel>
             <Input
+              numeric={true}
               id={longitudeInputId}
-              className="tnum"
               inputMode="decimal"
               placeholder={labels.longitudePlaceholder}
               value={longitude}
@@ -412,8 +414,8 @@ function MapSearch({
               {labels.latitudeLabel}
             </FieldLabel>
             <Input
+              numeric={true}
               id={latitudeInputId}
-              className="tnum"
               inputMode="decimal"
               placeholder={labels.latitudePlaceholder}
               value={latitude}
@@ -425,19 +427,19 @@ function MapSearch({
             <FieldError id={latitudeErrorId}>{latitudeError}</FieldError>
           </Field>
           <IconButton
+            variant="outline"
             size="md"
             label={labels.clearCoordinates}
             tooltip
-            className="border-border text-foreground"
             onClick={clearCoordinates}
           >
             <IconX />
           </IconButton>
           <IconButton
+            variant="primary"
             size="md"
             label={labels.locateCoordinates}
             tooltip
-            className="bg-primary text-primary-foreground hover:bg-primary/80 hover:text-primary-foreground"
             onClick={locateCoordinates}
           >
             <IconMapPin />

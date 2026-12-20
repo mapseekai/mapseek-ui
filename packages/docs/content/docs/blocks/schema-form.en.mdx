@@ -7,7 +7,7 @@ showcase: schema-form
 ---
 
 import { ShowcaseDemo } from "@/components/ShowcaseDemo"
-import { RegistryDependencies, RegistryInstall } from "@/components/RegistryItem"
+import { RegistryInstall } from "@/components/RegistryItem"
 
 
 SchemaForm is a schema-driven form body for number, text, select, and multiselect fields. The caller converts domain fields into those primitive types and owns values, validation, and submission.
@@ -54,7 +54,3 @@ The component stores no business state. Number values must be finite and honor `
 ## Accessibility
 
 Every field has a Label associated with its control. `required` renders an asterisk and native or ARIA required semantics; `errors` marks the control invalid and links it to a field error with `role="alert"`. Callers own localized errors and can add an error summary near submission.
-
-## Dependencies
-
-<RegistryDependencies registryName="schema-form" />

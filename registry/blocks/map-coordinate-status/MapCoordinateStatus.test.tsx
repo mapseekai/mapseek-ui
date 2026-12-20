@@ -5,8 +5,16 @@ import { describe, expect, it, vi } from "vitest"
 vi.mock("@/components/ui/button", () => ({ Button: "button" }))
 vi.mock("@/components/ui/popover", () => ({
   Popover: ({ children }: { children?: ReactNode }) => <>{children}</>,
-  PopoverContent: ({ children, className }: { children?: ReactNode; className?: string }) => (
-    <div data-slot="popover-content" className={className}>
+  PopoverContent: ({
+    children,
+    className,
+    variant,
+  }: {
+    children?: ReactNode
+    className?: string
+    variant?: string
+  }) => (
+    <div data-slot="popover-content" data-variant={variant} className={className}>
       {children}
     </div>
   ),
@@ -56,7 +64,7 @@ describe("MapCoordinateStatus", () => {
     )
 
     expect(html).toContain('data-slot="popover-content"')
-    expect(html).toContain("ring-0")
+    expect(html).toContain('data-variant="bare"')
     expect(html).toContain('data-slot="crs-picker"')
     expect(html).toContain('data-value="EPSG:3857"')
   })

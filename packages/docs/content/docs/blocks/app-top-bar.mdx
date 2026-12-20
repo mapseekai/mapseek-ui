@@ -7,7 +7,7 @@ showcase: app-top-bar
 ---
 
 import { ShowcaseDemo } from "@/components/ShowcaseDemo"
-import { RegistryDependencies, RegistryInstall } from "@/components/RegistryItem"
+import { RegistryInstall } from "@/components/RegistryItem"
 
 
 AppTopBar 是地图编辑器的应用顶栏。它负责返回按钮、品牌槽、工程名、保存按钮和动作插槽的布局；品牌、保存状态、快照动作、路由和持久化逻辑由调用方提供。
@@ -65,7 +65,3 @@ import {
 ## 无障碍
 
 返回按钮使用 `labels.back` 作为可访问名称，保存按钮使用 `labels.save`。传入动作插槽时优先使用原生 `button` 或项目 Button，并为图标按钮提供 `aria-label` 或清晰文本。`status` 文案应包含可读状态，不要只依赖颜色。
-
-## 依赖
-
-<RegistryDependencies registryName="app-top-bar" />

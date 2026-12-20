@@ -37,6 +37,8 @@ describe("Tag", () => {
       ["purple", ["border-cat-5/30", "bg-cat-5/10", "text-cat-5"]],
       ["cyan", ["border-cat-6/30", "bg-cat-6/10", "text-cat-6"]],
       ["gray", ["border-border", "bg-muted/50", "text-muted-foreground"]],
+      ["info", ["border-info/30", "bg-info/10", "text-info"]],
+      ["destructive", ["border-destructive/30", "bg-destructive/10", "text-destructive"]],
     ] as const) {
       const tagClasses = tagVariants({ color })
 
@@ -55,6 +57,8 @@ describe("Tag", () => {
       ["purple", "bg-cat-5"],
       ["cyan", "bg-cat-6"],
       ["gray", "bg-muted-foreground"],
+      ["info", "bg-info"],
+      ["destructive", "bg-destructive"],
     ] as const) {
       const tagClasses = tagVariants({ color, variant: "solid" } as never)
 

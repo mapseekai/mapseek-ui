@@ -54,7 +54,7 @@ export function CrsPicker({
     >
       <Command
         label={labels.searchLabel}
-        className="w-full bg-background text-body-lg"
+        className="w-full"
         value={activeOptionValue}
         onValueChange={setActiveOptionValue}
       >
@@ -74,7 +74,7 @@ export function CrsPicker({
           <CommandEmpty>{labels.noResults}</CommandEmpty>
           {geographic.length > 0 && (
             <CommandGroup
-              className="**:[[cmdk-group-heading]]:py-0"
+              headingSpacing="flush"
               heading={<GroupLabel icon={IconWorld}>{labels.geographic}</GroupLabel>}
             >
               {geographic.map((item) => (
@@ -89,7 +89,7 @@ export function CrsPicker({
           )}
           {projected.length > 0 && (
             <CommandGroup
-              className="**:[[cmdk-group-heading]]:py-0"
+              headingSpacing="flush"
               heading={<GroupLabel icon={IconMap2}>{labels.projected}</GroupLabel>}
             >
               {projected.map((item) => (
@@ -147,12 +147,7 @@ function CrsRow({
       keywords={[item.name]}
       data-checked={selected}
       onSelect={() => onSelect(item.epsg)}
-      className={cn(
-        "items-start",
-        "data-[checked=true]:bg-selection-bg data-[checked=true]:text-primary",
-        "data-[checked=true]:data-selected:bg-selection-bg data-[checked=true]:data-selected:text-primary",
-        "data-[checked=true]:data-selected:*:[svg]:text-primary",
-      )}
+      className={"items-start"}
     >
       <div className="min-w-0 flex-1">
         <div className="font-mono text-body-md-strong leading-snug text-foreground group-data-[checked=true]/command-item:text-primary">

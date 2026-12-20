@@ -54,7 +54,7 @@ describe("SelectContent width", () => {
     const classes = popup.props.className.split(/\s+/)
 
     expect(classes).toContain("w-max")
-    expect(classes).toContain("min-w-(--anchor-width)")
+    expect(classes).toContain("min-w-[min(var(--anchor-width),var(--available-width,100vw))]")
     expect(classes).toContain("max-w-(--available-width)")
   })
 })

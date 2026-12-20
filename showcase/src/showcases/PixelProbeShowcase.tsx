@@ -113,7 +113,7 @@ export function PixelProbeDemo({ locale = "zh-CN" }: LocalizedDemoProps) {
       >
         {demoLabels.clearSelection}
       </Button>
-      <div className="relative h-[560px] w-full border border-border bg-muted/20">
+      <div className="relative h-[560px] w-full overflow-hidden rounded-lg border border-border bg-muted/20">
         <PixelProbe
           className="absolute top-4 right-4 left-4 max-h-[calc(100%-32px)] w-auto sm:left-auto sm:w-[340px]"
           fields={empty ? [] : demoLabels.fields.map((field) => ({ ...field }))}

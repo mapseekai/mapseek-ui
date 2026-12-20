@@ -7,7 +7,7 @@ showcase: attr-table
 ---
 
 import { ShowcaseDemo } from "@/components/ShowcaseDemo"
-import { RegistryDependencies, RegistryInstall } from "@/components/RegistryItem"
+import { RegistryInstall } from "@/components/RegistryItem"
 
 
 AttrTable provides the public pieces for attribute tables: schema table, virtualized data table, bottom sheet shell, static row source, and attribute-column helpers. Data loading, errors, selection, and sheet visibility are caller-controlled.
@@ -48,8 +48,3 @@ Exports include `AttrTableSheet`, `DataTable`, `SchemaTable`, `attributeColumns`
 ## Accessibility
 
 Schema search is a native input, and copy/sheet buttons expose accessible names. The sheet resize handle supports Arrow keys, Home, and End. Provide a specific `ariaLabel` for every sheet instance.
-
-## Dependencies
-
-<RegistryDependencies registryName="attr-table" />
-

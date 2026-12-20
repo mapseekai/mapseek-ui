@@ -7,7 +7,7 @@ showcase: field
 ---
 
 import { ShowcaseDemo } from "@/components/ShowcaseDemo"
-import { RegistryDependencies, RegistryInstall } from "@/components/RegistryItem"
+import { RegistryInstall } from "@/components/RegistryItem"
 
 
 Field composes label, description, error, and control layout so form spacing, error state, and responsive direction remain consistent.
@@ -37,7 +37,3 @@ import { Field, FieldDescription, FieldError, FieldLabel } from "@/components/ui
 ## Accessibility
 
 `FieldError` uses `role="alert"`. Labels should point to real controls; use `required` on required labels and retain matching native `required` or `aria-required` semantics on the control; error text should explain the format, impact, and recovery path.
-
-## Dependencies
-
-<RegistryDependencies registryName="field" />

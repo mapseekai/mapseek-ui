@@ -58,7 +58,7 @@ export function Toolbar({
     <div
       data-slot="toolbar"
       className={cn(
-        "relative min-h-[500px] w-full overflow-hidden border border-border bg-muted/40",
+        "relative min-h-[500px] w-full overflow-hidden rounded-lg border border-border bg-muted/40",
         className,
       )}
     >
@@ -66,13 +66,9 @@ export function Toolbar({
       <div className="absolute start-[8%] top-[36%] h-36 w-[46%] border-2 border-primary/45 bg-primary/10 [clip-path:polygon(8%_14%,78%_0,100%_56%,68%_100%,0_82%)]" />
 
       <div className="absolute inset-x-3 top-4 flex justify-center">
-        <div className="max-w-full overflow-x-auto border border-border bg-card">
+        <div className="max-w-full overflow-x-auto rounded-md border border-border bg-card">
           <div className="flex h-11 min-w-max items-center gap-1 px-1.5">
-            <Button
-              size="sm"
-              className="h-7 gap-1.5 px-2.5 text-body-md-medium"
-              onClick={() => onEditingChange(!editing)}
-            >
+            <Button size="sm" className="h-7" onClick={() => onEditingChange(!editing)}>
               <IconPencil data-icon="inline-start" />
               {editing ? labels.stopEditing : labels.startEditing}
             </Button>
@@ -83,7 +79,7 @@ export function Toolbar({
                   variant="ghost"
                   size="sm"
                   disabled={!dirty}
-                  className="h-7 gap-1.5 px-2 text-body-md-medium"
+                  className="h-7"
                   onClick={onSave}
                 >
                   <IconDeviceFloppy data-icon="inline-start" />
@@ -112,17 +108,13 @@ export function Toolbar({
                     <Button
                       key={tool.id}
                       type="button"
-                      variant="ghost"
+                      variant={active ? "default" : "ghost"}
                       size="icon"
                       aria-label={tool.label}
                       aria-pressed={active}
                       title={title}
                       disabled={disabled}
-                      className={cn(
-                        "size-8",
-                        active &&
-                          "bg-primary text-primary-foreground hover:bg-primary/90 hover:text-primary-foreground",
-                      )}
+                      className={"size-8"}
                       onClick={() => onModeChange(tool.id)}
                     >
                       <ToolIcon />
@@ -135,16 +127,12 @@ export function Toolbar({
             <Separator />
             <Button
               type="button"
-              variant="ghost"
+              variant={snapping ? "default" : "ghost"}
               size="icon"
               aria-label={snapping ? labels.disableSnapping : labels.enableSnapping}
               aria-pressed={snapping}
               title={labels.snappingStatus(snapping)}
-              className={cn(
-                "size-8",
-                snapping &&
-                  "bg-primary text-primary-foreground hover:bg-primary/90 hover:text-primary-foreground",
-              )}
+              className={"size-8"}
               onClick={() => onSnappingChange(!snapping)}
             >
               <IconMagnet />
@@ -177,7 +165,7 @@ export function Toolbar({
         </div>
       </div>
 
-      <div className="absolute bottom-4 end-4 flex items-center gap-2 border border-border bg-card/95 px-3 py-2 text-body-md">
+      <div className="absolute bottom-4 end-4 flex items-center gap-2 rounded-md border border-border bg-card/95 px-3 py-2 text-body-md">
         <span className="text-muted-foreground">{labels.currentMode}</span>
         <Badge>{activeTool?.label ?? activeMode}</Badge>
         {dirty && <span className="text-warning">{labels.unsaved}</span>}

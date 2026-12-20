@@ -42,7 +42,7 @@ function patch(
   onChange({ ...value, ...delta })
 }
 
-const miniSelect = "min-w-0 rounded-none px-2 font-mono text-body-sm"
+const miniSelect = "min-w-0"
 
 // ---------------------------------------------------------------------------
 // Root
@@ -65,13 +65,13 @@ function FilterPanelRoot({
     <FilterPanelContext.Provider value={ctx}>
       <div data-slot="filter-panel" className={cn("flex flex-col", className)}>
         <Tabs
+          variant="flush"
           value={value.mode}
           onValueChange={(mode) => {
             if (mode === "builder" || mode === "sql") {
               patch(value, onChange, { mode })
             }
           }}
-          className="gap-0"
         >
           {children}
         </Tabs>
@@ -93,7 +93,7 @@ function FilterPanelModeToggle({ className }: { className?: string }) {
   return (
     <TabsList variant="primary" className={cn("mb-2.5 grid h-7 w-full grid-cols-2", className)}>
       {modes.map((mode) => (
-        <TabsTrigger key={mode.id} value={mode.id} className="text-body-md-medium">
+        <TabsTrigger key={mode.id} value={mode.id}>
           <mode.Icon data-icon="inline-start" />
           {mode.label}
         </TabsTrigger>
@@ -151,7 +151,7 @@ function FilterPanelBuilder({ ops, className }: { ops: string[]; className?: str
                 }}
               >
                 {(["AND", "OR"] as const).map((conn) => (
-                  <ButtonRadioGroupItem key={conn} value={conn} className="font-mono text-label-md">
+                  <ButtonRadioGroupItem key={conn} value={conn}>
                     {conn}
                   </ButtonRadioGroupItem>
                 ))}
@@ -202,18 +202,18 @@ function FilterPanelBuilder({ ops, className }: { ops: string[]; className?: str
                 </SelectContent>
               </Select>
               <Input
+                controlSize="xs"
                 aria-label={`${labels.value} ${idx + 1}`}
-                className="h-6 rounded-none border-input bg-input-surface px-2 font-mono text-body-sm"
                 placeholder={labels.valuePlaceholder}
                 value={f.value}
                 onChange={(e) => updateRow(f.id, { value: e.target.value })}
               />
               <Button
+                tone="muted"
                 variant="ghost"
                 size="icon-xs"
                 onClick={() => removeRow(f.id)}
                 aria-label={`${labels.removeCondition} ${idx + 1}`}
-                className="text-muted-foreground"
               >
                 <IconX />
               </Button>
@@ -222,12 +222,7 @@ function FilterPanelBuilder({ ops, className }: { ops: string[]; className?: str
         ))}
       </div>
       <div className="mt-2 flex items-center gap-2">
-        <Button
-          variant="ghost"
-          size="xs"
-          onClick={addRow}
-          className="flex-1 border border-dashed border-primary/40 px-1.5 text-body-md leading-none text-primary hover:text-primary"
-        >
+        <Button tone="primary" variant="dashed" size="xs" onClick={addRow} className="flex-1">
           <IconPlus data-icon="inline-start" /> {labels.addCondition}
         </Button>
       </div>
@@ -248,15 +243,15 @@ function FilterPanelSql({ keywords, className }: { keywords: string[]; className
       <div className="mt-1 flex flex-wrap gap-[3px]">
         {keywords.map((kw) => (
           <Button
+            tone="primary"
             key={kw}
-            variant="ghost"
+            variant="outline"
             size="xs"
             onClick={() =>
               patch(value, onChange, {
                 sql: value.sql ? `${value.sql} ${kw} ` : `${kw} `,
               })
             }
-            className="border border-border bg-background font-mono text-label-md text-primary hover:text-primary"
           >
             {kw}
           </Button>

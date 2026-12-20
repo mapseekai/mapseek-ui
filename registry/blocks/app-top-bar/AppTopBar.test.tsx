@@ -2,13 +2,7 @@ import type { ComponentProps, ReactNode } from "react"
 import { renderToStaticMarkup } from "react-dom/server"
 import { describe, expect, it, vi } from "vitest"
 
-vi.mock("@/components/ui/button", () => ({
-  Button: ({ children, size, ...props }: { children?: ReactNode; size?: string }) => (
-    <button {...props} data-size={size}>
-      {children}
-    </button>
-  ),
-}))
+vi.mock("@/components/ui/button", async () => import("../../ui/button"))
 vi.mock("@/components/ui/tooltip", () => ({
   Tooltip: ({ children }: { children?: ReactNode }) => <>{children}</>,
   TooltipContent: () => null,
@@ -119,10 +113,10 @@ describe("AppTopBar", () => {
         ),
       )
       expect(html).toMatch(
-        new RegExp(`<button[^>]*aria-label="Back"[^>]*data-size="${backButtonSize}"`),
+        new RegExp(`<button(?=[^>]*aria-label="Back")(?=[^>]*data-size="${backButtonSize}")`),
       )
       expect(html).toMatch(
-        new RegExp(`<button[^>]*aria-label="Save"[^>]*data-size="${saveButtonSize}"`),
+        new RegExp(`<button(?=[^>]*aria-label="Save")(?=[^>]*data-size="${saveButtonSize}")`),
       )
     },
   )

@@ -1,0 +1,24 @@
+---
+title: "AI Sources"
+registryName: ai-sources
+category: primitive
+stability: stable
+showcase: ai-sources
+---
+
+import { ShowcaseDemo } from "@/components/ShowcaseDemo"
+import { RegistryInstall } from "@/components/RegistryItem"
+
+Group citation links from an AI response in an expandable list.
+
+## Installation
+
+<RegistryInstall registryName="ai-sources" />
+
+## Example
+
+<ShowcaseDemo registryName="ai-sources" demo="overview" title="AI Sources" description="Expand the list to see the two sources for the sample response." />
+
+## Usage
+
+Pass the citation count to `SourcesTrigger`. Inside `SourcesContent`, render a `Source` with an `href` and `title` for each citation.

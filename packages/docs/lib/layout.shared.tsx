@@ -5,7 +5,9 @@ import { LocaleSwitcher } from "@/src/components/LocaleSwitcher"
 
 const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? ""
 
-export function baseOptions(): BaseLayoutProps {
+export function baseOptions(lang: "zh-CN" | "en" = "zh-CN"): BaseLayoutProps {
+  const isEn = lang === "en"
+  const prefix = isEn ? "/en" : ""
   return {
     nav: {
       title: (
@@ -16,11 +18,14 @@ export function baseOptions(): BaseLayoutProps {
       ),
     },
     links: [
-      { text: "Docs", url: "/", active: "url" },
-      { text: "Guides", url: "/getting-started/installation", active: "nested-url" },
-      { text: "Components", url: "/components", active: "nested-url" },
-      { text: "Blocks", url: "/blocks", active: "nested-url" },
-      { text: "Showcase", url: `${basePath}/showcase/`, external: true },
+      { text: isEn ? "Docs" : "首页", url: prefix || "/", active: "url" },
+      {
+        text: isEn ? "Guides" : "指南",
+        url: `${prefix}/getting-started/installation`,
+        active: "nested-url",
+      },
+      { text: isEn ? "Components" : "组件", url: `${prefix}/components`, active: "nested-url" },
+      { text: isEn ? "Blocks" : "业务组件", url: `${prefix}/blocks`, active: "nested-url" },
       { type: "custom", children: <LocaleSwitcher /> },
     ],
     githubUrl: "https://github.com/mapseekai/mapseek-ui",

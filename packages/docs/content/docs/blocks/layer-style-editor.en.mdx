@@ -7,7 +7,7 @@ showcase: layer-style-editor
 ---
 
 import { ShowcaseDemo } from "@/components/ShowcaseDemo"
-import { RegistryDependencies, RegistryInstall } from "@/components/RegistryItem"
+import { RegistryInstall } from "@/components/RegistryItem"
 
 
 LayerStyleEditor is the right-side shell for editing a layer style. It standardizes the header, action menu, close button, footer tabs, and internal LayerEditorGroup; concrete style fields, data pages, JSON pages, and save behavior are composed by the caller.
@@ -35,6 +35,8 @@ import {
 
 Pass `title`, `tabs`, and optional `actions`. Each tab provides `id`, `label`, and `sections`, which render through the internal `LayerEditorGroup`. Delete, duplicate, hide, close, and save behavior should be handled by the caller; the component only triggers callbacks.
 
+Tab content unmounts by default when you switch tabs. Set `keepMounted: true` on a tab to preserve its local state after the first visit, including unfinished JSON drafts. Change `groupKey` to reset that tab's section state.
+
 ## Public Exports and Props
 
 Exports include `LayerStyleEditor`, `LayerStyleEditorProps`, `LayerStyleEditorAction`, and `LayerStyleEditorTab`. Key props are `title`, `tabs`, `actions`, `defaultTabId`, `ariaLabel`, `actionMenuLabel`, `closeLabel`, `onClose`, and className overrides.
@@ -46,8 +48,3 @@ The initial tab can be set with `defaultTabId`; field values, selected layer, ac
 ## Accessibility
 
 Set `ariaLabel` on the editor, `actionMenuLabel` on the action menu, and `closeLabel` on the close button. Tab labels should be short and unique. Destructive menu actions need clear text and should be paired with confirmation or undo feedback in real apps.
-
-## Dependencies
-
-<RegistryDependencies registryName="layer-style-editor" />
-

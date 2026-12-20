@@ -42,8 +42,9 @@ export function ColormapPicker({
         const active = c === value
         return (
           <Button
+            selected={active}
             variant="ghost"
-            size="sm"
+            size="tile"
             key={c}
             type="button"
             onClick={() => {
@@ -51,21 +52,18 @@ export function ColormapPicker({
               if (c === "custom") onEditCustom?.()
             }}
             data-selected={active}
-            className={cn(
-              "flex h-auto cursor-pointer flex-col gap-1 border border-transparent p-1",
-              active && "bg-selection-bg text-primary hover:bg-selection-bg hover:text-primary",
-            )}
+            className={"flex h-auto cursor-pointer flex-col"}
           >
             <span
               className={cn(
-                "h-3.5 w-full border border-border",
+                "h-3.5 w-full rounded-sm border border-border",
                 active && "border-primary ring-1 ring-primary",
               )}
               style={{ background: COLORMAP_GRADIENTS[c] }}
             />
             <span
               className={cn(
-                "font-mono text-[10px] tracking-[0.04em] lowercase text-muted-foreground",
+                "font-mono text-[10px] wrap-anywhere whitespace-normal tracking-[0.04em] lowercase text-muted-foreground",
                 active && "text-primary",
               )}
             >

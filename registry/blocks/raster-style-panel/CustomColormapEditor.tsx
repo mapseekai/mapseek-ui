@@ -103,12 +103,12 @@ export function CustomColormapEditor({
       <div
         data-slot="custom-colormap-editor-preview"
         aria-hidden="true"
-        className="h-6 border border-border"
+        className="h-6 rounded-sm border border-border"
         style={{ background: buildColormapGradient(value) }}
       />
 
       {/* Stops */}
-      <section className="flex flex-col gap-1.5 border border-border p-2">
+      <section className="flex flex-col gap-1.5 rounded-md border border-border p-2">
         <SectionHead
           icon={IconPalette}
           title={labels.stops}
@@ -128,13 +128,14 @@ export function CustomColormapEditor({
               </div>
               {canRemove && (
                 <Button
-                  size="icon-xs"
-                  variant="ghost"
+                  reveal={true}
+                  size="content"
+                  variant="dismiss"
                   type="button"
                   aria-label={labels.removeStop}
                   title={labels.removeStop}
                   onClick={() => removeStop(i)}
-                  className="group/delete absolute -top-1.5 left-1/2 z-10 grid size-3.5 -translate-x-1/2 place-items-center rounded-full border border-border bg-background p-0 opacity-0 transition-opacity group-hover/stop:opacity-100 hover:bg-(--background) hover:border-destructive"
+                  className="group/delete absolute -top-1.5 left-1/2 z-10 grid size-3.5 -translate-x-1/2 place-items-center"
                 >
                   <IconX
                     aria-hidden="true"
@@ -145,13 +146,14 @@ export function CustomColormapEditor({
             </span>
           ))}
           <Button
-            variant="ghost"
+            tone="muted"
+            variant="dashed"
             size="icon-sm"
             type="button"
             aria-label={labels.addStop}
             title={labels.addStop}
             onClick={addStop}
-            className="grid size-7 shrink-0 place-items-center border border-dashed border-border-strong text-muted-foreground hover:border-primary hover:text-primary"
+            className="grid size-7 shrink-0 place-items-center"
           >
             <IconPlus aria-hidden="true" stroke={1.75} />
           </Button>
@@ -214,11 +216,11 @@ export function CustomColormapEditor({
           {presets.map((p) => (
             <Button
               variant="outline"
-              size="sm"
+              size="tile"
               key={p.id}
               type="button"
               onClick={() => importPreset(p.stops)}
-              className="flex h-auto min-h-12 flex-col gap-1 p-1"
+              className="flex h-auto min-h-12 flex-col"
             >
               <span
                 aria-hidden="true"

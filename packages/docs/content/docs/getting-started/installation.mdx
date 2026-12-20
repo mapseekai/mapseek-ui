@@ -68,6 +68,15 @@ import { LayerPanel, type LayerData } from "@/components/blocks/layer-panel"
 
 Mapseek UI 不是运行时组件包。shadcn 会把源码复制进应用，应用团队负责审查、提交、修改和升级这些文件。后续升级建议重新运行 `pnpm dlx shadcn@latest add @mapseek/<name>`，再按应用差异审查补丁。
 
+### 已有组件的项目
+
+新增或升级组件时，一起检查它依赖的基础组件。比如新版 `AddFieldForm` 使用
+`Button variant="field"`。如果选择保留旧版 `button.tsx`，安装可能完成，但类型检查会失败。
+
+在临时项目中按需安装同一组件，对照生成的依赖文件，把缺少的属性和样式合并到本地版本，
+保留应用定制。然后运行应用的类型检查和生产构建，复测使用这些基础组件的页面。
+新版方向样式直接匹配 `data-orientation`，无需在应用主题中重定义 Tailwind 的方向变体。
+
 ## 下一步
 
 - [主题](/getting-started/theming)

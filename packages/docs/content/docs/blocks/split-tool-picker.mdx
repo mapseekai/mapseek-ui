@@ -7,7 +7,7 @@ showcase: split-tool-picker
 ---
 
 import { ShowcaseDemo } from "@/components/ShowcaseDemo"
-import { RegistryDependencies, RegistryInstall } from "@/components/RegistryItem"
+import { RegistryInstall } from "@/components/RegistryItem"
 
 
 SplitToolPicker 是拆分式工具按钮：主按钮触发当前工具，下拉菜单切换工具。它适合选择、绘制、测量等地图工具组；活动工具、工具动作和工具栏布局由调用方维护。
@@ -47,8 +47,3 @@ import {
 ## 无障碍
 
 主按钮使用当前工具 label 作为 `aria-label`，并通过 `aria-pressed` 表示 active。菜单 trigger 使用工具组 label 和菜单文案组合成可访问名称。菜单项使用 `role="option"` 和 `aria-selected`，工具 hint 不应作为唯一标签。
-
-## 依赖
-
-<RegistryDependencies registryName="split-tool-picker" />
-

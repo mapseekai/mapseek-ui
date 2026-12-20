@@ -31,12 +31,15 @@ export function titleFromName(name: string): string {
 function pickAppShowcase(
   module: ShowcaseModule,
   registryName: string,
+  demoName?: string,
 ): ComponentType<LocalizedDemoProps> {
   const title = titleFromName(registryName)
-  const component = module[`${title}OverviewDemo`] ?? module[`${title}Demo`]
+  const component = demoName
+    ? module[demoName]
+    : (module[`${title}OverviewDemo`] ?? module[`${title}Demo`])
   if (!component) {
     throw new Error(
-      `Showcase module for "${registryName}" must export ${title}OverviewDemo or ${title}Demo.`,
+      `Showcase module for "${registryName}" must export ${demoName ?? `${title}OverviewDemo or ${title}Demo`}.`,
     )
   }
   return component
@@ -47,13 +50,14 @@ export function defineCategory(category: ShowcaseCategory) {
     registryName: string,
     name: string,
     loadModule: () => Promise<ShowcaseModule>,
+    demoName?: string,
   ): ShowcaseEntry => ({
     id: registryName,
     registryName,
     name,
     category,
     loadModule,
-    load: async () => ({ default: pickAppShowcase(await loadModule(), registryName) }),
+    load: async () => ({ default: pickAppShowcase(await loadModule(), registryName, demoName) }),
   })
 }
 

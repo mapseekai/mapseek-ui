@@ -7,7 +7,7 @@ showcase: filter-panel
 ---
 
 import { ShowcaseDemo } from "@/components/ShowcaseDemo"
-import { RegistryDependencies, RegistryInstall } from "@/components/RegistryItem"
+import { RegistryInstall } from "@/components/RegistryItem"
 
 
 FilterPanel is a controlled filter builder. It composes builder rows, SQL text, mode switching, estimate display, clear, and apply actions into one compact panel; the caller stores and executes the filter expression.
@@ -47,7 +47,3 @@ The block allows builder and SQL modes and keeps each draft. Business validity f
 ## Accessibility
 
 Mode switching uses the base Tabs component with arrow-key focus movement and Space activation. AND/OR uses a radio group with keyboard selection and an exposed checked state. Set `labels.field`, `labels.operator`, `labels.connection`, and `labels.value` to localize control names; each name includes its condition's current row number, starting at 1. Remove buttons also include the row number. `labels` accepts partial overrides and falls back to the default Chinese text. Put result counts and applied state in readable text instead of relying on color alone.
-
-## Dependencies
-
-<RegistryDependencies registryName="filter-panel" />

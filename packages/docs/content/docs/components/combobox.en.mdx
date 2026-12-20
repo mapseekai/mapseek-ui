@@ -7,7 +7,7 @@ showcase: combobox
 ---
 
 import { ShowcaseDemo } from "@/components/ShowcaseDemo"
-import { RegistryDependencies, RegistryInstall } from "@/components/RegistryItem"
+import { RegistryInstall } from "@/components/RegistryItem"
 
 
 Combobox is a searchable single-value selector for formats, coordinate systems, or resources. It composes input-group, a portal list, empty state, clear button, and trigger button.
@@ -38,7 +38,4 @@ Use `value/onValueChange` to control the input and selected value. Render `Combo
 
 Give the input a clear `aria-label` or visible label. Items need stable `value` props; keyboard users should be able to use typing, arrow keys, Enter, and Escape.
 
-## Dependencies
-
-<RegistryDependencies registryName="combobox" />
-
+Use `ComboboxSeparator` between option groups. You can still render `ComboboxClear` separately.

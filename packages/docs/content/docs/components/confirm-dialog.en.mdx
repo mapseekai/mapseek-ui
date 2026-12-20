@@ -7,7 +7,7 @@ showcase: confirm-dialog
 ---
 
 import { ShowcaseDemo } from "@/components/ShowcaseDemo"
-import { RegistryDependencies, RegistryInstall } from "@/components/RegistryItem"
+import { RegistryInstall } from "@/components/RegistryItem"
 
 
 Confirm Dialog provides promise-based confirmation flows for save, export, and destructive delete actions that must wait for an explicit user choice.
@@ -37,8 +37,3 @@ Use `variant="destructive"` for irreversible actions. Default confirmations fit 
 ## Accessibility
 
 Place `ConfirmProvider` near the application root. Trigger buttons must name the target action; confirmation dialogs need clear titles, result-oriented button text, Escape close, and trigger focus return.
-
-## Dependencies
-
-<RegistryDependencies registryName="confirm-dialog" />
-

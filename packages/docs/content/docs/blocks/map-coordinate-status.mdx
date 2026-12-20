@@ -7,7 +7,7 @@ showcase: map-coordinate-status
 ---
 
 import { ShowcaseDemo } from "@/components/ShowcaseDemo"
-import { RegistryDependencies, RegistryInstall } from "@/components/RegistryItem"
+import { RegistryInstall } from "@/components/RegistryItem"
 
 
 MapCoordinateStatus 是地图画布上的 CRS 切换与坐标读数组件。它渲染当前 CRS、中心点、zoom 或 scale，并把 CRS 选择交给 CrsPicker；地图 view、投影转换和重新加载由调用方处理。
@@ -46,8 +46,3 @@ import {
 ## 无障碍
 
 CRS 触发按钮使用 `labels.switchCrs`，读数项使用本地化 label。经纬度和投影坐标应保留单位或方向信息。弹出的 CRS 列表继承 CrsPicker 的搜索、列表标签和空结果行为。
-
-## 依赖
-
-<RegistryDependencies registryName="map-coordinate-status" />
-

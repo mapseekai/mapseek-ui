@@ -7,7 +7,7 @@ showcase: accordion
 ---
 
 import { ShowcaseDemo } from "@/components/ShowcaseDemo"
-import { RegistryDependencies, RegistryInstall } from "@/components/RegistryItem"
+import { RegistryInstall } from "@/components/RegistryItem"
 
 
 Accordion folds related explanations, settings, or help content into scannable sections. Use it for FAQ, property notes, and advanced settings, not for data that must stay visible together.
@@ -37,8 +37,3 @@ Use `defaultValue` for static defaults and `value/onValueChange` for controlled 
 ## Accessibility
 
 Each trigger should describe the panel content. Do not hide critical state only inside collapsed content; keyboard users need a predictable trigger for each section.
-
-## Dependencies
-
-<RegistryDependencies registryName="accordion" />
-

@@ -20,6 +20,8 @@ describe("AttrInspectorDemo", () => {
   it("leaves extra bottom clearance around the inspector panel", () => {
     const html = renderToStaticMarkup(<AttrInspectorDemo locale="zh-CN" />)
 
-    expect(html).toContain("relative h-[544px] overflow-hidden border border-border bg-muted/20")
+    expect(html).toContain(
+      "relative h-[544px] overflow-hidden rounded-lg border border-border bg-muted/20",
+    )
   })
 })

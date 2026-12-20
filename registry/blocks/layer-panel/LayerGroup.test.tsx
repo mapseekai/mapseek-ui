@@ -2,11 +2,6 @@ import type { ComponentProps } from "react"
 import { renderToStaticMarkup } from "react-dom/server"
 import { beforeEach, describe, expect, it, vi } from "vitest"
 
-type ButtonProps = ComponentProps<"button"> & {
-  readonly variant?: string
-  readonly size?: string
-}
-
 type IconButtonProps = ComponentProps<"button"> & {
   readonly label: string
   readonly size?: string
@@ -17,11 +12,7 @@ const { iconButtonHandlers } = vi.hoisted(() => ({
   iconButtonHandlers: new Map<string, () => void>(),
 }))
 
-vi.mock("@/components/ui/button", () => ({
-  Button: ({ children, size: _size, variant: _variant, ...props }: ButtonProps) => (
-    <button {...props}>{children}</button>
-  ),
-}))
+vi.mock("@/components/ui/button", async () => import("../../ui/button"))
 
 vi.mock("@/components/ui/icon-button", () => ({
   IconButton: ({ children, label, onClick, size: _size, tooltip, ...props }: IconButtonProps) => {
@@ -281,7 +272,7 @@ describe("LayerGroup", () => {
 
     expect(html).toContain("bg-selection-bg")
     expect(html).toMatch(
-      /<button(?=[^>]*aria-current="true")(?=[^>]*aria-label="Select layer Roads")(?=[^>]*class="[^"]*text-primary")[^>]*>/,
+      /<button(?=[^>]*aria-current="true")(?=[^>]*aria-label="Select layer Roads")(?=[^>]*class="[^"]*\btext-primary\b[^"]*")[^>]*>/,
     )
     expect(html).not.toContain("bg-primary/10")
   })

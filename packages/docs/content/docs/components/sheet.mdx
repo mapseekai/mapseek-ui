@@ -7,7 +7,7 @@ showcase: sheet
 ---
 
 import { ShowcaseDemo } from "@/components/ShowcaseDemo"
-import { RegistryDependencies, RegistryInstall } from "@/components/RegistryItem"
+import { RegistryInstall } from "@/components/RegistryItem"
 
 
 Sheet 用于长内容、详情查看和保留页面上下文的局部任务。它基于 Dialog portal，并提供侧边或底部进入的面板结构。
@@ -43,7 +43,4 @@ import {
 
 每个 Sheet 必须有标题和可读关闭按钮。Escape 关闭和遮罩关闭应返回触发器焦点；长表单需要保留可见 footer 操作。
 
-## 依赖
-
-<RegistryDependencies registryName="sheet" />
-
+`SheetContent` 在 `showCloseButton` 为 `true` 且 `hideClose` 为 `false` 或省略时显示内置关闭按钮。隐藏后请提供可用的 `SheetClose` 操作。

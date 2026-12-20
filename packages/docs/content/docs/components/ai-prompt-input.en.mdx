@@ -1,0 +1,28 @@
+---
+title: "AI Prompt Input"
+registryName: ai-prompt-input
+category: primitive
+stability: stable
+showcase: ai-prompt-input
+---
+
+import { ShowcaseDemo } from "@/components/ShowcaseDemo"
+import { RegistryInstall } from "@/components/RegistryItem"
+
+Provide an AI prompt form that accepts text and files.
+
+## Installation
+
+<RegistryInstall registryName="ai-prompt-input" />
+
+## Example
+
+<ShowcaseDemo registryName="ai-prompt-input" demo="overview" title="AI Prompt Input" description="Enter and send a question to see the submitted text." />
+
+## Usage
+
+Compose `PromptInputTextarea` and `PromptInputSubmit` inside `PromptInput`. The `onSubmit` callback receives `{ text, files }` for your application to handle.
+
+A successful submission clears the unchanged uncontrolled draft and submitted files. If you pass `value` directly to `PromptInputTextarea`, manage clearing in your application. If you control the draft through `PromptInputProvider`, update its `value` via `onValueChange`.
+
+Pass `status` to `PromptInput` and `onStop` to `PromptInputSubmit` to let users stop generation. Use `labels` to translate controls, accessible names and errors.

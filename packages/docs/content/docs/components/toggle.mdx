@@ -7,7 +7,7 @@ showcase: toggle
 ---
 
 import { ShowcaseDemo } from "@/components/ShowcaseDemo"
-import { RegistryDependencies, RegistryInstall } from "@/components/RegistryItem"
+import { RegistryInstall } from "@/components/RegistryItem"
 
 
 Toggle 是可按下/取消的单个按钮，用于格式、捕捉、显示模式等局部开关。它保留 Base UI Toggle 的 `aria-pressed` 语义。
@@ -37,8 +37,3 @@ import { Toggle } from "@/components/ui/toggle"
 ## 无障碍
 
 Toggle 文案应描述切换的属性，例如 Bold 或 Snap。若只使用图标，必须提供 `aria-label` 并确保 pressed 状态可被读屏识别。
-
-## 依赖
-
-<RegistryDependencies registryName="toggle" />
-

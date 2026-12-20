@@ -1,11 +1,38 @@
 import { Button } from "@registry/ui/button"
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@registry/ui/tooltip"
 import { IconDownload, IconMap, IconSettings, IconTrash, IconZoomIn } from "@tabler/icons-react"
+import { type ReactElement, useState } from "react"
 import type { LocalizedDemoProps } from "./types"
+
+function DemoTooltip({
+  children,
+  content,
+  side,
+}: {
+  children: ReactElement
+  content: string
+  side?: "top" | "bottom" | "left" | "right"
+}) {
+  const [open, setOpen] = useState(false)
+  return (
+    <Tooltip open={open} onOpenChange={setOpen}>
+      <TooltipTrigger
+        render={children}
+        closeOnClick={false}
+        onClick={(event) => {
+          const touch =
+            "pointerType" in event.nativeEvent && event.nativeEvent.pointerType === "touch"
+          setOpen(touch && !open)
+        }}
+      />
+      <TooltipContent side={side}>{content}</TooltipContent>
+    </Tooltip>
+  )
+}
 
 const labels = {
   "zh-CN": {
-    hoverOrFocusForHelp: "悬停或聚焦查看帮助",
+    hoverOrFocusForHelp: "轻触、悬停或聚焦查看帮助",
     viewMap: "查看地图",
     map: "地图",
     downloadDataset: "下载数据集",
@@ -24,7 +51,7 @@ const labels = {
     zoomToSelection: "缩放到选中项",
   },
   en: {
-    hoverOrFocusForHelp: "Hover or focus for help",
+    hoverOrFocusForHelp: "Tap, hover or focus for help",
     viewMap: "View map",
     map: "Map",
     downloadDataset: "Download dataset",
@@ -55,46 +82,26 @@ export function TooltipOverviewDemo({ locale = "zh-CN" }: LocalizedDemoProps) {
             {demoLabels.hoverOrFocusForHelp}
           </h4>
           <div className="flex flex-wrap gap-3">
-            <Tooltip>
-              <TooltipTrigger
-                render={
-                  <Button data-demo="tooltip-map" variant="outline" size="sm">
-                    {demoLabels.map}
-                  </Button>
-                }
-              />
-              <TooltipContent>{demoLabels.viewMap}</TooltipContent>
-            </Tooltip>
-            <Tooltip>
-              <TooltipTrigger
-                render={
-                  <Button variant="outline" size="sm">
-                    {demoLabels.download}
-                  </Button>
-                }
-              />
-              <TooltipContent>{demoLabels.downloadDataset}</TooltipContent>
-            </Tooltip>
-            <Tooltip>
-              <TooltipTrigger
-                render={
-                  <Button variant="destructive" size="sm">
-                    {demoLabels.delete}
-                  </Button>
-                }
-              />
-              <TooltipContent>{demoLabels.deleteLayerCannotUndo}</TooltipContent>
-            </Tooltip>
-            <Tooltip>
-              <TooltipTrigger
-                render={
-                  <Button variant="ghost" size="sm">
-                    {demoLabels.settings}
-                  </Button>
-                }
-              />
-              <TooltipContent>{demoLabels.layerSettings}</TooltipContent>
-            </Tooltip>
+            <DemoTooltip content={demoLabels.viewMap}>
+              <Button data-demo="tooltip-map" variant="outline" size="sm">
+                {demoLabels.map}
+              </Button>
+            </DemoTooltip>
+            <DemoTooltip content={demoLabels.downloadDataset}>
+              <Button variant="outline" size="sm">
+                {demoLabels.download}
+              </Button>
+            </DemoTooltip>
+            <DemoTooltip content={demoLabels.deleteLayerCannotUndo}>
+              <Button variant="destructive" size="sm">
+                {demoLabels.delete}
+              </Button>
+            </DemoTooltip>
+            <DemoTooltip content={demoLabels.layerSettings}>
+              <Button variant="ghost" size="sm">
+                {demoLabels.settings}
+              </Button>
+            </DemoTooltip>
           </div>
         </section>
 
@@ -104,16 +111,11 @@ export function TooltipOverviewDemo({ locale = "zh-CN" }: LocalizedDemoProps) {
           </h4>
           <div className="flex flex-wrap gap-3">
             {(["top", "bottom", "left", "right"] as const).map((side) => (
-              <Tooltip key={side}>
-                <TooltipTrigger
-                  render={
-                    <Button variant="outline" size="sm">
-                      {side}
-                    </Button>
-                  }
-                />
-                <TooltipContent side={side}>{demoLabels.side(side)}</TooltipContent>
-              </Tooltip>
+              <DemoTooltip key={side} side={side} content={demoLabels.side(side)}>
+                <Button variant="outline" size="sm">
+                  {side}
+                </Button>
+              </DemoTooltip>
             ))}
           </div>
         </section>
@@ -138,62 +140,37 @@ export function TooltipOverviewDemo({ locale = "zh-CN" }: LocalizedDemoProps) {
           <h4 className="font-mono text-sm font-semibold tracking-wide text-foreground uppercase">
             {demoLabels.iconToolbar}
           </h4>
-          <div className="flex gap-1 border border-border p-1">
-            <Tooltip>
-              <TooltipTrigger
-                render={
-                  <Button aria-label={demoLabels.layerPanel} variant="ghost" size="icon-sm">
-                    <IconMap />
-                  </Button>
-                }
-              />
-              <TooltipContent>{demoLabels.layerPanel}</TooltipContent>
-            </Tooltip>
-            <Tooltip>
-              <TooltipTrigger
-                render={
-                  <Button aria-label={demoLabels.zoomToSelection} variant="ghost" size="icon-sm">
-                    <IconZoomIn />
-                  </Button>
-                }
-              />
-              <TooltipContent>{demoLabels.zoomToSelection}</TooltipContent>
-            </Tooltip>
-            <Tooltip>
-              <TooltipTrigger
-                render={
-                  <Button aria-label={demoLabels.download} variant="ghost" size="icon-sm">
-                    <IconDownload />
-                  </Button>
-                }
-              />
-              <TooltipContent>{demoLabels.download}</TooltipContent>
-            </Tooltip>
-            <Tooltip>
-              <TooltipTrigger
-                render={
-                  <Button aria-label={demoLabels.settings} variant="ghost" size="icon-sm">
-                    <IconSettings />
-                  </Button>
-                }
-              />
-              <TooltipContent>{demoLabels.settings}</TooltipContent>
-            </Tooltip>
-            <Tooltip>
-              <TooltipTrigger
-                render={
-                  <Button
-                    aria-label={demoLabels.delete}
-                    variant="ghost"
-                    size="icon-sm"
-                    className="text-destructive hover:text-destructive"
-                  >
-                    <IconTrash />
-                  </Button>
-                }
-              />
-              <TooltipContent>{demoLabels.deleteLayerCannotUndo}</TooltipContent>
-            </Tooltip>
+          <div className="flex gap-1 rounded-md border border-border p-1">
+            <DemoTooltip content={demoLabels.layerPanel}>
+              <Button aria-label={demoLabels.layerPanel} variant="ghost" size="icon-sm">
+                <IconMap />
+              </Button>
+            </DemoTooltip>
+            <DemoTooltip content={demoLabels.zoomToSelection}>
+              <Button aria-label={demoLabels.zoomToSelection} variant="ghost" size="icon-sm">
+                <IconZoomIn />
+              </Button>
+            </DemoTooltip>
+            <DemoTooltip content={demoLabels.download}>
+              <Button aria-label={demoLabels.download} variant="ghost" size="icon-sm">
+                <IconDownload />
+              </Button>
+            </DemoTooltip>
+            <DemoTooltip content={demoLabels.settings}>
+              <Button aria-label={demoLabels.settings} variant="ghost" size="icon-sm">
+                <IconSettings />
+              </Button>
+            </DemoTooltip>
+            <DemoTooltip content={demoLabels.deleteLayerCannotUndo}>
+              <Button
+                tone="destructive"
+                aria-label={demoLabels.delete}
+                variant="ghost"
+                size="icon-sm"
+              >
+                <IconTrash />
+              </Button>
+            </DemoTooltip>
           </div>
         </section>
       </div>

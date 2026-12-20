@@ -1,6 +1,7 @@
-import { JsonEditor } from "@registry/blocks/json-editor"
+import type { JsonEditorProps } from "@registry/blocks/json-editor"
 import { LayerStyleEditor, type LayerStyleEditorTab } from "@registry/blocks/layer-style-editor"
-import { useState } from "react"
+import { Button } from "@registry/ui/button"
+import { useEffect, useState } from "react"
 import { buildLayerEditorSections } from "./layer-editor-sections"
 import type { LocalizedDemoProps } from "./types"
 
@@ -21,6 +22,9 @@ const labels = {
     tabStyle: "样式",
     tabData: "数据",
     tabJson: "JSON",
+    jsonLoading: "正在加载 JSON 编辑器…",
+    jsonLoadError: "JSON 编辑器加载失败。以下为当前样式的只读预览。",
+    retry: "重试",
   },
   en: {
     heading: "Complete style editor panel",
@@ -39,7 +43,54 @@ const labels = {
     tabStyle: "Style",
     tabData: "Data",
     tabJson: "JSON",
+    jsonLoading: "Loading JSON editor…",
+    jsonLoadError: "The JSON editor could not be loaded. The current style is shown read-only.",
+    retry: "Retry",
   },
+}
+
+function LayerJsonEditor({ locale = "zh-CN", ...props }: JsonEditorProps & LocalizedDemoProps) {
+  const demoLabels = labels[locale]
+  const [editor, setEditor] = useState<typeof import("@/components/blocks/json-editor") | "error">()
+
+  useEffect(() => {
+    if (editor !== undefined) return
+
+    let active = true
+    void import("@/components/blocks/json-editor").then(
+      (module) => {
+        if (active) setEditor(module)
+      },
+      () => {
+        if (active) setEditor("error")
+      },
+    )
+    return () => {
+      active = false
+    }
+  }, [editor])
+
+  if (editor === undefined) {
+    return (
+      <p role="status" className="m-0 h-[360px] p-3 text-xs text-muted-foreground">
+        {demoLabels.jsonLoading}
+      </p>
+    )
+  }
+
+  if (editor !== "error") return <editor.JsonEditor {...props} />
+
+  return (
+    <div className="h-[360px] space-y-2 overflow-auto p-3">
+      <p role="alert" className="m-0 text-xs text-muted-foreground">
+        {demoLabels.jsonLoadError}
+      </p>
+      <Button type="button" size="xs" variant="outline" onClick={() => setEditor(undefined)}>
+        {demoLabels.retry}
+      </Button>
+      <pre className="m-0 font-mono text-xs">{JSON.stringify(props.value, null, 2)}</pre>
+    </div>
+  )
 }
 
 const initialStyleJson = {
@@ -59,7 +110,8 @@ export function LayerStyleEditorDemo({ locale = "zh-CN" }: LocalizedDemoProps) {
       ? {
           ...section,
           children: (
-            <JsonEditor
+            <LayerJsonEditor
+              locale={locale}
               value={styleJson}
               onChange={setStyleJson}
               ariaLabel={`${demoLabels.title} ${demoLabels.tabJson}`}
@@ -84,6 +136,7 @@ export function LayerStyleEditorDemo({ locale = "zh-CN" }: LocalizedDemoProps) {
       id: "json",
       label: demoLabels.tabJson,
       sections: sections.slice(4),
+      keepMounted: true,
     },
   ]
 
@@ -95,7 +148,7 @@ export function LayerStyleEditorDemo({ locale = "zh-CN" }: LocalizedDemoProps) {
         </h3>
         <p className="mt-1 mb-0 max-w-2xl text-xs text-muted-foreground">{demoLabels.intro}</p>
       </div>
-      <div className="h-[560px] w-full max-w-[420px] overflow-hidden border border-border">
+      <div className="h-[560px] w-full max-w-[420px] overflow-hidden rounded-lg border border-border">
         <LayerStyleEditor
           dataWdKey="docs-layer-style-editor"
           title={demoLabels.title}

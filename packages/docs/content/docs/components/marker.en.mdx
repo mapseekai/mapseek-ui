@@ -1,0 +1,24 @@
+---
+title: "Marker"
+registryName: marker
+category: primitive
+stability: stable
+showcase: marker
+---
+
+import { ShowcaseDemo } from "@/components/ShowcaseDemo"
+import { RegistryInstall } from "@/components/RegistryItem"
+
+Mark a status, date, or group boundary in a message feed or activity history.
+
+## Installation
+
+<RegistryInstall registryName="marker" />
+
+## Example
+
+<ShowcaseDemo registryName="marker" demo="overview" title="Marker" description="Compare a status, a date divider, and a bordered group label." />
+
+## Usage
+
+Put the label in `MarkerContent` and add `MarkerIcon` when needed. Use `variant="separator"` for rules on either side of the label or `variant="border"` for a bottom rule.

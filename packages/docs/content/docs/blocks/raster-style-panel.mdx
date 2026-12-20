@@ -7,7 +7,7 @@ showcase: raster-style-panel
 ---
 
 import { ShowcaseDemo } from "@/components/ShowcaseDemo"
-import { RegistryDependencies, RegistryInstall } from "@/components/RegistryItem"
+import { RegistryInstall } from "@/components/RegistryItem"
 
 
 RasterStylePanel 为 TiTiler 栅格样式提供受控表单，覆盖波段、配色、拉伸、NoData、重采样、瓦片大小和输出格式。
@@ -45,7 +45,3 @@ import {
 ## 无障碍
 
 所有表单控件需要由调用方提供本地化 label。校验错误不要只改变颜色，应同步到状态栏或保存按钮禁用状态。
-
-## 依赖
-
-<RegistryDependencies registryName="raster-style-panel" />

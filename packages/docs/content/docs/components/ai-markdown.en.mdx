@@ -1,0 +1,70 @@
+---
+title: "AI Markdown"
+registryName: ai-markdown
+category: primitive
+stability: stable
+showcase: ai-markdown
+---
+
+import { ShowcaseDemo } from "@/components/ShowcaseDemo"
+import { RegistryInstall } from "@/components/RegistryItem"
+
+Render Markdown from AI messages, including headings, lists, and inline code.
+
+## Installation
+
+<RegistryInstall registryName="ai-markdown" />
+
+This item installs `mdast-util-to-markdown@^2.2.6` for the CJK plugin. If your project pins 2.1.2, check your dependency overrides so the plugin resolves a compatible version.
+
+## Example
+
+<ShowcaseDemo registryName="ai-markdown" demo="overview" title="AI Markdown" description="See the formatting of a parcel check result." />
+
+## Usage
+
+Import `MessageResponse` from `@/components/ai-elements/markdown` and pass a Markdown string as its child. With Tailwind CSS, add both `@source` directives to your main stylesheet and resolve the paths from that stylesheet's directory.
+
+```css
+@source "../node_modules/streamdown/dist/*.js";
+@source "../node_modules/@streamdown/cjk/dist/*.js";
+```
+
+## Load on demand
+
+Keep `MessageResponse` for complete HTML on the first server render. For occasional rich messages, import `LazyMessageResponse` from its own entry and mount it conditionally. It accepts the same props, including streaming options and CJK support. A static import of `markdown` in the initial route can still load the parser early.
+
+```tsx
+import { LazyMessageResponse } from "@/components/ai-elements/lazy-markdown"
+
+export function Reply({ text, rich }: { text: string; rich: boolean }) {
+  if (!rich) return <p>{text}</p>
+  return <LazyMessageResponse mode="streaming">{text}</LazyMessageResponse>
+}
+```
+
+The lazy entry renders escaped text on the server and during initial hydration, then loads the parser on the client. For rich HTML on the server, import `MessageResponse` synchronously from `markdown`.
+
+If the Markdown module fails to load, `LazyMessageResponse` displays the current content and subsequent updates as plain text. Select `Retry Markdown` to request the module again on the same page. The original text stays visible while loading without activating an outer `Suspense` fallback. Replies using the same module share the load result. One successful retry updates all mounted replies using their own latest content.
+
+The lazy entry leaves sizing to the page. Lists, tables and wrapped text can change height as the original text becomes rich HTML. For a reply with a predictable size, use a class such as `className="min-h-48"` to reserve space during loading and after rendering. Larger replies can still grow. For variable content that needs stable layout on first paint, render `MessageResponse` synchronously on the server.
+
+## Vite 8
+
+To cache the Markdown parser as a separate chunk, add the `markdown-parser` group to your existing Vite configuration. The first rich render still loads parse5. This setting applies to Vite 8.
+
+```ts
+import { defineConfig } from "vite"
+
+export default defineConfig({
+  build: {
+    rolldownOptions: {
+      output: {
+        codeSplitting: {
+          groups: [{ name: "markdown-parser", test: /node_modules[\\/]parse5[\\/]/ }],
+        },
+      },
+    },
+  },
+})
+```

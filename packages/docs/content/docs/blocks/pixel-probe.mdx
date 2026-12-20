@@ -7,7 +7,7 @@ showcase: pixel-probe
 ---
 
 import { ShowcaseDemo } from "@/components/ShowcaseDemo"
-import { RegistryDependencies, RegistryInstall } from "@/components/RegistryItem"
+import { RegistryInstall } from "@/components/RegistryItem"
 
 
 PixelProbe 是只读栅格像元探测面板，适合展示 TiTiler `/point` 或类似查询结果。它负责 header、语义化字段行、类型 Tag、锁定标记、空状态、复制按钮、关闭按钮和有边界的像元步进 footer；查询、复制内容和关闭状态由调用方处理。
@@ -51,7 +51,3 @@ import {
 ## 无障碍
 
 面板是以 `labels.title` 命名的 section，字段使用 `dl`、`dt` 与 `dd` 保留名称和值的语义关系。复制和关闭按钮使用 `labels.copy` 与 `labels.close`，prev / next 按钮通过 Tooltip 提供可读说明。`labels.locked` 和 `labels.empty` 分别暴露锁定与空状态；字段值保持可选择，单位和锁定标记只作为辅助信息。
-
-## 依赖
-
-<RegistryDependencies registryName="pixel-probe" />

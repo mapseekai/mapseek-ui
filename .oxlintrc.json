@@ -1,0 +1,89 @@
+{
+  "$schema": "./node_modules/oxlint/configuration_schema.json",
+  "plugins": [],
+  "categories": {
+    "correctness": "off"
+  },
+  "jsPlugins": ["@shadcn/lint"],
+  "ignorePatterns": [
+    "**/node_modules/**",
+    "**/dist/**",
+    "**/.next/**",
+    "**/.source/**",
+    "**/.docusaurus/**",
+    "**/build/**",
+    "**/out/**",
+    "**/public/**",
+    "**/*.generated.ts",
+    "**/next-env.d.ts",
+    "test-results/**",
+    ".worktrees/**",
+    ".gitnexus/**",
+    ".codegraph/**",
+    ".omx/**",
+    ".superpowers/**",
+    ".agents/**",
+    ".pnpm-store/**",
+    ".github/**"
+  ],
+  "settings": {
+    "shadcn": {
+      "ui": ["@/components/ui", "@registry/ui", "@/registry/ui"],
+      "note": "See DESIGN.md for the project's design system conventions."
+    }
+  },
+  "rules": {
+    "shadcn/no-restyle": ["error", { "allow": ["layout"] }],
+    "shadcn/no-raw-colors": "error",
+    "shadcn/no-unknown-classes": [
+      "error",
+      {
+        "allow": ["not-prose", "toaster", "maputnik-*"]
+      }
+    ],
+    "shadcn/require-static-classes": "error"
+  },
+  "overrides": [
+    {
+      "files": ["registry/ui/**"],
+      "rules": {
+        "shadcn/no-restyle": "off",
+        "shadcn/require-static-classes": "off"
+      }
+    },
+    {
+      "files": ["registry/ai-elements/**"],
+      "rules": {
+        "shadcn/require-static-classes": "off"
+      }
+    },
+    {
+      "files": ["packages/docs/**"],
+      "rules": {
+        "shadcn/require-static-classes": "off"
+      }
+    },
+    {
+      "files": [
+        "registry/blocks/number-range-input/NumberRangeInput.tsx",
+        "registry/blocks/layer-style-editor/LayerStyleEditor.tsx"
+      ],
+      "rules": {
+        "shadcn/require-static-classes": "off"
+      }
+    },
+    {
+      "files": ["showcase/src/**", "examples/**"],
+      "rules": {
+        "shadcn/no-inline-styles": "error"
+      }
+    },
+    {
+      "files": ["**/*.test.{js,jsx,ts,tsx}"],
+      "rules": {
+        "shadcn/no-unknown-classes": "off",
+        "shadcn/require-static-classes": "off"
+      }
+    }
+  ]
+}

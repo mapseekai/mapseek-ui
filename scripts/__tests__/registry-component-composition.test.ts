@@ -39,7 +39,7 @@ describe("registry component composition", () => {
     )
 
     expect(trigger).not.toContain("hover:bg-")
-    expect(select).toContain("data-highlighted:bg-accent/50")
+    expect(select).toContain("data-highlighted:bg-accent data-highlighted:text-accent-foreground")
   })
 
   it("renders one Base UI slider thumb for scalar values", async () => {
@@ -99,10 +99,8 @@ describe("registry component composition", () => {
   it("uses one typography style for add-field form labels", async () => {
     const addFieldForm = await readFile("registry/blocks/add-field-form/AddFieldForm.tsx", "utf8")
 
-    expect(
-      addFieldForm.match(/<FieldLabel[^>]*className="[^"]*\bfont-medium\b[^"]*"/g),
-    ).toHaveLength(4)
-    expect(addFieldForm).toContain('className="cursor-pointer font-medium leading-none"')
+    expect(addFieldForm.match(/<FieldLabel\b/g)).toHaveLength(4)
+    expect(addFieldForm).not.toMatch(/<FieldLabel[^>]*className="[^"]*font-/)
     expect(addFieldForm).toContain('<FieldLegend variant="label" className="mb-0">')
     expect(addFieldForm).not.toContain("text-[11px] uppercase tracking-[0.06em]")
   })
@@ -137,8 +135,7 @@ describe("registry component composition", () => {
   it("uses a neutral hover treatment for tool rows", async () => {
     const toolList = await readFile("registry/blocks/toolbox/ToolList.tsx", "utf8")
 
-    expect(toolList.match(/variant="link"/g)).toHaveLength(2)
-    expect(toolList.match(/text-foreground hover:no-underline/g)).toHaveLength(2)
+    expect(toolList.match(/variant="plain"/g)).toHaveLength(2)
     expect(toolList).toContain("border border-transparent")
     expect(toolList).toContain("transition-colors hover:bg-accent/50")
     expect(toolList).not.toContain(
@@ -152,10 +149,11 @@ describe("registry component composition", () => {
       "utf8",
     )
 
-    expect(splitToolPicker).toContain("border-y-0 border-r-0 border-l-2 border-l-transparent")
-    expect(splitToolPicker).toContain(
-      "border-l-primary bg-selection-bg text-primary hover:bg-selection-bg hover:text-primary",
-    )
+    expect(splitToolPicker).toContain('variant="menu"')
+    const button = await readFile("registry/ui/button.tsx", "utf8")
+    expect(button).toContain("border-y-0 border-e-0 border-s-2 border-s-transparent")
+    expect(splitToolPicker).toContain("selected={selected}")
+    expect(button).toContain("data-[selected=true]:border-s-primary")
     expect(splitToolPicker).not.toContain("border-selection-bg")
   })
 
@@ -185,9 +183,8 @@ describe("registry component composition", () => {
   it("uses background-free buttons and primary text for selected layers", async () => {
     const layerGroup = await readFile("registry/blocks/layer-panel/LayerGroup.tsx", "utf8")
 
-    expect(layerGroup.match(/variant="link"/g)).toHaveLength(2)
-    expect(layerGroup.match(/text-foreground hover:no-underline/g)).toHaveLength(1)
-    expect(layerGroup).toContain('selected ? "text-primary" : "text-foreground"')
+    expect(layerGroup.match(/variant="plain"/g)).toHaveLength(2)
+    expect(layerGroup).toContain('selected ? "primary" : "default"')
   })
 
   it("renders the toolbar with a border and no shadow", async () => {

@@ -7,7 +7,7 @@ showcase: toggle
 ---
 
 import { ShowcaseDemo } from "@/components/ShowcaseDemo"
-import { RegistryDependencies, RegistryInstall } from "@/components/RegistryItem"
+import { RegistryInstall } from "@/components/RegistryItem"
 
 
 Toggle is a single pressable on/off button for formatting, snapping, display modes, and local switches. It keeps Base UI Toggle `aria-pressed` semantics.
@@ -37,8 +37,3 @@ Controlled state uses `pressed/onPressedChange`; static initial state uses `defa
 ## Accessibility
 
 Toggle text should name the switched property, such as Bold or Snap. Icon-only toggles need `aria-label` and a readable pressed state.
-
-## Dependencies
-
-<RegistryDependencies registryName="toggle" />
-

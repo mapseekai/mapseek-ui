@@ -7,7 +7,7 @@ showcase: scroll-area
 ---
 
 import { ShowcaseDemo } from "@/components/ShowcaseDemo"
-import { RegistryDependencies, RegistryInstall } from "@/components/RegistryItem"
+import { RegistryInstall } from "@/components/RegistryItem"
 
 为溢出内容提供一致的滚动区域。
 
@@ -19,6 +19,4 @@ import { RegistryDependencies, RegistryInstall } from "@/components/RegistryItem
 
 <ShowcaseDemo registryName="scroll-area" demo="overview" title="Scroll Area" description="为溢出内容提供一致的滚动区域。" />
 
-## 依赖
-
-<RegistryDependencies registryName="scroll-area" />
+`ScrollBar` 默认垂直。设置 `orientation="horizontal"` 启用横向滚动条，`data-orientation` 会同步反映方向。

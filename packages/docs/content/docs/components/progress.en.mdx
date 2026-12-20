@@ -7,7 +7,7 @@ showcase: progress
 ---
 
 import { ShowcaseDemo } from "@/components/ShowcaseDemo"
-import { RegistryDependencies, RegistryInstall } from "@/components/RegistryItem"
+import { RegistryInstall } from "@/components/RegistryItem"
 
 
 Progress communicates task completion or work that is still running but cannot be quantified. Use it for tile generation, dataset analysis, uploads, and background jobs.
@@ -37,8 +37,3 @@ A numeric `value` renders determinate progress; `null` represents indeterminate 
 ## Accessibility
 
 Give long tasks a text label, and explain at the workflow layer whether users can cancel or leave the page. Do not show only an animated bar without a task name.
-
-## Dependencies
-
-<RegistryDependencies registryName="progress" />
-

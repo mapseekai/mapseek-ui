@@ -7,7 +7,7 @@ showcase: layer-editor-group
 ---
 
 import { ShowcaseDemo } from "@/components/ShowcaseDemo"
-import { RegistryDependencies, RegistryInstall } from "@/components/RegistryItem"
+import { RegistryInstall } from "@/components/RegistryItem"
 
 
 LayerEditorGroup is the sticky section container used inside style editors. It owns Accordion grouping, icon titles, sticky headers, and scroll structure; each section's form, JSON view, filters, and business state are supplied by the caller.
@@ -45,8 +45,3 @@ This block does not own field values. Put controlled inputs, JSON viewers, or fi
 ## Accessibility
 
 Each section title becomes readable text for the Accordion trigger. Icons are visual aids and do not replace titles. Complex children should still use readable labels, native inputs, and explicit button text; long content should sit inside an outer area with a scroll boundary.
-
-## Dependencies
-
-<RegistryDependencies registryName="layer-editor-group" />
-

@@ -5,12 +5,18 @@ import { cn } from "@/registry/lib/utils"
 import { Label } from "@/registry/ui/label"
 import { Separator } from "@/registry/ui/separator"
 
-function FieldSet({ className, ...props }: React.ComponentProps<"fieldset">) {
+function FieldSet({
+  density = "default",
+  className,
+  ...props
+}: React.ComponentProps<"fieldset"> & { density?: "default" | "compact" | "tight" }) {
   return (
     <fieldset
       data-slot="field-set"
       className={cn(
         "flex flex-col gap-4 has-[>[data-slot=checkbox-group]]:gap-3 has-[>[data-slot=radio-group]]:gap-3",
+        density === "compact" && "gap-2",
+        density === "tight" && "gap-1.5",
         className,
       )}
       {...props}
@@ -65,12 +71,27 @@ function FieldLegend({
   )
 }
 
-function FieldGroup({ className, ...props }: React.ComponentProps<"div">) {
+function FieldGroup({
+  density = "default",
+  variant = "default",
+  className,
+  ...props
+}: React.ComponentProps<"div"> & {
+  density?: "default" | "compact" | "tight" | "flush"
+  variant?: "default" | "panel" | "section" | "options"
+}) {
   return (
     <div
       data-slot="field-group"
       className={cn(
         "group/field-group @container/field-group flex w-full flex-col gap-5 data-[slot=checkbox-group]:gap-3 *:data-[slot=field-group]:gap-4",
+        density === "compact" && "gap-3",
+        density === "tight" && "gap-1",
+        density === "flush" && "gap-0",
+        variant === "panel" && "rounded-md border border-border p-3",
+        variant === "section" && "p-4",
+        variant === "options" &&
+          "gap-0 overflow-hidden rounded-md border border-border bg-background py-1",
         className,
       )}
       {...props}
@@ -97,15 +118,27 @@ const fieldVariants = cva(
 )
 
 function Field({
+  density = "default",
+  variant = "default",
   className,
   orientation = "vertical",
   ...props
-}: React.ComponentProps<"fieldset"> & VariantProps<typeof fieldVariants>) {
+}: React.ComponentProps<"fieldset"> &
+  VariantProps<typeof fieldVariants> & {
+    density?: "default" | "compact" | "comfortable"
+    variant?: "default" | "option"
+  }) {
   return (
     <fieldset
       data-slot="field"
       data-orientation={orientation}
-      className={cn(fieldVariants({ orientation }), className)}
+      className={cn(
+        fieldVariants({ orientation }),
+        density === "compact" && "gap-1.5",
+        density === "comfortable" && "gap-3",
+        variant === "option" && "h-7 items-center gap-2 rounded-sm px-2 py-1.5 hover:bg-accent/50",
+        className,
+      )}
       {...props}
     />
   )
@@ -122,17 +155,21 @@ function FieldContent({ className, ...props }: React.ComponentProps<"div">) {
 }
 
 function FieldLabel({
+  align = "default",
   className,
   children,
   required,
   ...props
-}: React.ComponentProps<typeof Label> & { required?: boolean }) {
+}: React.ComponentProps<typeof Label> & { required?: boolean } & {
+  align?: "default" | "control"
+}) {
   return (
     <Label
       data-slot="field-label"
       className={cn(
-        "group/field-label peer/field-label flex w-fit gap-2 leading-snug group-data-[disabled=true]/field:opacity-50 has-data-checked:border-primary/30 has-data-checked:bg-primary/5 has-[>[data-slot=field]]:rounded-none has-[>[data-slot=field]]:border *:data-[slot=field]:p-2 dark:has-data-checked:border-primary/20 dark:has-data-checked:bg-primary/10",
+        "group/field-label peer/field-label flex w-fit text-body-md-medium gap-2 leading-snug group-data-[disabled=true]/field:opacity-50 has-data-checked:border-primary/30 has-data-checked:bg-primary/5 has-[>[data-slot=field]]:rounded-md has-[>[data-slot=field]]:border *:data-[slot=field]:p-2 dark:has-data-checked:border-primary/20 dark:has-data-checked:bg-primary/10",
         "has-[>[data-slot=field]]:w-full has-[>[data-slot=field]]:flex-col",
+        align === "control" && "pt-2",
         className,
       )}
       {...props}
@@ -155,14 +192,19 @@ function FieldTitle({ className, ...props }: React.ComponentProps<"div">) {
   )
 }
 
-function FieldDescription({ className, ...props }: React.ComponentProps<"p">) {
+function FieldDescription({
+  size = "default",
+  className,
+  ...props
+}: React.ComponentProps<"p"> & { size?: "default" | "sm" }) {
   return (
     <p
       data-slot="field-description"
       className={cn(
-        "text-start text-body-md/relaxed leading-normal font-normal text-muted-foreground group-has-data-horizontal/field:text-balance [[data-variant=legend]+&]:-mt-1.5",
+        "text-start text-body-md/relaxed leading-normal font-normal text-muted-foreground group-has-data-[orientation=horizontal]/field:text-balance [[data-variant=legend]+&]:-mt-1.5",
         "last:mt-0 nth-last-2:-mt-1",
         "[&>a]:underline [&>a]:underline-offset-4 [&>a:hover]:text-primary",
+        size === "sm" && "text-body-sm",
         className,
       )}
       {...props}

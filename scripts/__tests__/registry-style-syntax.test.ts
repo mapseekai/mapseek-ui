@@ -29,24 +29,57 @@ async function violations(pattern: RegExp, files?: readonly string[]): Promise<s
 }
 
 describe("registry style syntax", () => {
-  it("keeps every component shadowless by default", async () => {
-    expect(await violations(/(?:^|[\s"'`])!?shadow-(?!none\b)[^\s"'`]+/g)).toEqual([])
+  it("uses theme-controlled shadows and limits overlay elevation to floating surfaces", async () => {
+    expect(
+      await violations(
+        /(?:^|[\s"'`])!?shadow-(?!(?:none!?|2xs|xs|\(--elevation-(?:popup|modal),0_0_transparent\))(?=[\s"\x27`]))[^\s"'`]+/g,
+      ),
+    ).toEqual([])
     expect(await violations(/\bboxShadow\s*:\s*(?:["'](?!none["'])|[^\s"'])/g)).toEqual([])
     expect(await violations(/["']--shadow["']\s*:\s*["'](?!none["'])/g)).toEqual([])
 
+    const files = await sourceFiles()
+    for (const [level, components] of Object.entries({
+      popup: [
+        "combobox",
+        "context-menu",
+        "dropdown-menu",
+        "hover-card",
+        "navigation-menu",
+        "popover",
+        "select",
+      ],
+      modal: ["alert-dialog", "dialog", "sheet"],
+    })) {
+      const uses = await violations(
+        new RegExp(`shadow-\\(--elevation-${level},0_0_transparent\\)`, "g"),
+        files,
+      )
+      expect(uses.map((location) => location.split(":")[0]).sort()).toEqual(
+        components.map((name) => join("ui", `${name}.tsx`)),
+      )
+    }
     const themeRegistry = JSON.parse(await readFile("registry/theme/registry.json", "utf8")) as {
       items: Array<{
         name: string
-        cssVars: { theme: Record<string, string> }
+        cssVars: Record<"theme" | "light" | "dark", Record<string, string>>
       }>
     }
     const theme = themeRegistry.items.find((item) => item.name === "theme")
+    for (const token of ["--elevation-modal", "--elevation-popup"]) {
+      expect(theme?.cssVars.light[token]).toMatch(/^0 \d+px /)
+      expect(theme?.cssVars.dark[token]).toMatch(/^0 \d+px /)
+      expect(theme?.cssVars.dark[token]).not.toEqual(theme?.cssVars.light[token])
+    }
     const shadowValues = Object.entries(theme?.cssVars.theme ?? {})
       .filter(([name]) => name.startsWith("--shadow-"))
       .map(([, value]) => value)
 
     expect(shadowValues.length).toBeGreaterThan(0)
-    expect(new Set(shadowValues)).toEqual(new Set(["none"]))
+    for (const value of shadowValues) expect(value).toContain("var(--shadow-color)")
+    expect(theme?.cssVars.theme["--shadow-map-float"]).toContain("var(--shadow-color)")
+    expect(theme?.cssVars.light["--shadow-color"]).toBeTruthy()
+    expect(theme?.cssVars.dark["--shadow-color"]).toBeTruthy()
   })
 
   it("uses the accent surface at 50% opacity for ordinary pointer highlights", async () => {

@@ -1,4 +1,5 @@
 import { ToggleConfigPopover } from "@registry/blocks/toggle-config-popover"
+import { cn } from "@registry/lib/utils"
 import { Checkbox } from "@registry/ui/checkbox"
 import { Slider } from "@registry/ui/slider"
 import { IconLine, IconMagnet, IconPointFilled } from "@tabler/icons-react"
@@ -56,7 +57,7 @@ export function ToggleConfigPopoverDemo({ locale = "zh-CN" }: LocalizedDemoProps
 
   return (
     <section className="space-y-3">
-      <div className="inline-flex h-10 items-center border border-border bg-card px-1">
+      <div className="inline-flex h-10 items-center rounded-md border border-border bg-card px-1">
         <ToggleConfigPopover
           icon={IconMagnet}
           label={demoLabels.label}
@@ -98,8 +99,10 @@ export function ToggleConfigPopoverDemo({ locale = "zh-CN" }: LocalizedDemoProps
               <label
                 key={key}
                 htmlFor={`docs-toggle-target-${key}`}
-                className="flex h-[26px] items-center gap-2"
-                style={{ cursor: enabled ? "pointer" : "not-allowed" }}
+                className={cn(
+                  "flex h-6.5 items-center gap-2",
+                  enabled ? "cursor-pointer" : "cursor-not-allowed",
+                )}
               >
                 <Checkbox
                   id={`docs-toggle-target-${key}`}

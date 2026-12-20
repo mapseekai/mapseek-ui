@@ -7,7 +7,7 @@ showcase: calendar
 ---
 
 import { ShowcaseDemo } from "@/components/ShowcaseDemo"
-import { RegistryDependencies, RegistryInstall } from "@/components/RegistryItem"
+import { RegistryInstall } from "@/components/RegistryItem"
 
 
 Calendar 基于 react-day-picker 构建，用于单日期选择、日期范围选择以及与 Popover 组合的弹出式日期选择。它保留 react-day-picker 的键盘导航与 aria 语义，并使用 Mapseek 的方角、边框优先状态样式。
@@ -37,7 +37,3 @@ import { Calendar } from "@/components/ui/calendar"
 ## 无障碍
 
 Calendar 自带 roving tabindex 键盘导航：方向键移动焦点日期，Enter/Space 选择。与 Popover 组合时，触发按钮应使用可读日期文本，不要用占位颜色表达已选状态。
-
-## 依赖
-
-<RegistryDependencies registryName="calendar" />

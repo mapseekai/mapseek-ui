@@ -7,7 +7,7 @@ showcase: input-number
 ---
 
 import { ShowcaseDemo } from "@/components/ShowcaseDemo"
-import { RegistryDependencies, RegistryInstall } from "@/components/RegistryItem"
+import { RegistryInstall } from "@/components/RegistryItem"
 
 Input Number is a numeric input with step controls. It displays a unit at the right edge while idle and replaces the unit with decrement and increment buttons while focused.
 
@@ -52,7 +52,3 @@ The component displays `unit` while focus is outside. Focusing the input or eith
 ## Accessibility
 
 Give the input an accessible name using an associated `label`, `aria-label`, or `aria-labelledby`. Do not rely on the unit alone to describe the input. Use `readOnly` for focusable values and `disabled` for fully non-interactive values.
-
-## Dependencies
-
-<RegistryDependencies registryName="input-number" />

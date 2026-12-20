@@ -25,13 +25,13 @@ describe("LayerEditorGroup", () => {
     }
   })
 
-  it("uses the normal hover treatment while a disclosure is expanded", () => {
+  it("highlights the disclosure header with precision tokens while expanded", () => {
     const html = renderGroup()
 
     expect(html).toContain("hover:bg-accent/50")
     expect(html).toContain("hover:text-foreground")
-    expect(html).toContain("aria-expanded:bg-accent/50")
-    expect(html).toContain("aria-expanded:text-foreground")
+    expect(html).toContain("aria-expanded:bg-selection-bg")
+    expect(html).toContain("aria-expanded:text-primary")
   })
 
   it("keeps the complete headline typography token", () => {

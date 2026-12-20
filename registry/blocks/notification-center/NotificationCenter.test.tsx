@@ -108,10 +108,17 @@ function renderNotificationCenter(
 }
 
 describe("NotificationCenter", () => {
+  it("reserves a scroll target when the header fills a short viewport", () => {
+    expect(renderNotificationCenter()).toMatch(/<ul[^>]+min-h-16[^>]+overflow-y-auto/)
+  })
+
   it("uses rich-popover semantics and exposes the current count", () => {
     const html = renderNotificationCenter()
 
     expect(html).toContain('data-slot="popover"')
+    expect(html).toMatch(
+      /data-slot="popover-content"[^>]*max-h-\(--available-height\)[^>]*overflow-y-auto/,
+    )
     expect(html).not.toContain('data-slot="dropdown-menu"')
     expect(html).toContain('data-slot="popover-title"')
     expect(html).toContain('data-slot="popover-description"')
@@ -119,6 +126,14 @@ describe("NotificationCenter", () => {
     expect(html).toContain('role="status"')
     expect(html).toContain('aria-live="polite"')
     expect(html).toContain('aria-atomic="true"')
+  })
+
+  it("positions the count badge relative to its trigger", () => {
+    const html = renderNotificationCenter()
+    const trigger = html.match(/<button\b[^>]*data-slot="popover-trigger"[^>]*>.*?<\/button>/)?.[0]
+
+    expect(trigger).toMatch(/^<button\b[^>]*class="[^"]*\brelative\b/)
+    expect(trigger).toMatch(/<span[^>]*class="[^"]*\babsolute\b[^>]*>3<\/span>/)
   })
 
   it("reveals item clear actions on hover or keyboard focus while preserving touch access", () => {

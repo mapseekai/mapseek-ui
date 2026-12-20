@@ -7,7 +7,7 @@ showcase: add-field-form
 ---
 
 import { ShowcaseDemo } from "@/components/ShowcaseDemo"
-import { RegistryDependencies, RegistryInstall } from "@/components/RegistryItem"
+import { RegistryInstall } from "@/components/RegistryItem"
 
 
 AddFieldForm 是受控的“新增属性字段”表单主体。它只处理字段名、字段类型、与类型匹配的默认值、nullable 和说明输入；弹窗、底栏提交、schema 写入和校验策略由调用方负责。
@@ -49,7 +49,3 @@ import {
 ## 无障碍
 
 字段使用可读标签和输入控件。类型按钮是 `button`，日期选择器由可聚焦触发按钮与 Calendar 组成，nullable 使用复选框与 `label` 绑定。外层提交区应提供明确的错误文本，并把 Dialog 标题、说明和提交按钮状态暴露给键盘与读屏用户。
-
-## 依赖
-
-<RegistryDependencies registryName="add-field-form" />

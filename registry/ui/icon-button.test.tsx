@@ -75,7 +75,7 @@ describe("IconButton", () => {
     const classes = button.props.className.split(/\s+/)
 
     expect(classes).toContain("size-8")
-    expect(classes).toContain("rounded-none")
+    expect(classes).toContain("rounded-md")
     expect(classes).toContain("focus-visible:border-ring")
     expect(classes).toContain("focus-visible:ring-(length:--focus-ring-width)")
     expect(classes).toContain("focus-visible:ring-ring/20")

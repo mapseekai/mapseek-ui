@@ -1,9 +1,11 @@
-import { mkdir, mkdtemp, rm, symlink, writeFile } from "node:fs/promises"
+import { mkdir, mkdtemp, readFile, rm, symlink, writeFile } from "node:fs/promises"
 import { tmpdir } from "node:os"
-import { dirname, join } from "node:path"
+import { dirname, join, posix } from "node:path"
+import ts from "typescript"
 import { afterEach, beforeEach, describe, expect, it } from "vitest"
 import type { RegistryItem } from "../registry-model"
 import {
+  AI_ELEMENTS,
   assertGeneratedOutputMatchesCatalog,
   BASE_COMPONENTS,
   BLOCKS,
@@ -39,6 +41,42 @@ afterEach(async () => rm(fixtureRoot, { recursive: true, force: true }))
 async function codes(items: readonly RegistryItem[]) {
   return (await validateCatalog(fixtureRoot, items)).map((issue) => issue.code)
 }
+
+it("ships all local imports without relying on extra demo dependencies", async () => {
+  const items = await loadCatalog(process.cwd())
+  const catalog = new Map(items.map((item) => [`@mapseek/${item.name}`, item]))
+  const missing: string[] = []
+  for (const item of items) {
+    const dependencies = new Set([`@mapseek/${item.name}`])
+    const targets = new Set<string>()
+    for (const name of dependencies) {
+      const dependency = catalog.get(name)
+      for (const child of dependency?.registryDependencies ?? []) dependencies.add(child)
+      for (const { target, path } of dependency?.files ?? []) {
+        if (!target) continue
+        targets.add(target)
+        targets.add(`@/${path}`)
+        targets.add(
+          target.replace(/^@ui\//, "@/components/ui/").replace(/^@(components|lib)\//, "@/$1/"),
+        )
+      }
+    }
+    for (const file of item.files) {
+      if (!file.target || !/\.tsx?$/.test(file.path)) continue
+      const source = await readFile(file.path, "utf8")
+      for (const { fileName } of ts.preProcessFile(source).importedFiles) {
+        if (!fileName.startsWith(".") && !fileName.startsWith("@/")) continue
+        const path = fileName.startsWith(".")
+          ? posix.join(posix.dirname(file.target), fileName)
+          : fileName
+        const extensions = ["", ".ts", ".tsx", "/index.ts", "/index.tsx"]
+        if (!extensions.some((ext) => targets.has(path + ext)))
+          missing.push(`${item.name}: ${path}`)
+      }
+    }
+  }
+  expect(missing).toEqual([])
+})
 
 it("normalizes nested manifest file paths for validation", async () => {
   await writeFixture(
@@ -193,6 +231,7 @@ describe("assertCompleteInventory", () => {
 
   const completeCatalog = () => [
     ...BASE_COMPONENTS.map((name) => ({ name, type: "registry:ui", files: [] })),
+    ...AI_ELEMENTS.map((name) => ({ name, type: "registry:component", files: [] })),
     ...BLOCKS.map((name) => ({ name, type: "registry:block", files: [] })),
   ]
 

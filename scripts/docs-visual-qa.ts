@@ -813,12 +813,6 @@ const blockPages = [
     importPath: "@/components/blocks/layer-style-editor",
   },
   {
-    name: "layout",
-    demo: "layout",
-    sourceFunction: "LayoutDemo",
-    importPath: "@/components/blocks/layout",
-  },
-  {
     name: "add-field-form",
     demo: "add-field-form",
     sourceFunction: "AddFieldFormDemo",
@@ -841,12 +835,6 @@ const blockPages = [
     demo: "filter-panel",
     sourceFunction: "FilterPanelDemo",
     importPath: "@/components/blocks/filter-panel",
-  },
-  {
-    name: "form-inputs",
-    demo: "form-inputs",
-    sourceFunction: "FormInputsDemo",
-    importPath: "@/components/blocks/form-inputs",
   },
   {
     name: "geojson-view",
@@ -915,12 +903,6 @@ const blockPages = [
     importPath: "@/components/blocks/band-stat",
   },
   {
-    name: "linked-ref-list",
-    demo: "linked-ref-list",
-    sourceFunction: "LinkedRefListDemo",
-    importPath: "@/components/blocks/linked-ref-list",
-  },
-  {
     name: "loading-screen",
     demo: "loading-screen",
     sourceFunction: "LoadingScreenDemo",
@@ -945,12 +927,6 @@ const blockPages = [
     importPath: "@/components/blocks/processing-timeline",
   },
   {
-    name: "product-logo",
-    demo: "product-logo",
-    sourceFunction: "ProductLogoDemo",
-    importPath: "@/components/blocks/product-logo",
-  },
-  {
     name: "resource-detail-drawer",
     demo: "resource-detail-drawer",
     sourceFunction: "ResourceDetailDrawerDemo",
@@ -963,12 +939,6 @@ const blockPages = [
     importPath: "@/components/blocks/resource-grid",
   },
   {
-    name: "resource-sidebar",
-    demo: "resource-sidebar",
-    sourceFunction: "ResourceSidebarDemo",
-    importPath: "@/components/blocks/resource-sidebar",
-  },
-  {
     name: "resource-status",
     demo: "resource-status",
     sourceFunction: "ResourceStatusDemo",
@@ -979,12 +949,6 @@ const blockPages = [
     demo: "service-endpoint-row",
     sourceFunction: "ServiceEndpointRowDemo",
     importPath: "@/components/blocks/service-endpoint-row",
-  },
-  {
-    name: "service-status",
-    demo: "service-status",
-    sourceFunction: "ServiceStatusDemo",
-    importPath: "@/components/blocks/service-status",
   },
   {
     name: "stat-strip",
@@ -1011,18 +975,6 @@ const blockPages = [
     importPath: "@/components/blocks/style-color-input",
   },
   {
-    name: "style-editor-modal",
-    demo: "style-editor-modal",
-    sourceFunction: "StyleEditorModalDemo",
-    importPath: "@/components/blocks/style-editor-modal",
-  },
-  {
-    name: "style-editor-panel",
-    demo: "style-editor-panel",
-    sourceFunction: "StyleEditorPanelDemo",
-    importPath: "@/components/blocks/style-editor-panel",
-  },
-  {
     name: "style-filter-editor",
     demo: "style-filter-editor",
     sourceFunction: "StyleFilterEditorDemo",
@@ -1033,18 +985,6 @@ const blockPages = [
     demo: "style-function-editor",
     sourceFunction: "StyleFunctionEditorDemo",
     importPath: "@/components/blocks/style-function-editor",
-  },
-  {
-    name: "style-panel",
-    demo: "style-panel",
-    sourceFunction: "StylePanelDemo",
-    importPath: "@/components/blocks/style-panel",
-  },
-  {
-    name: "style-source-picker-dialog",
-    demo: "style-source-picker-dialog",
-    sourceFunction: "StyleSourcePickerDialogDemo",
-    importPath: "@/components/blocks/style-source-picker-dialog",
   },
   {
     name: "toggle-config-popover",
@@ -1297,15 +1237,17 @@ export async function assertPrimitiveInteraction(
     await expect(page.locator('[data-slot="dialog-content"]')).toBeHidden()
     await expect(saveTrigger).toBeFocused()
     await expect(page.locator('[data-demo="confirm-dialog-status"]')).toHaveText(
-      "Changes discarded",
+      localized(path, "已放弃更改", "Changes discarded"),
     )
 
     const deleteTrigger = page.locator('[data-demo="confirm-dialog-delete-trigger"]')
     await deleteTrigger.click()
     await assertDialogPortalIsVisible(page)
-    await page.getByRole("button", { name: "Delete", exact: true }).click()
+    await page.getByRole("button", { name: localized(path, "删除", "Delete"), exact: true }).click()
     await expect(deleteTrigger).toBeFocused()
-    await expect(page.locator('[data-demo="confirm-dialog-status"]')).toHaveText("Delete confirmed")
+    await expect(page.locator('[data-demo="confirm-dialog-status"]')).toHaveText(
+      localized(path, "已确认删除", "Delete confirmed"),
+    )
   }
 
   if (primitive === "context-menu") {
@@ -1313,13 +1255,15 @@ export async function assertPrimitiveInteraction(
     await page.locator('[data-demo="context-menu-duplicate"]').focus()
     await page.keyboard.press("Enter")
     await expect(page.locator('[data-demo="context-menu-status"]')).toContainText(
-      "Duplicated layer",
+      localized(path, "已复制图层", "Duplicated layer"),
     )
 
     await openContextMenu(page)
     await page.locator('[data-demo="context-menu-snapping"]').focus()
     await page.keyboard.press("Space")
-    await expect(page.locator('[data-demo="context-menu-status"]')).toContainText("snapping off")
+    await expect(page.locator('[data-demo="context-menu-status"]')).toContainText(
+      localized(path, "捕捉 关闭", "snapping off"),
+    )
     await page.keyboard.press("Escape")
     await expect(page.locator('[data-slot="context-menu-content"]')).toBeHidden()
 
@@ -1341,13 +1285,17 @@ export async function assertPrimitiveInteraction(
     await openMenuWithKeyboard(page, trigger, content)
     await page.locator('[data-demo="dropdown-menu-rename"]').focus()
     await page.keyboard.press("Enter")
-    await expect(page.locator('[data-demo="dropdown-menu-status"]')).toContainText("Renamed layer")
+    await expect(page.locator('[data-demo="dropdown-menu-status"]')).toContainText(
+      localized(path, "已重命名图层", "Renamed layer"),
+    )
     await expect(trigger).toBeFocused()
 
     await openMenuWithKeyboard(page, trigger, content)
     await page.locator('[data-demo="dropdown-menu-grid"]').focus()
     await page.keyboard.press("Space")
-    await expect(page.locator('[data-demo="dropdown-menu-status"]')).toContainText("grid hidden")
+    await expect(page.locator('[data-demo="dropdown-menu-status"]')).toContainText(
+      localized(path, "网格 隐藏", "grid hidden"),
+    )
     await page.keyboard.press("Escape")
     await expect(trigger).toBeFocused()
 
@@ -1389,8 +1337,6 @@ export async function assertPrimitiveInteraction(
     await expect(nodeTrigger).toHaveAttribute("aria-expanded", "true")
     await expect(nodeTrigger).toHaveAttribute("aria-controls", /.+/)
     await nodeTrigger.click()
-    await expect(nodeTrigger).toHaveAttribute("aria-expanded", "true")
-    await nodeTrigger.dblclick()
     await expect(nodeTrigger).toHaveAttribute("aria-expanded", "false")
     await nodeTrigger.press("Enter")
     await expect(nodeTrigger).toHaveAttribute("aria-expanded", "true")
@@ -1489,11 +1435,14 @@ export async function assertPrimitiveInteraction(
 
   if (primitive === "sonner") {
     await page.locator('[data-demo="sonner-success"]').click()
-    await assertToastRendered(page, "Dataset uploaded successfully.")
+    await assertToastRendered(
+      page,
+      localized(path, "数据集上传成功。", "Dataset uploaded successfully."),
+    )
     await page.locator('[data-demo="sonner-action"]').click()
-    await assertToastRendered(page, "Upload failed")
-    await page.getByRole("button", { name: "Retry", exact: true }).click()
-    await assertToastRendered(page, "Retry queued.")
+    await assertToastRendered(page, localized(path, "上传失败", "Upload failed"))
+    await page.getByRole("button", { name: localized(path, "重试", "Retry"), exact: true }).click()
+    await assertToastRendered(page, localized(path, "已加入重试队列。", "Retry queued."))
   }
 
   if (primitive === "slider") {
@@ -1586,6 +1535,11 @@ export async function assertPrimitiveInteraction(
 
     await trigger.hover()
     await assertPortalFits(tooltip, "hovered tooltip portal")
+    await trigger.click()
+    await expect(page.locator('[data-slot="tooltip-content"]')).toBeHidden()
+    await page.mouse.move(0, 0)
+    await trigger.hover()
+    await assertPortalFits(tooltip, "reopened tooltip portal")
     await page.mouse.move(0, 0)
     await expect(page.locator('[data-slot="tooltip-content"]')).toBeHidden()
 
@@ -1834,23 +1788,6 @@ export async function assertBlockInteraction(
     )
   }
 
-  if (block === "layout") {
-    const demo = page.locator('[data-demo="layout"]')
-    await assertNoHorizontalOverflow(demo, `${path} layout demo`)
-    await assertNoHorizontalOverflow(
-      demo.locator('[data-demo-panel="layout-scroll"]'),
-      `${path} layout scroll`,
-    )
-    await demo.locator('[data-demo-action="layout-field-action"]').click()
-    await expect(demo.locator('[data-demo-status="layout"]')).toContainText(
-      localized(path, "函数按钮已触发", "Function action triggered"),
-    )
-    await activateByKeyboard(demo.locator('[data-demo-action="layout-collapse"]'))
-    await expect(demo.locator('[data-demo-status="layout"]')).toContainText(
-      localized(path, "展开", "Expand"),
-    )
-  }
-
   if (block === "add-field-form") {
     const demo = page.locator('[data-demo="add-field-form"]')
     await expect(demo.locator('[data-demo-status="validation"]')).toContainText(
@@ -1998,26 +1935,6 @@ export async function assertBlockInteraction(
     await expect(demo.locator("pre")).toContainText("R2")
     await demo.locator('[data-demo-action="external-clear"]').click()
     await expect(demo.locator("pre")).toContainText('"rows": []')
-  }
-
-  if (block === "form-inputs") {
-    const demo = page.locator('[data-demo="form-inputs"]')
-    const stringInput = demo.getByLabel(localized(path, "字符串", "String"), { exact: true })
-    await stringInput.fill("Buildings")
-    await stringInput.blur()
-    await expect(demo.locator("pre")).toContainText("Buildings")
-    const numberInput = demo.getByLabel(localized(path, "数字", "Number"), { exact: true })
-    await numberInput.fill("24")
-    await numberInput.blur()
-    await expect(demo.locator("pre")).toContainText('"num": 24')
-    await expect(
-      demo.getByRole("checkbox", { name: localized(path, "复选框", "Checkbox") }),
-    ).toBeVisible()
-    await expect(
-      demo.getByRole("radiogroup", { name: localized(path, "短枚举", "Short enum") }),
-    ).toBeVisible()
-    await activateByKeyboard(demo.locator('[data-demo-action="reset-inputs"]'))
-    await expect(demo.locator("pre")).toContainText('"checked": false')
   }
 
   if (block === "geojson-view") {
@@ -2550,22 +2467,6 @@ export async function assertBlockInteraction(
     await assertNoHorizontalOverflow(demo, `${path} band stat`)
   }
 
-  if (block === "linked-ref-list") {
-    const demo = page.locator('[data-demo="linked-ref-list"]')
-    await expect(demo).toContainText(
-      localized(path, "派生或关联的数据集", "Derived or associated datasets"),
-    )
-    await demo
-      .getByRole("tab", { name: new RegExp(localized(path, "工作流", "Workflows")) })
-      .click()
-    await expect(demo).toContainText(localized(path, "栅格预处理", "Raster preprocessing"))
-    await expect(demo).toContainText("workflow.5f01-72cd")
-    await demo.getByRole("tab", { name: new RegExp(localized(path, "地图集", "Mapsets")) }).click()
-    await expect(demo).toContainText(localized(path, "城市绿地监测", "Urban green-space monitor"))
-    await expect(demo).toContainText("mapset.18bd-44f0")
-    await assertNoHorizontalOverflow(demo, `${path} linked refs`)
-  }
-
   if (block === "loading-screen") {
     const demo = page.locator('[data-demo="loading-screen"]')
     await expect(demo.getByRole("status")).toHaveCount(3)
@@ -2713,16 +2614,6 @@ export async function assertBlockInteraction(
     )
   }
 
-  if (block === "product-logo") {
-    const demo = page.locator('[data-demo="product-logo"]')
-    await expect(demo).toContainText("Mapseek Cloud")
-    await expect(demo).toContainText(localized(path, "主项目入口", "Primary project entry"))
-    await demo.locator('[data-demo-action="product-logo-toggle"]').click()
-    await expect(demo.locator('[data-demo-status="product-logo"]')).toContainText(
-      localized(path, "隐藏文字", "Text hidden"),
-    )
-  }
-
   if (block === "resource-detail-drawer") {
     const demo = page.locator('[data-demo="resource-detail-drawer"]')
     const sheet = page.locator('[data-slot="sheet-content"]').last()
@@ -2803,62 +2694,6 @@ export async function assertBlockInteraction(
     await demo.locator('[data-demo-action="resource-grid-empty"]').click()
     await expect(demo).toContainText(localized(path, "暂无资源", "No resources"))
     await assertNoHorizontalOverflow(demo, `${path} resource grid`)
-  }
-
-  if (block === "resource-sidebar") {
-    const demo = page.locator('[data-demo="resource-sidebar"]')
-    const typeRow = demo.getByRole("button", {
-      name: new RegExp(`^${localized(path, "图标", "Icons")}`),
-    })
-    const categoryRow = demo.getByRole("button", {
-      name: localized(path, "全部图标", "All icons"),
-    })
-    const categoryList = demo.locator('[data-slot="resource-sidebar-category-list"]')
-    const editableCategoryName = localized(path, "基础操作", "Basic operations")
-    const editableCategoryRow = demo.getByRole("button", {
-      name: editableCategoryName,
-      exact: true,
-    })
-    const editableCategory = editableCategoryRow.locator("xpath=..")
-    const typeCount = typeRow.locator("span").last()
-    const categoryCount = categoryRow.locator("xpath=..").locator(":scope > span")
-    const editableCategoryCount = editableCategory.locator(":scope > span")
-    const renameButton = editableCategory.getByRole("button", {
-      name: localized(path, "重命名", "Rename"),
-    })
-    const [typeRowBox, categoryRowBox] = await Promise.all([
-      typeRow.boundingBox(),
-      categoryRow.boundingBox(),
-    ])
-    expect(typeRowBox?.height).toBe(32)
-    expect(categoryRowBox?.height).toBe(32)
-    expect(typeRowBox?.height).toBe(categoryRowBox?.height)
-    await expect(typeCount).toHaveCSS("font-variant-numeric", /tabular-nums/)
-    await expect(categoryCount).toHaveCSS("font-variant-numeric", /tabular-nums/)
-    await expect(editableCategoryRow.locator("span[title]")).toHaveAttribute(
-      "title",
-      editableCategoryName,
-    )
-    await expect(demo.locator('[data-slot="separator"]')).toHaveCount(2)
-    await expect(categoryList).toHaveCSS("padding-bottom", "6px")
-    await editableCategoryRow.focus()
-    await expect(editableCategoryCount).toBeHidden()
-    await expect(renameButton).toBeVisible()
-    await page.keyboard.press("Tab")
-    await expect(renameButton).toBeFocused()
-    await expect(demo.getByRole("status")).toHaveCSS("font-size", "11px")
-    await demo
-      .getByRole("button", { name: new RegExp(`^${localized(path, "字体", "Fonts")}`) })
-      .click()
-    await expect(demo.locator('[data-demo-status="resource-sidebar"]')).toContainText("font")
-    await expect(demo).toContainText(localized(path, "拉丁", "Latin"))
-    await demo.getByRole("button", { name: localized(path, "拉丁", "Latin") }).click()
-    await expect(demo.locator('[data-demo-status="resource-sidebar"]')).toContainText("fc_latin")
-    await demo.getByRole("button", { name: localized(path, "新建分类", "New category") }).click()
-    await expect(demo.locator('[data-demo-status="resource-sidebar"]')).toContainText(
-      localized(path, "已新建分类", "Created category"),
-    )
-    await assertNoHorizontalOverflow(demo, `${path} resource sidebar`)
   }
 
   if (block === "resource-status") {
@@ -2963,13 +2798,6 @@ export async function assertBlockInteraction(
       localized(path, "已打开服务", "Opened service"),
     )
     await assertNoHorizontalOverflow(demo, `${path} service endpoint row`)
-  }
-
-  if (block === "service-status") {
-    const demo = page.locator('[data-demo="service-status"]')
-    await expect(demo.locator('[data-demo-status="service-status"]')).toContainText("true")
-    await demo.getByRole("switch").nth(2).click()
-    await expect(demo.locator('[data-demo-status="service-status"]')).toContainText("false")
   }
 
   if (block === "stat-strip") {
@@ -3102,42 +2930,6 @@ export async function assertBlockInteraction(
     await expect(page.locator('[data-slot="popover-content"]')).toBeHidden()
   }
 
-  if (block === "style-editor-modal") {
-    const demo = page.locator('[data-demo="style-editor-modal"]')
-    const trigger = demo.locator('[data-demo-action="style-editor-modal-open"]')
-    await openAndAssertDialog(page, trigger)
-    const dialog = page.locator('[data-slot="dialog-content"]').last()
-    await dialog
-      .getByRole("button", { name: localized(path, "关闭提示", "Dismiss alert"), exact: true })
-      .click()
-    await dialog.getByRole("button", { name: "OpenMapTiles", exact: true }).click()
-    await expect(demo.locator('[data-demo-status="style-editor-modal"]')).toContainText(
-      localized(path, "已选择模板", "Selected template"),
-    )
-    await dialog.getByRole("button", { name: localized(path, "保存", "Save"), exact: true }).click()
-    await expect(demo.locator('[data-demo-status="style-editor-modal"]')).toContainText(
-      localized(path, "已保存样式", "Saved style"),
-    )
-  }
-
-  if (block === "style-editor-panel") {
-    const demo = page.locator('[data-demo="style-editor-panel"]')
-    await assertNoHorizontalOverflow(demo, `${path} style editor panel`)
-    await expect(demo).toContainText(localized(path, "地表覆盖", "Landcover"))
-    await expect(
-      demo.getByRole("textbox", { name: localized(path, "类型", "Type") }).nth(1),
-    ).toHaveValue(localized(path, "栅格", "Raster"))
-    await demo.locator('[data-demo-action="style-editor-panel-add"]').click()
-    await expect(demo).toContainText(localized(path, "分析网格", "Analysis Grid"))
-    await expect(demo.locator('[data-demo-status="style-editor-panel"]')).toContainText(
-      localized(path, "已添加临时数据源", "Added temporary source"),
-    )
-    await demo.locator('[data-demo-action="style-editor-panel-remove-openmaptiles"]').click()
-    await expect(demo.locator('[data-demo-status="style-editor-panel"]')).toContainText(
-      localized(path, "已删除", "Removed"),
-    )
-  }
-
   if (block === "style-filter-editor") {
     const demo = page.locator('[data-demo="style-filter-editor"]')
     await demo.locator('[data-demo-action="style-filter-editor-add"]').click()
@@ -3169,54 +2961,6 @@ export async function assertBlockInteraction(
     await demo.locator('[data-demo-action="style-function-editor-expression"]').click()
     await expect(demo.locator('[data-demo-status="style-function-editor"]')).toContainText(
       localized(path, "已转为表达式", "Converted to expression"),
-    )
-  }
-
-  if (block === "style-panel") {
-    const demo = page.locator('[data-demo="style-panel"]')
-    await demo
-      .getByRole("button", {
-        name: `${localized(path, "填充颜色", "Fill color")} #2563eb`,
-        exact: true,
-      })
-      .click()
-    await expect(demo.locator('[data-demo-status="style-panel"]')).toContainText(
-      localized(path, "已更新样式", "Updated style"),
-    )
-    const slider = demo.getByRole("slider").first()
-    await slider.focus()
-    await page.keyboard.press("ArrowRight")
-    await expect(demo.locator('[data-demo-status="style-panel"]')).toContainText(
-      localized(path, "已更新样式", "Updated style"),
-    )
-    await demo.locator('[data-demo-action="style-panel-reset"]').click()
-    await expect(demo.locator('[data-demo-status="style-panel"]')).toContainText(
-      localized(path, "重置", "Reset"),
-    )
-  }
-
-  if (block === "style-source-picker-dialog") {
-    const demo = page.locator('[data-demo="style-source-picker-dialog"]')
-    const trigger = demo.locator('[data-demo-action="style-source-picker-dialog-open"]')
-    await openAndAssertDialog(page, trigger)
-    const dialog = page.locator('[data-slot="dialog-content"]').last()
-    await expect(dialog).toContainText(localized(path, "道路网络", "Road Network"))
-    await expect(dialog).toContainText(localized(path, "地形 DEM", "Terrain DEM"))
-    await dialog
-      .getByPlaceholder(
-        localized(path, "搜索名称、路径或 UID...", "Search by name, path, or UID..."),
-      )
-      .fill(localized(path, "道路", "road"))
-    await dialog.getByRole("button", { name: localized(path, "道路网络", "Road Network") }).click()
-    await expect(dialog).toContainText(localized(path, "已选择 1 个源", "Selected 1 source(s)"))
-    await dialog
-      .getByRole("button", { name: localized(path, "确认", "Confirm"), exact: true })
-      .click()
-    await expect(demo.locator('[data-demo-status="style-source-picker-dialog"]')).toContainText(
-      localized(path, "已添加源", "Added sources"),
-    )
-    await expect(demo.locator('[data-demo-status="style-source-picker-dialog"]')).toContainText(
-      localized(path, "道路网络", "Road Network"),
     )
   }
 

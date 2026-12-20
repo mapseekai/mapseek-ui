@@ -1,24 +1,19 @@
-import type { ReactNode } from "react"
+import type { ComponentProps, ReactNode } from "react"
 import { renderToStaticMarkup } from "react-dom/server"
 import { describe, expect, it, vi } from "vitest"
 
 const inputNumberState = vi.hoisted(() => ({
   onValueChange: undefined as undefined | ((value: number | null) => void),
 }))
+const calendarImport = vi.hoisted(() => vi.fn())
+const calendarPopover = vi.hoisted(() => ({ renderContent: false }))
 
-vi.mock("@/components/ui/button", () => ({
-  Button: ({ children, size, ...props }: { children?: ReactNode; size?: string }) => (
-    <button data-size={size} {...props}>
-      {children}
-    </button>
-  ),
-}))
-vi.mock("@/components/ui/calendar", () => ({ Calendar: () => <div data-slot="calendar" /> }))
-vi.mock("@/components/ui/input", () => ({
-  Input: ({ className, ...props }: { className?: string }) => (
-    <input data-slot="input" className={["h-8", className].filter(Boolean).join(" ")} {...props} />
-  ),
-}))
+vi.mock("@/components/ui/button", async () => import("../../ui/button"))
+vi.mock("@/components/ui/calendar", () => {
+  calendarImport()
+  throw new Error("Calendar chunk unavailable")
+})
+vi.mock("@/components/ui/input", async () => import("../../ui/input"))
 vi.mock("@/components/ui/input-group", () => ({
   InputGroup: ({ children }: { children?: ReactNode }) => (
     <fieldset data-slot="input-group">{children}</fieldset>
@@ -53,19 +48,20 @@ vi.mock("@/components/ui/input-number", () => ({
     return <input data-slot="input-number" data-unit={unit} value={value ?? ""} readOnly />
   },
 }))
-vi.mock("@/components/ui/popover", () => ({
-  Popover: "div",
-  PopoverContent: "div",
-  PopoverTrigger: ({ render }: { render?: ReactNode }) => <>{render}</>,
-}))
-vi.mock("@/components/ui/select", () => ({
-  Select: "div",
-  SelectContent: "div",
-  SelectGroup: "div",
-  SelectItem: "div",
-  SelectTrigger: "button",
-  SelectValue: "span",
-}))
+vi.mock("@/components/ui/popover", async () => {
+  const { Popover, PopoverContent, PopoverTrigger } = await import("../../ui/popover")
+  return {
+    Popover,
+    PopoverTrigger,
+    PopoverContent: (props: ComponentProps<typeof PopoverContent>) =>
+      calendarPopover.renderContent ? (
+        <div data-slot="popover-content">{props.children}</div>
+      ) : (
+        <PopoverContent {...props} />
+      ),
+  }
+})
+vi.mock("@/components/ui/select", async () => import("../../ui/select"))
 vi.mock("@/components/ui/tag", () => ({
   Tag: ({ children, color, size }: { children?: ReactNode; color?: string; size?: string }) => (
     <span data-slot="tag" data-color={color} data-size={size}>
@@ -159,7 +155,7 @@ describe("EditField", () => {
     expect(onChange).toHaveBeenNthCalledWith(2, "area_m2", null)
   })
 
-  it("uses an explicit default Button size for date editing", () => {
+  it("renders a default-sized date trigger and defers the closed calendar", () => {
     const html = renderToStaticMarkup(
       <EditField
         name="updated"
@@ -171,6 +167,9 @@ describe("EditField", () => {
     )
 
     expect(html).toContain('data-size="default"')
+    expect(html).toContain('aria-expanded="false"')
+    expect(html).not.toContain('data-slot="calendar"')
+    expect(calendarImport).not.toHaveBeenCalled()
   })
 
   it("disables locked fields so they cannot receive focus", () => {
@@ -184,13 +183,37 @@ describe("EditField", () => {
       />,
     )
 
-    expect(html).toMatch(/<input[^>]*data-slot="input"[^>]*disabled=""/)
+    expect(html).toMatch(/<input(?=[^>]*data-slot="input")(?=[^>]*disabled="")/)
     expect(html).toContain('aria-label="fid"')
     expect(html).not.toContain('readOnly=""')
     expect(html).toContain("bg-input-surface")
     expect(html).not.toContain("bg-muted")
     expect(html).toContain('class="mb-1 flex')
     expect(html).not.toContain("mb-[3px]")
+  })
+
+  it("displays the normalized attribute date without requesting the calendar during render", () => {
+    calendarPopover.renderContent = true
+
+    try {
+      const html = renderToStaticMarkup(
+        <EditField
+          name="updated"
+          value="2028/02/29 12:00:00"
+          meta={{ name: "updated", kind: "date" }}
+          primaryKeyLabel="Primary key"
+          onChange={() => {}}
+        />,
+      )
+
+      expect(html).toContain('aria-label="updated"')
+      expect(html).toContain(">2028-02-29</span>")
+      expect(html).toContain('data-slot="popover-content"')
+      expect(html).not.toContain('type="date"')
+      expect(calendarImport).not.toHaveBeenCalled()
+    } finally {
+      calendarPopover.renderContent = false
+    }
   })
 })
 
@@ -228,7 +251,7 @@ describe("ReadField", () => {
       />,
     )
 
-    expect(html).toMatch(/<input[^>]*data-slot="input"[^>]*disabled=""/)
+    expect(html).toMatch(/<input(?=[^>]*data-slot="input")(?=[^>]*disabled="")/)
     expect(html).not.toContain('readOnly=""')
   })
 })

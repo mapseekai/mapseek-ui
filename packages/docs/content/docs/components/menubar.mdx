@@ -7,7 +7,7 @@ showcase: menubar
 ---
 
 import { ShowcaseDemo } from "@/components/ShowcaseDemo"
-import { RegistryDependencies, RegistryInstall } from "@/components/RegistryItem"
+import { RegistryInstall } from "@/components/RegistryItem"
 
 用于桌面式命令与分组菜单的菜单栏。
 
@@ -19,6 +19,4 @@ import { RegistryDependencies, RegistryInstall } from "@/components/RegistryItem
 
 <ShowcaseDemo registryName="menubar" demo="overview" title="Menubar" description="用于桌面式命令与分组菜单的菜单栏。" />
 
-## 依赖
-
-<RegistryDependencies registryName="menubar" />
+需要让无图标项与带图标项对齐时，给菜单项或标签传入 `inset`。缩进会跟随文字方向。

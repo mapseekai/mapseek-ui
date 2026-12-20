@@ -15,20 +15,46 @@ Mapseek UI base tokens come from `@mapseek/theme`. After installation, theme CSS
 pnpm dlx shadcn@latest add @mapseek/theme
 ```
 
-`@mapseek/theme` provides the colors, radii, shadowless defaults, and state tokens used by Mapseek UI components. It is not a remote stylesheet; installed theme files belong to the application source tree.
+`@mapseek/theme` provides the colors, radii, shadows and elevation, and state tokens used by Mapseek UI components. It is not a remote stylesheet; installed theme files belong to the application source tree.
+
+## Radius tokens
+
+Corner radii derive multiplicatively from a single `--radius` base variable (default `0.25rem` = 4px): `--radius-sm` (2px), `--radius-md` (4px), `--radius-lg` (6px), `--radius-xl` (8px), and `--radius-2xl` (12px). Edge-flush drawers, scrollbars, and row/grid buttons stay `0px`. Add the override below after the theme to switch cleanly back to sharp zero-radius corners:
+
+```css
+:root {
+  --radius: 0rem;
+}
+```
+
+## Shadows and Elevation
+
+General decorative shadow tokens (`--shadow-2xs`–`--shadow-2xl`, `--shadow-inset`) and map floating controls (`--shadow-map-float`) are driven by `--shadow-color` and adapt automatically across light and dark themes. Cards, emphasized containers, and map controls may pair restrained single-layer shadows with crisp 1px borders.
+
+Menus and popovers use `--elevation-popup`. Dialogs and sheets use `--elevation-modal`. Both adapt to dark mode. Add `className="shadow-none"` to an individual popup or dialog content component to keep it flat. To disable both globally, add these overrides after the theme. A transparent shadow keeps focus rings intact.
+
+```css
+:root, .dark, [data-theme="dark"] {
+  --elevation-popup: 0 0 transparent;
+  --elevation-modal: 0 0 transparent;
+}
+```
+
+With older themes that omit these variables, overlays keep their outlines without extra shadows. Merge both variables into the light and dark themes to enable shadows.
+
+Upgrading the entire theme activates existing utilities such as `shadow-sm`. To keep flat surfaces, retain the previous scale and merge only the two overlay variables. The overrides above affect overlays only. Use `0 0 transparent`. Setting either variable to `none` invalidates the combined shadow and removes the ring.
+
+`NavigationMenuContent` sits inside the popup. To disable the navigation menu shadow separately, set `--elevation-popup: 0 0 transparent` on `[data-slot="navigation-menu-popup"]` in your application stylesheet.
 
 ## src/app.css
 
-Import shadcn, Tailwind, and the Mapseek theme output from the application's `src/app.css`. A typical entry looks like this:
+Start with Tailwind in the CSS entry configured in `components.json`. The CLI merges the theme into that file. Keep existing imports, token overrides and `@source` rules.
 
 ```css
 @import "tailwindcss";
-@import "tw-animate-css";
-@import "shadcn/tailwind.css";
-@import "./theme.css";
 ```
 
-If your project already has `src/app.css`, merge the Mapseek theme import into that entry and preserve application-owned token overrides and `@source` rules.
+Mapseek components use Tailwind selectors such as `data-[orientation=horizontal]:flex-col`. The theme leaves your application’s `data-horizontal` and `data-vertical` variants untouched. If older copies of the components depend on orientation aliases, update those components before removing any local aliases. Keep imports and variants used by other components.
 
 ## Ownership Boundary
 

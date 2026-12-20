@@ -16,7 +16,7 @@ export default async function Layout({
   const { slug } = await params
   const { lang } = resolveRoute(slug)
   return (
-    <DocsLayout {...baseOptions()} tree={source.pageTree[lang]}>
+    <DocsLayout {...baseOptions(lang)} tree={source.pageTree[lang]}>
       <DocsProviders>{children}</DocsProviders>
     </DocsLayout>
   )

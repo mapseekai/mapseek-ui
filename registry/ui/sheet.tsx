@@ -5,10 +5,23 @@ import type * as React from "react"
 
 import { cn } from "@/registry/lib/utils"
 
-const Sheet = DialogPrimitive.Root
-const SheetTrigger = DialogPrimitive.Trigger
-const SheetClose = DialogPrimitive.Close
-const SheetPortal = DialogPrimitive.Portal
+function Sheet<Payload>(props: DialogPrimitive.Root.Props<Payload>) {
+  return <DialogPrimitive.Root data-slot="sheet" {...props} />
+}
+
+function SheetTrigger<Payload>(
+  props: DialogPrimitive.Trigger.Props<Payload> & React.RefAttributes<HTMLElement>,
+) {
+  return <DialogPrimitive.Trigger data-slot="sheet-trigger" {...props} />
+}
+
+function SheetClose(props: React.ComponentProps<typeof DialogPrimitive.Close>) {
+  return <DialogPrimitive.Close data-slot="sheet-close" {...props} />
+}
+
+function SheetPortal(props: React.ComponentProps<typeof DialogPrimitive.Portal>) {
+  return <DialogPrimitive.Portal data-slot="sheet-portal" {...props} />
+}
 
 function SheetBackdrop({
   className,
@@ -27,7 +40,7 @@ function SheetBackdrop({
 }
 
 const sheetVariants = cva(
-  "fixed z-[1060] flex flex-col border-border bg-background outline-none transition-[opacity,transform] duration-150 motion-reduce:transition-none focus-visible:ring-[3px] focus-visible:ring-ring/20 data-[ending-style]:opacity-0 data-[starting-style]:opacity-0",
+  "fixed z-[1060] flex flex-col border-border bg-background outline-none transition-[opacity,transform] duration-150 motion-reduce:transition-none focus-visible:ring-(length:--focus-ring-width) focus-visible:ring-ring/20 data-[ending-style]:opacity-0 data-[starting-style]:opacity-0",
   {
     variants: {
       side: {
@@ -48,6 +61,7 @@ const sheetVariants = cva(
 type SheetContentProps = Omit<React.ComponentProps<typeof DialogPrimitive.Popup>, "title"> &
   VariantProps<typeof sheetVariants> & {
     hideClose?: boolean
+    showCloseButton?: boolean
   }
 
 function SheetContent({
@@ -55,68 +69,97 @@ function SheetContent({
   className,
   children,
   hideClose,
+  showCloseButton = true,
   ...props
 }: SheetContentProps) {
+  const classes = (extra?: string) =>
+    cn(sheetVariants({ side }), "shadow-(--elevation-modal,0_0_transparent)", extra)
   return (
     <SheetPortal>
       <SheetBackdrop />
       <DialogPrimitive.Popup
         data-slot="sheet-content"
-        className={cn(sheetVariants({ side }), className)}
+        data-side={side}
+        className={
+          typeof className === "function"
+            ? (state) => classes(className(state))
+            : classes(className)
+        }
         {...props}
       >
         {children}
-        {!hideClose && (
-          <DialogPrimitive.Close
-            className="absolute top-3 right-3 grid size-8 cursor-pointer place-items-center text-muted-foreground hover:bg-accent/50 hover:text-foreground focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ring/20"
+        {showCloseButton && !hideClose && (
+          <SheetClose
+            className="absolute top-3 inset-e-3 grid size-8 cursor-pointer place-items-center rounded-md text-muted-foreground hover:bg-accent/50 hover:text-foreground focus-visible:outline-none focus-visible:ring-(length:--focus-ring-width) focus-visible:ring-ring/20"
             aria-label="关闭"
           >
             <IconX aria-hidden="true" size={14} />
-          </DialogPrimitive.Close>
+          </SheetClose>
         )}
       </DialogPrimitive.Popup>
     </SheetPortal>
   )
 }
 
-function SheetHeader({ className, ...props }: React.ComponentProps<"div">) {
+function SheetHeader({
+  reserveClose = false,
+  className,
+  ...props
+}: React.ComponentProps<"div"> & { reserveClose?: boolean }) {
   return (
     <div
       data-slot="sheet-header"
-      className={cn("flex flex-col gap-1 border-b border-border px-4 py-3", className)}
+      className={cn(
+        "flex flex-col gap-1 border-b border-border px-4 py-3",
+        reserveClose && "pe-12",
+        className,
+      )}
       {...props}
     />
   )
 }
 
-function SheetTitle({ className, ...props }: React.ComponentProps<typeof DialogPrimitive.Title>) {
+function SheetTitle({
+  truncate = false,
+  className,
+  ...props
+}: React.ComponentProps<typeof DialogPrimitive.Title> & { truncate?: boolean }) {
   return (
     <DialogPrimitive.Title
       data-slot="sheet-title"
-      className={cn("text-headline-md", className)}
+      className={cn("text-headline-md", truncate && "truncate", className)}
       {...props}
     />
   )
 }
 
 function SheetDescription({
+  truncate = false,
   className,
   ...props
-}: React.ComponentProps<typeof DialogPrimitive.Description>) {
+}: React.ComponentProps<typeof DialogPrimitive.Description> & { truncate?: boolean }) {
   return (
     <DialogPrimitive.Description
       data-slot="sheet-description"
-      className={cn("text-body-md text-muted-foreground", className)}
+      className={cn("text-body-md text-muted-foreground", truncate && "truncate", className)}
       {...props}
     />
   )
 }
 
-function SheetBody({ className, ...props }: React.ComponentProps<"div">) {
+function SheetBody({
+  variant = "default",
+  className,
+  ...props
+}: React.ComponentProps<"div"> & { variant?: "default" | "padded" }) {
   return (
     <div
       data-slot="sheet-body"
-      className={cn("min-h-0 flex-1 overflow-auto overscroll-contain", className)}
+      className={cn(
+        "min-h-0 flex-1 overflow-auto overscroll-contain",
+        variant === "padded" && "flex flex-col gap-3 p-4 text-body-md",
+        className,
+      )}
       {...props}
     />
   )

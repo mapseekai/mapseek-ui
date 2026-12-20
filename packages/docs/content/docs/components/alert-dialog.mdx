@@ -7,7 +7,7 @@ showcase: alert-dialog
 ---
 
 import { ShowcaseDemo } from "@/components/ShowcaseDemo"
-import { RegistryDependencies, RegistryInstall } from "@/components/RegistryItem"
+import { RegistryInstall } from "@/components/RegistryItem"
 
 用于确认高风险或不可逆操作的模态对话框。
 
@@ -19,6 +19,4 @@ import { RegistryDependencies, RegistryInstall } from "@/components/RegistryItem
 
 <ShowcaseDemo registryName="alert-dialog" demo="overview" title="Alert Dialog" description="用于确认高风险或不可逆操作的模态对话框。" />
 
-## 依赖
-
-<RegistryDependencies registryName="alert-dialog" />
+`AlertDialogContent` 支持 `size="sm"`。在标题前放置 `AlertDialogMedia` 展示图标，保留可读的标题和描述。

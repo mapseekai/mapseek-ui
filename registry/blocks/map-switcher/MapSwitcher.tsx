@@ -114,17 +114,11 @@ function MapSwitcherItem({ id, label, image, color }: MapSwitcherItemData) {
   if (variant === "image") {
     return (
       <DropdownMenuRadioItem
+        variant="tile"
         value={id}
         closeOnClick
         title={label}
-        className={cn(
-          "flex w-[88px] cursor-pointer flex-col items-center gap-1 p-1.5 ring-inset transition-colors",
-          // Card-type tile: hover and selected share the primary 5% fill + 1px ring.
-          "hover:bg-primary/5 hover:ring-1 hover:ring-primary focus:bg-primary/5 focus:text-foreground focus:ring-1 focus:ring-primary",
-          "data-checked:bg-primary/5 data-checked:ring-1 data-checked:ring-primary",
-          // The persistent fill + ring is the selection indicator — no check badge.
-          "[&_[data-slot=dropdown-menu-radio-item-indicator]]:hidden",
-        )}
+        className={"flex w-[88px] cursor-pointer flex-col items-center"}
       >
         {/* Thumbnail: 76×52px */}
         <span className="flex h-[52px] w-[76px] items-center justify-center overflow-hidden">
@@ -171,15 +165,13 @@ function MapSwitcherTrigger({ label = "Basemap", className }: MapSwitcherTrigger
       <DropdownMenuTrigger
         render={
           <Button
-            variant="ghost"
+            tone="muted"
+            variant="map"
             size="icon"
             type="button"
             aria-label={label}
             title={label}
-            className={cn(
-              "size-8 rounded-none border border-border bg-card text-muted-foreground hover:text-foreground",
-              className,
-            )}
+            className={cn("size-8", className)}
           >
             <IconStack2 size={14} stroke={1.5} />
           </Button>
@@ -192,14 +184,11 @@ function MapSwitcherTrigger({ label = "Basemap", className }: MapSwitcherTrigger
     <DropdownMenuTrigger
       render={
         <Button
-          variant="ghost"
-          size="sm"
+          variant="map"
+          size="content"
           type="button"
           title={item?.label}
-          className={cn(
-            "group flex h-auto w-[76px] cursor-pointer flex-col gap-0 border-border bg-card p-0",
-            className,
-          )}
+          className={cn("group flex h-auto w-[76px] cursor-pointer flex-col", className)}
         >
           {/* Top area: thumbnail or color block */}
           <span className="flex h-11 w-full items-center justify-center overflow-hidden">
@@ -258,7 +247,7 @@ function MapSwitcherPanel({ className, children }: MapSwitcherPanelProps) {
       <DropdownMenuRadioGroup
         value={selectedId ?? ""}
         onValueChange={onSelect}
-        className={cn(variant === "image" && "grid grid-cols-2 gap-1")}
+        className={variant === "image" ? "grid grid-cols-2" : undefined}
       >
         {children}
       </DropdownMenuRadioGroup>

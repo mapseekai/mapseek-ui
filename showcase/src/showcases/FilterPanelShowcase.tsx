@@ -48,7 +48,7 @@ export function FilterPanelDemo({ locale = "zh-CN" }: LocalizedDemoProps) {
   return (
     <div className="flex w-full max-w-md flex-col gap-3">
       <p className="m-0 text-xs text-muted-foreground">{demoLabels.intro}</p>
-      <div className="border border-border bg-card p-4">
+      <div className="rounded-lg border border-border bg-card p-4">
         <FilterPanel
           fields={["type", "name", "area_m2"]}
           value={value}
@@ -79,7 +79,7 @@ export function FilterPanelDemo({ locale = "zh-CN" }: LocalizedDemoProps) {
           {demoLabels.statusPrefix}: {value.mode}
         </span>
       </div>
-      <div className="not-prose max-h-40 w-full min-w-0 overflow-auto border border-border bg-muted/30">
+      <div className="not-prose max-h-40 w-full min-w-0 overflow-auto rounded-md border border-border bg-muted/30">
         <pre className="m-0 min-w-max p-2 font-mono !text-[10px] !leading-4">
           {JSON.stringify(value, null, 2)}
         </pre>

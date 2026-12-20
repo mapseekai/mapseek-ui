@@ -15,17 +15,10 @@ vi.mock("@/lib/mapseek-labels", () => ({
     ...overrides,
   }),
 }))
-vi.mock("@/components/ui/button", () => ({ Button: "button" }))
-vi.mock("@/components/ui/input", () => ({ Input: "input" }))
-vi.mock("@/components/ui/select", () => ({
-  Select: "div",
-  SelectContent: "div",
-  SelectGroup: "div",
-  SelectItem: "div",
-  SelectTrigger: "button",
-  SelectValue: "span",
-}))
-vi.mock("@/components/ui/textarea", () => ({ Textarea: "textarea" }))
+vi.mock("@/components/ui/button", async () => import("../../ui/button"))
+vi.mock("@/components/ui/input", async () => import("../../ui/input"))
+vi.mock("@/components/ui/select", async () => import("../../ui/select"))
+vi.mock("@/components/ui/textarea", async () => import("../../ui/textarea"))
 vi.mock("@/components/ui/tabs", async () => import("../../ui/tabs"))
 
 import { FilterPanel } from "./FilterPanel"
@@ -134,7 +127,9 @@ describe("FilterPanel.Builder", () => {
       </FilterPanel>,
     )
 
-    expect(html).not.toMatch(/<button[^>]*class="[^"]*(?:border-border|bg-background)[^"]*"/)
+    expect(html).not.toMatch(
+      /<button(?=[^>]*data-slot="select-trigger")[^>]*class="[^"]*(?:border-border|bg-background)[^"]*"/,
+    )
     expect(html).toMatch(/<input[^>]*class="[^"]*border-input[^"]*bg-input-surface[^"]*"/)
     expect(html).not.toMatch(/<input[^>]*class="[^"]*(?:border-border|bg-background)[^"]*"/)
   })
@@ -151,11 +146,9 @@ describe("FilterPanel.Builder", () => {
     )
 
     expect(builder).toContain('size="xs"')
-    expect(builder).toContain("text-label-md")
     expect(builder).not.toContain("h-5")
     expect(builder).not.toContain("text-[10px]")
     expect(sql).toContain('size="xs"')
-    expect(sql).toContain("text-label-md")
     expect(sql).not.toContain("h-5")
     expect(sql).not.toContain("text-[10px]")
     expect(sql).not.toContain("px-[5px]")

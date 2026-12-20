@@ -7,7 +7,7 @@ showcase: toolbox
 ---
 
 import { ShowcaseDemo } from "@/components/ShowcaseDemo"
-import { RegistryDependencies, RegistryInstall } from "@/components/RegistryItem"
+import { RegistryInstall } from "@/components/RegistryItem"
 
 Toolbox is a controlled spatial-analysis toolbox with search, favorites, recents, quick access, parameter details, and run status.
 
@@ -28,7 +28,3 @@ import { Toolbox, type ToolboxTool } from "@/components/blocks/toolbox"
 ## State boundary
 
 The caller owns tool data, filtering, favorites, recents, the active tool, and run results. The component owns only the interaction structure and accessible states.
-
-## Dependencies
-
-<RegistryDependencies registryName="toolbox" />

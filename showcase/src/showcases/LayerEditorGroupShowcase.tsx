@@ -14,7 +14,7 @@ export function LayerEditorGroupDemo({ locale = "zh-CN" }: LocalizedDemoProps) {
       </div>
       <div
         data-demo-panel="layer-editor-group"
-        className="h-[420px] w-full max-w-[380px] overflow-y-auto border border-border bg-card"
+        className="h-[420px] w-full max-w-[380px] overflow-y-auto rounded-lg border border-border bg-card"
       >
         <LayerEditorGroup sections={buildLayerEditorSections(locale)} />
       </div>

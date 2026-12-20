@@ -7,7 +7,6 @@ export const blockShowcases = [
   block("toolbar", "Toolbar 编辑工具条", () => import("./ToolbarShowcase")),
   block("add-field-form", "AddFieldForm 添加字段", () => import("./AddFieldFormShowcase")),
   block("app-top-bar", "AppTopBar 应用顶栏", () => import("./AppTopBarShowcase")),
-  block("product-logo", "ProductLogo 产品 Logo", () => import("./ProductLogoShowcase")),
   block("attr-inspector", "AttrInspector 属性面板", () => import("./AttrInspectorShowcase")),
   block("attr-table", "AttrTable 属性表", () => import("./AttrTableShowcase")),
   block("band-stat", "BandStat 波段统计", () => import("./BandStatShowcase")),
@@ -17,8 +16,12 @@ export const blockShowcases = [
     "CoordinateSystemCombobox 坐标系选择",
     () => import("./CoordinateSystemComboboxShowcase"),
   ),
-  block("form-inputs", "FormInputs 表单输入", () => import("./FormInputsShowcase")),
-  block("geojson-view", "GeoJSONView 要素 JSON", () => import("./GeoJSONViewShowcase")),
+  block(
+    "geojson-view",
+    "GeoJSONView 要素 JSON",
+    () => import("./GeoJSONViewShowcase"),
+    "GeoJSONViewDemo",
+  ),
   block("json-editor", "JsonEditor JSON 编辑", () => import("./JsonEditorShowcase")),
   block("layer-panel", "LayerPanel 图层面板", () => import("./LayerPanelShowcase")),
   block(
@@ -31,8 +34,6 @@ export const blockShowcases = [
     "LayerStyleEditor 图层样式编辑器",
     () => import("./LayerStyleEditorShowcase"),
   ),
-  block("layout", "Layout 布局原子", () => import("./LayoutShowcase")),
-  block("linked-ref-list", "LinkedRefList 关联引用", () => import("./LinkedRefListShowcase")),
   block("map-controls", "MapControls 地图控件", () => import("./MapControlsShowcase")),
   block("map-search", "MapSearch 地图搜索", () => import("./MapSearchShowcase")),
   block(
@@ -63,11 +64,6 @@ export const blockShowcases = [
     () => import("./PlaceholderGlyphShowcase"),
   ),
   block("raster-style-panel", "RasterStyle 栅格样式", () => import("./RasterStylePanelShowcase")),
-  block(
-    "resource-sidebar",
-    "ResourceSidebar 资源库侧栏",
-    () => import("./ResourceSidebarShowcase"),
-  ),
   block("resource-grid", "ResourceGrid 资源库网格", () => import("./ResourceGridShowcase")),
   block(
     "resource-detail-drawer",
@@ -80,20 +76,9 @@ export const blockShowcases = [
     "ServiceEndpointRow 服务地址",
     () => import("./ServiceEndpointRowShowcase"),
   ),
-  block("service-status", "ServiceStatus 服务状态", () => import("./ServiceStatusShowcase")),
   block("split-tool-picker", "SplitTool 工具拆分选择", () => import("./SplitToolPickerShowcase")),
   block("stat-strip", "StatStrip 统计条", () => import("./StatStripShowcase")),
   block("style-color-input", "StyleColorInput 颜色输入", () => import("./StyleColorInputShowcase")),
-  block(
-    "style-editor-modal",
-    "StyleEditorModal 样式编辑器弹窗",
-    () => import("./StyleEditorModalShowcase"),
-  ),
-  block(
-    "style-editor-panel",
-    "StyleEditorPanel 样式编辑器面板",
-    () => import("./StyleEditorPanelShowcase"),
-  ),
   block(
     "style-filter-editor",
     "StyleFilterEditor 过滤器编辑器",
@@ -104,11 +89,6 @@ export const blockShowcases = [
     "StyleFunctionEditor 样式函数编辑器",
     () => import("./StyleFunctionEditorShowcase"),
   ),
-  block(
-    "style-source-picker-dialog",
-    "StyleSourcePickerDialog 添加源弹窗",
-    () => import("./StyleSourcePickerDialogShowcase"),
-  ),
   block("storage-meter", "StorageMeter 存储用量", () => import("./StorageMeterShowcase")),
   block(
     "toggle-config-popover",
@@ -118,6 +98,5 @@ export const blockShowcases = [
   block("filter-panel", "FilterPanel 过滤面板", () => import("./FilterPanelShowcase")),
   block("loading-screen", "LoadingScreen 加载界面", () => import("./LoadingScreenShowcase")),
   block("resource-status", "ResourceStatus 资源状态", () => import("./ResourceStatusShowcase")),
-  block("style-panel", "StylePanel 样式面板", () => import("./StylePanelShowcase")),
   block("custom-colormap", "CustomColormap 配色编辑", () => import("./CustomColormapShowcase")),
 ] satisfies readonly ShowcaseEntry[]

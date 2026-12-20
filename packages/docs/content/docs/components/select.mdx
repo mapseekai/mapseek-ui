@@ -7,7 +7,7 @@ showcase: select
 ---
 
 import { ShowcaseDemo } from "@/components/ShowcaseDemo"
-import { RegistryDependencies, RegistryInstall } from "@/components/RegistryItem"
+import { RegistryInstall } from "@/components/RegistryItem"
 
 
 Select 用于有限选项的单值选择，例如 CRS、格式和模式。它基于 Base UI Select，并把 item label 映射到 trigger value。
@@ -44,6 +44,4 @@ import {
 
 为无可见 label 的 select 提供 `aria-label`。键盘用户应能通过 Enter/Space 打开、方向键移动、Enter 选择、Escape 关闭。
 
-## 依赖
-
-<RegistryDependencies registryName="select" />
+长列表的滚动按钮提供 `select-scroll-up-button` 和 `select-scroll-down-button` 两个 `data-slot`。`Select` 默认保留 `modal={false}`。

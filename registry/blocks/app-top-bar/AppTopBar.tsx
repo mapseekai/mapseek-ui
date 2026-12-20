@@ -90,11 +90,12 @@ export function AppTopBar({
             <TooltipTrigger
               render={
                 <Button
+                  tone="muted"
                   aria-label={labels.back}
                   variant="ghost"
                   size={sizeConfig.backButtonSize}
                   onClick={onBack}
-                  className="-ml-1 rounded-none text-muted-foreground hover:text-foreground"
+                  className="-ml-1"
                 >
                   <IconArrowLeft />
                 </Button>
@@ -149,12 +150,13 @@ export function AppTopBar({
 
           {onSave && (
             <Button
+              variant="default"
               size={sizeConfig.saveButtonSize}
               aria-label={labels.save}
               disabled={saveDisabled || savePending}
               aria-busy={savePending || undefined}
               onClick={() => void onSave()}
-              className="m-0 rounded-none border-primary bg-primary text-body-md-medium text-primary-foreground hover:bg-primary/90"
+              className="m-0"
             >
               <IconDeviceFloppy data-icon="inline-start" /> {labels.save}
             </Button>

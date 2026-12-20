@@ -37,7 +37,7 @@ const Toaster = ({ ...props }: ToasterProps) => {
       style={
         {
           // Square corners — non-negotiable per design system.
-          "--border-radius": "0px",
+          "--border-radius": "var(--radius-md)",
           // Calm popover surface; data-type classes supply the semantic border.
           "--normal-bg": "var(--popover)",
           "--normal-text": "var(--popover-foreground)",
@@ -56,16 +56,16 @@ const Toaster = ({ ...props }: ToasterProps) => {
       toastOptions={{
         classNames: {
           toast:
-            "group/toast !h-auto !min-h-0 !w-fit !min-w-0 !max-w-[calc(100vw-2rem)] !rounded-none !border !border-border !px-3 !py-2.5 !font-sans !text-body-md !shadow-none data-[type=success]:!border-primary data-[type=error]:!border-destructive data-[type=warning]:!border-warning data-[type=info]:!border-info data-[x-position=center]:inset-x-0! data-[x-position=center]:mx-auto!",
+            "group/toast !h-auto !min-h-0 !w-fit !min-w-0 !max-w-[calc(100vw-2rem)] !rounded-md !border !border-border !px-3 !py-2.5 !font-sans !text-body-md !shadow-none data-[type=success]:!border-primary data-[type=error]:!border-destructive data-[type=warning]:!border-warning data-[type=info]:!border-info data-[x-position=center]:inset-x-0! data-[x-position=center]:mx-auto!",
           title:
             "!text-body-lg-medium !leading-tight group-data-[type=success]/toast:!text-primary group-data-[type=error]/toast:!text-destructive group-data-[type=warning]/toast:!text-warning group-data-[type=info]/toast:!text-info",
           description:
             "!text-body-sm !leading-snug !text-muted-foreground group-data-[type=success]/toast:!text-primary group-data-[type=error]/toast:!text-destructive group-data-[type=warning]/toast:!text-warning group-data-[type=info]/toast:!text-info",
           actionButton:
-            "!rounded-none !bg-primary !px-2 !py-1 !text-body-sm-medium !text-primary-foreground hover:!bg-primary/90",
+            "!rounded-sm !bg-primary !px-2 !py-1 !text-body-sm-medium !text-primary-foreground hover:!bg-primary/90",
           cancelButton:
-            "!rounded-none !border !border-border !bg-background !px-2 !py-1 !text-body-sm-medium !text-foreground hover:!bg-accent/50",
-          closeButton: "!rounded-none !border !border-border !bg-background hover:!bg-accent/50",
+            "!rounded-sm !border !border-border !bg-background !px-2 !py-1 !text-body-sm-medium !text-foreground hover:!bg-accent/50",
+          closeButton: "!rounded-sm !border !border-border !bg-background hover:!bg-accent/50",
           icon: "!mt-px",
         },
       }}

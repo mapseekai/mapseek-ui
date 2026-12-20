@@ -5,7 +5,14 @@
       "name": "utils",
       "type": "registry:lib",
       "dependencies": ["clsx", "tailwind-merge"],
-      "files": [{ "path": "utils.ts", "type": "registry:lib", "target": "@lib/utils.ts" }]
+      "files": [
+        { "path": "utils.ts", "type": "registry:lib", "target": "@lib/utils.ts" },
+        {
+          "path": "THIRD_PARTY_NOTICES.md",
+          "type": "registry:file",
+          "target": "@lib/mapseek-ui-notices.md"
+        }
+      ]
     },
     {
       "name": "labels",

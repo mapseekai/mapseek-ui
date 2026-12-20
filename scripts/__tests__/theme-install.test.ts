@@ -48,42 +48,53 @@ async function installTheme(fixture: string): Promise<void> {
   )
 }
 
-async function startServer(): Promise<void> {
-  server = await startRegistryServer()
-}
-
 it("installs the Mapseek theme with its tokens and dependencies", async () => {
   fixture = await mkdtemp(join(tmpdir(), "mapseek-vite-theme-"))
   await cp(join(repoRoot, "fixtures/vite-react-template"), fixture, { recursive: true })
   await writeFile(join(fixture, ".npmrc"), `virtual-store-dir=${themeVirtualStore}\n`)
+  await access(join(repoRoot, "public/r/theme.json"))
+  server = await startRegistryServer(0)
+  const address = server.address()
+  if (!address || typeof address === "string") throw new Error("Missing test registry port")
   const componentsPath = join(fixture, "components.json")
   await writeFile(
     componentsPath,
     (await readFile(componentsPath, "utf8")).replace(
       "__REGISTRY_ENDPOINT__",
-      "http://127.0.0.1:4174/r/{name}.json",
+      `http://127.0.0.1:${address.port}/r/{name}.json`,
     ),
   )
 
   // The build contract tests share these artifacts. Rebuilding here deletes
   // them while parallel tests are reading them; docs:build prepares them.
-  await access(join(repoRoot, "public/r/theme.json"))
-  await startServer()
   await installTheme(fixture)
+  await writeFile(
+    join(fixture, "src/orientation.tsx"),
+    '<div className="data-horizontal:flex-col data-vertical:h-full data-[orientation=horizontal]:flex-col data-[orientation=vertical]:h-full shadow-(--elevation-popup,0_0_transparent) shadow-(--elevation-modal,0_0_transparent)" />',
+  )
   await run(fixture, npmCommand("run", "build"))
   const assets = await readdir(join(fixture, "dist/assets"))
   const cssAsset = assets.find((path) => path.endsWith(".css"))
   if (cssAsset === undefined) throw new Error("Missing built CSS asset")
   const builtCss = await readFile(join(fixture, "dist/assets", cssAsset), "utf8")
   expect(builtCss).toMatch(/--primary:oklch\(/)
-  expect(builtCss).toContain("--radius:0rem")
+  expect(builtCss).toContain("--radius:0.25rem")
+  for (const level of ["popup", "modal"]) {
+    expect(builtCss).toContain(`--elevation-${level}:0 `)
+    expect(builtCss).toContain(`var(--elevation-${level},0 0 transparent)`)
+  }
+  for (const direction of ["horizontal", "vertical"]) {
+    expect(builtCss).toContain(`[data-${direction}]`)
+    expect(builtCss).toContain(`[data-orientation=${direction}]`)
+  }
   expect(builtCss).not.toMatch(/@(theme|utility|custom-variant|apply)\b/)
 
   const css = await readFile(join(fixture, "src/app.css"), "utf8")
   expect(css).toContain("--color-primary")
   expect(css).toContain(".dark")
-  expect(css).toContain("--radius: 0rem")
-  expect(css).toContain("--shadow-map-float: none")
+  expect(css).toContain("--radius: 0.25rem")
+  expect(css).toContain("--shadow-map-float:")
+  expect(css).not.toContain("--shadow-map-float: none")
   expect(css).toContain("::-webkit-scrollbar-thumb")
   expect(css).not.toContain('@import "@fontsource-variable/geist"')
   expect(css).toContain('@import "@fontsource-variable/geist-mono"')

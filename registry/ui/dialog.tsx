@@ -45,6 +45,7 @@ type DialogContentProps = Omit<DialogPrimitive.Popup.Props, "title"> & {
 }
 
 function DialogContent({
+  variant = "default",
   className,
   width,
   title,
@@ -55,24 +56,35 @@ function DialogContent({
   showCloseButton = !hideClose,
   style,
   ...props
-}: DialogContentProps) {
+}: DialogContentProps & { variant?: "default" | "flush" | "panel" }) {
+  const classes = (extra?: string) =>
+    cn(
+      "shadow-(--elevation-modal,0_0_transparent)",
+      "fixed top-1/2 inset-s-1/2 z-50 grid w-full max-w-[calc(100%-2rem)] -translate-x-1/2 rtl:translate-x-1/2 -translate-y-1/2 rounded-xl bg-popover text-body-md/relaxed text-popover-foreground ring-1 ring-foreground/10 duration-100 outline-none sm:max-w-sm data-open:animate-in data-open:fade-in-0 data-open:zoom-in-95 data-closed:animate-out data-closed:fade-out-0 data-closed:zoom-out-95 motion-reduce:data-open:animate-none motion-reduce:data-closed:animate-none motion-reduce:transition-none",
+      title ? "gap-0 p-0" : "gap-4 p-4",
+      width && "sm:max-w-none",
+      variant === "flush" && "gap-0 p-0",
+      variant === "panel" && "gap-0 border bg-background p-0",
+      extra,
+    )
   return (
     <DialogPortal>
       <DialogOverlay />
       <DialogPrimitive.Popup
         data-slot="dialog-content"
         data-layout={title ? "legacy" : "compound"}
-        className={cn(
-          "fixed top-1/2 inset-s-1/2 z-50 grid w-full max-w-[calc(100%-2rem)] -translate-x-1/2 rtl:translate-x-1/2 -translate-y-1/2 rounded-none bg-popover text-body-md/relaxed text-popover-foreground ring-1 ring-foreground/10 duration-100 outline-none sm:max-w-sm data-open:animate-in data-open:fade-in-0 data-open:zoom-in-95 data-closed:animate-out data-closed:fade-out-0 data-closed:zoom-out-95 motion-reduce:data-open:animate-none motion-reduce:data-closed:animate-none motion-reduce:transition-none",
-          title ? "gap-0 p-0" : "gap-4 p-4",
-          width && "sm:max-w-none",
-          className,
-        )}
+        className={
+          typeof className === "function"
+            ? (state) => classes(className(state))
+            : classes(className)
+        }
         style={{ width, ...style }}
         {...props}
       >
         {title && (
-          <DialogHeader className="border-b border-border px-4 py-2">
+          <DialogHeader
+            className={cn("border-b border-border px-4", variant === "panel" ? "py-4" : "py-2")}
+          >
             <DialogTitle>{title}</DialogTitle>
             {description && <DialogDescription>{description}</DialogDescription>}
           </DialogHeader>
@@ -84,14 +96,7 @@ function DialogContent({
             render={
               <Button
                 variant="ghost"
-                className={cn(
-                  // e-2.5 puts the 16px glyph's right edge at 16px (matching the
-                  // px-4 inset and shadcn's right-4 close), not the button box's.
-                  "absolute inset-e-2.5",
-                  // Legacy header is a ~35px strip (py-2 + 15px/1.25 title);
-                  // 3.5px centers the 28px icon button on the title row.
-                  title ? "top-[3.5px]" : "top-2",
-                )}
+                className={cn("absolute inset-e-2.5", title ? "top-[3.5px]" : "top-2")}
                 size="icon-sm"
               />
             }
@@ -114,11 +119,19 @@ function DialogBody({ className, ...props }: React.ComponentProps<"div">) {
  * DialogFooter structure. The legacy `title=` API keeps its own compact
  * header strip until consumers migrate to the compound form.
  */
-function DialogHeader({ className, ...props }: React.ComponentProps<"div">) {
+function DialogHeader({
+  variant = "default",
+  className,
+  ...props
+}: React.ComponentProps<"div"> & { variant?: "default" | "padded" }) {
   return (
     <div
       data-slot="dialog-header"
-      className={cn("flex flex-col gap-1 text-start", className)}
+      className={cn(
+        "flex flex-col gap-1 text-start",
+        variant === "padded" && "px-6 py-4",
+        className,
+      )}
       {...props}
     />
   )
@@ -150,11 +163,19 @@ function DialogFooter({
   )
 }
 
-function DialogTitle({ className, ...props }: DialogPrimitive.Title.Props) {
+function DialogTitle({
+  size = "default",
+  className,
+  ...props
+}: DialogPrimitive.Title.Props & { size?: "default" | "lg" }) {
   return (
     <DialogPrimitive.Title
       data-slot="dialog-title"
-      className={cn("font-heading text-headline-md", className)}
+      className={cn(
+        "font-heading text-headline-md",
+        size === "lg" && "text-headline-lg",
+        className,
+      )}
       {...props}
     />
   )

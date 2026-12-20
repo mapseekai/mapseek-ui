@@ -1,16 +1,28 @@
+"use client"
+
+import { mergeProps } from "@base-ui/react/merge-props"
+import { useRender } from "@base-ui/react/use-render"
 import { cva, type VariantProps } from "class-variance-authority"
-import type * as React from "react"
+import * as React from "react"
 
 import { cn } from "@/registry/lib/utils"
 import { Separator } from "@/registry/ui/separator"
 
-function ItemGroup({ className, ...props }: React.ComponentProps<"div">) {
+const ItemListContext = React.createContext(false)
+
+function ItemGroup({ className, role = "list", ...props }: React.ComponentProps<"div">) {
   return (
-    <div
-      data-slot="item-group"
-      className={cn("flex w-full flex-col border border-border", className)}
-      {...props}
-    />
+    <ItemListContext.Provider value={role === "list"}>
+      <div
+        role={role}
+        data-slot="item-group"
+        className={cn(
+          "flex w-full flex-col overflow-hidden rounded-lg border border-border",
+          className,
+        )}
+        {...props}
+      />
+    </ItemListContext.Provider>
   )
 }
 
@@ -24,7 +36,7 @@ const itemVariants = cva(
     variants: {
       variant: {
         default: "bg-background",
-        outline: "border border-border bg-background",
+        outline: "rounded-md border border-border bg-background",
         muted: "bg-muted/50",
       },
       size: {
@@ -39,19 +51,40 @@ const itemVariants = cva(
 
 function Item({
   className,
-  variant,
-  size,
+  variant = "default",
+  size = "default",
+  render,
   ...props
-}: React.ComponentProps<"div"> & VariantProps<typeof itemVariants>) {
-  return (
-    <div
-      data-slot="item"
-      data-variant={variant}
-      data-size={size}
-      className={cn(itemVariants({ variant, size }), className)}
-      {...props}
-    />
-  )
+}: useRender.ComponentProps<"div"> & VariantProps<typeof itemVariants>) {
+  const inList = React.useContext(ItemListContext)
+  const item = useRender({
+    defaultTagName: "div",
+    props: mergeProps<"div">(
+      {
+        className: cn(itemVariants({ variant, size }), className),
+        role: inList && !render ? "listitem" : undefined,
+      },
+      props,
+    ),
+    render,
+    state: { slot: "item", variant, size },
+  })
+
+  if (
+    !inList ||
+    !React.isValidElement<React.ComponentProps<"div">>(item) ||
+    item.type === "li" ||
+    item.props.role === "listitem"
+  ) {
+    return item
+  }
+
+  if (item.type === "div" && !item.props.role) {
+    return React.cloneElement(item, { role: "listitem" })
+  }
+
+  // biome-ignore lint/a11y/useSemanticElements: ItemGroup uses an ARIA list so composed elements can retain their own roles.
+  return <div role="listitem">{item}</div>
 }
 
 function ItemMedia({
@@ -64,7 +97,7 @@ function ItemMedia({
       data-slot="item-media"
       data-variant={variant}
       className={cn(
-        "flex shrink-0 items-center justify-center data-[variant=icon]:size-7 data-[variant=icon]:bg-muted [&_svg]:size-4",
+        "flex shrink-0 items-center justify-center data-[variant=icon]:size-7 data-[variant=icon]:rounded-md data-[variant=icon]:bg-muted [&_svg]:size-4",
         className,
       )}
       {...props}

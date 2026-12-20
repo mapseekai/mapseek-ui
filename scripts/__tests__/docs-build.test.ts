@@ -67,16 +67,16 @@ it("declares the Fumadocs docs workspace contract", async () => {
     "registry:build",
     "docs:theme",
     "docs:sources",
+    "docs:api",
     "@mapseek/docs build",
   ])
   expectOrderedCommand(root.scripts["docs:dev"], [
     "registry:build",
     "docs:theme",
     "docs:sources",
+    "docs:api",
     "scripts/start-dev.ts",
   ])
-  expect(root.scripts["showcase:dev"]).toBe("vite --config showcase/vite.config.ts")
-  expect(root.scripts["showcase:build"]).toBe("vite build --config showcase/vite.config.ts")
   expect(root.scripts["docs:theme"]).toBe("tsx scripts/generate-docs-theme.ts")
   expect(root.scripts["docs:sources"]).toBe("tsx scripts/generate-showcase-sources.ts")
   expect(docs.dependencies).toMatchObject({
@@ -233,7 +233,7 @@ it("maps the docs shell to the generated Mapseek UI tokens", async () => {
   for (const source of componentCss) expect(source).not.toMatch(/border-radius:\s*[1-9]/u)
   expect(componentCss.join("\n")).toMatch(/\.demo\s*\{[^}]*margin-inline:\s*0;/su)
   expect(componentCss.join("\n")).toMatch(
-    /\.demo\s*\{[^}]*border:\s*1px solid var\(--border\);[^}]*box-shadow:\s*none;/su,
+    /\.demo\s*\{[^}]*border:\s*1px solid var\(--border\);[^}]*box-shadow:\s*var\(--shadow-xs\);/su,
   )
   expect(componentCss.join("\n")).toMatch(/\.preview\s*\{[^}]*justify-items:\s*center;/su)
   expect(componentCss.join("\n")).toMatch(
@@ -246,7 +246,7 @@ it("maps the docs shell to the generated Mapseek UI tokens", async () => {
     /\.preview\s*>\s*div\s*>\s*div\s*>\s*\[class\*="max-w-"\][^{]*\{[^}]*width:\s*100%;[^}]*flex-shrink:\s*0;/su,
   )
   expect(componentCss.join("\n")).toMatch(
-    /\.card\s*\{[^}]*border:\s*1px solid var\(--border\);[^}]*border-radius:\s*0;/su,
+    /\.card\s*\{[^}]*border:\s*1px solid var\(--border\);[^}]*border-radius:\s*var\(--radius-lg\);/su,
   )
   expect(componentCss.join("\n")).toMatch(
     /\.card:hover,\s*\.card:focus-visible\s*\{[^}]*border-color:\s*var\(--primary\);/su,

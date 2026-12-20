@@ -7,7 +7,7 @@ showcase: button
 ---
 
 import { ShowcaseDemo } from "@/components/ShowcaseDemo"
-import { RegistryDependencies, RegistryInstall } from "@/components/RegistryItem"
+import { RegistryInstall } from "@/components/RegistryItem"
 
 
 Button is the foundational Mapseek UI action trigger for submitting forms, running map queries, confirming settings, or opening the next step in a workflow. It is installed as source, so your application owns the styling and behavior directly.
@@ -53,8 +53,3 @@ Use `Button` for explicit text commands such as “Save”, “Run query”, or 
 ## Accessibility
 
 Button text should describe the result of the action, not just say “OK” or “Click”. Use the `destructive` variant for dangerous actions, and provide confirmation or undo at the workflow layer. Disabled buttons need nearby context that explains why the action is unavailable; do not rely on the disabled state alone to communicate business rules.
-
-## Dependencies
-
-<RegistryDependencies registryName="button" />
-

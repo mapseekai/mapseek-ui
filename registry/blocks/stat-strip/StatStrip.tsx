@@ -10,7 +10,7 @@ export function StatStrip({ items }: StatStripProps) {
   const rows = getStatRows(items)
 
   return (
-    <div className="grid grid-cols-2 items-stretch border border-border bg-background sm:flex">
+    <div className="grid grid-cols-2 items-stretch overflow-hidden rounded-lg border border-border bg-background sm:flex">
       {rows.map((row) => (
         <Stat key={row.key} {...row.item} isLast={row.isLast} />
       ))}

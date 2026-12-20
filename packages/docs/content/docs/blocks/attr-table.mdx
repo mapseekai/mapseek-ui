@@ -7,7 +7,7 @@ showcase: attr-table
 ---
 
 import { ShowcaseDemo } from "@/components/ShowcaseDemo"
-import { RegistryDependencies, RegistryInstall } from "@/components/RegistryItem"
+import { RegistryInstall } from "@/components/RegistryItem"
 
 
 AttrTable 提供属性表的公共构件：schema 表、虚拟化数据表、底部抽屉外壳、静态行源和属性列工具。数据加载、错误恢复、选择和抽屉开关由调用方控制。
@@ -48,8 +48,3 @@ import {
 ## 无障碍
 
 Schema 搜索使用原生输入，复制和抽屉按钮提供可访问名称。底部抽屉的 resize handle 支持键盘方向键、Home 和 End；调用方应给抽屉提供准确的 `ariaLabel`。
-
-## 依赖
-
-<RegistryDependencies registryName="attr-table" />
-

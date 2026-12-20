@@ -73,12 +73,9 @@ export function VirtualTable<TRow>({
   if (source.error) {
     return (
       <div className={emptyStateContainerClassName}>
-        <Empty role="alert" className="w-full max-w-sm min-h-32 flex-none border-0 bg-transparent">
+        <Empty variant="transparent" role="alert" className="w-full max-w-sm min-h-32 flex-none">
           <EmptyHeader>
-            <EmptyMedia
-              variant="icon"
-              className="border-destructive/30 bg-destructive/10 text-destructive"
-            >
+            <EmptyMedia tone="destructive" variant="icon">
               <IconAlertTriangle size={20} stroke={1.5} aria-hidden="true" />
             </EmptyMedia>
             <EmptyTitle>{source.error.message}</EmptyTitle>
@@ -176,10 +173,8 @@ export function VirtualTable<TRow>({
                     height: ROW_HEIGHT,
                   }
                   const rowClassName = cn(
-                    "flex justify-start gap-0 border-x-0 border-t-0 border-b border-border/60 bg-transparent p-0 text-left font-inherit text-inherit transition-colors",
-                    row ? "cursor-pointer hover:bg-accent/50" : "pointer-events-none",
-                    isSelected &&
-                      "bg-selection-bg text-primary ring-1 ring-primary/40 ring-inset hover:bg-selection-bg hover:text-primary [&>div>span]:text-primary",
+                    "flex justify-start text-left",
+                    row ? "cursor-pointer" : "pointer-events-none",
                   )
                   const rowCells = (
                     <>
@@ -212,8 +207,9 @@ export function VirtualTable<TRow>({
 
                   return row && onRowClick ? (
                     <Button
-                      variant="ghost"
-                      size="sm"
+                      selected={isSelected}
+                      variant="row"
+                      size="content"
                       type="button"
                       key={vi.key}
                       data-index={vi.index}
@@ -230,7 +226,13 @@ export function VirtualTable<TRow>({
                       data-index={vi.index}
                       ref={virtualizer.measureElement}
                       style={rowStyle}
-                      className={rowClassName}
+                      className={cn(
+                        rowClassName,
+                        "gap-0 border-x-0 border-t-0 border-b border-border/60 bg-transparent p-0 text-inherit transition-colors",
+                        row && "hover:bg-accent/50",
+                        isSelected &&
+                          "bg-selection-bg text-primary ring-1 ring-primary/40 ring-inset hover:bg-selection-bg hover:text-primary [&>div>span]:text-primary",
+                      )}
                     >
                       {rowCells}
                     </div>

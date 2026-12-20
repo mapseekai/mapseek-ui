@@ -145,9 +145,6 @@ export function AttrTableSheet({
       style={{ height: s.height }}
       className={cn(
         "pointer-events-auto absolute right-0 bottom-0 left-0 z-30 flex flex-col border-t border-border bg-card",
-        // Only animate height for programmatic transitions (open/close,
-        // fullscreen toggle) — never during a drag, otherwise the
-        // cursor races ahead of the easing curve.
         !isDragging &&
           "transition-[height] duration-[180ms] ease-(--ease-out) motion-reduce:transition-none",
         className,
@@ -155,15 +152,16 @@ export function AttrTableSheet({
     >
       {/* Drag handle */}
       <Button
-        variant="ghost"
-        size="sm"
+        data-hidden={s.fullscreen || undefined}
+        variant="resize"
+        size="content"
         type="button"
         onPointerDown={handlePointerDown}
         onKeyDown={handleResizeKeyDown}
         disabled={s.fullscreen}
         className={cn(
-          "group flex h-1.5 shrink-0 cursor-ns-resize items-center justify-center border-0 bg-border/40 p-0 hover:bg-primary/40 focus-visible:ring-1 focus-visible:ring-ring/20 focus-visible:outline-none disabled:cursor-default",
-          s.fullscreen && "pointer-events-none opacity-0",
+          "group flex h-1.5 shrink-0 cursor-ns-resize items-center justify-center disabled:cursor-default",
+          s.fullscreen && "pointer-events-none",
         )}
         aria-label={resizeLabel}
       >

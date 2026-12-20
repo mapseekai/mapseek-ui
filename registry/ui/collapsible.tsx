@@ -14,7 +14,7 @@ function CollapsibleContent({ className, ...props }: CollapsiblePrimitive.Panel.
   return (
     <CollapsiblePrimitive.Panel
       data-slot="collapsible-content"
-      className={cn(className)}
+      className={(state) => cn(typeof className === "function" ? className(state) : className)}
       {...props}
     />
   )

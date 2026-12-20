@@ -7,7 +7,7 @@ showcase: custom-colormap
 ---
 
 import { ShowcaseDemo } from "@/components/ShowcaseDemo"
-import { RegistryDependencies, RegistryInstall } from "@/components/RegistryItem"
+import { RegistryInstall } from "@/components/RegistryItem"
 
 CustomColormap wraps the custom stop editor in a controlled preview and dialog with interpolation, color-space, and preset controls.
 
@@ -28,7 +28,3 @@ import { CustomColormap, type CustomColormapValue } from "@/components/blocks/cu
 ## Commit semantics
 
 The caller owns `value`, `draft`, and `open`. Copy the committed value into the draft when opening, then commit the draft from `onApply` and close the dialog.
-
-## Dependencies
-
-<RegistryDependencies registryName="custom-colormap" />

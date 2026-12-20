@@ -3,7 +3,7 @@ import { createContext, useContext } from "react"
 import { renderToStaticMarkup } from "react-dom/server"
 import { describe, expect, it, vi } from "vitest"
 
-vi.mock("@/components/ui/button", () => ({ Button: "button" }))
+vi.mock("@/components/ui/button", async () => import("../../ui/button"))
 vi.mock("@/components/ui/dropdown-menu", () => {
   const RadioGroupContext = createContext<{ value: string }>({ value: "" })
   return {
@@ -22,15 +22,23 @@ vi.mock("@/components/ui/dropdown-menu", () => {
     DropdownMenuRadioItem: ({
       value,
       title,
+      variant = "default",
       children,
     }: {
       value: string
       title?: string
+      variant?: "default" | "tile"
       children?: ReactNode
     }) => {
       const group = useContext(RadioGroupContext)
       return (
-        <div role="menuitemradio" aria-checked={group.value === value} tabIndex={0} title={title}>
+        <div
+          role="menuitemradio"
+          aria-checked={group.value === value}
+          tabIndex={0}
+          title={title}
+          data-variant={variant}
+        >
           {children}
         </div>
       )
@@ -68,6 +76,7 @@ describe("MapSwitcher", () => {
     expect(html).not.toContain("<img")
     expect(html).toContain('data-primitive="menu"')
     expect(html).toContain('data-primitive="radio-group"')
+    expect(html.match(/data-variant="default"/g)).toHaveLength(items.length)
   })
 
   it("shows the selected basemap thumbnail in the image-variant trigger", () => {
@@ -85,6 +94,8 @@ describe("MapSwitcher", () => {
     expect(html).toContain('src="satellite.png"')
     // Trigger label row shows the selected item's label.
     expect(html).toContain("Satellite")
+    expect(html.match(/data-variant="tile"/g)).toHaveLength(items.length)
+    expect(html).toMatch(/<button\b[^>]*data-variant="map"[^>]*\bgap-0\b/)
     // Thumbnail labels use the label-md token, never raw pixel sizes.
     expect(html).toContain("text-label-md")
     expect(html).not.toContain("text-[10px]")

@@ -63,7 +63,7 @@ export function PlaceholderGlyphDemo({ locale = "zh-CN" }: LocalizedDemoProps) {
           {demoLabels.tone}: {mono ? demoLabels.muted : demoLabels.normal}
         </span>
       </div>
-      <div className="grid grid-cols-[repeat(auto-fill,minmax(72px,1fr))] gap-px border border-border bg-border">
+      <div className="grid grid-cols-[repeat(auto-fill,minmax(72px,1fr))] gap-px overflow-hidden rounded-lg border border-border bg-border">
         {demoLabels.glyphs.map((item) => (
           <div
             key={item.seed}

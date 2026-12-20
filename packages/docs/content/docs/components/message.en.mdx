@@ -1,0 +1,24 @@
+---
+title: "Message"
+registryName: message
+category: primitive
+stability: stable
+showcase: message
+---
+
+import { ShowcaseDemo } from "@/components/ShowcaseDemo"
+import { RegistryInstall } from "@/components/RegistryItem"
+
+Lay out a conversation entry with slots for avatar, content, and metadata.
+
+## Installation
+
+<RegistryInstall registryName="message" />
+
+## Example
+
+<ShowcaseDemo registryName="message" demo="overview" title="Message" description="Compare message alignment, avatars, and timestamps for each speaker." />
+
+## Usage
+
+Group related entries with `MessageGroup` and set `align="start"` or `align="end"` on `Message`. Use `MessageAvatar` for the avatar and optional `MessageHeader` and `MessageFooter` inside `MessageContent`.

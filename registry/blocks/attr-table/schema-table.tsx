@@ -60,15 +60,16 @@ export function SchemaTable({
           <IconSearch
             size={13}
             stroke={1.5}
-            className="pointer-events-none absolute left-2 text-muted-foreground"
+            className="pointer-events-none absolute inset-s-2 text-muted-foreground"
             aria-hidden="true"
           />
           <Input
+            leadingIcon={true}
             id={searchInputId}
             type="search"
             name="schema-field-search"
             autoComplete="off"
-            className="h-8 w-[200px] rounded-none pl-7 text-body-md"
+            className="h-8 w-[200px]"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder={searchPlaceholder}

@@ -136,7 +136,7 @@ export function CrsPickerDemo({ locale = "zh-CN" }: LocalizedDemoProps) {
             {demoLabels.switch4326}
           </Button>
         </div>
-        <div className="min-h-[84px] space-y-0.5 border border-border bg-card p-2">
+        <div className="min-h-[84px] space-y-0.5 rounded-md border border-border bg-card p-2">
           <p className="mb-1 font-mono text-[10px] text-muted-foreground">{demoLabels.logTitle}</p>
           {log.length === 0 ? (
             <p className="font-mono text-[10px] text-muted-foreground">{demoLabels.emptyLog}</p>

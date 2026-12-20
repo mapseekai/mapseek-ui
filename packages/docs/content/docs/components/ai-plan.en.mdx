@@ -1,0 +1,35 @@
+---
+title: "AI Plan"
+registryName: ai-plan
+category: primitive
+stability: stable
+showcase: ai-plan
+---
+
+import { ShowcaseDemo } from "@/components/ShowcaseDemo"
+import { RegistryInstall } from "@/components/RegistryItem"
+
+Show an expandable execution plan in an AI response. Readers can scan the title and summary before opening the plan to inspect its steps.
+
+## Installation
+
+<RegistryInstall registryName="ai-plan" />
+
+## Example
+
+<ShowcaseDemo registryName="ai-plan" demo="overview" title="AI Plan" description="Expand the road export plan to see its steps, or regenerate the plan to see the streaming state." />
+
+## Usage
+
+Use `PlanHeader` to compose `PlanTitle`, `PlanDescription`, and `PlanAction`. Put `PlanTrigger` in `PlanAction`. Place steps inside `PlanContent` and persistent actions inside `PlanFooter`.
+
+Set `isStreaming` to `true` to animate string titles and descriptions with Shimmer. The title and description also accept React nodes, which render as supplied. The application provides the plan and its generation state.
+
+## Props
+
+| Component | Prop | Usage |
+| --- | --- | --- |
+| `Plan` | `defaultOpen` | Sets the initial disclosure state in uncontrolled mode. The plan starts closed by default. |
+| `Plan` | `open`, `onOpenChange` | Let the application control the disclosure state. |
+| `Plan` | `isStreaming` | Defaults to `false`. When `true`, the plan reports that it is busy and animates string titles and descriptions. |
+| `PlanTrigger` | `aria-label`, `children`, `render` | Supply a localized `aria-label` for the icon button or pass visible button text. Use `render` to replace the button. |

@@ -7,7 +7,7 @@ showcase: skeleton
 ---
 
 import { ShowcaseDemo } from "@/components/ShowcaseDemo"
-import { RegistryDependencies, RegistryInstall } from "@/components/RegistryItem"
+import { RegistryInstall } from "@/components/RegistryItem"
 
 
 Skeleton 是加载占位块，用于内容结构已知但数据尚未到达的状态。它适合文本行、卡片内容和列表占位。
@@ -37,8 +37,3 @@ import { Skeleton } from "@/components/ui/skeleton"
 ## 无障碍
 
 Skeleton 本身不应朗读为内容。长时间加载需要在父级区域提供 `aria-busy` 或状态文本，避免屏幕阅读器用户无法知道正在发生什么。
-
-## 依赖
-
-<RegistryDependencies registryName="skeleton" />
-

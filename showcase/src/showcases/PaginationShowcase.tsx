@@ -13,8 +13,17 @@ import type { LocalizedDemoProps } from "./types"
 
 const totalPages = 12
 
+const labels = {
+  "zh-CN": {
+    status: (page: number, total: number) => `第 ${page} 页，共 ${total} 页`,
+  },
+  en: {
+    status: (page: number, total: number) => `Page ${page} of ${total}`,
+  },
+} as const
+
 export function PaginationOverviewDemo({ locale = "zh-CN" }: LocalizedDemoProps) {
-  void locale
+  const demoLabels = labels[locale]
   const [page, setPage] = useState(3)
 
   function goTo(pageNumber: number) {
@@ -30,7 +39,7 @@ export function PaginationOverviewDemo({ locale = "zh-CN" }: LocalizedDemoProps)
         className="text-center font-mono text-xs tracking-widest text-muted-foreground uppercase"
         data-demo="pagination-status"
       >
-        Page {page} of {totalPages}
+        {demoLabels.status(page, totalPages)}
       </h4>
       <Pagination>
         <PaginationContent>

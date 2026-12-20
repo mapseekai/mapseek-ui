@@ -63,7 +63,7 @@ export function InputNumberOverviewDemo({ locale = "zh-CN" }: LocalizedDemoProps
         <span className="font-mono text-xs text-muted-foreground">{demoLabels.disabled}</span>
         <InputNumber aria-label={demoLabels.disabled} defaultValue={8} unit="m" disabled />
       </div>
-      <output className="border border-border bg-muted/30 p-2 font-mono text-xs">
+      <output className="rounded-md border border-border bg-muted/30 p-2 font-mono text-xs">
         {demoLabels.value(distance, opacity)}
       </output>
     </div>

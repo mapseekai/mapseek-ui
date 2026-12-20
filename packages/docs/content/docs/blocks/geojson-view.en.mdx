@@ -7,7 +7,7 @@ showcase: geojson-view
 ---
 
 import { ShowcaseDemo } from "@/components/ShowcaseDemo"
-import { RegistryDependencies, RegistryInstall } from "@/components/RegistryItem"
+import { RegistryInstall } from "@/components/RegistryItem"
 
 
 GeoJSONView is a read-only GeoJSON viewer. The caller passes a pre-formatted JSON string; successful parses render a collapsible JSON tree, while empty values, parse failures, and unsupported primitives receive distinct, explicit states.
@@ -46,7 +46,3 @@ The component is display-only and stores no selected feature. `null` or an empty
 ## Accessibility
 
 The tree uses Base UI collapsible triggers for expanded state, content association, keyboard support, and the shared focus ring. Localize title, toolbar, count, and state text; never leave an empty selection as a blank panel.
-
-## Dependencies
-
-<RegistryDependencies registryName="geojson-view" />

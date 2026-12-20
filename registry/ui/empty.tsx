@@ -21,12 +21,24 @@ import { cn } from "@/registry/lib/utils"
  *     </EmptyContent>
  *   </Empty>
  */
-function Empty({ className, ...props }: React.ComponentProps<"div">) {
+function Empty({
+  size = "default",
+  variant = "default",
+  className,
+  ...props
+}: React.ComponentProps<"div"> & {
+  size?: "default" | "sm" | "compact"
+  variant?: "default" | "transparent" | "bordered"
+}) {
   return (
     <div
       data-slot="empty"
       className={cn(
-        "flex min-w-0 flex-1 flex-col items-center justify-center gap-4 rounded-none bg-background p-6 text-center text-balance",
+        "flex min-w-0 flex-1 flex-col items-center justify-center gap-4 rounded-lg bg-background p-6 text-center text-balance",
+        size === "sm" && "p-4",
+        size === "compact" && "gap-0 p-3",
+        variant === "transparent" && "bg-transparent",
+        variant === "bordered" && "border border-border",
         className,
       )}
       {...props}
@@ -48,14 +60,20 @@ type EmptyMediaProps = React.ComponentProps<"div"> & {
   variant?: "default" | "icon"
 }
 
-function EmptyMedia({ className, variant = "default", ...props }: EmptyMediaProps) {
+function EmptyMedia({
+  tone = "default",
+  className,
+  variant = "default",
+  ...props
+}: EmptyMediaProps & { tone?: "default" | "destructive" }) {
   return (
     <div
       data-slot="empty-media"
       data-variant={variant}
       className={cn(
         "mb-1 grid place-items-center text-muted-foreground",
-        variant === "icon" && "size-10 rounded-none border border-border bg-muted",
+        variant === "icon" && "size-10 rounded-md border border-border bg-muted",
+        tone === "destructive" && "border-destructive/30 bg-destructive/10 text-destructive",
         className,
       )}
       {...props}

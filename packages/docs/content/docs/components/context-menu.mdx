@@ -7,7 +7,7 @@ showcase: context-menu
 ---
 
 import { ShowcaseDemo } from "@/components/ShowcaseDemo"
-import { RegistryDependencies, RegistryInstall } from "@/components/RegistryItem"
+import { RegistryInstall } from "@/components/RegistryItem"
 
 
 Context Menu 用于右键或上下文触发的局部动作，适合地图图层、表格行和资源卡片的次级操作。
@@ -43,7 +43,4 @@ import {
 
 触发区域必须可聚焦并可通过键盘打开。菜单打开后应支持方向键导航、Enter 选择、Escape 关闭和焦点返回。关键操作不要只依赖右键入口。
 
-## 依赖
-
-<RegistryDependencies registryName="context-menu" />
-
+`ContextMenuContent` 已包含 Portal，支持 `align`、`alignOffset`、`side` 和 `sideOffset`。自定义弹层可单独使用 `ContextMenuPortal`。

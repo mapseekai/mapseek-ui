@@ -7,7 +7,7 @@ showcase: sonner
 ---
 
 import { ShowcaseDemo } from "@/components/ShowcaseDemo"
-import { RegistryDependencies, RegistryInstall } from "@/components/RegistryItem"
+import { RegistryInstall } from "@/components/RegistryItem"
 
 
 Sonner provides Mapseek-styled toast notifications with square corners, hairline borders, type icons, and top-center placement.
@@ -24,7 +24,7 @@ import { Toaster, toast } from "@/components/ui/sonner"
 
 ## Usage
 
-<ShowcaseDemo registryName="sonner" demo="overview" title="Toast types" description="Covers success, error, warning, info, default, description, and action using the page root Toaster." minHeight={300} />
+<ShowcaseDemo registryName="sonner" demo="overview" title="Toast types" description="This example includes a Toaster. If your app already renders one at the root, remove the example instance to avoid duplicate notifications." minHeight={300} />
 
 ## Exports
 
@@ -37,8 +37,3 @@ Use `toast.success`, `toast.error`, `toast.warning`, `toast.info`, or `toast` fo
 ## Accessibility
 
 Use toast for short-lived results or background status, not as the only durable state. Errors and recoverable actions should also remain visible near the triggering surface.
-
-## Dependencies
-
-<RegistryDependencies registryName="sonner" />
-

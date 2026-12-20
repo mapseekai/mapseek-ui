@@ -1,0 +1,24 @@
+---
+title: "AI Attachments"
+registryName: ai-attachments
+category: primitive
+stability: stable
+showcase: ai-attachments
+---
+
+import { ShowcaseDemo } from "@/components/ShowcaseDemo"
+import { RegistryInstall } from "@/components/RegistryItem"
+
+显示 AI 消息或提示词中的文件与来源文档。
+
+## 安装
+
+<RegistryInstall registryName="ai-attachments" />
+
+## 示例
+
+<ShowcaseDemo registryName="ai-attachments" demo="overview" title="AI Attachments" description="试着移除文件，查看列表如何响应。" />
+
+## 用法
+
+`Attachments` 决定附件布局。将文件或来源文档传给 `Attachment` 的 `data`，用 `AttachmentPreview` 和 `AttachmentInfo` 展示内容。需要移除按钮时，向 `Attachment` 传入 `onRemove`，并在其中渲染 `AttachmentRemove`。

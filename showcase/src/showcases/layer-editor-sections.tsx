@@ -71,7 +71,7 @@ function FieldRow({
   readonly value: string
 }) {
   return (
-    <Field className="grid grid-cols-[88px_minmax(0,1fr)] items-center gap-3">
+    <Field density="comfortable" className="grid grid-cols-[88px_minmax(0,1fr)] items-center">
       <FieldLabel htmlFor={id}>{label}</FieldLabel>
       <Input id={id} value={value} readOnly />
     </Field>
@@ -89,7 +89,7 @@ export function buildLayerEditorSections(
       title: demoLabels.sections.layer,
       icon: IconStack2,
       children: (
-        <FieldGroup className="gap-3 p-4">
+        <FieldGroup density="compact" variant="section">
           <FieldRow
             id="layer-editor-group-layer-id"
             label={demoLabels.fields.layerId}
@@ -102,8 +102,8 @@ export function buildLayerEditorSections(
           />
           <FieldRow id="layer-editor-group-min-zoom" label={demoLabels.fields.minZoom} value="0" />
           <FieldRow id="layer-editor-group-max-zoom" label={demoLabels.fields.maxZoom} value="24" />
-          <Field className="grid grid-cols-[88px_minmax(0,1fr)] gap-3">
-            <FieldLabel className="self-start pt-2" htmlFor="layer-editor-group-note">
+          <Field density="comfortable" className="grid grid-cols-[88px_minmax(0,1fr)]">
+            <FieldLabel align="control" className="self-start" htmlFor="layer-editor-group-note">
               {demoLabels.fields.note}
             </FieldLabel>
             <Textarea
@@ -122,7 +122,7 @@ export function buildLayerEditorSections(
       title: demoLabels.sections.paint,
       icon: IconBrush,
       children: (
-        <FieldGroup className="gap-3 p-4">
+        <FieldGroup density="compact" variant="section">
           <FieldRow
             id="layer-editor-group-color"
             label={demoLabels.fields.color}
@@ -139,7 +139,7 @@ export function buildLayerEditorSections(
       title: demoLabels.sections.layout,
       icon: IconLayout,
       children: (
-        <FieldGroup className="gap-3 p-4">
+        <FieldGroup density="compact" variant="section">
           <FieldRow
             id="layer-editor-group-visibility"
             label={demoLabels.fields.visibility}
@@ -155,7 +155,7 @@ export function buildLayerEditorSections(
       title: demoLabels.sections.filter,
       icon: IconFilter,
       children: (
-        <FieldGroup className="gap-2 p-4">
+        <FieldGroup density="compact" variant="section">
           <Field>
             <FieldLabel className="sr-only" htmlFor="layer-editor-group-filter-expression">
               {demoLabels.sections.filter}
@@ -184,7 +184,6 @@ export function buildLayerEditorSections(
             },
           }}
           defaultExpanded
-          className="border-0"
         />
       ),
     },

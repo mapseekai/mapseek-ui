@@ -7,7 +7,7 @@ showcase: toolbar
 ---
 
 import { ShowcaseDemo } from "@/components/ShowcaseDemo"
-import { RegistryDependencies, RegistryInstall } from "@/components/RegistryItem"
+import { RegistryInstall } from "@/components/RegistryItem"
 
 Toolbar 是地图编辑会话的受控工具条，组合编辑开关、工具组、吸附、保存与<span className="whitespace-nowrap">撤销/重做</span>状态。
 
@@ -28,7 +28,3 @@ import { Toolbar, type ToolbarGroup } from "@/components/blocks/toolbar"
 ## 工具模型
 
 每个工具提供 `id`、`label`、`icon` 和可选快捷键；`editOnly` 工具会在非编辑状态禁用。业务层负责保存、历史记录与地图交互。
-
-## 依赖
-
-<RegistryDependencies registryName="toolbar" />

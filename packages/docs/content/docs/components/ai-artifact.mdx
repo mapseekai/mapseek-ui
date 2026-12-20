@@ -1,0 +1,26 @@
+---
+title: "AI Artifact"
+registryName: ai-artifact
+category: primitive
+stability: stable
+showcase: ai-artifact
+---
+
+import { ShowcaseDemo } from "@/components/ShowcaseDemo"
+import { RegistryInstall } from "@/components/RegistryItem"
+
+在独立面板中查看 AI 生成的数据、代码或文档。应用提供内容和操作。
+
+## 安装
+
+<RegistryInstall registryName="ai-artifact" />
+
+## 示例
+
+<ShowcaseDemo registryName="ai-artifact" demo="overview" title="AI Artifact" description="查看采样点的摘要和 GeoJSON 源码，关闭后可以重新打开面板。" />
+
+## 用法
+
+在 `ArtifactHeader` 中放入 `ArtifactTitle`、可选的 `ArtifactDescription` 和 `ArtifactActions`。将 `ArtifactTitle` 的 `id` 传给 `Artifact` 的 `aria-labelledby`，为面板提供可访问名称。
+
+在 `ArtifactContent` 中渲染应用的内容。给 `ArtifactAction` 提供图标、`label` 和 `onClick`。将 `ArtifactClose` 的 `onClick` 接到应用的关闭逻辑，可用 `label` 本地化关闭按钮。

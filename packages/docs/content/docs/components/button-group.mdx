@@ -7,7 +7,7 @@ showcase: button-group
 ---
 
 import { ShowcaseDemo } from "@/components/ShowcaseDemo"
-import { RegistryDependencies, RegistryInstall } from "@/components/RegistryItem"
+import { RegistryInstall } from "@/components/RegistryItem"
 
 将相关按钮组合为连续操作区域。
 
@@ -19,6 +19,4 @@ import { RegistryDependencies, RegistryInstall } from "@/components/RegistryItem
 
 <ShowcaseDemo registryName="button-group" demo="overview" title="Button Group" description="将相关按钮组合为连续操作区域。" />
 
-## 依赖
-
-<RegistryDependencies registryName="button-group" />
+`ButtonGroup` 提供分组语义。用 `aria-label` 区分多组操作，使用 `ButtonGroupText` 的 `render` 指定文本容器。

@@ -7,7 +7,7 @@ showcase: resource-detail-drawer
 ---
 
 import { ShowcaseDemo } from "@/components/ShowcaseDemo"
-import { RegistryDependencies, RegistryInstall } from "@/components/RegistryItem"
+import { RegistryInstall } from "@/components/RegistryItem"
 
 
 ResourceDetailDrawer 是资源库详情抽屉，覆盖 icon、sprite 和 font 三类详情以及字体切片配置。
@@ -48,7 +48,3 @@ import {
 ## 无障碍
 
 抽屉继承 Sheet 的 portal、焦点陷阱和 Escape 关闭；字体切片的展开控件提供 `aria-expanded` 和关联区域，输入框具有关联标签。长标题与元数据会截断并保留完整值提示；窄屏时抽屉保留 16px 视口边距，操作区纵向排列。动画会遵循系统的“减少动态效果”偏好。
-
-## 依赖
-
-<RegistryDependencies registryName="resource-detail-drawer" />

@@ -26,7 +26,10 @@ function Menubar({ className, ...props }: MenubarPrimitive.Props) {
   return (
     <MenubarPrimitive
       data-slot="menubar"
-      className={cn("flex h-8 items-center border border-border bg-muted p-0.5", className)}
+      className={cn(
+        "flex h-8 items-center rounded-md border border-border bg-muted p-0.5",
+        className,
+      )}
       {...props}
     />
   )
@@ -49,7 +52,7 @@ function MenubarTrigger({ className, ...props }: React.ComponentProps<typeof Dro
     <DropdownMenuTrigger
       data-slot="menubar-trigger"
       className={cn(
-        "h-7 px-2 text-body-md outline-none hover:bg-accent/50 focus:bg-accent/50",
+        "h-7 rounded-sm px-2 text-body-md outline-none hover:bg-accent/50 focus:bg-accent/50",
         className,
       )}
       {...props}
@@ -70,7 +73,11 @@ function MenubarContent({
       align={align}
       alignOffset={alignOffset}
       sideOffset={sideOffset}
-      className={cn("min-w-40", className)}
+      className={
+        typeof className === "function"
+          ? (state) => cn("min-w-40", className(state))
+          : cn("min-w-40", className)
+      }
       {...props}
     />
   )
@@ -139,13 +146,8 @@ function MenubarSubTrigger({
   )
 }
 
-function MenubarSubContent({
-  className,
-  ...props
-}: React.ComponentProps<typeof DropdownMenuSubContent>) {
-  return (
-    <DropdownMenuSubContent data-slot="menubar-sub-content" className={cn(className)} {...props} />
-  )
+function MenubarSubContent(props: React.ComponentProps<typeof DropdownMenuSubContent>) {
+  return <DropdownMenuSubContent data-slot="menubar-sub-content" {...props} />
 }
 
 export {

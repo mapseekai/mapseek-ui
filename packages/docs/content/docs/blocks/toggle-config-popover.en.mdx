@@ -7,7 +7,7 @@ showcase: toggle-config-popover
 ---
 
 import { ShowcaseDemo } from "@/components/ShowcaseDemo"
-import { RegistryDependencies, RegistryInstall } from "@/components/RegistryItem"
+import { RegistryInstall } from "@/components/RegistryItem"
 
 
 ToggleConfigPopover combines a switch button and settings popover in one toolbar unit for map snapping, measuring, and editing controls.
@@ -44,8 +44,3 @@ The component does not handle async saving. Disabled state disables both the mai
 ## Accessibility
 
 The main button uses `role="switch"` and `aria-checked`. Provide `toggleLabel`, `triggerLabel`, `switchLabel`, and tooltip text so icon buttons have readable names.
-
-## Dependencies
-
-<RegistryDependencies registryName="toggle-config-popover" />
-

@@ -1,5 +1,6 @@
 "use client"
 
+import { Button } from "@registry/ui/button"
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -23,7 +24,7 @@ export function LocaleSwitcher() {
 
   return (
     <DropdownMenu>
-      <DropdownMenuTrigger className="inline-flex items-center gap-1 px-2 py-1.5 text-sm text-fd-muted-foreground transition-colors hover:bg-fd-accent/50 hover:text-fd-accent-foreground/80">
+      <DropdownMenuTrigger render={<Button variant="ghost" size="sm" tone="muted" />}>
         {isEnglish ? "English" : "简体中文"}
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end" className="min-w-28">

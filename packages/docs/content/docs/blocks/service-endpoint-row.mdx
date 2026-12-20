@@ -7,7 +7,7 @@ showcase: service-endpoint-row
 ---
 
 import { ShowcaseDemo } from "@/components/ShowcaseDemo"
-import { RegistryDependencies, RegistryInstall } from "@/components/RegistryItem"
+import { RegistryInstall } from "@/components/RegistryItem"
 
 
 ServiceEndpointRow 展示单个 GET 服务地址，通过中性字重突出 URL 模板参数，并提供复制和打开入口。
@@ -50,7 +50,3 @@ import { ServiceEndpointRow, type ServiceEndpointRowProps } from "@/components/b
 ## 无障碍
 
 复制和打开入口必须提供 `copyLabel`、`openLabel`。URL 使用可聚焦的 `code` 区域并保持水平滚动，在 RTL 页面中仍固定为 LTR 且标记为不翻译。真实导航保留链接语义；禁用入口保留键盘焦点，因此 tooltip 仍可被发现。
-
-## 依赖
-
-<RegistryDependencies registryName="service-endpoint-row" />

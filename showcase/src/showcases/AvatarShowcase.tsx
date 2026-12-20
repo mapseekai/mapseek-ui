@@ -8,12 +8,26 @@ import {
 import { IconCheck } from "@tabler/icons-react"
 import type { LocalizedDemoProps } from "./types"
 
-export function AvatarOverviewDemo(_props: LocalizedDemoProps) {
+const labels = {
+  "zh-CN": {
+    initialsTitle: "文字占位头像",
+    sizesTitle: "尺寸与角标",
+    groupTitle: "头像组",
+  },
+  en: {
+    initialsTitle: "Fallback initials",
+    sizesTitle: "Sizes and badge",
+    groupTitle: "Group",
+  },
+} as const
+
+export function AvatarOverviewDemo({ locale = "zh-CN" }: LocalizedDemoProps) {
+  const demoLabels = labels[locale]
   return (
     <div className="w-full space-y-8">
       <section className="space-y-3">
         <h4 className="font-mono text-sm font-semibold tracking-wide text-foreground uppercase">
-          Fallback initials
+          {demoLabels.initialsTitle}
         </h4>
         <div className="flex flex-wrap items-center gap-3">
           <Avatar>
@@ -30,7 +44,7 @@ export function AvatarOverviewDemo(_props: LocalizedDemoProps) {
 
       <section className="space-y-3">
         <h4 className="font-mono text-sm font-semibold tracking-wide text-foreground uppercase">
-          Sizes and badge
+          {demoLabels.sizesTitle}
         </h4>
         <div className="flex flex-wrap items-center gap-3">
           <Avatar size="sm" data-demo="avatar-size-sm">
@@ -51,7 +65,7 @@ export function AvatarOverviewDemo(_props: LocalizedDemoProps) {
 
       <section className="space-y-3">
         <h4 className="font-mono text-sm font-semibold tracking-wide text-foreground uppercase">
-          Group
+          {demoLabels.groupTitle}
         </h4>
         <AvatarGroup>
           <Avatar>

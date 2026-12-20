@@ -7,7 +7,7 @@ showcase: pagination
 ---
 
 import { ShowcaseDemo } from "@/components/ShowcaseDemo"
-import { RegistryDependencies, RegistryInstall } from "@/components/RegistryItem"
+import { RegistryInstall } from "@/components/RegistryItem"
 
 
 Pagination 用于分页导航，保持语义 `nav`、列表结构、当前页标记和上一页/下一页入口。
@@ -42,8 +42,3 @@ import {
 ## 无障碍
 
 保留 `nav` 语义和可读链接文本。当前页必须有 `aria-current="page"`；省略号应只表示跳过区间，不应成为唯一导航方式。
-
-## 依赖
-
-<RegistryDependencies registryName="pagination" />
-

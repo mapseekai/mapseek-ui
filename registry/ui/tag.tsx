@@ -4,7 +4,7 @@ import type { ComponentProps } from "react"
 import { cn } from "@/registry/lib/utils"
 
 const tagVariants = cva(
-  "group/tag inline-flex w-fit shrink-0 items-center justify-center overflow-hidden rounded-none whitespace-nowrap focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/20 [&>svg]:pointer-events-none",
+  "group/tag inline-flex w-fit shrink-0 items-center justify-center overflow-hidden rounded-sm whitespace-nowrap focus-visible:border-ring focus-visible:ring-(length:--focus-ring-width) focus-visible:ring-ring/20 [&>svg]:pointer-events-none",
   {
     variants: {
       size: {
@@ -27,6 +27,8 @@ const tagVariants = cva(
         purple: "",
         cyan: "",
         gray: "",
+        info: "",
+        destructive: "",
       },
     },
     compoundVariants: [
@@ -41,6 +43,12 @@ const tagVariants = cva(
         color: "gray",
         class: "border-border bg-muted/50 text-muted-foreground",
       },
+      { variant: "outline", color: "info", class: "border-info/30 bg-info/10 text-info" },
+      {
+        variant: "outline",
+        color: "destructive",
+        class: "border-destructive/30 bg-destructive/10 text-destructive",
+      },
       { variant: "solid", color: "green", class: "bg-primary" },
       { variant: "solid", color: "blue", class: "bg-cat-2" },
       { variant: "solid", color: "yellow", class: "bg-cat-3" },
@@ -48,6 +56,8 @@ const tagVariants = cva(
       { variant: "solid", color: "purple", class: "bg-cat-5" },
       { variant: "solid", color: "cyan", class: "bg-cat-6" },
       { variant: "solid", color: "gray", class: "bg-muted-foreground" },
+      { variant: "solid", color: "info", class: "bg-info" },
+      { variant: "solid", color: "destructive", class: "bg-destructive" },
     ],
     defaultVariants: {
       color: "green",
@@ -62,12 +72,15 @@ type TagSize = NonNullable<VariantProps<typeof tagVariants>["size"]>
 type TagVariant = NonNullable<VariantProps<typeof tagVariants>["variant"]>
 
 function Tag({
+  truncate = false,
+  numeric = false,
   className,
   color = "green",
   size = "default",
   variant = "outline",
   ...props
-}: ComponentProps<"span"> & VariantProps<typeof tagVariants>) {
+}: ComponentProps<"span"> &
+  VariantProps<typeof tagVariants> & { truncate?: boolean; numeric?: boolean }) {
   return (
     <span
       data-color={color}
@@ -75,7 +88,12 @@ function Tag({
       data-slot="tag"
       data-variant={variant}
       {...props}
-      className={cn(tagVariants({ color, size, variant }), className)}
+      className={cn(
+        tagVariants({ color, size, variant }),
+        truncate && "truncate",
+        numeric && "tabular-nums",
+        className,
+      )}
     />
   )
 }

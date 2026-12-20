@@ -1,0 +1,384 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "items": [
+    {
+      "name": "ai-conversation",
+      "type": "registry:component",
+      "title": "AI Conversation",
+      "description": "Scrollable thread with optional automatic following.",
+      "categories": ["ai"],
+      "registryDependencies": ["@mapseek/theme", "@mapseek/utils", "@mapseek/button"],
+      "dependencies": ["@tabler/icons-react", "use-stick-to-bottom"],
+      "files": [
+        {
+          "path": "conversation.tsx",
+          "type": "registry:component",
+          "target": "@components/ai-elements/conversation.tsx"
+        }
+      ]
+    },
+    {
+      "name": "ai-message",
+      "type": "registry:component",
+      "title": "AI Message",
+      "description": "Role-aware message, actions and alternative responses.",
+      "categories": ["ai"],
+      "registryDependencies": [
+        "@mapseek/theme",
+        "@mapseek/utils",
+        "@mapseek/button",
+        "@mapseek/tooltip"
+      ],
+      "dependencies": ["@tabler/icons-react"],
+      "files": [
+        {
+          "path": "message.tsx",
+          "type": "registry:component",
+          "target": "@components/ai-elements/message.tsx"
+        }
+      ]
+    },
+    {
+      "name": "ai-prompt-input",
+      "type": "registry:component",
+      "title": "AI Prompt Input",
+      "description": "Compose text and files with submit and stop controls.",
+      "categories": ["ai"],
+      "registryDependencies": [
+        "@mapseek/theme",
+        "@mapseek/utils",
+        "@mapseek/button",
+        "@mapseek/textarea",
+        "@mapseek/ai-attachments"
+      ],
+      "dependencies": ["@tabler/icons-react"],
+      "files": [
+        {
+          "path": "prompt-input.tsx",
+          "type": "registry:component",
+          "target": "@components/ai-elements/prompt-input.tsx"
+        }
+      ]
+    },
+    {
+      "name": "ai-attachments",
+      "type": "registry:component",
+      "title": "AI Attachments",
+      "description": "Preview and remove files and source documents.",
+      "categories": ["ai"],
+      "registryDependencies": ["@mapseek/theme", "@mapseek/utils", "@mapseek/button"],
+      "dependencies": ["@tabler/icons-react"],
+      "files": [
+        {
+          "path": "attachments.tsx",
+          "type": "registry:component",
+          "target": "@components/ai-elements/attachments.tsx"
+        }
+      ]
+    },
+    {
+      "name": "ai-sources",
+      "type": "registry:component",
+      "title": "AI Sources",
+      "description": "Expandable source links.",
+      "categories": ["ai"],
+      "registryDependencies": [
+        "@mapseek/theme",
+        "@mapseek/utils",
+        "@mapseek/button",
+        "@mapseek/collapsible"
+      ],
+      "dependencies": ["@tabler/icons-react"],
+      "files": [
+        {
+          "path": "sources.tsx",
+          "type": "registry:component",
+          "target": "@components/ai-elements/sources.tsx"
+        }
+      ]
+    },
+    {
+      "name": "ai-reasoning",
+      "type": "registry:component",
+      "title": "AI Reasoning",
+      "description": "Controlled disclosure for streamed reasoning.",
+      "categories": ["ai"],
+      "registryDependencies": [
+        "@mapseek/theme",
+        "@mapseek/utils",
+        "@mapseek/button",
+        "@mapseek/collapsible",
+        "@mapseek/ai-shimmer"
+      ],
+      "dependencies": ["@tabler/icons-react"],
+      "files": [
+        {
+          "path": "reasoning.tsx",
+          "type": "registry:component",
+          "target": "@components/ai-elements/reasoning.tsx"
+        }
+      ]
+    },
+    {
+      "name": "ai-tool",
+      "type": "registry:component",
+      "title": "AI Tool",
+      "description": "Display tool lifecycle states, inputs and results.",
+      "categories": ["ai"],
+      "registryDependencies": [
+        "@mapseek/theme",
+        "@mapseek/utils",
+        "@mapseek/badge",
+        "@mapseek/button",
+        "@mapseek/collapsible",
+        "@mapseek/ai-code-block"
+      ],
+      "dependencies": ["@tabler/icons-react"],
+      "files": [
+        {
+          "path": "tool.tsx",
+          "type": "registry:component",
+          "target": "@components/ai-elements/tool.tsx"
+        }
+      ]
+    },
+    {
+      "name": "ai-code-block",
+      "type": "registry:component",
+      "title": "AI Code Block",
+      "description": "Copy code and load syntax highlighting on demand.",
+      "categories": ["ai"],
+      "registryDependencies": ["@mapseek/theme", "@mapseek/utils", "@mapseek/button"],
+      "dependencies": ["@tabler/icons-react", "shiki"],
+      "files": [
+        {
+          "path": "code-block.tsx",
+          "type": "registry:component",
+          "target": "@components/ai-elements/code-block.tsx"
+        },
+        {
+          "path": "code-block-shiki.ts",
+          "type": "registry:component",
+          "target": "@components/ai-elements/code-block-shiki.ts"
+        }
+      ]
+    },
+    {
+      "name": "ai-shimmer",
+      "type": "registry:component",
+      "title": "AI Shimmer",
+      "description": "Animated status text with reduced motion support.",
+      "categories": ["ai"],
+      "registryDependencies": ["@mapseek/theme", "@mapseek/utils"],
+      "files": [
+        {
+          "path": "shimmer.tsx",
+          "type": "registry:component",
+          "target": "@components/ai-elements/shimmer.tsx"
+        }
+      ]
+    },
+    {
+      "name": "ai-markdown",
+      "type": "registry:component",
+      "title": "AI Markdown",
+      "description": "Streaming Markdown with CJK support.",
+      "categories": ["ai"],
+      "registryDependencies": ["@mapseek/theme", "@mapseek/utils"],
+      "dependencies": ["streamdown", "@streamdown/cjk", "mdast-util-to-markdown@^2.2.6"],
+      "files": [
+        {
+          "path": "markdown.tsx",
+          "type": "registry:component",
+          "target": "@components/ai-elements/markdown.tsx"
+        },
+        {
+          "path": "lazy-markdown.tsx",
+          "type": "registry:component",
+          "target": "@components/ai-elements/lazy-markdown.tsx"
+        }
+      ]
+    },
+    {
+      "name": "ai-suggestion",
+      "type": "registry:component",
+      "title": "AI Suggestion",
+      "description": "Choose a suggested prompt or action.",
+      "categories": ["ai"],
+      "registryDependencies": ["@mapseek/theme", "@mapseek/utils", "@mapseek/button"],
+      "files": [
+        {
+          "path": "suggestion.tsx",
+          "type": "registry:component",
+          "target": "@components/ai-elements/suggestion.tsx"
+        }
+      ]
+    },
+    {
+      "name": "ai-question",
+      "type": "registry:component",
+      "title": "AI Question",
+      "description": "Collect single or multiple choices and free-form answers.",
+      "categories": ["ai"],
+      "registryDependencies": [
+        "@mapseek/theme",
+        "@mapseek/utils",
+        "@mapseek/button",
+        "@mapseek/textarea"
+      ],
+      "files": [
+        {
+          "path": "question.tsx",
+          "type": "registry:component",
+          "target": "@components/ai-elements/question.tsx"
+        }
+      ]
+    },
+    {
+      "name": "ai-confirmation",
+      "type": "registry:component",
+      "title": "AI Confirmation",
+      "description": "Present tool approval requests and decisions.",
+      "categories": ["ai"],
+      "registryDependencies": [
+        "@mapseek/theme",
+        "@mapseek/utils",
+        "@mapseek/badge",
+        "@mapseek/button"
+      ],
+      "dependencies": ["@tabler/icons-react"],
+      "files": [
+        {
+          "path": "confirmation.tsx",
+          "type": "registry:component",
+          "target": "@components/ai-elements/confirmation.tsx"
+        }
+      ]
+    },
+    {
+      "name": "ai-model-selector",
+      "type": "registry:component",
+      "title": "AI Model Selector",
+      "description": "Search and select a model using a keyboard-accessible dialog.",
+      "categories": ["ai"],
+      "registryDependencies": [
+        "@mapseek/theme",
+        "@mapseek/utils",
+        "@mapseek/button",
+        "@mapseek/command",
+        "@mapseek/dialog"
+      ],
+      "dependencies": ["@tabler/icons-react", "cmdk"],
+      "files": [
+        {
+          "path": "model-selector.tsx",
+          "type": "registry:component",
+          "target": "@components/ai-elements/model-selector.tsx"
+        }
+      ]
+    },
+    {
+      "name": "ai-plan",
+      "type": "registry:component",
+      "title": "AI Plan",
+      "description": "Review a collapsible plan while it streams.",
+      "categories": ["ai"],
+      "registryDependencies": [
+        "@mapseek/theme",
+        "@mapseek/utils",
+        "@mapseek/button",
+        "@mapseek/card",
+        "@mapseek/collapsible",
+        "@mapseek/ai-shimmer"
+      ],
+      "dependencies": ["@tabler/icons-react"],
+      "files": [
+        {
+          "path": "plan.tsx",
+          "type": "registry:component",
+          "target": "@components/ai-elements/plan.tsx"
+        }
+      ]
+    },
+    {
+      "name": "ai-task",
+      "type": "registry:component",
+      "title": "AI Task",
+      "description": "Show individual steps, status and related resources.",
+      "categories": ["ai"],
+      "registryDependencies": [
+        "@mapseek/theme",
+        "@mapseek/utils",
+        "@mapseek/button",
+        "@mapseek/collapsible"
+      ],
+      "dependencies": ["@tabler/icons-react"],
+      "files": [
+        {
+          "path": "task.tsx",
+          "type": "registry:component",
+          "target": "@components/ai-elements/task.tsx"
+        }
+      ]
+    },
+    {
+      "name": "ai-queue",
+      "type": "registry:component",
+      "title": "AI Queue",
+      "description": "Present queued items and application-provided actions.",
+      "categories": ["ai"],
+      "registryDependencies": [
+        "@mapseek/theme",
+        "@mapseek/utils",
+        "@mapseek/button",
+        "@mapseek/collapsible",
+        "@mapseek/scroll-area"
+      ],
+      "dependencies": ["@tabler/icons-react"],
+      "files": [
+        {
+          "path": "queue.tsx",
+          "type": "registry:component",
+          "target": "@components/ai-elements/queue.tsx"
+        }
+      ]
+    },
+    {
+      "name": "ai-artifact",
+      "type": "registry:component",
+      "title": "AI Artifact",
+      "description": "Display generated content with a title and actions.",
+      "categories": ["ai"],
+      "registryDependencies": ["@mapseek/theme", "@mapseek/utils", "@mapseek/icon-button"],
+      "dependencies": ["@tabler/icons-react"],
+      "files": [
+        {
+          "path": "artifact.tsx",
+          "type": "registry:component",
+          "target": "@components/ai-elements/artifact.tsx"
+        }
+      ]
+    },
+    {
+      "name": "ai-inline-citation",
+      "type": "registry:component",
+      "title": "AI Inline Citation",
+      "description": "Inspect and switch between inline reference sources.",
+      "categories": ["ai"],
+      "registryDependencies": [
+        "@mapseek/theme",
+        "@mapseek/utils",
+        "@mapseek/button",
+        "@mapseek/popover"
+      ],
+      "dependencies": ["@tabler/icons-react"],
+      "files": [
+        {
+          "path": "inline-citation.tsx",
+          "type": "registry:component",
+          "target": "@components/ai-elements/inline-citation.tsx"
+        }
+      ]
+    }
+  ]
+}

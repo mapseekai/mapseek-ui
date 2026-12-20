@@ -1,6 +1,13 @@
-import type { ReactNode } from "react"
+import { type ReactNode, useState } from "react"
 import { renderToStaticMarkup } from "react-dom/server"
 import { describe, expect, it, vi } from "vitest"
+
+const toolClicks = vi.hoisted(() => new Map<string, (() => void) | undefined>())
+
+vi.mock("react", async (importOriginal) => {
+  const react = await importOriginal<typeof import("react")>()
+  return { ...react, useState: vi.fn(react.useState) }
+})
 
 vi.mock("@registry/blocks/app-top-bar", () => ({
   AppTopBar: ({
@@ -24,7 +31,6 @@ vi.mock("@registry/blocks/app-top-bar", () => ({
     </div>
   ),
 }))
-vi.mock("@registry/blocks/product-logo", () => ({ ProductLogo: () => <span /> }))
 vi.mock("@registry/ui/button", () => ({
   Button: ({ children, size, ...props }: { children?: ReactNode; size?: string }) => (
     <button {...props} data-size={size}>
@@ -38,17 +44,22 @@ vi.mock("@registry/ui/icon-button", () => ({
     label,
     size,
     tooltip: _tooltip,
+    onClick,
     ...props
   }: {
     children?: ReactNode
     label: string
     size?: string
     tooltip?: boolean | string
-  }) => (
-    <button {...props} aria-label={label} data-size={size} data-slot="icon-button">
-      {children}
-    </button>
-  ),
+    onClick?: () => void
+  }) => {
+    toolClicks.set(label, onClick)
+    return (
+      <button {...props} aria-label={label} data-size={size} data-slot="icon-button">
+        {children}
+      </button>
+    )
+  },
 }))
 vi.mock("@registry/ui/separator", () => ({
   Separator: () => <hr data-slot="separator" />,
@@ -63,7 +74,7 @@ vi.mock("@registry/ui/tag", () => ({
 
 import * as AppTopBarShowcase from "./AppTopBarShowcase"
 
-const { AppTopBarDemo } = AppTopBarShowcase
+const { AppTopBarCenterActionsDemo, AppTopBarDemo } = AppTopBarShowcase
 
 describe("AppTopBarDemo", () => {
   it("uses a gray Tag for unsaved changes", () => {
@@ -130,5 +141,22 @@ describe("AppTopBarDemo", () => {
     expect(html).toContain('data-size="xl"')
     expect(html).toContain('aria-label="编辑"')
     expect(html).toContain('aria-label="设置"')
+  })
+
+  it("shows the activated tool and localizes its live status", () => {
+    const setPreview = vi.fn()
+    vi.mocked(useState).mockReturnValueOnce([{}, setPreview])
+    renderToStaticMarkup(<AppTopBarCenterActionsDemo locale="en" />)
+
+    toolClicks.get("Map")?.()
+    expect(setPreview).toHaveBeenCalledTimes(1)
+
+    const [update] = setPreview.mock.calls[0]
+    const preview = typeof update === "function" ? update({}) : update
+    vi.mocked(useState).mockReturnValueOnce([preview, setPreview])
+    const html = renderToStaticMarkup(<AppTopBarCenterActionsDemo locale="zh-CN" />)
+
+    expect(html).toMatch(/<button(?=[^>]*aria-label="地图")(?=[^>]*aria-pressed="true")/)
+    expect(html).toContain('role="status">已选择地图工具')
   })
 })

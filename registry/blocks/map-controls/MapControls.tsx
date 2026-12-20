@@ -21,12 +21,13 @@ function MapControlButton({
       className={cn("group relative inline-flex", divider && "border-t border-border")}
     >
       <Button
+        tone="muted"
         type="button"
         variant="ghost"
         size="icon"
         aria-label={label}
         onClick={onClick}
-        className="size-8 rounded-none border-0 text-muted-foreground hover:text-foreground"
+        className="size-8"
       >
         {children}
       </Button>
@@ -50,7 +51,12 @@ export function MapControls({
   className,
 }: MapControlsProps) {
   return (
-    <div className={cn("flex flex-col border border-border bg-card", className)}>
+    <div
+      className={cn(
+        "flex flex-col overflow-hidden rounded-md border border-border bg-card",
+        className,
+      )}
+    >
       <MapControlButton label={labels.zoomIn} onClick={onZoomIn}>
         <IconPlus size={14} stroke={1.5} />
       </MapControlButton>

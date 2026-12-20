@@ -1,0 +1,28 @@
+---
+title: "AI Confirmation"
+registryName: ai-confirmation
+category: primitive
+stability: stable
+showcase: ai-confirmation
+---
+
+import { ShowcaseDemo } from "@/components/ShowcaseDemo"
+import { RegistryInstall } from "@/components/RegistryItem"
+
+Ask a user to approve an assistant action, such as exporting the current layer.
+
+## Installation
+
+<RegistryInstall registryName="ai-confirmation" />
+
+## Example
+
+<ShowcaseDemo registryName="ai-confirmation" demo="overview" title="AI Confirmation" description="Approve or deny the export and observe the recorded decision." />
+
+## Usage
+
+Pass the action summary as `title` and any details as `description`. Set `state.status` to `"requested"` to show the decision buttons. Receive `"approve"` or `"deny"` from `onDecision` and forward the decision to your application.
+
+Return the in-flight promise from `onDecision` to disable both buttons until it settles. A rejection shows a retry message. You can also pass `{ status: "pending" }` while your application awaits a response. Update `state.status` to `"approved"` or `"denied"` after the decision is recorded. Either final state can include a `reason`.
+
+Pass an `error` on the requested state when your application handles submission errors. Customize action, status, and retry text with `labels`. Use a React `key` based on the approval request ID when each request has its own lifecycle.

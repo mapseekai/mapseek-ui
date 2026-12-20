@@ -1,4 +1,3 @@
-import { cn } from "@registry/lib/utils"
 import { Button } from "@registry/ui/button"
 import { Calendar } from "@registry/ui/calendar"
 import { Popover, PopoverContent, PopoverTrigger } from "@registry/ui/popover"
@@ -50,13 +49,9 @@ export function CalendarOverviewDemo({ locale = "zh-CN" }: LocalizedDemoProps) {
         <h4 className="font-mono text-sm font-semibold tracking-wide text-foreground uppercase">
           {demoLabels.single}
         </h4>
-        <Calendar
-          mode="single"
-          selected={date}
-          onSelect={setDate}
-          locale={dayPickerLocale}
-          className="rounded-none border"
-        />
+        <div className="w-fit overflow-hidden rounded-lg border border-border">
+          <Calendar mode="single" selected={date} onSelect={setDate} locale={dayPickerLocale} />
+        </div>
         <p className="text-xs text-muted-foreground">
           {demoLabels.selected}: {formatDate(date, locale) ?? demoLabels.none}
         </p>
@@ -66,13 +61,9 @@ export function CalendarOverviewDemo({ locale = "zh-CN" }: LocalizedDemoProps) {
         <h4 className="font-mono text-sm font-semibold tracking-wide text-foreground uppercase">
           {demoLabels.range}
         </h4>
-        <Calendar
-          mode="range"
-          selected={range}
-          onSelect={setRange}
-          locale={dayPickerLocale}
-          className="rounded-none border"
-        />
+        <div className="w-fit overflow-hidden rounded-lg border border-border">
+          <Calendar mode="range" selected={range} onSelect={setRange} locale={dayPickerLocale} />
+        </div>
         <p className="text-xs text-muted-foreground">
           {demoLabels.selectedRange}:{" "}
           {range?.from
@@ -89,19 +80,15 @@ export function CalendarOverviewDemo({ locale = "zh-CN" }: LocalizedDemoProps) {
           <PopoverTrigger
             render={
               <Button
-                variant="outline"
-                className={cn(
-                  "w-56 justify-start aria-expanded:bg-background aria-expanded:hover:bg-accent/50",
-                  picked
-                    ? "aria-expanded:text-foreground aria-expanded:hover:text-foreground"
-                    : "text-muted-foreground aria-expanded:text-muted-foreground aria-expanded:hover:text-muted-foreground",
-                )}
+                tone={picked ? "default" : "muted"}
+                variant="date"
+                className={"w-56 justify-start"}
               />
             }
           >
             {formatDate(picked, locale) ?? demoLabels.pickDate}
           </PopoverTrigger>
-          <PopoverContent className="w-auto p-0" align="start">
+          <PopoverContent variant="flush" className="w-auto" align="start">
             <Calendar
               mode="single"
               selected={picked}

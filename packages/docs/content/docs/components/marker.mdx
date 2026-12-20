@@ -1,0 +1,24 @@
+---
+title: "Marker"
+registryName: marker
+category: primitive
+stability: stable
+showcase: marker
+---
+
+import { ShowcaseDemo } from "@/components/ShowcaseDemo"
+import { RegistryInstall } from "@/components/RegistryItem"
+
+在消息流或活动记录中标记状态、日期或分组边界。
+
+## 安装
+
+<RegistryInstall registryName="marker" />
+
+## 示例
+
+<ShowcaseDemo registryName="marker" demo="overview" title="Marker" description="比较状态提示、日期分隔线和带底边线的分组标签。" />
+
+## 用法
+
+用 `MarkerContent` 放置文字，并按需添加 `MarkerIcon`。设置 `variant="separator"` 在文字两侧画分隔线，或用 `variant="border"` 在下方画线。

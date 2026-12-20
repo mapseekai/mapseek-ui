@@ -9,9 +9,25 @@ import {
   CardHeader,
   CardTitle,
 } from "@registry/ui/card"
+import { useState } from "react"
 import type { LocalizedDemoProps } from "./types"
 
-export function CardOverviewDemo(_props: LocalizedDemoProps) {
+const EXPORT_SUMMARIES = {
+  "zh-CN": {
+    idle: "共 12 个图层 · 约 87 MB",
+    canceled: "已取消导出。",
+    preview: "TopoJSON 导出预览 · 12 个图层 · 约 87 MB",
+  },
+  en: {
+    idle: "Includes 12 layers · about 87 MB",
+    canceled: "Export canceled.",
+    preview: "TopoJSON export preview · 12 layers · about 87 MB",
+  },
+}
+
+export function CardOverviewDemo({ locale = "zh-CN" }: LocalizedDemoProps) {
+  const [exportState, setExportState] = useState<"idle" | "canceled" | "preview">("idle")
+
   return (
     <div className="grid max-w-3xl gap-6 md:grid-cols-2">
       <Card data-demo="card-basic">
@@ -37,16 +53,31 @@ export function CardOverviewDemo(_props: LocalizedDemoProps) {
       <Card className="md:col-span-2" data-demo="card-footer">
         <CardHeader>
           <CardTitle>Project Export</CardTitle>
-          <CardDescription>Export all layers to a TopoJSON archive.</CardDescription>
+          <CardDescription>Preview a TopoJSON export of all layers.</CardDescription>
         </CardHeader>
         <CardContent>
-          <p className="text-xs text-muted-foreground">Includes 12 layers · about 87 MB</p>
+          <output className="block text-xs text-muted-foreground">
+            {EXPORT_SUMMARIES[locale][exportState]}
+          </output>
         </CardContent>
-        <CardFooter className="justify-end gap-2">
-          <Button variant="outline" size="sm">
+        <CardFooter className="justify-end">
+          <Button
+            variant="outline"
+            size="sm"
+            onClick={() => {
+              setExportState("canceled")
+            }}
+          >
             Cancel
           </Button>
-          <Button size="sm">Export</Button>
+          <Button
+            size="sm"
+            onClick={() => {
+              setExportState("preview")
+            }}
+          >
+            Export
+          </Button>
         </CardFooter>
       </Card>
     </div>

@@ -63,10 +63,10 @@ export function BandStat({ data, labels }: BandStatProps) {
   )
 
   return (
-    <div className="border border-border bg-card">
+    <div className="overflow-hidden rounded-lg border border-border bg-card">
       {/* Header */}
       <div className="flex items-center gap-3 border-b border-dashed border-border px-4 py-3">
-        <span className="mono inline-flex size-7 items-center justify-center bg-primary/10 text-body-md-medium text-primary">
+        <span className="mono inline-flex size-7 items-center justify-center rounded-md bg-primary/10 text-body-md-medium text-primary">
           {data.band}
         </span>
         <span
@@ -81,7 +81,7 @@ export function BandStat({ data, labels }: BandStatProps) {
       </div>
 
       {/* Metrics */}
-      <div className="mx-4 mt-3 grid grid-cols-2 border border-border sm:grid-cols-4">
+      <div className="mx-4 mt-3 grid grid-cols-2 overflow-hidden rounded-md border border-border sm:grid-cols-4">
         <Metric
           className="border-r border-b border-border sm:border-b-0"
           label={labels.min}
@@ -114,8 +114,9 @@ export function BandStat({ data, labels }: BandStatProps) {
             </span>
           </div>
           <ChartContainer
+            variant="panel"
             config={chartConfig}
-            className="h-52 w-full border border-border bg-card p-2"
+            className="h-52 w-full"
             initialDimension={{ width: 640, height: 208 }}
           >
             <BarChart

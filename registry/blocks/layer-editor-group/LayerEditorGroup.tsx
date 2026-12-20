@@ -35,13 +35,10 @@ export function LayerEditorGroup({
 
         return (
           <AccordionItem
+            variant="panel"
             key={section.id}
             value={section.id}
-            className={cn(
-              "contents border-0 bg-card text-card-foreground",
-              itemClassName,
-              section.className,
-            )}
+            className={cn("contents", itemClassName, section.className)}
           >
             <div
               className={cn(
@@ -52,11 +49,12 @@ export function LayerEditorGroup({
               style={headerStyle}
             >
               <AccordionTrigger
+                variant="panel"
                 data-wd-key={
                   section.dataWdKey ? `layer-editor-group:${section.dataWdKey}` : undefined
                 }
                 className={cn(
-                  "flex h-full w-full items-center border-0 px-3 py-0 text-headline-sm hover:bg-accent/50 hover:text-foreground aria-expanded:bg-accent/50 aria-expanded:text-foreground [&_[data-slot=accordion-trigger-icon]]:ms-auto [&_[data-slot=accordion-trigger-icon]]:self-center",
+                  "flex h-full w-full items-center [&_[data-slot=accordion-trigger-icon]]:ms-auto [&_[data-slot=accordion-trigger-icon]]:self-center",
                   triggerClassName,
                   section.triggerClassName,
                 )}
@@ -67,7 +65,10 @@ export function LayerEditorGroup({
                 </span>
               </AccordionTrigger>
             </div>
-            <AccordionContent className={cn("p-0", contentClassName, section.contentClassName)}>
+            <AccordionContent
+              variant="flush"
+              className={cn(contentClassName, section.contentClassName)}
+            >
               {section.children}
             </AccordionContent>
           </AccordionItem>

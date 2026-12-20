@@ -15,6 +15,7 @@ export type LayerStyleEditorTab = {
   label: React.ReactNode
   sections: LayerEditorGroupSection[]
   groupKey?: React.Key
+  keepMounted?: boolean
   contentClassName?: string
 }
 

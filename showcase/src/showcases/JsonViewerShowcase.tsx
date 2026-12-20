@@ -41,7 +41,6 @@ export function JsonViewerOverviewDemo({ locale = "zh-CN" }: LocalizedDemoProps)
         title="GeoJSON Feature"
         defaultExpanded
         showColorIndent
-        collapseOn="doubleClick"
         expandAllLabel={demoLabels.expandAll}
         collapseAllLabel={demoLabels.collapseAll}
         copyLabel={demoLabels.copy}

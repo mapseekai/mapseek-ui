@@ -2,7 +2,7 @@ import { useEffect, useId, useRef, useState } from "react"
 import { ButtonRadioGroup, ButtonRadioGroupItem } from "@/components/ui/button-radio-group"
 import { InputNumber } from "@/components/ui/input-number"
 import { cn } from "@/lib/utils"
-import { NumberDraftInput, RASTER_INPUT_NUMBER_CLASS } from "./NumberDraftInput"
+import { NumberDraftInput } from "./NumberDraftInput"
 import { isInDataRange, normalizeDataRange } from "./numeric-range"
 import type { RasterDataRange, RasterStretch, StretchMode } from "./types"
 
@@ -112,7 +112,7 @@ function CustomRangesDraft({
             min={dataRange?.[0]}
             max={dataRange?.[1]}
             aria-label={`Custom stretch ${index + 1} minimum`}
-            className={RASTER_INPUT_NUMBER_CLASS}
+            reserveControls
             value={range[0]}
             step="any"
             onValueChange={(next) => update(index, 0, next)}
@@ -122,7 +122,7 @@ function CustomRangesDraft({
             min={dataRange?.[0]}
             max={dataRange?.[1]}
             aria-label={`Custom stretch ${index + 1} maximum`}
-            className={RASTER_INPUT_NUMBER_CLASS}
+            reserveControls
             value={range[1]}
             step="any"
             onValueChange={(next) => update(index, 1, next)}
@@ -172,7 +172,7 @@ function PercentDraft({
         min={0}
         max={100}
         aria-label="Stretch percentile low"
-        className={RASTER_INPUT_NUMBER_CLASS}
+        reserveControls
         value={raw[0]}
         step="any"
         onValueChange={(next) => update(0, next)}
@@ -182,7 +182,7 @@ function PercentDraft({
         min={0}
         max={100}
         aria-label="Stretch percentile high"
-        className={RASTER_INPUT_NUMBER_CLASS}
+        reserveControls
         value={raw[1]}
         step="any"
         onValueChange={(next) => update(1, next)}

@@ -9,6 +9,11 @@
       "target": "@components/blocks/json-editor/JsonEditor.tsx"
     },
     {
+      "path": "json-editor/echo-tracker.ts",
+      "type": "registry:block",
+      "target": "@components/blocks/json-editor/echo-tracker.ts"
+    },
+    {
       "path": "json-editor/index.ts",
       "type": "registry:block",
       "target": "@components/blocks/json-editor/index.ts"

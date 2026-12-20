@@ -7,7 +7,7 @@ showcase: map-controls
 ---
 
 import { ShowcaseDemo } from "@/components/ShowcaseDemo"
-import { RegistryDependencies, RegistryInstall } from "@/components/RegistryItem"
+import { RegistryInstall } from "@/components/RegistryItem"
 
 
 MapControls 是地图画布右下角常见的缩放、定位和归位控制组。它只负责竖向按钮布局、图标和 tooltip；缩放层级、定位权限、地图实例调用和状态反馈由调用方拥有。
@@ -45,8 +45,3 @@ import {
 ## 无障碍
 
 每个按钮使用对应 label 作为 `aria-label`，tooltip 只作为视觉补充。调用方应确保地图容器中的其他 overlay 不遮挡按钮，定位按钮需要在权限失败时提供可读反馈。
-
-## 依赖
-
-<RegistryDependencies registryName="map-controls" />
-

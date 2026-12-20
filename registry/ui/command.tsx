@@ -12,7 +12,7 @@ function Command({ className, ...props }: React.ComponentProps<typeof CommandPri
     <CommandPrimitive
       data-slot="command"
       className={cn(
-        "flex size-full flex-col overflow-hidden rounded-none border border-border bg-popover text-popover-foreground",
+        "flex size-full flex-col overflow-hidden rounded-lg border border-border bg-popover text-popover-foreground",
         className,
       )}
       {...props}
@@ -40,7 +40,7 @@ function CommandDialog({
         title={title}
         description={description}
         hideClose={!showCloseButton}
-        className={cn("top-1/3 translate-y-0 overflow-hidden rounded-none p-0", className)}
+        className={cn("top-1/3 translate-y-0 overflow-hidden p-0", className)}
       >
         {children}
       </DialogContent>
@@ -98,14 +98,16 @@ function CommandEmpty({
 }
 
 function CommandGroup({
+  headingSpacing = "default",
   className,
   ...props
-}: React.ComponentProps<typeof CommandPrimitive.Group>) {
+}: React.ComponentProps<typeof CommandPrimitive.Group> & { headingSpacing?: "default" | "flush" }) {
   return (
     <CommandPrimitive.Group
       data-slot="command-group"
       className={cn(
         "overflow-hidden py-1 text-foreground **:[[cmdk-group-heading]]:px-2 **:[[cmdk-group-heading]]:py-1.5 **:[[cmdk-group-heading]]:text-body-md **:[[cmdk-group-heading]]:text-muted-foreground",
+        headingSpacing === "flush" && "**:[[cmdk-group-heading]]:py-0",
         className,
       )}
       {...props}
@@ -135,7 +137,7 @@ function CommandItem({
     <CommandPrimitive.Item
       data-slot="command-item"
       className={cn(
-        "group/command-item relative flex cursor-default items-center gap-2 rounded-none px-2 py-2 text-body-md outline-hidden select-none in-data-[slot=dialog-content]:rounded-none! data-[disabled=true]:pointer-events-none data-[disabled=true]:opacity-50 data-selected:bg-accent/50 data-selected:text-foreground [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 data-selected:*:[svg]:text-foreground",
+        "group/command-item relative flex cursor-default items-center gap-2 rounded-sm px-2 py-2 text-body-md outline-hidden select-none in-data-[slot=dialog-content]:rounded-none! data-[disabled=true]:pointer-events-none data-[disabled=true]:opacity-50 data-selected:bg-accent/50 data-selected:text-foreground [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 data-selected:*:[svg]:text-foreground data-[checked=true]:bg-selection-bg data-[checked=true]:text-primary data-[checked=true]:data-selected:bg-selection-bg data-[checked=true]:data-selected:text-primary data-[checked=true]:data-selected:*:[svg]:text-primary",
         className,
       )}
       {...props}

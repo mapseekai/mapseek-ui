@@ -163,12 +163,8 @@ it("keeps Task10D style block coverage in the shared required docs manifest", ()
     expect.arrayContaining([
       "raster-style-panel",
       "style-color-input",
-      "style-editor-modal",
-      "style-editor-panel",
       "style-filter-editor",
       "style-function-editor",
-      "style-panel",
-      "style-source-picker-dialog",
       "toggle-config-popover",
     ]),
   )

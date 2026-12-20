@@ -1,0 +1,26 @@
+---
+title: "AI Reasoning"
+registryName: ai-reasoning
+category: primitive
+stability: stable
+showcase: ai-reasoning
+---
+
+import { ShowcaseDemo } from "@/components/ShowcaseDemo"
+import { RegistryInstall } from "@/components/RegistryItem"
+
+Display an analysis summary supplied by the application in a collapsible panel.
+
+## Installation
+
+<RegistryInstall registryName="ai-reasoning" />
+
+## Example
+
+<ShowcaseDemo registryName="ai-reasoning" demo="overview" title="AI Reasoning" description="Expand the panel to read the parcel check steps." />
+
+## Usage
+
+Place `ReasoningTrigger` and `ReasoningContent` inside `Reasoning`, and pass the text to `ReasoningContent`.
+
+For controlled use, pass both `open` and `onOpenChange`. By default, the panel requests opening when streaming starts and closing one second after it ends. A manual toggle cancels automatic closing for that stream. Set `autoCloseDelay={false}` to disable automatic closing.

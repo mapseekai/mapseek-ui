@@ -56,7 +56,7 @@ const LeafValue: React.FC<{ value: unknown; type: DataType }> = ({ value, type }
   const typeStyle = getTypeStyle(type)
   if (type === "string") {
     return (
-      <span className={cn(typeStyle, "wrap-break-words whitespace-pre-wrap")}>
+      <span className={cn(typeStyle, "wrap-break-word whitespace-pre-wrap")}>
         {`'${value as string}'`}
       </span>
     )
@@ -184,7 +184,7 @@ const JsonViewer: React.FC<JsonViewerProps> = ({
   return (
     <div
       className={cn(
-        "relative flex w-full flex-col bg-card font-mono text-body-lg leading-6 text-foreground",
+        "relative flex w-full flex-col overflow-hidden rounded-lg border border-border bg-card font-mono text-body-lg leading-6 text-foreground",
         className,
       )}
     >
@@ -196,7 +196,7 @@ const JsonViewer: React.FC<JsonViewerProps> = ({
           variant="ghost"
           size="xs"
           onClick={expandAll}
-          className="rounded-none px-2 text-body-sm-medium text-muted-foreground hover:text-foreground"
+          className="rounded-sm px-2 text-body-sm-medium text-muted-foreground hover:text-foreground"
         >
           {expandAllLabel}
         </Button>
@@ -205,7 +205,7 @@ const JsonViewer: React.FC<JsonViewerProps> = ({
           variant="ghost"
           size="xs"
           onClick={collapseAll}
-          className="rounded-none px-2 text-body-sm-medium text-muted-foreground hover:text-foreground"
+          className="rounded-sm px-2 text-body-sm-medium text-muted-foreground hover:text-foreground"
         >
           {collapseAllLabel}
         </Button>
@@ -214,7 +214,7 @@ const JsonViewer: React.FC<JsonViewerProps> = ({
           label={copyLabel}
           copiedLabel={copiedLabel}
           duration={copyFeedbackDurationMs}
-          className="rounded-none bg-transparent text-foreground hover:bg-accent/50"
+          className="rounded-sm bg-transparent text-foreground hover:bg-accent/50"
         />
       </div>
       <div className="min-h-0 w-full flex-1 overflow-auto p-3">
@@ -368,7 +368,7 @@ const JsonCollapseTrigger: React.FC<{
           type="button"
           variant="ghost"
           size="xs"
-          className="group -ml-1 w-full justify-start rounded-none px-1 text-left font-[inherit] leading-6 text-foreground aria-expanded:bg-transparent"
+          className="group -ml-1 w-full justify-start rounded-sm px-1 text-left font-[inherit] leading-6 text-foreground aria-expanded:bg-transparent"
         />
       }
       onDoubleClick={collapseOn === "doubleClick" ? onToggle : undefined}
@@ -475,9 +475,9 @@ const JsonObject: React.FC<{
                 <div
                   key={key}
                   className={cn(
-                    "group rounded-none",
+                    "group rounded-sm",
                     !isChildCollapsible && "flex min-h-6 items-start",
-                    isChildOpen ? "" : "hover:bg-accent/50",
+                    isChildOpen ? undefined : "hover:bg-accent/50",
                   )}
                 >
                   {isChildCollapsible ? (
@@ -589,9 +589,9 @@ const JsonArray: React.FC<{
                 <div
                   key={childPath}
                   className={cn(
-                    "group rounded-none",
+                    "group rounded-sm",
                     !isChildCollapsible && "flex min-h-6 items-start",
-                    isChildOpen ? "" : "hover:bg-accent/50",
+                    isChildOpen ? undefined : "hover:bg-accent/50",
                   )}
                 >
                   <JsonNode

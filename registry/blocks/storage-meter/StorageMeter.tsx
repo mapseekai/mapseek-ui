@@ -29,7 +29,7 @@ export function StorageMeter({
       <Tooltip>
         <TooltipTrigger
           render={
-            <span className="inline-flex h-6 items-center gap-1 border border-dashed border-border px-2 font-sans text-body-sm leading-none text-muted-foreground">
+            <span className="inline-flex h-6 items-center gap-1 rounded-sm border border-dashed border-border px-2 font-sans text-body-sm leading-none text-muted-foreground">
               <IconDatabase size={11} /> {labels.unsupported}
             </span>
           }
@@ -41,19 +41,17 @@ export function StorageMeter({
 
   const pct = Math.round(data.ratio * 100)
   const det = data.details
-  const barColor = pct >= 95 ? "bg-destructive" : pct >= 80 ? "bg-warning" : "bg-primary"
+  const progressTone = pct >= 95 ? "destructive" : pct >= 80 ? "warning" : "default"
 
   return (
     <Popover>
       <PopoverTrigger
         render={
           <Button
+            size="xs"
             variant="outline"
             aria-label={`${labels.used} ${formatBytes(data.usage)} / ${formatBytes(data.quota)} (${pct}%)`}
-            className={cn(
-              "inline-flex h-6 cursor-pointer items-center gap-1.5 rounded-none border-border bg-background px-2 font-sans text-body-sm leading-none text-foreground hover:bg-accent/50 aria-expanded:border-primary aria-expanded:bg-selection-bg aria-expanded:text-primary aria-expanded:hover:bg-selection-bg aria-expanded:hover:text-primary aria-expanded:[&_span]:text-primary aria-expanded:[&_strong]:text-primary aria-expanded:[&_svg]:text-primary",
-              className,
-            )}
+            className={cn("inline-flex h-6 cursor-pointer items-center", className)}
           >
             <IconDatabase data-icon="inline-start" className="text-muted-foreground" />
             <span className="inline-flex items-baseline gap-[3px] whitespace-nowrap font-mono text-body-sm tabular-nums">
@@ -61,22 +59,18 @@ export function StorageMeter({
               <span className="text-muted-foreground">/</span>
               <span>{formatBytes(data.quota)}</span>
             </span>
-            <Progress
-              aria-hidden
-              value={pct}
-              className="w-14 gap-0"
-              indicatorClassName={cn("transition-[width] duration-200", barColor)}
-            />
+            <Progress aria-hidden value={pct} className="w-14" tone={progressTone} />
             <IconChevronDown data-icon="inline-end" className="text-muted-foreground" />
           </Button>
         }
       />
       <PopoverContent
+        variant="compact"
         side="bottom"
         align="end"
         sideOffset={6}
         aria-label={labels.details}
-        className="w-auto min-w-[300px] max-w-[360px] gap-0 p-3 font-sans text-body-md leading-snug text-foreground shadow-none"
+        className="w-auto min-w-[300px] max-w-[360px]"
       >
         <div className="mb-2 flex items-center gap-1.5 text-label-sm uppercase text-muted-foreground">
           <IconDatabase size={12} />
@@ -85,12 +79,13 @@ export function StorageMeter({
             <TooltipTrigger
               render={
                 <Button
+                  tone="muted"
                   variant="ghost"
-                  size="icon-xs"
+                  size="xs"
                   onClick={onRefresh}
                   disabled={loading}
                   aria-label={labels.refresh}
-                  className="ml-auto text-muted-foreground hover:text-foreground disabled:cursor-progress disabled:opacity-40"
+                  className="ml-auto disabled:cursor-progress"
                 >
                   <IconRefresh />
                 </Button>
@@ -114,11 +109,7 @@ export function StorageMeter({
           ))}
         </div>
 
-        <Progress
-          value={pct}
-          className="mb-2 gap-0"
-          indicatorClassName={cn("transition-[width] duration-200", barColor)}
-        />
+        <Progress value={pct} className="mb-2" tone={progressTone} />
 
         {(det.fileSystem != null || det.indexedDB != null || det.caches != null) && (
           <div className="mb-2 flex flex-wrap gap-x-3 gap-y-1 font-mono text-body-sm text-muted-foreground tnum">

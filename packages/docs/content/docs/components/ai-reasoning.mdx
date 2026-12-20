@@ -1,0 +1,26 @@
+---
+title: "AI Reasoning"
+registryName: ai-reasoning
+category: primitive
+stability: stable
+showcase: ai-reasoning
+---
+
+import { ShowcaseDemo } from "@/components/ShowcaseDemo"
+import { RegistryInstall } from "@/components/RegistryItem"
+
+在可折叠区域中显示应用提供的分析摘要。
+
+## 安装
+
+<RegistryInstall registryName="ai-reasoning" />
+
+## 示例
+
+<ShowcaseDemo registryName="ai-reasoning" demo="overview" title="AI Reasoning" description="展开面板查看地块检查的步骤。" />
+
+## 用法
+
+将 `ReasoningTrigger` 和 `ReasoningContent` 放在 `Reasoning` 中。将要展示的文字传给 `ReasoningContent`。
+
+受控模式下，请同时传入 `open` 和 `onOpenChange`。流式输出开始时默认请求展开，结束一秒后请求收起。用户手动切换后，本轮不再自动收起。设置 `autoCloseDelay={false}` 可关闭自动收起。

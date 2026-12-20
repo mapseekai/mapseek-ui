@@ -7,7 +7,7 @@ showcase: input
 ---
 
 import { ShowcaseDemo } from "@/components/ShowcaseDemo"
-import { RegistryDependencies, RegistryInstall } from "@/components/RegistryItem"
+import { RegistryInstall } from "@/components/RegistryItem"
 
 
 Input is the base single-line text input for names, coordinate systems, file names, and short identifiers. It inherits Base UI Input and applies Mapseek's 32px control rhythm.
@@ -37,8 +37,3 @@ Controlled inputs use `value/onChange`; read-only fields stay focusable and copy
 ## Accessibility
 
 Every input needs `Label`, `aria-label`, or `aria-labelledby`. Error copy should render near the field rather than relying on a red border alone.
-
-## Dependencies
-
-<RegistryDependencies registryName="input" />
-

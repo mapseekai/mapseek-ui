@@ -7,7 +7,7 @@ showcase: map-search
 ---
 
 import { ShowcaseDemo } from "@/components/ShowcaseDemo"
-import { RegistryDependencies, RegistryInstall } from "@/components/RegistryItem"
+import { RegistryInstall } from "@/components/RegistryItem"
 
 
 MapSearch 把地名检索与经纬度检索组合成一个可收起的地图搜索浮层。组件管理输入、候选、异步状态和坐标校验，地理编码与地图飞行由调用方通过回调实现。
@@ -52,7 +52,3 @@ import {
 ## 本地化与无障碍
 
 组件提供中文默认文案，可用 `labels: Partial<MapSearchLabels>` 覆盖。地名候选使用标准 Combobox 交互：输入后可用方向键、Home/End 浏览候选，用 Enter 选择，并用 Escape 关闭列表。Tabs 支持键盘切换，纯图标按钮带可访问名称和 Tooltip，字段错误通过 `aria-invalid` 与描述文本关联；定位加载时仍保留按钮的本地化可访问名称。
-
-## 依赖
-
-<RegistryDependencies registryName="map-search" />

@@ -1,6 +1,7 @@
 {
   "name": "mapseek-vite-smoke",
   "private": true,
+  "packageManager": "pnpm@10.14.0",
   "type": "module",
   "scripts": {
     "typecheck": "tsc --noEmit -p tsconfig.app.json",

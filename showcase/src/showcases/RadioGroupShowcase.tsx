@@ -37,7 +37,7 @@ export function RadioGroupOverviewDemo({ locale = "zh-CN" }: LocalizedDemoProps)
       </h4>
       <RadioGroup
         aria-label={demoLabels.groupLabel}
-        className="grid gap-3"
+        className="grid"
         value={value}
         onValueChange={setValue}
       >

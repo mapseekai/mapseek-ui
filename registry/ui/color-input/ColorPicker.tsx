@@ -301,7 +301,7 @@ export const ColorPickerHue = ({ className, ...props }: ColorPickerHueProps) => 
         </SliderPrimitive.Track>
         <SliderPrimitive.Thumb
           index={0}
-          className="block size-4 rounded-full border border-primary/50 bg-background transition-colors focus-visible:ring-[3px] focus-visible:ring-ring/20 focus-visible:outline-none disabled:pointer-events-none disabled:opacity-50"
+          className="block size-4 rounded-full border border-primary/50 bg-background transition-colors focus-visible:ring-(length:--focus-ring-width) focus-visible:ring-ring/20 focus-visible:outline-none disabled:pointer-events-none disabled:opacity-50"
         />
       </SliderPrimitive.Control>
     </SliderPrimitive.Root>
@@ -333,7 +333,7 @@ export const ColorPickerAlpha = ({ className, ...props }: ColorPickerAlphaProps)
         </SliderPrimitive.Track>
         <SliderPrimitive.Thumb
           index={0}
-          className="block size-4 rounded-full border border-primary/50 bg-background transition-colors focus-visible:ring-[3px] focus-visible:ring-ring/20 focus-visible:outline-none disabled:pointer-events-none disabled:opacity-50"
+          className="block size-4 rounded-full border border-primary/50 bg-background transition-colors focus-visible:ring-(length:--focus-ring-width) focus-visible:ring-ring/20 focus-visible:outline-none disabled:pointer-events-none disabled:opacity-50"
         />
       </SliderPrimitive.Control>
     </SliderPrimitive.Root>

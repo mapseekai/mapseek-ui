@@ -3,26 +3,36 @@ import type { LocalizedDemoProps } from "./types"
 
 const labels = {
   "zh-CN": {
-    variants: "变体",
+    variants: "基础变体",
+    semantic: "语义彩标",
     default: "默认",
     secondary: "次级",
     destructive: "危险",
     outline: "轮廓",
     ghost: "幽灵",
     link: "链接",
-    gisStates: "GIS 状态",
+    success: "成功",
+    warning: "警告",
+    blue: "信息蓝",
+    purple: "分析紫",
+    gisStates: "GIS 业务状态",
     published: "已发布",
     draft: "草稿",
     error: "错误",
   },
   en: {
-    variants: "Variants",
+    variants: "Base variants",
+    semantic: "Semantic badges",
     default: "Default",
     secondary: "Secondary",
     destructive: "Destructive",
     outline: "Outline",
     ghost: "Ghost",
     link: "Link",
+    success: "Success",
+    warning: "Warning",
+    blue: "Blue",
+    purple: "Purple",
     gisStates: "GIS states",
     published: "Published",
     draft: "Draft",
@@ -56,6 +66,17 @@ export function BadgeOverviewDemo({ locale = "zh-CN" }: LocalizedDemoProps) {
           <Badge data-demo="badge-variant-link" variant="link">
             {demoLabels.link}
           </Badge>
+        </div>
+      </section>
+      <section className="space-y-3">
+        <h4 className="font-mono text-sm font-semibold tracking-wide text-foreground uppercase">
+          {demoLabels.semantic}
+        </h4>
+        <div className="flex flex-wrap gap-3">
+          <Badge variant="success">{demoLabels.success}</Badge>
+          <Badge variant="warning">{demoLabels.warning}</Badge>
+          <Badge variant="blue">{demoLabels.blue}</Badge>
+          <Badge variant="purple">{demoLabels.purple}</Badge>
         </div>
       </section>
       <section className="space-y-3">

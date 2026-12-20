@@ -21,6 +21,12 @@ function HoverCardContent({
   ...props
 }: PreviewCardPrimitive.Popup.Props &
   Pick<PreviewCardPrimitive.Positioner.Props, "align" | "alignOffset" | "side" | "sideOffset">) {
+  const classes = (extra?: string) =>
+    cn(
+      "shadow-(--elevation-popup,0_0_transparent)",
+      "z-50 w-72 origin-(--transform-origin) rounded-lg border border-border bg-popover p-3 text-body-md text-popover-foreground outline-none duration-100 data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 data-open:animate-in data-open:fade-in-0 data-open:zoom-in-95 data-closed:animate-out data-closed:fade-out-0 data-closed:zoom-out-95",
+      extra,
+    )
   return (
     <PreviewCardPrimitive.Portal>
       <PreviewCardPrimitive.Positioner
@@ -32,10 +38,11 @@ function HoverCardContent({
       >
         <PreviewCardPrimitive.Popup
           data-slot="hover-card-content"
-          className={cn(
-            "z-50 w-72 origin-(--transform-origin) border border-border bg-popover p-3 text-body-md text-popover-foreground outline-none duration-100 data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 data-open:animate-in data-open:fade-in-0 data-open:zoom-in-95 data-closed:animate-out data-closed:fade-out-0 data-closed:zoom-out-95",
-            className,
-          )}
+          className={
+            typeof className === "function"
+              ? (state) => classes(className(state))
+              : classes(className)
+          }
           {...props}
         />
       </PreviewCardPrimitive.Positioner>

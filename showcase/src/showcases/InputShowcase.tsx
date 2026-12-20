@@ -15,6 +15,14 @@ const labels = {
     disabledAndInvalid: "禁用与错误",
     disabled: "禁用",
     invalidField: "错误字段",
+    sizes: "尺寸刻度 (controlSize)",
+    sizeXs: "xs (24px)",
+    sizeSm: "sm (28px)",
+    sizeDefault: "default (32px)",
+    tones: "语调与数字 (tone / numeric)",
+    toneCode: "epsg:4326",
+    toneMuted: "只读备注信息",
+    numericPlaceholder: "120.1551",
   },
   en: {
     default: "Default",
@@ -27,6 +35,14 @@ const labels = {
     disabledAndInvalid: "Disabled and invalid",
     disabled: "Disabled",
     invalidField: "Invalid field",
+    sizes: "Size scale (controlSize)",
+    sizeXs: "xs (24px)",
+    sizeSm: "sm (28px)",
+    sizeDefault: "default (32px)",
+    tones: "Tone & numeric (tone / numeric)",
+    toneCode: "epsg:4326",
+    toneMuted: "Muted note",
+    numericPlaceholder: "120.1551",
   },
 }
 
@@ -68,8 +84,32 @@ export function InputOverviewDemo({ locale = "zh-CN" }: LocalizedDemoProps) {
         <h4 className="font-mono text-sm font-semibold tracking-wide text-foreground uppercase">
           {demoLabels.disabledAndInvalid}
         </h4>
-        <Input placeholder={demoLabels.disabled} disabled />
-        <Input aria-invalid placeholder={demoLabels.invalidField} />
+        <div className="flex flex-col gap-2">
+          <Input placeholder={demoLabels.disabled} disabled />
+          <Input aria-invalid placeholder={demoLabels.invalidField} />
+        </div>
+      </section>
+
+      <section className="space-y-3">
+        <h4 className="font-mono text-sm font-semibold tracking-wide text-foreground uppercase">
+          {demoLabels.sizes}
+        </h4>
+        <div className="flex flex-col gap-2">
+          <Input controlSize="xs" placeholder={demoLabels.sizeXs} />
+          <Input controlSize="sm" placeholder={demoLabels.sizeSm} />
+          <Input controlSize="default" placeholder={demoLabels.sizeDefault} />
+        </div>
+      </section>
+
+      <section className="space-y-3">
+        <h4 className="font-mono text-sm font-semibold tracking-wide text-foreground uppercase">
+          {demoLabels.tones}
+        </h4>
+        <div className="flex flex-col gap-2">
+          <Input tone="code" defaultValue={demoLabels.toneCode} />
+          <Input tone="muted" defaultValue={demoLabels.toneMuted} />
+          <Input numeric defaultValue={demoLabels.numericPlaceholder} />
+        </div>
       </section>
     </div>
   )

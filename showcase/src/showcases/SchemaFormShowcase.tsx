@@ -148,7 +148,7 @@ export function SchemaFormDemo({ locale = "zh-CN" }: LocalizedDemoProps) {
           {demoLabels.reset}
         </Button>
       </div>
-      <div className="border border-border p-3">
+      <div className="rounded-lg border border-border p-3">
         <SchemaForm
           fields={fields}
           values={values}
@@ -170,7 +170,7 @@ export function SchemaFormDemo({ locale = "zh-CN" }: LocalizedDemoProps) {
       >
         {valid ? demoLabels.valid : demoLabels.invalid}
       </span>
-      <pre className="overflow-auto border border-border bg-muted/30 p-2 font-mono !text-xs !leading-4">
+      <pre className="overflow-auto rounded-md border border-border bg-muted/30 p-2 font-mono !text-xs !leading-4">
         {JSON.stringify(values, null, 2)}
       </pre>
     </div>

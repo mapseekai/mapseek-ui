@@ -87,7 +87,7 @@ export function StyleFilterEditorDemo({ locale = "zh-CN" }: LocalizedDemoProps) 
 
   return (
     <section className="max-w-2xl space-y-4">
-      <div className="space-y-2 border border-border bg-card p-3">
+      <div className="space-y-2 rounded-lg border border-border bg-card p-3">
         {rows.map((row, index) => (
           <StyleFilterEditorRow
             key={row.id}

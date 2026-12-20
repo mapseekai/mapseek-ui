@@ -7,7 +7,7 @@ showcase: scroll-area
 ---
 
 import { ShowcaseDemo } from "@/components/ShowcaseDemo"
-import { RegistryDependencies, RegistryInstall } from "@/components/RegistryItem"
+import { RegistryInstall } from "@/components/RegistryItem"
 
 Provides a consistent scrollable area for overflowing content.
 
@@ -19,6 +19,4 @@ Provides a consistent scrollable area for overflowing content.
 
 <ShowcaseDemo registryName="scroll-area" demo="overview" title="Scroll Area" description="Provides a consistent scrollable area for overflowing content." />
 
-## Dependencies
-
-<RegistryDependencies registryName="scroll-area" />
+`ScrollBar` defaults to vertical. Set `orientation="horizontal"` for a horizontal bar. The `data-orientation` attribute tracks that setting.

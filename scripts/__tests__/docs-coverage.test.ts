@@ -4,7 +4,7 @@ import { requiredRegistryDocs } from "../docs-required-registry-docs"
 import { loadCatalog, type RegistryItem } from "../registry-model"
 
 function registryCategory(item: RegistryItem): "block" | "primitive" | undefined {
-  if (item.type === "registry:ui") return "primitive"
+  if (item.type === "registry:ui" || item.type === "registry:component") return "primitive"
   if (item.type === "registry:block") return "block"
   return undefined
 }

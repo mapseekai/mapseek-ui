@@ -7,7 +7,7 @@ showcase: filter-panel
 ---
 
 import { ShowcaseDemo } from "@/components/ShowcaseDemo"
-import { RegistryDependencies, RegistryInstall } from "@/components/RegistryItem"
+import { RegistryInstall } from "@/components/RegistryItem"
 
 
 FilterPanel 是受控过滤构建器。它把 builder 行、SQL 文本、模式切换、统计估算、清空和应用按钮组合成一个紧凑面板，调用方保存过滤表达式并决定何时执行查询。
@@ -47,7 +47,3 @@ import {
 ## 无障碍
 
 模式切换使用基础 Tabs，支持方向键移动焦点并用空格激活；AND/OR 使用支持键盘选择的单选按钮组，并暴露当前选中状态。通过 `labels.field`、`labels.operator`、`labels.connection` 和 `labels.value` 本地化控件名称；名称会附加条件当前的行号，从 1 开始。删除按钮也包含行号。`labels` 接受部分覆盖，未传入的名称保留默认中文。调用方应把过滤结果数量和应用状态放入可感知文本，避免只用颜色表达有效或无效。
-
-## 依赖
-
-<RegistryDependencies registryName="filter-panel" />

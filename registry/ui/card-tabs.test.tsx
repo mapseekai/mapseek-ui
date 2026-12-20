@@ -25,18 +25,32 @@ describe("card tabs", () => {
       className: string
     }>
 
-    expect(list.props.className).toContain("group-data-horizontal/card-tabs:h-auto")
-    expect(list.props.className).toContain("group-data-horizontal/card-tabs:border-b")
-    expect(list.props.className).toContain("group-data-vertical/card-tabs:border-e")
+    expect(list.props.className).toContain("group-data-[orientation=horizontal]/card-tabs:h-auto")
+    expect(list.props.className).toContain("group-data-[orientation=horizontal]/card-tabs:border-b")
+    expect(list.props.className).toContain("group-data-[orientation=vertical]/card-tabs:border-e")
     expect(trigger.props.className).toContain("data-active:bg-selection-bg")
     expect(trigger.props.className).not.toContain("data-active:bg-primary/10")
-    expect(trigger.props.className).toContain("group-data-horizontal/card-tabs:h-full")
-    expect(trigger.props.className).toContain("group-data-horizontal/card-tabs:border-e")
-    expect(trigger.props.className).toContain("group-data-horizontal/card-tabs:last:border-e-0")
-    expect(trigger.props.className).toContain("group-data-vertical/card-tabs:border-b")
-    expect(trigger.props.className).toContain("group-data-vertical/card-tabs:last:border-b-0")
-    expect(trigger.props.className).toContain("group-data-horizontal/card-tabs:after:bottom-0")
-    expect(trigger.props.className).toContain("group-data-vertical/card-tabs:after:end-0")
+    expect(trigger.props.className).toContain(
+      "group-data-[orientation=horizontal]/card-tabs:h-full",
+    )
+    expect(trigger.props.className).toContain(
+      "group-data-[orientation=horizontal]/card-tabs:border-e",
+    )
+    expect(trigger.props.className).toContain(
+      "group-data-[orientation=horizontal]/card-tabs:last:border-e-0",
+    )
+    expect(trigger.props.className).toContain(
+      "group-data-[orientation=vertical]/card-tabs:border-b",
+    )
+    expect(trigger.props.className).toContain(
+      "group-data-[orientation=vertical]/card-tabs:last:border-b-0",
+    )
+    expect(trigger.props.className).toContain(
+      "group-data-[orientation=horizontal]/card-tabs:after:bottom-0",
+    )
+    expect(trigger.props.className).toContain(
+      "group-data-[orientation=vertical]/card-tabs:after:end-0",
+    )
   })
 
   it("uses the shared three-pixel focus ring in addition to its content-edge indicator", () => {
@@ -46,7 +60,7 @@ describe("card tabs", () => {
 
     expect(trigger.props.className).toContain("focus-visible:outline-none")
     expect(trigger.props.className).toContain("focus-visible:after:opacity-100")
-    expect(trigger.props.className).toContain("focus-visible:ring-[3px]")
+    expect(trigger.props.className).toContain("focus-visible:ring-(length:--focus-ring-width)")
     expect(trigger.props.className).toContain("focus-visible:ring-ring/20")
     expect(trigger.props.className).toContain("focus-visible:z-10")
   })

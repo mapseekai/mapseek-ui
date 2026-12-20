@@ -1,0 +1,26 @@
+---
+title: "AI Artifact"
+registryName: ai-artifact
+category: primitive
+stability: stable
+showcase: ai-artifact
+---
+
+import { ShowcaseDemo } from "@/components/ShowcaseDemo"
+import { RegistryInstall } from "@/components/RegistryItem"
+
+Display generated data, code, or documents in a panel. Your application supplies the content and actions.
+
+## Installation
+
+<RegistryInstall registryName="ai-artifact" />
+
+## Example
+
+<ShowcaseDemo registryName="ai-artifact" demo="overview" title="AI Artifact" description="Switch between the survey point summary and its GeoJSON, then close and reopen the panel." />
+
+## Usage
+
+Place `ArtifactTitle`, an optional `ArtifactDescription`, and `ArtifactActions` inside `ArtifactHeader`. Set `aria-labelledby` on `Artifact` to the title ID to give the panel an accessible name.
+
+Render your content inside `ArtifactContent`. Give each `ArtifactAction` an icon, a `label`, and an `onClick` handler. Connect `ArtifactClose` to your close handler through `onClick`. Set `label` to localize the close button.

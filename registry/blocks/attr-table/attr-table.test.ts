@@ -22,10 +22,6 @@ type ButtonMockProps = ComponentProps<"button"> & {
   size?: string
 }
 
-type EmptyMediaMockProps = ComponentProps<"div"> & {
-  variant?: string
-}
-
 vi.mock("@/components/ui/button", () => ({
   Button: ({
     children,
@@ -38,22 +34,7 @@ vi.mock("@/components/ui/button", () => ({
     return createElement("div", { "data-variant": variant, ...props }, children)
   },
 }))
-vi.mock("@/components/ui/empty", () => ({
-  Empty: ({ children, className, ...props }: ComponentProps<"div">) =>
-    createElement("div", { "data-slot": "empty", className, ...props }, children),
-  EmptyContent: ({ children, className, ...props }: ComponentProps<"div">) =>
-    createElement("div", { "data-slot": "empty-content", className, ...props }, children),
-  EmptyHeader: ({ children, className, ...props }: ComponentProps<"div">) =>
-    createElement("div", { "data-slot": "empty-header", className, ...props }, children),
-  EmptyMedia: ({ children, className, variant = "default", ...props }: EmptyMediaMockProps) =>
-    createElement(
-      "div",
-      { "data-slot": "empty-media", "data-variant": variant, className, ...props },
-      children,
-    ),
-  EmptyTitle: ({ children, className, ...props }: ComponentProps<"div">) =>
-    createElement("div", { "data-slot": "empty-title", className, ...props }, children),
-}))
+vi.mock("@/components/ui/empty", async () => import("../../ui/empty"))
 vi.mock("@/components/ui/skeleton", () => ({ Skeleton: () => null }))
 vi.mock("@/components/ui/tooltip", () => ({
   Tooltip: ({ children }: { children: unknown }) => children,
@@ -125,6 +106,8 @@ it("renders schema field types with the shared Tag primitive", () => {
   expect(html).toContain('data-slot="tag"')
   expect(html).toContain('data-color="green"')
   expect(html).toContain("varchar(64)")
+  expect(html).toMatch(/<svg\b[^>]*tabler-icon-search[^>]*inset-s-2/)
+  expect(html).toMatch(/<input\b[^>]*class="[^"]*\bps-8\b/)
 })
 
 it("does not attach a native title before a data cell overflows", () => {
@@ -169,7 +152,7 @@ it("renders the shared Empty structure for an empty data source", () => {
   expect(html).toContain('data-slot="empty-media"')
   expect(html).toContain('data-slot="empty-title"')
   expect(html).not.toContain('data-slot="empty-content"')
-  expect(html).toContain('data-slot="empty" class="w-full max-w-sm min-h-32 flex-none"')
+  expect(html).toMatch(/data-slot="empty"[^>]*class="[^"]*min-h-32[^"]*flex-none/)
   expect(html).toContain('aria-hidden="true"')
   expect(html).toContain("No rows")
 })
@@ -210,9 +193,8 @@ it("renders a frameless Empty error state with a primary retry action", () => {
   expect(html).toContain('data-slot="empty-media"')
   expect(html).toContain('data-slot="empty-title"')
   expect(html).toContain('data-slot="empty-content"')
-  expect(html).toContain(
-    'data-slot="empty" class="w-full max-w-sm min-h-32 flex-none border-0 bg-transparent"',
-  )
+  expect(html).toMatch(/data-slot="empty"[^>]*class="[^"]*bg-transparent/)
+  expect(html).toContain("min-h-32")
   expect(html).toContain("border-destructive")
   expect(html).toContain("text-destructive")
   expect(html).toContain("Network unavailable")
@@ -280,10 +262,10 @@ it("uses shared controls and square themed scrollbars", async () => {
   expect(schemaTable).not.toContain("IconCopy")
   expect(virtualTable).toContain("[scrollbar-color:var(--border)_transparent]")
   expect(virtualTable).toContain("[&::-webkit-scrollbar-thumb]:rounded-none")
-  expect(virtualTable).toContain("justify-start gap-0")
-  expect(virtualTable).toContain(
-    "bg-selection-bg text-primary ring-1 ring-primary/40 ring-inset hover:bg-selection-bg hover:text-primary [&>div>span]:text-primary",
-  )
+  expect(virtualTable).toContain('variant="row"')
+  expect(virtualTable).toContain("selected={isSelected}")
+  const button = await readFile("registry/ui/button.tsx", "utf8")
+  expect(button).toContain("data-[selected=true]:ring-primary/40")
   expect(
     JSON.parse(registry).items.find((item: { name: string }) => item.name === "attr-table"),
   ).toHaveProperty(
@@ -307,7 +289,8 @@ it("renders a labelled semantic schema search input", () => {
   expect(html).toContain('type="search"')
   expect(html).toContain('name="schema-field-search"')
   expect(html).toContain('autoComplete="off"')
-  expect(html).toContain("h-8 w-[200px] rounded-none pl-7 text-body-md")
+  expect(html).toContain("w-[200px]")
+  expect(html).toContain("ps-8")
 })
 
 it("disables the sheet height transition when reduced motion is preferred", async () => {

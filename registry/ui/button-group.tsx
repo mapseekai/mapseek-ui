@@ -1,3 +1,5 @@
+import { mergeProps } from "@base-ui/react/merge-props"
+import { useRender } from "@base-ui/react/use-render"
 import { cva, type VariantProps } from "class-variance-authority"
 import type * as React from "react"
 
@@ -9,8 +11,10 @@ const buttonGroupVariants = cva(
   {
     variants: {
       orientation: {
-        horizontal: "flex-row [&>[data-slot]~[data-slot]]:border-s-0",
-        vertical: "flex-col [&>[data-slot]~[data-slot]]:border-t-0",
+        horizontal:
+          "flex-row [&>[data-slot]~[data-slot]]:border-s-0 [&>[data-slot]:not(:first-child)]:rounded-s-none [&>[data-slot]:not(:last-child)]:rounded-e-none",
+        vertical:
+          "flex-col [&>[data-slot]~[data-slot]]:border-t-0 [&>[data-slot]:not(:first-child)]:rounded-t-none [&>[data-slot]:not(:last-child)]:rounded-b-none",
       },
     },
     defaultVariants: { orientation: "horizontal" },
@@ -23,7 +27,9 @@ function ButtonGroup({
   ...props
 }: React.ComponentProps<"div"> & VariantProps<typeof buttonGroupVariants>) {
   return (
+    // biome-ignore lint/a11y/useSemanticElements: Keep the public HTMLDivElement ref and upstream group semantics.
     <div
+      role="group"
       data-slot="button-group"
       data-orientation={orientation}
       className={cn(buttonGroupVariants({ orientation }), className)}
@@ -32,17 +38,21 @@ function ButtonGroup({
   )
 }
 
-function ButtonGroupText({ className, ...props }: React.ComponentProps<"div">) {
-  return (
-    <div
-      data-slot="button-group-text"
-      className={cn(
-        "flex h-auto items-center border border-border bg-muted px-2.5 text-body-md text-muted-foreground",
-        className,
-      )}
-      {...props}
-    />
-  )
+function ButtonGroupText({ className, render, ...props }: useRender.ComponentProps<"div">) {
+  return useRender({
+    defaultTagName: "div",
+    props: mergeProps<"div">(
+      {
+        className: cn(
+          "flex h-auto items-center rounded-md border border-border bg-muted px-2.5 text-body-md text-muted-foreground",
+          className,
+        ),
+      },
+      props,
+    ),
+    render,
+    state: { slot: "button-group-text" },
+  })
 }
 
 function ButtonGroupSeparator({

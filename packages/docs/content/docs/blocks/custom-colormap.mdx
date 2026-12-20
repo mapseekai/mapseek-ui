@@ -7,7 +7,7 @@ showcase: custom-colormap
 ---
 
 import { ShowcaseDemo } from "@/components/ShowcaseDemo"
-import { RegistryDependencies, RegistryInstall } from "@/components/RegistryItem"
+import { RegistryInstall } from "@/components/RegistryItem"
 
 CustomColormap 将自定义色停编辑器封装为受控配色预览与编辑对话框，支持<span className="whitespace-nowrap">插值方式</span>、色彩空间和预设导入。
 
@@ -28,7 +28,3 @@ import { CustomColormap, type CustomColormapValue } from "@/components/blocks/cu
 ## 提交语义
 
 调用方维护 `value`、`draft` 和 `open`。打开编辑器时复制当前值到草稿；`onApply` 提交草稿并关闭对话框。
-
-## 依赖
-
-<RegistryDependencies registryName="custom-colormap" />

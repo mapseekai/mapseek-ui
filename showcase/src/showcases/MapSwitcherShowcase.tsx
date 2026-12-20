@@ -110,7 +110,7 @@ function MapFrame({
   readonly children: React.ReactNode
 }) {
   return (
-    <div className="relative flex h-48 w-80 max-w-full items-end justify-center border border-border bg-muted p-3">
+    <div className="relative flex h-48 w-80 max-w-full items-end justify-center overflow-hidden rounded-lg border border-border bg-muted p-3">
       <span className="absolute top-2 left-2 font-mono text-[10px] text-muted-foreground">
         {demoLabels.mapPlaceholder}
       </span>
@@ -225,7 +225,7 @@ export function MapSwitcherDemo({ locale = "zh-CN" }: LocalizedDemoProps) {
                 {demoLabels.next}
               </Button>
             </div>
-            <div className="min-h-[80px] w-48 space-y-0.5 border border-border bg-card p-2">
+            <div className="min-h-[80px] w-48 space-y-0.5 rounded-md border border-border bg-card p-2">
               <p className="mb-1 font-mono text-[10px] text-muted-foreground">
                 {demoLabels.logTitle}
               </p>

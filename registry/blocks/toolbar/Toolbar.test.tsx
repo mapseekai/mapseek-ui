@@ -2,7 +2,7 @@ import { renderToStaticMarkup } from "react-dom/server"
 import { describe, expect, it, vi } from "vitest"
 
 vi.mock("@/components/ui/badge", () => ({ Badge: "span" }))
-vi.mock("@/components/ui/button", () => ({ Button: "button" }))
+vi.mock("@/components/ui/button", async () => import("../../ui/button"))
 vi.mock("@/lib/utils", () => ({
   cn: (...classes: Array<string | false | undefined>) => classes.filter(Boolean).join(" "),
 }))

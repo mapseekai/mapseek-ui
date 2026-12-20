@@ -7,7 +7,7 @@ showcase: copy-button
 ---
 
 import { ShowcaseDemo } from "@/components/ShowcaseDemo"
-import { RegistryDependencies, RegistryInstall } from "@/components/RegistryItem"
+import { RegistryInstall } from "@/components/RegistryItem"
 
 
 CopyButton copies short texts such as identifiers and paths, in icon, bordered text, and borderless text variants. After a successful copy it switches to a check confirmation and reverts after a short delay.
@@ -37,7 +37,3 @@ The button shows the copy icon or `label` by default; after a successful copy it
 ## Accessibility
 
 The icon variant must carry an `aria-label` describing the copy target; the confirmation state updates the accessible name so screen readers perceive the result.
-
-## Dependencies
-
-<RegistryDependencies registryName="copy-button" />

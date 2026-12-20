@@ -7,7 +7,7 @@ showcase: breadcrumb
 ---
 
 import { ShowcaseDemo } from "@/components/ShowcaseDemo"
-import { RegistryDependencies, RegistryInstall } from "@/components/RegistryItem"
+import { RegistryInstall } from "@/components/RegistryItem"
 
 用于展示当前位置及上级导航层级的面包屑。
 
@@ -19,6 +19,4 @@ import { RegistryDependencies, RegistryInstall } from "@/components/RegistryItem
 
 <ShowcaseDemo registryName="breadcrumb" demo="overview" title="Breadcrumb" description="用于展示当前位置及上级导航层级的面包屑。" />
 
-## 依赖
-
-<RegistryDependencies registryName="breadcrumb" />
+`BreadcrumbLink` 默认渲染链接。使用 `render` 传入路由组件时，让路由组件接收传入的属性和 ref。

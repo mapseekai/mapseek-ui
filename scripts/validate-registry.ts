@@ -1,11 +1,18 @@
 import { fileURLToPath, pathToFileURL } from "node:url"
-import { assertValidCatalog, BASE_COMPONENTS, BLOCKS, type RegistryItem } from "./registry-model"
+import {
+  AI_ELEMENTS,
+  assertValidCatalog,
+  BASE_COMPONENTS,
+  BLOCKS,
+  type RegistryItem,
+} from "./registry-model"
 
 const SUPPLEMENTAL_ITEMS = new Set(["theme", "utils", "labels", "basemaps", "svg-data-uri"])
 
 export function assertCompleteInventory(items: readonly RegistryItem[]): void {
   const expectedTypeByName = new Map<string, RegistryItem["type"]>([
     ...BASE_COMPONENTS.map((name) => [name, "registry:ui"] as const),
+    ...AI_ELEMENTS.map((name) => [name, "registry:component"] as const),
     ...BLOCKS.map((name) => [name, "registry:block"] as const),
   ])
   const actualByName = new Map(items.map((item) => [item.name, item]))

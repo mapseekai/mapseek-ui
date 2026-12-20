@@ -10,7 +10,7 @@ export function StyleFunctionPanel({ title, children, className }: StyleFunction
   return (
     <section
       data-slot="style-function-panel"
-      className={cn("flex flex-col gap-4 border border-border bg-card p-4", className)}
+      className={cn("flex flex-col gap-4 rounded-lg border border-border bg-card p-4", className)}
     >
       <h3 className="m-0 text-body-md-strong leading-tight text-muted-foreground">{title}</h3>
       <div className="flex flex-col gap-4">{children}</div>
@@ -67,10 +67,11 @@ export function StyleFunctionIconButton({
 }: React.ComponentProps<typeof Button> & { variant?: ButtonVariant }) {
   return (
     <Button
+      tone="muted"
       type="button"
       variant={variant}
       size="icon-sm"
-      className={cn("text-muted-foreground hover:text-foreground", className)}
+      className={className}
       {...props}
     >
       {children}

@@ -7,7 +7,7 @@ showcase: processing-timeline
 ---
 
 import { ShowcaseDemo } from "@/components/ShowcaseDemo"
-import { RegistryDependencies, RegistryInstall } from "@/components/RegistryItem"
+import { RegistryInstall } from "@/components/RegistryItem"
 
 
 ProcessingTimeline 渲染上传、入库、发布等长任务步骤，包含进度条、标准 Tag 状态标记、事件卡和错误日志入口。
@@ -46,7 +46,3 @@ import {
 ## 无障碍
 
 步骤使用有序列表；状态标记提供文本化状态，进度条使用带名称的 `role="progressbar"` 与 aria 数值。长步骤名会截断并保留完整 title，事件内容会自动换行以避免横向溢出；动效在减少动态效果偏好下会关闭。
-
-## 依赖
-
-<RegistryDependencies registryName="processing-timeline" />

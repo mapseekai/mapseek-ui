@@ -7,7 +7,7 @@ showcase: map-switcher
 ---
 
 import { ShowcaseDemo } from "@/components/ShowcaseDemo"
-import { RegistryDependencies, RegistryInstall } from "@/components/RegistryItem"
+import { RegistryInstall } from "@/components/RegistryItem"
 
 
 MapSwitcher 是地图底图切换器,基于 Dropdown Menu 构建。它以复合组件方式提供 Trigger、Panel 和 Item,支持两种变体:`icon`(图层图标触发 + 列表面板)和 `image`(缩略图触发 + 图片网格面板);底图数据、当前选中值、打开状态和底图切换副作用由调用方维护。
@@ -45,8 +45,3 @@ import {
 ## 无障碍
 
 组件基于 Dropdown Menu:Trigger 自动获得 `aria-haspopup="menu"` 与 `aria-expanded`,面板使用 `role="menu"`,Item 使用 `role="menuitemradio"` 并带 `aria-checked`。底图缩略图需要可读 `label`,远程图片应避免成为唯一信息来源。
-
-## 依赖
-
-<RegistryDependencies registryName="map-switcher" />
-

@@ -51,13 +51,7 @@ export function ToolDetail({
   return (
     <>
       <header className="flex items-center gap-2 border-b border-border px-3 py-2.5">
-        <Button
-          variant="link"
-          size="sm"
-          type="button"
-          className="gap-1 rounded-none text-primary hover:no-underline"
-          onClick={onBack}
-        >
+        <Button tone="primary" variant="plain" size="sm" type="button" onClick={onBack}>
           <IconArrowLeft data-icon="inline-start" className="rtl:rotate-180" aria-hidden="true" />{" "}
           {labels.back}
         </Button>
@@ -87,7 +81,7 @@ export function ToolDetail({
       </header>
       <div className="min-h-0 flex-1 overflow-y-auto p-3">
         <div className="flex items-start gap-2">
-          <span className="flex size-8 items-center justify-center bg-muted text-muted-foreground">
+          <span className="flex size-8 items-center justify-center rounded-md bg-muted text-muted-foreground">
             <ToolIcon className="size-4" aria-hidden="true" />
           </span>
           <div className="min-w-0">
@@ -97,11 +91,9 @@ export function ToolDetail({
         </div>
         <Separator className="my-4" />
         <h3 className="mb-3 text-body-md-strong">{labels.parameters}</h3>
-        <FieldGroup className="gap-3">
-          <Field className="gap-1.5">
-            <FieldLabel htmlFor={inputLayerId} className="text-body-md">
-              {labels.inputLayer}
-            </FieldLabel>
+        <FieldGroup density="compact">
+          <Field density="compact">
+            <FieldLabel htmlFor={inputLayerId}>{labels.inputLayer}</FieldLabel>
             <Input
               id={inputLayerId}
               name="toolbox-input-layer"
@@ -111,8 +103,8 @@ export function ToolDetail({
             />
           </Field>
           {tool.parameterKind === "distance" && (
-            <Field className="gap-1.5" data-invalid={!distanceValid || undefined}>
-              <FieldLabel htmlFor={distanceId} className="text-body-md" required>
+            <Field density="compact" data-invalid={!distanceValid || undefined}>
+              <FieldLabel htmlFor={distanceId} required>
                 {labels.distance}
               </FieldLabel>
               <Input

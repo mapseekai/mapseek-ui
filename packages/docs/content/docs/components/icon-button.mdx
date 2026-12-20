@@ -7,7 +7,7 @@ showcase: icon-button
 ---
 
 import { ShowcaseDemo } from "@/components/ShowcaseDemo"
-import { RegistryDependencies, RegistryInstall } from "@/components/RegistryItem"
+import { RegistryInstall } from "@/components/RegistryItem"
 
 
 IconButton 用于仅包含图标的工具操作，例如编辑、下载、刷新和删除。它始终为正方形；`label` 提供必填的可访问名称，`danger` 表达破坏性动作。
@@ -47,7 +47,3 @@ import { IconPencil } from "@tabler/icons-react"
 ## 无障碍
 
 `label` 是必填的可访问名称，并原样映射为 `aria-label`。`tooltip` 默认关闭；传入 `true` 显示 `label`，传入字符串显示自定义文本。仅在符号不自明时启用 tooltip；破坏性操作仍需在流程层确认或支持撤销。
-
-## 依赖
-
-<RegistryDependencies registryName="icon-button" />

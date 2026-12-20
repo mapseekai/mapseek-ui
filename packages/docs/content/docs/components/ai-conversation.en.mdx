@@ -1,0 +1,24 @@
+---
+title: "AI Conversation"
+registryName: ai-conversation
+category: primitive
+stability: stable
+showcase: ai-conversation
+---
+
+import { ShowcaseDemo } from "@/components/ShowcaseDemo"
+import { RegistryInstall } from "@/components/RegistryItem"
+
+Display a transcript in a bounded area with a control that returns to the latest message.
+
+## Installation
+
+<RegistryInstall registryName="ai-conversation" />
+
+## Example
+
+<ShowcaseDemo registryName="ai-conversation" demo="overview" title="AI Conversation" description="Scroll up, then use the button to return to the latest message." />
+
+## Usage
+
+Give `Conversation` or its parent a height. Render messages inside `ConversationContent` and place `ConversationScrollButton` inside the scroll container.

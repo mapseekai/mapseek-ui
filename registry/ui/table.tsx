@@ -11,7 +11,7 @@ function Table({
     <div
       data-slot="table-container"
       className={cn(
-        "relative w-full overflow-x-auto border border-border bg-background",
+        "relative w-full overflow-x-auto rounded-lg border border-border bg-background",
         containerClassName,
       )}
     >

@@ -59,13 +59,13 @@ export function LayerGroup({
 
   return (
     <section className="flex flex-col gap-1">
-      <div className="flex items-center gap-1 transition-colors hover:bg-accent/50">
+      <div className="flex items-center gap-1 rounded-sm transition-colors hover:bg-accent/50">
         <Button
-          variant="link"
+          variant="plain"
           size="sm"
           type="button"
           aria-expanded={!collapsed}
-          className="h-auto min-w-0 justify-start py-1.5 text-start text-foreground hover:no-underline"
+          className="h-auto min-w-0 justify-start text-start"
           onClick={() => onGroupCollapsedChange?.(group, !collapsed)}
         >
           {collapsed ? (
@@ -115,22 +115,20 @@ export function LayerGroup({
               <div
                 key={layer.id}
                 className={cn(
-                  "flex items-center gap-1 border px-2 py-2 transition-colors",
+                  "flex items-center gap-1 rounded-md border px-2 py-2 transition-colors",
                   selected
                     ? "border-primary/40 bg-selection-bg"
                     : "border-border hover:bg-accent/50",
                 )}
               >
                 <Button
-                  variant="link"
-                  size="sm"
+                  tone={selected ? "primary" : "default"}
+                  variant="plain"
+                  size="content"
                   type="button"
                   aria-current={selected ? "true" : undefined}
                   aria-label={labels.selectLayer(layer.name)}
-                  className={cn(
-                    "h-auto min-w-0 flex-1 justify-start p-0 text-start hover:no-underline",
-                    selected ? "text-primary" : "text-foreground",
-                  )}
+                  className={"h-auto min-w-0 flex-1 justify-start text-start"}
                   onClick={() => onSelectLayer(layer.id)}
                 >
                   <GeometryIcon data-icon="inline-start" className="text-primary" />

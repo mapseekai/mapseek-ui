@@ -68,6 +68,18 @@ If your project uses different aliases, keep the installed file destinations and
 
 Mapseek UI is not a runtime component package. shadcn copies source into the application, and the application team owns review, commits, edits, and upgrades for those files. To upgrade later, rerun `pnpm dlx shadcn@latest add @mapseek/<name>` and review the resulting patch against local changes.
 
+### Projects with existing components
+
+When adding or upgrading a component, check its shared primitives too. For example,
+the current `AddFieldForm` uses `Button variant="field"`. Keeping an older `button.tsx`
+can leave the installation complete but cause a type error.
+
+Install the same component in a temporary project and compare the generated dependencies.
+Merge missing props and styles into your local files while preserving app customizations.
+Run the app's type check and production build, then retest pages that share those primitives.
+Current components match `data-orientation` directly, so the app theme can keep Tailwind's
+default orientation variants.
+
 ## Next
 
 - [Theming](/en/getting-started/theming)

@@ -132,7 +132,7 @@ export function MapCoordinateStatus({
     <div
       data-slot="map-coordinate-status"
       className={cn(
-        "flex h-auto max-w-full flex-wrap items-stretch border border-border bg-card font-mono text-body-sm-medium text-foreground sm:h-7 sm:flex-nowrap",
+        "flex h-auto max-w-full flex-wrap items-stretch overflow-hidden rounded-md border border-border bg-card font-mono text-body-sm-medium text-foreground sm:h-7 sm:flex-nowrap",
         className,
       )}
     >
@@ -141,12 +141,12 @@ export function MapCoordinateStatus({
           <PopoverTrigger
             render={
               <Button
-                variant="ghost"
-                size="xs"
+                variant="plain"
+                size="content"
                 aria-label={labels.switchCrs}
-                className="h-auto border-0 bg-transparent p-0 hover:bg-transparent aria-expanded:bg-transparent"
+                className="h-auto"
               >
-                <Tag className="font-mono">
+                <Tag>
                   <CrsIcon aria-hidden data-icon="inline-start" />
                   {crs}
                   <IconChevronDown aria-hidden data-icon="inline-end" />
@@ -155,10 +155,11 @@ export function MapCoordinateStatus({
             }
           />
           <PopoverContent
+            variant="bare"
             side="top"
             align="start"
             sideOffset={8}
-            className="w-auto gap-0 p-0 ring-0"
+            className="w-auto"
             positionMethod="fixed"
           >
             <CrsPicker

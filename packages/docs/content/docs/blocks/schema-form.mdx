@@ -7,7 +7,7 @@ showcase: schema-form
 ---
 
 import { ShowcaseDemo } from "@/components/ShowcaseDemo"
-import { RegistryDependencies, RegistryInstall } from "@/components/RegistryItem"
+import { RegistryInstall } from "@/components/RegistryItem"
 
 
 SchemaForm 是 schema 驱动的表单主体，支持 number、text、select 和 multiselect 四种字段。调用方负责把领域字段转换为这些基础类型，并保存、校验和提交 values。
@@ -54,7 +54,3 @@ import {
 ## 无障碍
 
 每个字段都有与控件关联的 Label。required 会显示星号并设置原生或 ARIA 必填语义；有 `errors` 时，控件会标记为无效并关联带 `role="alert"` 的字段错误。调用方负责生成本地化错误，并可在提交区域补充错误汇总。
-
-## 依赖
-
-<RegistryDependencies registryName="schema-form" />

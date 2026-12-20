@@ -1,0 +1,24 @@
+---
+title: "AI Tool"
+registryName: ai-tool
+category: primitive
+stability: stable
+showcase: ai-tool
+---
+
+import { ShowcaseDemo } from "@/components/ShowcaseDemo"
+import { RegistryInstall } from "@/components/RegistryItem"
+
+Display the status and result of an AI tool call.
+
+## Installation
+
+<RegistryInstall registryName="ai-tool" />
+
+## Example
+
+<ShowcaseDemo registryName="ai-tool" demo="overview" title="AI Tool" description="Expand the completed parcel search to see its result." />
+
+## Usage
+
+`ToolHeader` takes the call’s `type` and `state`. Place `ToolOutput` inside `ToolContent` and pass the returned `output` or `errorText`.

@@ -7,7 +7,7 @@ showcase: processing-timeline
 ---
 
 import { ShowcaseDemo } from "@/components/ShowcaseDemo"
-import { RegistryDependencies, RegistryInstall } from "@/components/RegistryItem"
+import { RegistryInstall } from "@/components/RegistryItem"
 
 
 ProcessingTimeline renders long-running upload, ingest, and publish steps with progress bars, standard Tag state markers, event cards, and error-log entry points.
@@ -46,7 +46,3 @@ Progress, failure, and retry state all come from props; `progressKind` supports 
 ## Accessibility
 
 Steps render as an ordered list; state markers have text alternatives, and progress bars use a named `role="progressbar"` with aria values. Long step labels truncate with their full value in a title, event content wraps to avoid horizontal overflow, and motion is disabled when users prefer reduced motion.
-
-## Dependencies
-
-<RegistryDependencies registryName="processing-timeline" />

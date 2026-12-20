@@ -85,7 +85,7 @@ export function NotificationCenter({
         {showSummary ? (
           <span
             aria-hidden="true"
-            className="mono pointer-events-none absolute top-0.5 inset-e-0.5 h-3 min-w-3 border border-primary bg-background px-px text-center text-[8px] font-semibold leading-[11px] text-primary"
+            className="mono pointer-events-none absolute top-0.5 inset-e-0.5 h-3 min-w-3 rounded-sm border border-primary bg-background px-px text-center text-[8px] font-semibold leading-[11px] text-primary"
           >
             {total > 9 ? "9+" : total}
           </span>
@@ -95,13 +95,14 @@ export function NotificationCenter({
         {stateText}
       </span>
       <PopoverContent
+        variant="flush"
         align="end"
-        className="w-[360px] max-w-[calc(100vw-2rem)] gap-0 overflow-hidden p-0"
+        className="max-h-(--available-height) w-[360px] max-w-[calc(100vw-2rem)] overflow-x-hidden overflow-y-auto overscroll-contain"
       >
         <div className="flex items-start justify-between gap-3 border-b border-border px-3 py-2.5">
           <div className="min-w-0">
             <div className="flex items-center gap-2">
-              <PopoverTitle className="truncate" title={labels.title}>
+              <PopoverTitle truncate={true} title={labels.title}>
                 {labels.title}
               </PopoverTitle>
               <Tag
@@ -113,7 +114,9 @@ export function NotificationCenter({
                 {streamActive ? labels.streamActive : labels.streamIdle}
               </Tag>
             </div>
-            <PopoverDescription className="tnum mt-1">{stateText}</PopoverDescription>
+            <PopoverDescription numeric={true} className="mt-1">
+              {stateText}
+            </PopoverDescription>
           </div>
           {showSummary && onClearAll ? (
             <Button variant="destructive" size="xs" onClick={onClearAll}>
@@ -138,7 +141,7 @@ export function NotificationCenter({
         ) : total === 0 ? (
           <EmptyState labels={labels} />
         ) : (
-          <ul className="max-h-[420px] overflow-y-auto overscroll-contain">
+          <ul className="min-h-16 max-h-[420px] overflow-y-auto overscroll-contain">
             {newestItems.map((item) => (
               <NotificationRow
                 key={item.key}
@@ -183,7 +186,7 @@ function LoadingState({ label }: { label: string }) {
 
 function EmptyState({ labels }: Pick<NotificationCenterProps, "labels">) {
   return (
-    <Empty className="border-0 p-5" role="status">
+    <Empty size="sm" role="status">
       <EmptyHeader>
         <EmptyMedia variant="icon">
           <IconBell aria-hidden="true" size={14} stroke={1.75} />
@@ -197,7 +200,7 @@ function EmptyState({ labels }: Pick<NotificationCenterProps, "labels">) {
 
 function ErrorState({ labels, onRetry }: Pick<NotificationCenterProps, "labels" | "onRetry">) {
   return (
-    <Empty className="border-0 p-5" role="alert">
+    <Empty size="sm" role="alert">
       <EmptyHeader>
         <EmptyMedia variant="icon">
           <IconAlertTriangle aria-hidden="true" size={14} stroke={1.75} />
@@ -228,7 +231,7 @@ function NotificationRow({
 }) {
   return (
     <li className="group grid grid-cols-[24px_minmax(0,1fr)_auto] gap-2 px-3 py-2 hover:bg-accent/50">
-      <span className="mt-0.5 grid size-6 place-items-center border border-border bg-background text-muted-foreground">
+      <span className="mt-0.5 grid size-6 place-items-center rounded-sm border border-border bg-background text-muted-foreground">
         {item.sourceType === "TILESET" ? (
           <IconMap2 aria-hidden="true" size={14} stroke={1.75} />
         ) : (
@@ -257,9 +260,10 @@ function NotificationRow({
       </div>
       {onClearItem ? (
         <Button
+          reveal={true}
           variant="destructive"
           size="xs"
-          className="pointer-events-none self-start opacity-0 transition-opacity group-hover:pointer-events-auto group-hover:opacity-100 group-focus-within:pointer-events-auto group-focus-within:opacity-100 motion-reduce:transition-none [@media(hover:none)]:pointer-events-auto [@media(hover:none)]:opacity-100"
+          className="pointer-events-none self-start group-hover:pointer-events-auto group-focus-within:pointer-events-auto [@media(hover:none)]:pointer-events-auto"
           onClick={() => onClearItem(item)}
         >
           {labels.clearOne}
@@ -274,7 +278,7 @@ function StatusPill({ item }: { item: NotificationCenterItem }) {
   return (
     <span
       className={cn(
-        "inline-flex shrink-0 items-center gap-1 border px-1.5 py-0.5 text-body-sm leading-none",
+        "inline-flex shrink-0 items-center gap-1 rounded-sm border px-1.5 py-0.5 text-body-sm leading-none",
         tone.pill,
       )}
     >

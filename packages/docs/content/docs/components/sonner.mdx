@@ -7,7 +7,7 @@ showcase: sonner
 ---
 
 import { ShowcaseDemo } from "@/components/ShowcaseDemo"
-import { RegistryDependencies, RegistryInstall } from "@/components/RegistryItem"
+import { RegistryInstall } from "@/components/RegistryItem"
 
 
 Sonner 提供 Mapseek 风格的 toast：方角、细边界、类型图标和顶部居中位置，用于即时成功、失败、警告和后台状态。
@@ -24,7 +24,7 @@ import { Toaster, toast } from "@/components/ui/sonner"
 
 ## 用法
 
-<ShowcaseDemo registryName="sonner" demo="overview" title="Toast 类型" description="覆盖 success、error、warning、info、default、description 和 action，使用页面根部 Toaster 渲染。" minHeight={300} />
+<ShowcaseDemo registryName="sonner" demo="overview" title="Toast 类型" description="示例自带 Toaster。如果应用根部已渲染 Toaster，请移除示例中的实例，避免重复通知。" minHeight={300} />
 
 ## 导出
 
@@ -37,8 +37,3 @@ import { Toaster, toast } from "@/components/ui/sonner"
 ## 无障碍
 
 Toast 应用于短暂结果或后台状态，不要替代页面内持久状态。错误和可恢复动作应在触发区域附近也保留说明。
-
-## 依赖
-
-<RegistryDependencies registryName="sonner" />
-

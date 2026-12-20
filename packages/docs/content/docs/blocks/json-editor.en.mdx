@@ -7,7 +7,7 @@ showcase: json-editor
 ---
 
 import { ShowcaseDemo } from "@/components/ShowcaseDemo"
-import { RegistryDependencies, RegistryInstall } from "@/components/RegistryItem"
+import { RegistryInstall } from "@/components/RegistryItem"
 
 
 JsonEditor is a CodeMirror 6 JSON editor. It formats an object as editable JSON, calls `onChange` with parsed objects, and keeps invalid in-progress text visible until the user fixes it.
@@ -40,12 +40,38 @@ Exports include `JsonEditor`, `JsonEditorProps`, and `JsonEditorTheme`; `JsonEdi
 
 ## States and Validation
 
-The component stores editor text and focus state internally. `onChange` fires only when `JSON.parse` succeeds, so the caller can keep showing the last valid value while the user repairs invalid JSON.
+The editor calls `onChange` only for valid JSON. If the parent echoes an earlier edit after the user has continued typing, the current draft stays visible, including incomplete JSON.
+
+While focused, the editor defers external changes until blur. An older acknowledgement cannot cancel a newer external replacement. The replacement is a separate undo step.
+
+Return the original object or array from `onChange` unchanged when possible. The editor tracks each original and recognized copy by reference. They share one acknowledgement. Repeated returns preserve the draft. If the parent mutates an object, the editor can observe the change only on a subsequent render. Prefer immutable updates.
+
+The editor compares compact `JSON.stringify` results exactly, including key order. Local typing and focus changes do not serialize the incoming value again. A parent render still checks the value for in-place changes.
+
+Each editor remembers the eight most recent distinct edits for matching new copies and primitives. Large snapshots share unchanged text blocks across adjacent edits within that editor. When a replacement has no reusable blocks, the editor can store the serialized text directly. Each unrelated replacement can still cost a full snapshot. Each instance has its own history.
+
+If the parent retains original objects or recognized copies, their snapshots can survive eviction. Limit the parent’s undo or request history and release unused references. A new copy outside the window may replace the draft. An ambiguous return spanning two revisions cannot cancel a pending replacement. Filter stale responses in the parent because `value` carries no revision.
+
+To discard an unfinished draft even when the saved value is unchanged, change the React `key`. This remounts the editor, clears undo history and loses focus. Passing the same content again can look like an acknowledgement.
+
+```tsx
+import { useState } from "react"
+import { JsonEditor } from "@/components/blocks/json-editor"
+
+export function DraftEditor() {
+  const [value, setValue] = useState<unknown>({ id: 0 })
+  const [revision, setRevision] = useState(0)
+  return (
+    <>
+      <JsonEditor key={revision} value={value} onChange={setValue} />
+      <button type="button" onClick={() => setRevision((r) => r + 1)}>
+        Discard draft
+      </button>
+    </>
+  )
+}
+```
 
 ## Accessibility
 
 With a visible `title`, the component uses that title to label both the outer field group and the CodeMirror textbox. Without a title, use `ariaLabel` to describe the editor purpose. The editor keeps internal caret, selection, and active-line feedback, but focus does not change the outer border or add an outer ring. Outer UI should provide save, reset, or error messaging and avoid shortcut conflicts with CodeMirror focus.
-
-## Dependencies
-
-<RegistryDependencies registryName="json-editor" />

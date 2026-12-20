@@ -2,6 +2,7 @@
 
 import { NavigationMenu as NavigationMenuPrimitive } from "@base-ui/react/navigation-menu"
 import { IconChevronDown } from "@tabler/icons-react"
+import { cva } from "class-variance-authority"
 import type * as React from "react"
 
 import { cn } from "@/registry/lib/utils"
@@ -53,6 +54,10 @@ function NavigationMenuItem({
   )
 }
 
+const navigationMenuTriggerStyle = cva(
+  "inline-flex h-8 items-center justify-center gap-1 rounded-md border border-transparent px-2 text-body-md-medium outline-none hover:bg-accent/50 focus-visible:border-ring focus-visible:ring-(length:--focus-ring-width) focus-visible:ring-ring/20",
+)
+
 function NavigationMenuTrigger({
   className,
   children,
@@ -61,10 +66,7 @@ function NavigationMenuTrigger({
   return (
     <NavigationMenuPrimitive.Trigger
       data-slot="navigation-menu-trigger"
-      className={cn(
-        "inline-flex h-8 items-center justify-center gap-1 border border-transparent px-2 text-body-md-medium outline-none hover:bg-accent/50 focus-visible:border-ring focus-visible:ring-(length:--focus-ring-width) focus-visible:ring-ring/20",
-        className,
-      )}
+      className={cn(navigationMenuTriggerStyle(), className)}
       {...props}
     >
       {children}
@@ -112,7 +114,7 @@ function NavigationMenuPositioner({
       >
         <NavigationMenuPrimitive.Popup
           data-slot="navigation-menu-popup"
-          className="relative h-(--popup-height) w-(--popup-width) origin-(--transform-origin) border border-border bg-popover text-popover-foreground transition-[opacity,transform,width,height] duration-150 data-ending-style:opacity-0 data-starting-style:opacity-0"
+          className="relative shadow-(--elevation-popup,0_0_transparent) h-(--popup-height) w-(--popup-width) origin-(--transform-origin) rounded-lg border border-border bg-popover text-popover-foreground transition-[opacity,transform,width,height] duration-150 data-ending-style:opacity-0 data-starting-style:opacity-0"
         >
           <NavigationMenuPrimitive.Viewport className="relative size-full overflow-hidden" />
         </NavigationMenuPrimitive.Popup>
@@ -126,7 +128,7 @@ function NavigationMenuLink({ className, ...props }: NavigationMenuPrimitive.Lin
     <NavigationMenuPrimitive.Link
       data-slot="navigation-menu-link"
       className={cn(
-        "block px-3 py-2 text-body-md outline-none hover:bg-accent/50 focus:bg-accent/50",
+        "block rounded-sm px-3 py-2 text-body-md outline-none hover:bg-accent/50 focus:bg-accent/50",
         className,
       )}
       {...props}
@@ -161,4 +163,5 @@ export {
   NavigationMenuList,
   NavigationMenuPositioner,
   NavigationMenuTrigger,
+  navigationMenuTriggerStyle,
 }

@@ -1,0 +1,24 @@
+---
+title: "AI Sources"
+registryName: ai-sources
+category: primitive
+stability: stable
+showcase: ai-sources
+---
+
+import { ShowcaseDemo } from "@/components/ShowcaseDemo"
+import { RegistryInstall } from "@/components/RegistryItem"
+
+将 AI 回复的引用链接收纳到可展开的来源列表中。
+
+## 安装
+
+<RegistryInstall registryName="ai-sources" />
+
+## 示例
+
+<ShowcaseDemo registryName="ai-sources" demo="overview" title="AI Sources" description="展开列表，查看示例回复的两个来源。" />
+
+## 用法
+
+将引用数传给 `SourcesTrigger` 的 `count`。在 `SourcesContent` 中为每个引用添加一个带 `href` 和 `title` 的 `Source`。

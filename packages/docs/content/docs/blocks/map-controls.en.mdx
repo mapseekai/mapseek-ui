@@ -7,7 +7,7 @@ showcase: map-controls
 ---
 
 import { ShowcaseDemo } from "@/components/ShowcaseDemo"
-import { RegistryDependencies, RegistryInstall } from "@/components/RegistryItem"
+import { RegistryInstall } from "@/components/RegistryItem"
 
 
 MapControls is the familiar bottom-right zoom, locate, and home control cluster for map canvases. It only owns vertical button layout, icons, and tooltips; zoom level, geolocation permissions, map-instance calls, and status feedback belong to the caller.
@@ -45,8 +45,3 @@ The control itself has no business state. The example writes each button callbac
 ## Accessibility
 
 Each button uses its label as `aria-label`, and the tooltip is only visual reinforcement. Ensure other overlays in the map container do not cover the controls, and provide readable feedback when the locate action fails.
-
-## Dependencies
-
-<RegistryDependencies registryName="map-controls" />
-

@@ -7,7 +7,7 @@ showcase: sheet
 ---
 
 import { ShowcaseDemo } from "@/components/ShowcaseDemo"
-import { RegistryDependencies, RegistryInstall } from "@/components/RegistryItem"
+import { RegistryInstall } from "@/components/RegistryItem"
 
 
 Sheet handles long content, detail views, and local tasks while preserving page context through side or bottom panels.
@@ -43,7 +43,4 @@ import {
 
 Every Sheet needs a title and readable close button. Escape and backdrop close should return focus to the trigger; long forms should keep footer actions visible.
 
-## Dependencies
-
-<RegistryDependencies registryName="sheet" />
-
+`SheetContent` displays the built-in close button when `showCloseButton` is true and `hideClose` is false or omitted. Provide another `SheetClose` action when hiding it.

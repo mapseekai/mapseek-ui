@@ -18,9 +18,6 @@ import { LayerGroup } from "./LayerGroup"
 import { LAYER_PANEL_LABELS_ZH_CN } from "./labels"
 import type { LayerData, LayerPanelLabels } from "./types"
 
-const selectedToggleClass =
-  "aria-pressed:border-primary/40 aria-pressed:bg-selection-bg aria-pressed:text-primary aria-pressed:hover:bg-selection-bg aria-pressed:hover:text-primary data-[state=on]:border-primary/40 data-[state=on]:bg-selection-bg data-[state=on]:text-primary data-[state=on]:hover:bg-selection-bg data-[state=on]:hover:text-primary"
-
 export type LayerPanelProps = {
   readonly layers: readonly LayerData[]
   readonly selectedId?: string
@@ -102,12 +99,12 @@ export function LayerPanel({
     <aside
       data-slot="layer-panel"
       className={cn(
-        "flex h-[560px] w-80 min-w-0 max-w-full flex-col overflow-hidden border border-border bg-card text-body-md",
+        "flex h-[560px] w-80 min-w-0 max-w-full flex-col overflow-hidden rounded-lg border border-border bg-card text-body-md",
         className,
       )}
     >
       <header className="flex items-center gap-2 border-b border-border px-3 py-2">
-        <span className="flex size-7 items-center justify-center border border-border text-foreground">
+        <span className="flex size-7 items-center justify-center rounded-md border border-border text-foreground">
           <IconStack2 className="size-4" />
         </span>
         <h2 className="text-headline-sm">{labels.title}</h2>
@@ -163,11 +160,7 @@ export function LayerPanel({
           spacing={1}
         >
           {([false, true] as const).map((onlyVisible) => (
-            <ToggleGroupItem
-              key={String(onlyVisible)}
-              value={String(onlyVisible)}
-              className={selectedToggleClass}
-            >
+            <ToggleGroupItem selection="soft" key={String(onlyVisible)} value={String(onlyVisible)}>
               {onlyVisible ? labels.visible : labels.all}
             </ToggleGroupItem>
           ))}
@@ -192,7 +185,7 @@ export function LayerPanel({
           />
         ))}
         {filteredLayers.length === 0 && (
-          <Empty className="min-h-40 border-0 p-4">
+          <Empty size="sm" className="min-h-40">
             <EmptyHeader>
               <EmptyMedia variant="icon">
                 <IconStack2 />

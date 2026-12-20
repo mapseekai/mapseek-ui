@@ -7,7 +7,7 @@ showcase: crs-picker
 ---
 
 import { ShowcaseDemo } from "@/components/ShowcaseDemo"
-import { RegistryDependencies, RegistryInstall } from "@/components/RegistryItem"
+import { RegistryInstall } from "@/components/RegistryItem"
 
 
 CrsPicker is a coordinate reference system picker. It combines built-in EPSG entries, search, grouping, and controlled selection for map products; coordinate transforms, projection support checks, and map-engine reloads stay with the caller.
@@ -46,7 +46,3 @@ The component can keep its own initial selection or be fully controlled by the c
 ## Accessibility
 
 `labels.searchLabel` provides the search input's accessible name, `labels.listLabel` names the list, and `labels.noResults` describes an empty result. The shared Command primitive provides arrow-key navigation and Enter selection. When localizing `labels`, keep EPSG codes intact and make the geographic/projected group names readable.
-
-## Dependencies
-
-<RegistryDependencies registryName="crs-picker" />

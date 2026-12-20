@@ -1,0 +1,30 @@
+---
+title: "AI Question"
+registryName: ai-question
+category: primitive
+stability: stable
+showcase: ai-question
+---
+
+import { ShowcaseDemo } from "@/components/ShowcaseDemo"
+import { RegistryInstall } from "@/components/RegistryItem"
+
+让助手在缺少信息时先向用户提问。一个问题可以接受单选、多选、自由文本，也可以同时提供选项和文本输入。
+
+## 安装
+
+<RegistryInstall registryName="ai-question" />
+
+## 示例
+
+<ShowcaseDemo registryName="ai-question" demo="overview" title="AI Question" description="为道路图层选择导出字段或填写自定义要求，再提交回答。" />
+
+## 用法
+
+将问题内容传给 `prompt`，并为 `options` 中的每个选项提供唯一的 `value` 和一个 `label`。通过 `selectionMode="multiple"` 启用多选。需要自由文本时，传入带有可见 `label` 和可选 `placeholder` 的 `textInput`。纯文本问题可以省略 `options`。
+
+用 `defaultValue` 设置初始回答。由应用维护草稿时，传入 `value` 并通过 `onValueChange` 更新它。两者都使用包含 `selectedValues` 和 `text` 的 `QuestionValue`。编辑多选回答时，草稿会保留暂时不可用的选项值。
+
+`onSubmit` 接收当前可选的 `selectedValues` 和去除首尾空白后的可选 `text`。回答至少需要一个选项或一段非空文本。发送期间设置 `pending`，失败时通过 `error` 显示错误。问题会保留草稿供用户重试。更换问题时，请使用新的 React `key`。
+
+用 `submitLabel` 和 `pendingLabel` 自定义操作和提交进度文案。

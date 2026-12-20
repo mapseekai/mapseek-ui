@@ -67,7 +67,7 @@ export function MapCoordinateStatusDemo({ locale = "zh-CN" }: LocalizedDemoProps
 
   return (
     <div className="flex w-full max-w-xl flex-col gap-4">
-      <div className="relative h-[160px] overflow-hidden border border-border bg-muted">
+      <div className="relative h-[160px] overflow-hidden rounded-lg border border-border bg-muted">
         <div className="absolute inset-0 bg-[linear-gradient(to_right,var(--border)_1px,transparent_1px),linear-gradient(to_bottom,var(--border)_1px,transparent_1px)] bg-[size:32px_32px] opacity-50" />
         <span className="absolute top-3 left-3 font-mono text-[10px] text-muted-foreground">
           {demoLabels.mapPlaceholder}
@@ -88,7 +88,7 @@ export function MapCoordinateStatusDemo({ locale = "zh-CN" }: LocalizedDemoProps
           type="button"
           data-demo-action="map-coordinate-status-update-view"
           variant="outline"
-          className="h-7 rounded-none px-2 text-xs"
+          className="h-7"
           onClick={() => {
             setView((current) => ({
               center: [current.center[0] + 0.0123, current.center[1] + 0.0061],
@@ -103,7 +103,7 @@ export function MapCoordinateStatusDemo({ locale = "zh-CN" }: LocalizedDemoProps
           type="button"
           data-demo-action="map-coordinate-status-toggle-crs"
           variant="outline"
-          className="h-7 rounded-none px-2 text-xs"
+          className="h-7"
           onClick={() => applyCrs(crs === "EPSG:3857" ? "EPSG:4326" : "EPSG:3857")}
         >
           {demoLabels.toggleCrs}
@@ -112,7 +112,7 @@ export function MapCoordinateStatusDemo({ locale = "zh-CN" }: LocalizedDemoProps
           type="button"
           data-demo-action="map-coordinate-status-copy"
           variant="outline"
-          className="h-7 rounded-none px-2 text-xs"
+          className="h-7"
           onClick={() => setStatus(`${demoLabels.copiedReadout}: ${crs}`)}
         >
           {demoLabels.copyReadout}

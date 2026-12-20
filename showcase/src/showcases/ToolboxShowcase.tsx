@@ -57,7 +57,7 @@ export function ToolboxDemo({ locale = "zh-CN" }: LocalizedDemoProps) {
   const labels = locale === "en" ? TOOLBOX_LABELS_EN : TOOLBOX_LABELS_ZH_CN
 
   return (
-    <div style={{ width: "min(100%, 360px)" }}>
+    <div className="w-full max-w-90">
       <Toolbox
         tools={tools}
         favoriteIds={favorites}

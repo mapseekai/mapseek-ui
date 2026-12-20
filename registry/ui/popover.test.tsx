@@ -15,3 +15,12 @@ describe("PopoverContent motion", () => {
     expect(classes).toContain("motion-reduce:transition-none")
   })
 })
+
+it("merges state-dependent shadow overrides without dropping the popup ring", () => {
+  const portal = PopoverContent({ className: (state) => (state.open ? "shadow-none" : "") })
+  const classes = portal.props.children.props.children.props.className
+  expect(classes({ open: true })).toContain("shadow-none")
+  expect(classes({ open: true })).not.toContain("--elevation-popup")
+  expect(classes({ open: true })).toContain("ring-1")
+  expect(classes({ open: false })).toContain("--elevation-popup,0_0_transparent")
+})

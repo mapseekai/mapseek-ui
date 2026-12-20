@@ -4,6 +4,8 @@
 @import "shadcn/tailwind.css";
 @import "./theme.generated.css";
 
+@source "../../../node_modules/streamdown/dist/*.js";
+@source "../../../node_modules/@streamdown/cjk/dist/*.js";
 @source "../../../registry/**/*.{ts,tsx}";
 @source "../../../showcase/src/showcases/**/*.{ts,tsx}";
 @source "../src/**/*.{ts,tsx}";
@@ -73,18 +75,27 @@
   }
 }
 
-[data-showcase-root] :where(ol, ul, menu),
-[data-slot]:where(ol, ul, menu),
-[data-slot] :where(ol, ul, menu) {
+[data-showcase-root] :where(ol, ul, menu):not([data-streamdown]),
+[data-slot]:where(ol, ul, menu):not([data-streamdown]),
+[data-slot] :where(ol, ul, menu):not([data-streamdown]) {
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
-[data-showcase-root] :where(h1, h2, h3, h4, h5, h6, p),
-[data-slot]:where(h1, h2, h3, h4, h5, h6, p),
-[data-slot] :where(h1, h2, h3, h4, h5, h6, p) {
+:is([data-showcase-root] *, [data-slot], [data-slot] *):where(h1, h2, h3, h4, h5, h6, p):not(
+  [data-streamdown],
+  [data-slot="message-response"] *
+) {
   margin: 0;
+}
+
+/* Crisp sidebar active state matching direction A emphasis tokens */
+#nd-sidebar a[data-active="true"] {
+  background: var(--selection-bg);
+  color: var(--primary);
+  font-weight: 600;
+  box-shadow: inset 0 0 0 1px color-mix(in oklch, var(--primary) 35%, transparent);
 }
 
 /* Long unbreakable component names must wrap instead of overflowing mobile. */
@@ -126,9 +137,9 @@ article > div[class~="@container"] > a:is(:hover, :focus-visible) {
   border: 0;
 }
 
-[data-showcase-root] pre,
-[data-slot]:where(pre),
-[data-slot] pre {
+[data-showcase-root] pre:not([data-slot="code-block"] *, [data-streamdown] *),
+[data-slot]:where(pre):not([data-streamdown] *),
+[data-slot] pre:not([data-slot="code-block"] *, [data-streamdown] *) {
   margin: 0;
   padding: 0;
   overflow: visible;

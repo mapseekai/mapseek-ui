@@ -173,10 +173,10 @@ export function ProcessingTimelineDemo({ locale = "zh-CN" }: LocalizedDemoProps)
           {status}
         </span>
       </div>
-      <div className="min-w-0 border border-border p-4">
+      <div className="min-w-0 rounded-lg border border-border p-4">
         <ProcessingTimeline steps={processingSteps} labels={demoLabels} />
       </div>
-      <div className="min-w-0 border border-border p-4">
+      <div className="min-w-0 rounded-lg border border-border p-4">
         <ProcessingTimeline
           steps={completeSteps}
           labels={demoLabels}

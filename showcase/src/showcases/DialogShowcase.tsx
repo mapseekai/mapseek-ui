@@ -281,6 +281,7 @@ export function DialogLongContentDemo({ locale = "zh-CN" }: LocalizedDemoProps) 
           }
         />
         <DialogContent
+          variant="flush"
           width={640}
           className="max-h-[calc(100vh-2rem)] grid-rows-[auto_minmax(0,1fr)_auto]"
         >
@@ -296,7 +297,7 @@ export function DialogLongContentDemo({ locale = "zh-CN" }: LocalizedDemoProps) 
             </DialogTitle>
             <DialogDescription>{demoLabels.description}</DialogDescription>
           </DialogHeader>
-          <DialogBody className="min-h-0 overflow-y-auto px-1">
+          <DialogBody className="min-h-0 overflow-y-auto">
             <div className="grid gap-3 sm:grid-cols-2">
               <div className="flex flex-col gap-1.5">
                 <Label htmlFor="docs-dialog-target-field">{demoLabels.targetFieldLabel}</Label>
@@ -313,7 +314,7 @@ export function DialogLongContentDemo({ locale = "zh-CN" }: LocalizedDemoProps) 
             </div>
             <div className="mt-4 grid gap-3">
               {demoLabels.sections.map((section) => (
-                <section key={section.title} className="border border-border p-3">
+                <section key={section.title} className="rounded-lg border border-border p-3">
                   <h4 className="m-0 font-mono text-xs font-medium">{section.title}</h4>
                   <p className="mt-1 mb-0 text-xs text-muted-foreground">{section.body}</p>
                 </section>

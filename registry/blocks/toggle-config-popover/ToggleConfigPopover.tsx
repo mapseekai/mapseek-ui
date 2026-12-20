@@ -76,6 +76,8 @@ function ToggleConfigPopover({
         <TooltipTrigger
           render={
             <Button
+              selected={checked}
+              tone="muted"
               type="button"
               variant="ghost"
               size="icon"
@@ -84,13 +86,7 @@ function ToggleConfigPopover({
               aria-label={resolvedToggleLabel}
               disabled={disabled}
               onClick={() => onCheckedChange(!checked)}
-              className={cn(
-                "relative size-8 rounded-none",
-                checked
-                  ? "bg-selection-bg text-primary hover:bg-selection-bg hover:text-primary"
-                  : "bg-transparent text-muted-foreground",
-                toggleClassName,
-              )}
+              className={cn("relative size-8", toggleClassName)}
             >
               <Icon />
               <span
@@ -112,17 +108,14 @@ function ToggleConfigPopover({
             <PopoverTrigger
               render={
                 <Button
+                  selected={actualOpen}
+                  tone="muted"
                   type="button"
                   variant="ghost"
                   size="icon-xs"
                   disabled={disabled}
                   aria-label={resolvedTriggerLabel}
-                  className={cn(
-                    "h-8 w-[18px] rounded-none text-muted-foreground",
-                    actualOpen &&
-                      "bg-selection-bg text-primary hover:bg-selection-bg hover:text-primary",
-                    triggerClassName,
-                  )}
+                  className={cn("h-8 w-[18px]", triggerClassName)}
                 >
                   <IconChevronDown stroke={2.25} className="text-muted-foreground" />
                 </Button>
@@ -132,17 +125,17 @@ function ToggleConfigPopover({
           <TooltipContent side="bottom">{resolvedSettingsTooltip}</TooltipContent>
         </Tooltip>
         <PopoverContent
+          variant="flush"
           side="bottom"
           align="center"
           sideOffset={4}
-          className={cn("w-[280px] gap-0 p-0", contentClassName)}
+          className={cn("w-[280px]", contentClassName)}
         >
           <header className="flex h-9 items-center gap-2 border-b border-border px-3">
             <Icon size={14} className={checked ? "text-primary" : "text-muted-foreground"} />
             <span className="text-body-md-strong leading-none">{label}</span>
             <span className="flex-1" />
             <Switch
-              variant="square"
               checked={checked}
               aria-label={resolvedSwitchLabel}
               disabled={disabled}

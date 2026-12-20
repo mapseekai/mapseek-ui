@@ -1,0 +1,41 @@
+---
+title: "AI Queue"
+registryName: ai-queue
+category: primitive
+stability: stable
+showcase: ai-queue
+---
+
+import { ShowcaseDemo } from "@/components/ShowcaseDemo"
+import { RegistryInstall } from "@/components/RegistryItem"
+
+Display pending and completed jobs in scrollable lists so users can reorder jobs or update their status during a workflow.
+
+## Installation
+
+<RegistryInstall registryName="ai-queue" />
+
+## Example
+
+<ShowcaseDemo registryName="ai-queue" demo="overview" title="AI Queue" description="Scroll through the jobs. Move a pending job to the front, or complete a job and return it to the queue." />
+
+## Usage
+
+Group jobs with `QueueSection` inside `Queue`. Use `QueueSectionLabel` in `QueueSectionTrigger`, then put `QueueList` in `QueueSectionContent`.
+
+Compose each `QueueItem` with an indicator, a title, a description, and actions as needed. For attachments, put `QueueItemFile` or `QueueItemImage` inside `QueueItemAttachment`.
+
+The application owns item order, completion, and empty states. Update those in your `QueueItemAction` callbacks and give icon-only actions an `aria-label`.
+
+When adapting a Vercel AI Elements example, pass `completed` to `QueueItem`. Use your application's data types for the messages and tasks you render in the list.
+
+## Props
+
+| Component | Prop | Usage |
+| --- | --- | --- |
+| `QueueSection` | `defaultOpen` | Sets the initial disclosure state in uncontrolled mode. Defaults to `true`. |
+| `QueueSection` | `open`, `onOpenChange` | Let the application control whether the section is open. |
+| `QueueSectionLabel` | `label`, `count`, `icon` | Supply the section name and an optional count and icon. |
+| `QueueList` | `aria-label`, `aria-labelledby` | Name the list within the scroll area. |
+| `QueueList` | `className` | The scroll area caps its height at 10rem by default. Pass a class string or a function of the scroll area's state to customize it. |
+| `QueueItem` | `completed`, `statusLabel` | `completed` defaults to `false` and controls the item's completion styles. Use `statusLabel` to localize the status text for screen readers. |

@@ -7,7 +7,7 @@ showcase: coordinate-system-combobox
 ---
 
 import { ShowcaseDemo } from "@/components/ShowcaseDemo"
-import { RegistryDependencies, RegistryInstall } from "@/components/RegistryItem"
+import { RegistryInstall } from "@/components/RegistryItem"
 
 
 CoordinateSystemCombobox 是基于标准 Combobox 的单选坐标系业务组件。输入框回显仅显示选中 EPSG 编码；下拉选项以 EPSG 编码和坐标系名称两行呈现。搜索和键盘导航由基础组件提供；地图重投影、能力校验和地图引擎重载仍由调用方负责。
@@ -49,7 +49,3 @@ import {
 ## 可访问性
 
 输入框由 `labels.inputLabel` 命名，搜索占位符、空结果提示和两个分组标题都可通过 `labels` 覆盖。搜索匹配 EPSG 编码与名称，并由标准 Combobox 提供键盘操作与单选语义。
-
-## 依赖
-
-<RegistryDependencies registryName="coordinate-system-combobox" />

@@ -7,7 +7,7 @@ showcase: tag
 ---
 
 import { ShowcaseDemo } from "@/components/ShowcaseDemo"
-import { RegistryDependencies, RegistryInstall } from "@/components/RegistryItem"
+import { RegistryInstall } from "@/components/RegistryItem"
 
 Tag 基于 Badge 改造，用于分类、简短元数据和轻量状态的紧凑彩色标签。默认使用轮廓态，实底变体则提供更高强调度的语义填充。
 
@@ -31,7 +31,7 @@ import { Tag, tagVariants, type TagColor, type TagSize, type TagVariant } from "
 
 ## 状态与行为
 
-`color` 支持 `green`、`blue`、`yellow`、`orange`、`purple`、`cyan` 和 `gray`。`green` 为默认值，对应主题主色；其他颜色对应分类 token，`gray` 使用中性的 muted 表面。
+`color` 支持 `green`、`blue`、`yellow`、`orange`、`purple`、`cyan`、`gray` 分类色，以及 `info`、`destructive` 语义色。`green` 为默认值，对应主题主色；分类色对应 `cat-*` token，`gray` 使用中性的 muted 表面，`info` 和 `destructive` 分别对应信息与危险语义 token。
 
 `variant` 支持 `outline`（默认）和 `solid`。`solid` 移除边框、使用完整的分类语义色，并应用 `primary-foreground`：亮色主题为白字，暗色主题为深色文字，均由设计 token 定义。
 
@@ -42,7 +42,3 @@ import { Tag, tagVariants, type TagColor, type TagSize, type TagVariant } from "
 ## 无障碍
 
 使用“待审核”这类自解释文本，不要只依赖颜色。Tag 当前不提供可点击用法；导航或操作请使用带明确目的的链接或按钮。
-
-## 依赖
-
-<RegistryDependencies registryName="tag" />

@@ -6,6 +6,7 @@
     "registry/theme/registry.json",
     "registry/lib/registry.json",
     "registry/ui/registry.json",
+    "registry/ai-elements/registry.json",
     "registry/blocks/registry.json"
   ]
 }

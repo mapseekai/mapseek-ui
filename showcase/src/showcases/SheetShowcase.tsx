@@ -12,15 +12,56 @@ import {
 } from "@registry/ui/sheet"
 import type { LocalizedDemoProps } from "./types"
 
+const labels = {
+  "zh-CN": {
+    openRight: "打开资源详情",
+    rightTitle: "行政区划边界",
+    rightDesc: "查看数据集元数据与发布状态。",
+    type: "类型：矢量数据集",
+    crs: "坐标系：EPSG:4326",
+    features: "要素数量：2,847",
+    storage: "存储空间：2.4 MB",
+    status: "状态：待发布",
+    close: "关闭",
+    openDataset: "打开数据集",
+    openBottom: "打开发布队列",
+    bottomTitle: "发布队列",
+    bottomDesc: "底部抽屉适合展示紧凑的确认面板。",
+    tiles: "瓦片：18 项排队中",
+    sprites: "雪碧图：就绪",
+    fonts: "字体：已同步",
+    publish: "发布",
+  },
+  en: {
+    openRight: "Open resource detail",
+    rightTitle: "Administrative boundaries",
+    rightDesc: "Review dataset metadata and publishing status.",
+    type: "Type: vector dataset",
+    crs: "CRS: EPSG:4326",
+    features: "Features: 2,847",
+    storage: "Storage: 2.4 MB",
+    status: "Status: staged for publish",
+    close: "Close",
+    openDataset: "Open dataset",
+    openBottom: "Open publish queue",
+    bottomTitle: "Publish queue",
+    bottomDesc: "Bottom sheets work for compact confirmation panels.",
+    tiles: "Tiles: 18 queued",
+    sprites: "Sprites: ready",
+    fonts: "Fonts: synced",
+    publish: "Publish",
+  },
+} as const
+
 export function SheetOverviewDemo({ locale = "zh-CN" }: LocalizedDemoProps) {
-  void locale
+  const demoLabels = labels[locale]
   return (
     <div className="flex flex-wrap gap-3">
       <Sheet>
         <SheetTrigger
           render={
             <Button data-demo="sheet-right-trigger" variant="outline">
-              Open resource detail
+              {demoLabels.openRight}
             </Button>
           }
         />
@@ -30,25 +71,25 @@ export function SheetOverviewDemo({ locale = "zh-CN" }: LocalizedDemoProps) {
           className="w-[min(420px,calc(100vw-16px))]"
         >
           <SheetHeader>
-            <SheetTitle>Administrative boundaries</SheetTitle>
-            <SheetDescription>Review dataset metadata and publishing status.</SheetDescription>
+            <SheetTitle>{demoLabels.rightTitle}</SheetTitle>
+            <SheetDescription>{demoLabels.rightDesc}</SheetDescription>
           </SheetHeader>
-          <SheetBody className="space-y-3 p-4 text-xs">
-            <div>Type: vector dataset</div>
-            <div>CRS: EPSG:4326</div>
-            <div>Features: 2,847</div>
-            <div>Storage: 2.4 MB</div>
-            <div>Status: staged for publish</div>
+          <SheetBody variant="padded">
+            <div>{demoLabels.type}</div>
+            <div>{demoLabels.crs}</div>
+            <div>{demoLabels.features}</div>
+            <div>{demoLabels.storage}</div>
+            <div>{demoLabels.status}</div>
           </SheetBody>
           <SheetFooter>
             <SheetClose
               render={
                 <Button data-demo="sheet-right-close" variant="outline">
-                  Close
+                  {demoLabels.close}
                 </Button>
               }
             />
-            <Button>Open dataset</Button>
+            <Button>{demoLabels.openDataset}</Button>
           </SheetFooter>
         </SheetContent>
       </Sheet>
@@ -57,7 +98,7 @@ export function SheetOverviewDemo({ locale = "zh-CN" }: LocalizedDemoProps) {
         <SheetTrigger
           render={
             <Button data-demo="sheet-bottom-trigger" variant="outline">
-              Open publish queue
+              {demoLabels.openBottom}
             </Button>
           }
         />
@@ -67,23 +108,23 @@ export function SheetOverviewDemo({ locale = "zh-CN" }: LocalizedDemoProps) {
           className="max-h-[min(360px,calc(100vh-16px))]"
         >
           <SheetHeader>
-            <SheetTitle>Publish queue</SheetTitle>
-            <SheetDescription>Bottom sheets work for compact confirmation panels.</SheetDescription>
+            <SheetTitle>{demoLabels.bottomTitle}</SheetTitle>
+            <SheetDescription>{demoLabels.bottomDesc}</SheetDescription>
           </SheetHeader>
-          <SheetBody className="grid gap-2 p-4 text-xs sm:grid-cols-3">
-            <div className="border border-border p-2">Tiles: 18 queued</div>
-            <div className="border border-border p-2">Sprites: ready</div>
-            <div className="border border-border p-2">Fonts: synced</div>
+          <SheetBody variant="padded" className="grid sm:grid-cols-3">
+            <div className="rounded-md border border-border p-2">{demoLabels.tiles}</div>
+            <div className="rounded-md border border-border p-2">{demoLabels.sprites}</div>
+            <div className="rounded-md border border-border p-2">{demoLabels.fonts}</div>
           </SheetBody>
           <SheetFooter>
             <SheetClose
               render={
                 <Button data-demo="sheet-bottom-close" variant="outline">
-                  Close
+                  {demoLabels.close}
                 </Button>
               }
             />
-            <Button>Publish</Button>
+            <Button>{demoLabels.publish}</Button>
           </SheetFooter>
         </SheetContent>
       </Sheet>

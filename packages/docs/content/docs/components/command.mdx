@@ -7,7 +7,7 @@ showcase: command
 ---
 
 import { ShowcaseDemo } from "@/components/ShowcaseDemo"
-import { RegistryDependencies, RegistryInstall } from "@/components/RegistryItem"
+import { RegistryInstall } from "@/components/RegistryItem"
 
 
 Command 用于命令面板、局部动作搜索和空状态搜索结果。它基于 cmdk，并复用 Mapseek 的 input-group、分组、分隔线和快捷键样式。
@@ -37,8 +37,3 @@ import { Command, CommandInput, CommandItem, CommandList } from "@/components/ui
 ## 无障碍
 
 命令文字应描述结果，不要只写动词。弹窗模式使用 `CommandDialog` 时，确保触发器拥有可访问名称，并验证 Escape 后焦点返回触发器。
-
-## 依赖
-
-<RegistryDependencies registryName="command" />
-

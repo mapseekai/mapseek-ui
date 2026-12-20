@@ -7,7 +7,7 @@ showcase: map-search
 ---
 
 import { ShowcaseDemo } from "@/components/ShowcaseDemo"
-import { RegistryDependencies, RegistryInstall } from "@/components/RegistryItem"
+import { RegistryInstall } from "@/components/RegistryItem"
 
 
 MapSearch combines place lookup and longitude/latitude lookup in a collapsible map-search panel. The block owns inputs, results, async state, and coordinate validation while callers provide geocoding and map-flight behavior through callbacks.
@@ -52,7 +52,3 @@ Empty keywords do not start a lookup, and the default debounce is 300ms. Loading
 ## Localization and Accessibility
 
 The block ships with Chinese defaults and accepts `labels: Partial<MapSearchLabels>` overrides. Place results follow standard Combobox behavior: use Arrow keys or Home/End to browse, Enter to select, and Escape to close the popup. Tabs support keyboard switching, icon-only actions expose accessible names and tooltips, validation connects `aria-invalid` fields to descriptive errors, and the locate button retains its localized accessible name while loading.
-
-## Dependencies
-
-<RegistryDependencies registryName="map-search" />

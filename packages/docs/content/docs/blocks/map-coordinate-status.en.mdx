@@ -7,7 +7,7 @@ showcase: map-coordinate-status
 ---
 
 import { ShowcaseDemo } from "@/components/ShowcaseDemo"
-import { RegistryDependencies, RegistryInstall } from "@/components/RegistryItem"
+import { RegistryInstall } from "@/components/RegistryItem"
 
 
 MapCoordinateStatus is a CRS switcher and coordinate readout for map canvases. It renders the current CRS, center point, zoom or scale, and delegates CRS selection to CrsPicker; map view state, projection transforms, and reload behavior stay with the caller.
@@ -46,8 +46,3 @@ The component only owns popover open state. `crs` and `view` must be updated by 
 ## Accessibility
 
 The CRS trigger uses `labels.switchCrs`, and readout items use localized labels. Longitude/latitude and projected coordinates should retain units or direction. The popup CRS list inherits CrsPicker search, list labeling, and empty-result behavior.
-
-## Dependencies
-
-<RegistryDependencies registryName="map-coordinate-status" />
-

@@ -29,7 +29,7 @@ function FieldRow({ field, lockedLabel }: { field: PixelField; lockedLabel: stri
           </span>
         )}
       </dt>
-      <dd className="flex h-7 min-w-0 items-center gap-2 border border-border bg-muted px-2 text-body-md text-foreground select-text">
+      <dd className="flex h-7 min-w-0 items-center gap-2 rounded-sm border border-border bg-muted px-2 text-body-md text-foreground select-text">
         <div
           className={cn(
             "min-w-0 flex-1 overflow-x-auto whitespace-nowrap",
@@ -74,7 +74,7 @@ export function PixelProbe({
       aria-label={labels.title}
       data-testid="pixel-probe"
       className={cn(
-        "not-prose flex min-w-0 flex-col overflow-hidden border border-border bg-card",
+        "not-prose flex min-w-0 flex-col overflow-hidden rounded-lg border border-border bg-card",
         className,
       )}
     >
@@ -111,7 +111,7 @@ export function PixelProbe({
 
       {/* Body */}
       {fields.length === 0 ? (
-        <Empty className="min-h-24 p-4">
+        <Empty size="sm" className="min-h-24">
           <EmptyHeader>
             <EmptyTitle>{labels.empty}</EmptyTitle>
           </EmptyHeader>

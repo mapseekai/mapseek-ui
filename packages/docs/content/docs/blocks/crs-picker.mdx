@@ -7,7 +7,7 @@ showcase: crs-picker
 ---
 
 import { ShowcaseDemo } from "@/components/ShowcaseDemo"
-import { RegistryDependencies, RegistryInstall } from "@/components/RegistryItem"
+import { RegistryInstall } from "@/components/RegistryItem"
 
 
 CrsPicker 是坐标参考系选择器。它把内置 EPSG、搜索、分组和受控选择组合成一个地图产品常用控件；坐标转换、投影能力校验和地图引擎重载由调用方处理。
@@ -46,7 +46,3 @@ import {
 ## 无障碍
 
 搜索输入由 `labels.searchLabel` 提供可访问名称，列表用 `labels.listLabel` 命名，空结果使用 `labels.noResults`。搜索结果基于共享 Command 原语，支持方向键导航和 Enter 选择。调用方本地化 `labels` 时应保留 EPSG 代码本身，并让地理坐标系与投影坐标系分组名称保持可读。
-
-## 依赖
-
-<RegistryDependencies registryName="crs-picker" />

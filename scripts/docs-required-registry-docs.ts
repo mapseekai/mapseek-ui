@@ -1,8 +1,41 @@
+import { AI_ELEMENTS } from "./registry-model"
+
 export type RequiredRegistryDoc = {
   readonly category: "primitive" | "block"
 }
 
 export const requiredRegistryDocs: ReadonlyMap<string, RequiredRegistryDoc> = new Map([
+  ...AI_ELEMENTS.map((name) => [name, { category: "primitive" }] as const),
+  [
+    "attachment",
+    {
+      category: "primitive",
+    },
+  ],
+  [
+    "bubble",
+    {
+      category: "primitive",
+    },
+  ],
+  [
+    "marker",
+    {
+      category: "primitive",
+    },
+  ],
+  [
+    "message",
+    {
+      category: "primitive",
+    },
+  ],
+  [
+    "message-scroller",
+    {
+      category: "primitive",
+    },
+  ],
   [
     "accordion",
     {
@@ -358,12 +391,6 @@ export const requiredRegistryDocs: ReadonlyMap<string, RequiredRegistryDoc> = ne
     },
   ],
   [
-    "linked-ref-list",
-    {
-      category: "block",
-    },
-  ],
-  [
     "loading-screen",
     {
       category: "block",
@@ -400,12 +427,6 @@ export const requiredRegistryDocs: ReadonlyMap<string, RequiredRegistryDoc> = ne
     },
   ],
   [
-    "product-logo",
-    {
-      category: "block",
-    },
-  ],
-  [
     "resource-detail-drawer",
     {
       category: "block",
@@ -418,12 +439,6 @@ export const requiredRegistryDocs: ReadonlyMap<string, RequiredRegistryDoc> = ne
     },
   ],
   [
-    "resource-sidebar",
-    {
-      category: "block",
-    },
-  ],
-  [
     "resource-status",
     {
       category: "block",
@@ -431,12 +446,6 @@ export const requiredRegistryDocs: ReadonlyMap<string, RequiredRegistryDoc> = ne
   ],
   [
     "service-endpoint-row",
-    {
-      category: "block",
-    },
-  ],
-  [
-    "service-status",
     {
       category: "block",
     },
@@ -496,12 +505,6 @@ export const requiredRegistryDocs: ReadonlyMap<string, RequiredRegistryDoc> = ne
     },
   ],
   [
-    "form-inputs",
-    {
-      category: "block",
-    },
-  ],
-  [
     "geojson-view",
     {
       category: "block",
@@ -527,12 +530,6 @@ export const requiredRegistryDocs: ReadonlyMap<string, RequiredRegistryDoc> = ne
   ],
   [
     "layer-style-editor",
-    {
-      category: "block",
-    },
-  ],
-  [
-    "layout",
     {
       category: "block",
     },
@@ -598,18 +595,6 @@ export const requiredRegistryDocs: ReadonlyMap<string, RequiredRegistryDoc> = ne
     },
   ],
   [
-    "style-editor-modal",
-    {
-      category: "block",
-    },
-  ],
-  [
-    "style-editor-panel",
-    {
-      category: "block",
-    },
-  ],
-  [
     "style-filter-editor",
     {
       category: "block",
@@ -617,18 +602,6 @@ export const requiredRegistryDocs: ReadonlyMap<string, RequiredRegistryDoc> = ne
   ],
   [
     "style-function-editor",
-    {
-      category: "block",
-    },
-  ],
-  [
-    "style-panel",
-    {
-      category: "block",
-    },
-  ],
-  [
-    "style-source-picker-dialog",
     {
       category: "block",
     },

@@ -7,7 +7,7 @@ showcase: placeholder-glyph
 ---
 
 import { ShowcaseDemo } from "@/components/ShowcaseDemo"
-import { RegistryDependencies, RegistryInstall } from "@/components/RegistryItem"
+import { RegistryInstall } from "@/components/RegistryItem"
 
 
 PlaceholderGlyph 根据 seed 生成稳定的单色 SVG，用于尚未上传真实图标的资源格、抽屉和 sprite 预览。
@@ -41,7 +41,3 @@ import { PlaceholderGlyph, type PlaceholderGlyphProps } from "@/components/block
 ## 无障碍
 
 未传 `title` 时，SVG 默认为装饰性并从无障碍树隐藏，适合已有可见名称的按钮、卡片和 sprite 单元格。图形独立承担图片语义时，传入本地化 `title`；组件会生成唯一的 title ID，并通过 `role="img"` 与 `aria-labelledby` 暴露该名称。
-
-## 依赖
-
-<RegistryDependencies registryName="placeholder-glyph" />

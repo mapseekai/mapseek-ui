@@ -19,7 +19,6 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select"
-import { cn } from "@/lib/utils"
 import { SCHEMA_FORM_LABELS_EN } from "./labels"
 import type { SchemaFormField, SchemaFormProps } from "./types"
 
@@ -30,7 +29,7 @@ function nextMulti(current: unknown, value: string): string[] {
 
 function EmptyOptions({ children }: { children: ReactNode }) {
   return (
-    <Empty className="min-h-0 gap-0 p-3">
+    <Empty size="compact" className="min-h-0">
       <EmptyHeader>
         <EmptyTitle>{children}</EmptyTitle>
       </EmptyHeader>
@@ -57,7 +56,7 @@ export function SchemaForm({
   const resolvedIdPrefix = idPrefix ?? generatedId
 
   return (
-    <FieldGroup className={cn("gap-3", className)}>
+    <FieldGroup density="compact" className={className}>
       {fields.map((f: SchemaFormField) => {
         const id = `${resolvedIdPrefix}-${f.key}`
         const error = errors?.[f.key]
@@ -69,17 +68,17 @@ export function SchemaForm({
         if (f.type === "multiselect") {
           return (
             <FieldSet
+              density="compact"
               key={f.key}
               data-invalid={invalid || undefined}
               aria-required={f.required || f.min !== undefined || undefined}
               aria-invalid={invalid || undefined}
               aria-describedby={describedBy}
-              className="gap-2"
             >
-              <FieldLegend required={f.required} variant="label" className="mb-0 text-body-md">
+              <FieldLegend required={f.required} variant="label" className="mb-0">
                 {f.label}
               </FieldLegend>
-              <FieldGroup className="max-h-[140px] gap-0 overflow-auto border border-border bg-background py-1">
+              <FieldGroup density="flush" variant="options" className="max-h-[140px] overflow-auto">
                 {f.options.length === 0 ? (
                   <EmptyOptions>{f.emptyHint ?? labels.emptyOptions}</EmptyOptions>
                 ) : (
@@ -89,9 +88,10 @@ export function SchemaForm({
                       Array.isArray(values[f.key]) && (values[f.key] as string[]).includes(o.value)
                     return (
                       <Field
+                        variant="option"
                         key={o.value}
                         orientation="horizontal"
-                        className="h-7 items-center gap-2 px-2 py-1.5 hover:bg-accent/50"
+                        className="h-7 items-center"
                       >
                         <Checkbox
                           id={optionId}
@@ -102,7 +102,7 @@ export function SchemaForm({
                           aria-describedby={describedBy}
                           onCheckedChange={() => onChange(f.key, nextMulti(values[f.key], o.value))}
                         />
-                        <FieldLabel htmlFor={optionId} className="cursor-pointer text-body-md">
+                        <FieldLabel htmlFor={optionId} className="cursor-pointer">
                           {o.label}
                         </FieldLabel>
                       </Field>
@@ -118,8 +118,8 @@ export function SchemaForm({
         const currentValue = values[f.key]
 
         return (
-          <Field key={f.key} data-invalid={invalid || undefined} className="gap-1.5">
-            <FieldLabel required={f.required} htmlFor={id} className="text-body-md">
+          <Field density="compact" key={f.key} data-invalid={invalid || undefined}>
+            <FieldLabel required={f.required} htmlFor={id}>
               {f.label}
             </FieldLabel>
             {f.type === "number" && (

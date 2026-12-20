@@ -75,7 +75,7 @@ export function GeoJSONView({
   return (
     <div
       className={cn(
-        "flex h-[360px] max-h-full min-h-0 flex-col border border-border bg-card",
+        "flex h-[360px] max-h-full min-h-0 flex-col overflow-hidden rounded-lg border border-border bg-card",
         className,
       )}
     >
@@ -111,7 +111,7 @@ function ViewShell({
   return (
     <div
       className={cn(
-        "flex h-[360px] max-h-full min-h-0 flex-col border border-border bg-card",
+        "flex h-[360px] max-h-full min-h-0 flex-col overflow-hidden rounded-lg border border-border bg-card",
         className,
       )}
     >

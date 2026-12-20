@@ -78,14 +78,9 @@ export function NumberRangeInputDemo({ locale = "zh-CN" }: LocalizedDemoProps) {
         </Button>
       </div>
 
-      <FieldGroup className="gap-3 border border-border p-3">
+      <FieldGroup density="compact" variant="panel">
         <Field orientation="vertical" data-invalid={percentInvalid} className={fieldClassName}>
-          <FieldLabel
-            id="number-range-percent-label"
-            htmlFor="number-range-percent"
-            required
-            className="text-body-md"
-          >
+          <FieldLabel id="number-range-percent-label" htmlFor="number-range-percent" required>
             {demoLabels.percent}
           </FieldLabel>
           <FieldContent>
@@ -106,23 +101,17 @@ export function NumberRangeInputDemo({ locale = "zh-CN" }: LocalizedDemoProps) {
               step={1}
               onChange={setPercent}
             />
-            <FieldDescription id="number-range-percent-help" className="text-body-sm">
+            <FieldDescription size="sm" id="number-range-percent-help">
               {demoLabels.percentDescription}
             </FieldDescription>
             {percent === undefined ? (
-              <FieldError id="number-range-percent-error" className="text-body-md">
-                {demoLabels.requiredError}
-              </FieldError>
+              <FieldError id="number-range-percent-error">{demoLabels.requiredError}</FieldError>
             ) : null}
           </FieldContent>
         </Field>
 
         <Field orientation="vertical" className={fieldClassName}>
-          <FieldLabel
-            id="number-range-zoom-label"
-            htmlFor="number-range-zoom"
-            className="text-body-md"
-          >
+          <FieldLabel id="number-range-zoom-label" htmlFor="number-range-zoom">
             {demoLabels.zoom}
           </FieldLabel>
           <FieldContent>
@@ -137,18 +126,14 @@ export function NumberRangeInputDemo({ locale = "zh-CN" }: LocalizedDemoProps) {
               step={0.5}
               onChange={setZoom}
             />
-            <FieldDescription id="number-range-zoom-help" className="text-body-sm">
+            <FieldDescription size="sm" id="number-range-zoom-help">
               {demoLabels.zoomDescription}
             </FieldDescription>
           </FieldContent>
         </Field>
 
         <Field orientation="vertical" className={fieldClassName}>
-          <FieldLabel
-            id="number-range-opacity-label"
-            htmlFor="number-range-opacity"
-            className="text-body-md"
-          >
+          <FieldLabel id="number-range-opacity-label" htmlFor="number-range-opacity">
             {demoLabels.opacity}
           </FieldLabel>
           <FieldContent>
@@ -163,18 +148,14 @@ export function NumberRangeInputDemo({ locale = "zh-CN" }: LocalizedDemoProps) {
               step={0.001}
               onChange={setOpacity}
             />
-            <FieldDescription id="number-range-opacity-help" className="text-body-sm">
+            <FieldDescription size="sm" id="number-range-opacity-help">
               {demoLabels.opacityDescription}
             </FieldDescription>
           </FieldContent>
         </Field>
 
         <Field orientation="vertical" data-disabled className={fieldClassName}>
-          <FieldLabel
-            id="number-range-disabled-label"
-            htmlFor="number-range-disabled"
-            className="text-body-md"
-          >
+          <FieldLabel id="number-range-disabled-label" htmlFor="number-range-disabled">
             {demoLabels.disabled}
           </FieldLabel>
           <FieldContent>
@@ -189,14 +170,14 @@ export function NumberRangeInputDemo({ locale = "zh-CN" }: LocalizedDemoProps) {
               step={1}
               disabled
             />
-            <FieldDescription id="number-range-disabled-help" className="text-body-sm">
+            <FieldDescription size="sm" id="number-range-disabled-help">
               {demoLabels.disabledDescription}
             </FieldDescription>
           </FieldContent>
         </Field>
       </FieldGroup>
 
-      <pre className="m-0 max-h-[180px] min-w-0 max-w-full overflow-auto border border-border bg-muted/30 p-2 font-mono text-body-md">
+      <pre className="m-0 max-h-[180px] min-w-0 max-w-full overflow-auto rounded-md border border-border bg-muted/30 p-2 font-mono text-body-md">
         {JSON.stringify({ percent, zoom, opacity }, null, 2)}
       </pre>
     </div>

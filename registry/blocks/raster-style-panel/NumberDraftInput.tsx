@@ -3,6 +3,7 @@ import { InputNumber } from "@/components/ui/input-number"
 
 export type NumberDraftReporter = (key: string, valid: boolean | null) => void
 
+/** @deprecated Use the InputNumber reserveControls prop. */
 export const RASTER_INPUT_NUMBER_CLASS =
   "[&_[data-slot=input-number-group]]:pe-14 [&_[data-slot=input-number-controls]]:absolute [&_[data-slot=input-number-controls]]:end-0 [&_[data-slot=input-number-controls]]:top-0"
 
@@ -48,7 +49,7 @@ export function NumberDraftInput({
     <InputNumber
       allowOutOfRange
       aria-label={label}
-      className={RASTER_INPUT_NUMBER_CLASS}
+      reserveControls
       max={max}
       min={min}
       step="any"

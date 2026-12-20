@@ -7,7 +7,7 @@ showcase: radio-group
 ---
 
 import { ShowcaseDemo } from "@/components/ShowcaseDemo"
-import { RegistryDependencies, RegistryInstall } from "@/components/RegistryItem"
+import { RegistryInstall } from "@/components/RegistryItem"
 
 Radio Group selects one value from a mutually exclusive set while preserving Base UI keyboard, focus, and form semantics with Mapseek selection styling.
 
@@ -33,6 +33,4 @@ import { Radio, RadioGroup } from "@/components/ui/radio-group"
 
 Give `RadioGroup` an accessible group label and label each option with a native `label` or another accessible name. Mutually exclusive options should support arrow-key navigation.
 
-## Dependencies
-
-<RegistryDependencies registryName="radio-group" />
+`RadioGroupItem` and `Radio` reference the same component. Existing forms can keep using `Radio`.

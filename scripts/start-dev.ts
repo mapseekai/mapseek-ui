@@ -36,7 +36,6 @@ function start(command: readonly string[]): ChildProcess {
 }
 
 start([packageManager, "--filter", "@mapseek/docs", "dev"])
-start([packageManager, "run", "showcase:dev"])
 
 process.once("SIGINT", () => stopAll(0))
 process.once("SIGTERM", () => stopAll(0))

@@ -18,47 +18,91 @@ import {
 import { useState } from "react"
 import type { LocalizedDemoProps } from "./types"
 
-export function DropdownMenuOverviewDemo(_props: LocalizedDemoProps) {
+const labels = {
+  "zh-CN": {
+    initialAction: "尚未选择菜单项",
+    actionsTitle: "图层操作",
+    rename: "重命名",
+    renamed: "已重命名图层",
+    duplicate: "复制图层",
+    duplicated: "已复制图层",
+    publish: "发布服务",
+    gridOverlay: "显示网格叠加层",
+    exportFormat: "导出格式",
+    deleteLayer: "删除图层",
+    deleteQueued: "已加入删除队列",
+    groupsTitle: "分组与对齐方式",
+    editing: "编辑",
+    style: "样式",
+    schema: "字段结构",
+    deleteDataset: "删除数据集",
+    status: (action: string, grid: boolean, format: string) =>
+      `${action} · 网格 ${grid ? "显示" : "隐藏"} · 导出 ${format}`,
+  },
+  en: {
+    initialAction: "No menu action selected",
+    actionsTitle: "Layer actions",
+    rename: "Rename",
+    renamed: "Renamed layer",
+    duplicate: "Duplicate layer",
+    duplicated: "Duplicated layer",
+    publish: "Publish service",
+    gridOverlay: "Show grid overlay",
+    exportFormat: "Export format",
+    deleteLayer: "Delete layer",
+    deleteQueued: "Delete queued",
+    groupsTitle: "Labeled groups and alignment",
+    editing: "Editing",
+    style: "Style",
+    schema: "Schema",
+    deleteDataset: "Delete dataset",
+    status: (action: string, grid: boolean, format: string) =>
+      `${action} · grid ${grid ? "visible" : "hidden"} · export ${format}`,
+  },
+} as const
+
+export function DropdownMenuOverviewDemo({ locale = "zh-CN" }: LocalizedDemoProps) {
+  const demoLabels = labels[locale]
   const [gridVisible, setGridVisible] = useState(true)
   const [format, setFormat] = useState("geojson")
-  const [lastAction, setLastAction] = useState("No menu action selected")
+  const [lastAction, setLastAction] = useState<string>(demoLabels.initialAction)
 
   return (
     <div className="grid gap-8">
       <section className="space-y-3" data-demo="dropdown-menu-basic">
         <h4 className="font-mono text-sm font-semibold tracking-wide text-foreground uppercase">
-          Layer actions
+          {demoLabels.actionsTitle}
         </h4>
         <DropdownMenu>
           <DropdownMenuTrigger
             render={
               <Button data-demo="dropdown-menu-trigger" variant="outline" size="sm">
-                Layer actions
+                {demoLabels.actionsTitle}
               </Button>
             }
           />
           <DropdownMenuContent data-demo="dropdown-menu-content">
             <DropdownMenuItem
               data-demo="dropdown-menu-rename"
-              onClick={() => setLastAction("Renamed layer")}
+              onClick={() => setLastAction(demoLabels.renamed)}
             >
-              Rename
+              {demoLabels.rename}
             </DropdownMenuItem>
-            <DropdownMenuItem onClick={() => setLastAction("Duplicated layer")}>
-              Duplicate layer <DropdownMenuShortcut>⌘D</DropdownMenuShortcut>
+            <DropdownMenuItem onClick={() => setLastAction(demoLabels.duplicated)}>
+              {demoLabels.duplicate} <DropdownMenuShortcut>⌘D</DropdownMenuShortcut>
             </DropdownMenuItem>
-            <DropdownMenuItem disabled>Publish service</DropdownMenuItem>
+            <DropdownMenuItem disabled>{demoLabels.publish}</DropdownMenuItem>
             <DropdownMenuSeparator />
             <DropdownMenuCheckboxItem
               checked={gridVisible}
               data-demo="dropdown-menu-grid"
               onCheckedChange={setGridVisible}
             >
-              Show grid overlay
+              {demoLabels.gridOverlay}
             </DropdownMenuCheckboxItem>
             <DropdownMenuSub>
               <DropdownMenuSubTrigger data-demo="dropdown-menu-format-trigger">
-                Export format
+                {demoLabels.exportFormat}
               </DropdownMenuSubTrigger>
               <DropdownMenuSubContent data-demo="dropdown-menu-sub-content">
                 <DropdownMenuRadioGroup value={format} onValueChange={setFormat}>
@@ -71,8 +115,11 @@ export function DropdownMenuOverviewDemo(_props: LocalizedDemoProps) {
               </DropdownMenuSubContent>
             </DropdownMenuSub>
             <DropdownMenuSeparator />
-            <DropdownMenuItem variant="destructive" onClick={() => setLastAction("Delete queued")}>
-              Delete layer
+            <DropdownMenuItem
+              variant="destructive"
+              onClick={() => setLastAction(demoLabels.deleteQueued)}
+            >
+              {demoLabels.deleteLayer}
             </DropdownMenuItem>
           </DropdownMenuContent>
         </DropdownMenu>
@@ -80,7 +127,7 @@ export function DropdownMenuOverviewDemo(_props: LocalizedDemoProps) {
 
       <section className="space-y-3" data-demo="dropdown-menu-groups">
         <h4 className="font-mono text-sm font-semibold tracking-wide text-foreground uppercase">
-          Labeled groups and alignment
+          {demoLabels.groupsTitle}
         </h4>
         <div className="flex flex-wrap gap-3">
           {(["start", "center", "end"] as const).map((align) => (
@@ -94,12 +141,14 @@ export function DropdownMenuOverviewDemo(_props: LocalizedDemoProps) {
               />
               <DropdownMenuContent align={align}>
                 <DropdownMenuGroup>
-                  <DropdownMenuLabel>Editing</DropdownMenuLabel>
-                  <DropdownMenuItem>Style</DropdownMenuItem>
-                  <DropdownMenuItem>Schema</DropdownMenuItem>
+                  <DropdownMenuLabel>{demoLabels.editing}</DropdownMenuLabel>
+                  <DropdownMenuItem>{demoLabels.style}</DropdownMenuItem>
+                  <DropdownMenuItem>{demoLabels.schema}</DropdownMenuItem>
                 </DropdownMenuGroup>
                 <DropdownMenuSeparator />
-                <DropdownMenuItem variant="destructive">Delete dataset</DropdownMenuItem>
+                <DropdownMenuItem variant="destructive">
+                  {demoLabels.deleteDataset}
+                </DropdownMenuItem>
               </DropdownMenuContent>
             </DropdownMenu>
           ))}
@@ -107,7 +156,7 @@ export function DropdownMenuOverviewDemo(_props: LocalizedDemoProps) {
       </section>
 
       <p className="text-xs text-muted-foreground" data-demo="dropdown-menu-status">
-        {lastAction} · grid {gridVisible ? "visible" : "hidden"} · export {format}
+        {demoLabels.status(lastAction, gridVisible, format)}
       </p>
     </div>
   )

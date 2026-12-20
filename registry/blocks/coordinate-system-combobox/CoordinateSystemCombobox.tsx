@@ -57,7 +57,7 @@ function CoordinateSystemGroup({
 }) {
   return (
     <ComboboxGroup>
-      <ComboboxLabel className="flex items-center gap-1.5">
+      <ComboboxLabel className="flex items-center">
         <Icon aria-hidden="true" className="shrink-0" size={12} stroke={1.75} />
         <span>{label}</span>
       </ComboboxLabel>

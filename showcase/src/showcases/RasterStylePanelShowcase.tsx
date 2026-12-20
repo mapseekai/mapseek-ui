@@ -1,16 +1,11 @@
-import {
-  CUSTOM_COLORMAP_LABELS_EN,
-  CUSTOM_COLORMAP_LABELS_ZH_CN,
-  CustomColormap,
-} from "@registry/blocks/custom-colormap"
-import {
-  type CustomColormap as CustomColormapValue,
-  DEFAULT_CUSTOM_COLORMAP,
-  type RasterStyleLabels,
-  RasterStylePanel,
-  type RasterStylePanelLabels,
-  type RasterStyleValue,
+import type {
+  CustomColormap as CustomColormapValue,
+  RasterStyleLabels,
+  RasterStylePanelLabels,
+  RasterStyleValue,
 } from "@registry/blocks/raster-style-panel"
+import { RasterStylePanel } from "@registry/blocks/raster-style-panel/RasterStylePanel"
+import { DEFAULT_CUSTOM_COLORMAP } from "@registry/blocks/raster-style-panel/types"
 import { Button } from "@registry/ui/button"
 import { useState } from "react"
 import type { LocalizedDemoProps } from "./types"
@@ -37,6 +32,10 @@ const labels = {
     summary: "当前编码",
     rgb: "RGB 合成",
     single: "单波段",
+    customColormapLoading: "正在加载自定义配色编辑器…",
+    customColormapLoadError: "自定义配色编辑器加载失败。",
+    retry: "重试",
+    dismiss: "关闭",
     labels: {
       band: "波段",
       channelLabels: { red: "红", green: "绿", blue: "蓝" },
@@ -82,6 +81,10 @@ const labels = {
     summary: "Current encoding",
     rgb: "RGB composite",
     single: "Single band",
+    customColormapLoading: "Loading custom colormap editor…",
+    customColormapLoadError: "The custom colormap editor could not be loaded.",
+    retry: "Retry",
+    dismiss: "Dismiss",
     labels: {
       band: "Band",
       bandAppend: "Append",
@@ -120,18 +123,29 @@ const labels = {
 
 export function RasterStylePanelDemo({ locale = "zh-CN" }: LocalizedDemoProps) {
   const demoLabels = labels[locale]
-  const customLabels = locale === "en" ? CUSTOM_COLORMAP_LABELS_EN : CUSTOM_COLORMAP_LABELS_ZH_CN
   const [value, setValue] = useState<RasterStyleValue>(initialStyle)
   const [customColormap, setCustomColormap] = useState<CustomColormapValue>(DEFAULT_CUSTOM_COLORMAP)
   const [customDraft, setCustomDraft] = useState<CustomColormapValue>(DEFAULT_CUSTOM_COLORMAP)
   const [customOpen, setCustomOpen] = useState(false)
+  const [customColormapEditor, setCustomColormapEditor] = useState<
+    typeof import("@/components/blocks/custom-colormap") | "loading" | "error"
+  >()
   const [valid, setValid] = useState(true)
   const [revision, setRevision] = useState(0)
   const [status, setStatus] = useState<string>(demoLabels.valid)
 
+  function loadCustomColormap() {
+    if (customColormapEditor !== undefined && customColormapEditor !== "error") return
+
+    setCustomColormapEditor("loading")
+    void import("@/components/blocks/custom-colormap").then(setCustomColormapEditor, () =>
+      setCustomColormapEditor("error"),
+    )
+  }
+
   return (
     <section className="grid gap-3 lg:grid-cols-[380px_1fr]">
-      <div className="self-start border border-border bg-card">
+      <div className="self-start overflow-hidden rounded-lg border border-border bg-card">
         <div className="flex h-10 items-center justify-between border-b border-border px-3">
           <h3 className="m-0 text-xs font-semibold">{demoLabels.title}</h3>
           <span
@@ -145,6 +159,8 @@ export function RasterStylePanelDemo({ locale = "zh-CN" }: LocalizedDemoProps) {
           <RasterStylePanel
             value={value}
             onChange={(next) => {
+              // Choosing Custom opens the editor. Apply commits the colormap.
+              if (value.colormap.kind !== "custom" && next.colormap.kind === "custom") return
               setValue(next)
               setStatus(
                 next.selector.kind === "bands" && next.selector.bands.length > 1
@@ -160,9 +176,9 @@ export function RasterStylePanelDemo({ locale = "zh-CN" }: LocalizedDemoProps) {
                 interpolation: current.interpolation ?? customColormap.interpolation,
                 colorSpace: current.colorSpace ?? customColormap.colorSpace,
               }
-              setCustomColormap(next)
               setCustomDraft(next)
               setCustomOpen(true)
+              loadCustomColormap()
             }}
             resetKey={revision}
             bandCount={13}
@@ -170,36 +186,65 @@ export function RasterStylePanelDemo({ locale = "zh-CN" }: LocalizedDemoProps) {
             dataRange={[-18.4, 3842]}
             autoRange={[0, 3842]}
           />
-          <CustomColormap
-            value={customColormap}
-            draft={customDraft}
-            open={customOpen}
-            labels={customLabels}
-            showTrigger={false}
-            onOpenChange={setCustomOpen}
-            onDraftChange={setCustomDraft}
-            onApply={(next) => {
-              setCustomColormap(next)
-              setValue((current) => ({
-                ...current,
-                colormap: {
-                  kind: "custom",
-                  value: {
-                    entries: next.stops.map((color, index) => ({
-                      value: index / Math.max(1, next.stops.length - 1),
-                      color,
-                    })),
-                    interpolation: next.interpolation,
-                    colorSpace: next.colorSpace,
+          {customOpen && customColormapEditor === "loading" && (
+            <p role="status" className="mt-2 mb-0 text-xs text-muted-foreground">
+              {demoLabels.customColormapLoading}
+            </p>
+          )}
+          {customOpen && customColormapEditor === "error" && (
+            <div className="mt-2 flex flex-wrap items-center gap-2">
+              <p role="alert" className="m-0 text-xs text-muted-foreground">
+                {demoLabels.customColormapLoadError}
+              </p>
+              <Button type="button" size="xs" variant="outline" onClick={loadCustomColormap}>
+                {demoLabels.retry}
+              </Button>
+              <Button
+                type="button"
+                size="xs"
+                variant="outline"
+                onClick={() => setCustomOpen(false)}
+              >
+                {demoLabels.dismiss}
+              </Button>
+            </div>
+          )}
+          {typeof customColormapEditor === "object" && (
+            <customColormapEditor.CustomColormap
+              value={customColormap}
+              draft={customDraft}
+              open={customOpen}
+              labels={
+                locale === "en"
+                  ? customColormapEditor.CUSTOM_COLORMAP_LABELS_EN
+                  : customColormapEditor.CUSTOM_COLORMAP_LABELS_ZH_CN
+              }
+              showTrigger={false}
+              onOpenChange={setCustomOpen}
+              onDraftChange={setCustomDraft}
+              onApply={(next) => {
+                setCustomColormap(next)
+                setValue((current) => ({
+                  ...current,
+                  colormap: {
+                    kind: "custom",
+                    value: {
+                      entries: next.stops.map((color, index) => ({
+                        value: index / Math.max(1, next.stops.length - 1),
+                        color,
+                      })),
+                      interpolation: next.interpolation,
+                      colorSpace: next.colorSpace,
+                    },
                   },
-                },
-              }))
-              setCustomOpen(false)
-            }}
-          />
+                }))
+                setCustomOpen(false)
+              }}
+            />
+          )}
         </div>
       </div>
-      <div className="flex min-w-0 flex-col gap-3 border border-border bg-muted/35 p-3">
+      <div className="flex min-w-0 flex-col gap-3 rounded-lg border border-border bg-muted/35 p-3">
         <div className="flex flex-wrap gap-2">
           <Button
             type="button"
@@ -227,7 +272,7 @@ export function RasterStylePanelDemo({ locale = "zh-CN" }: LocalizedDemoProps) {
         <p data-demo-status="raster-style-panel" className="m-0 font-mono text-xs">
           {status}
         </p>
-        <div className="min-w-0 overflow-hidden border border-border bg-background p-2">
+        <div className="min-w-0 overflow-hidden rounded-md border border-border bg-background p-2">
           <p className="m-0 mb-2 text-xs font-medium text-muted-foreground">{demoLabels.summary}</p>
           <pre className="m-0 max-w-full whitespace-pre-wrap break-words font-mono !text-[10px] !leading-4">
             {JSON.stringify(value, null, 2)}

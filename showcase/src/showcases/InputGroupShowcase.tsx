@@ -8,27 +8,60 @@ import {
 import { IconSearch } from "@tabler/icons-react"
 import type { LocalizedDemoProps } from "./types"
 
-export function InputGroupOverviewDemo(_props: LocalizedDemoProps) {
+const labels = {
+  "zh-CN": {
+    prefixTitle: "前置图标",
+    searchLabel: "搜索图层",
+    searchPlaceholder: "搜索图层…",
+    suffixTitle: "后置单位文本",
+    longitude: "经度",
+    invalidTitle: "校验错误态",
+    invalidLabel: "无效的 EPSG 编码",
+    blockTitle: "块级顶部附加区",
+    notes: "备注",
+    notesLabel: "图层备注",
+    notesPlaceholder: "描述此图层的用途与来源…",
+  },
+  en: {
+    prefixTitle: "Icon prefix",
+    searchLabel: "Search layers",
+    searchPlaceholder: "Search layers...",
+    suffixTitle: "Text suffix",
+    longitude: "Longitude",
+    invalidTitle: "Invalid",
+    invalidLabel: "Invalid EPSG code",
+    blockTitle: "Block addon",
+    notes: "Notes",
+    notesLabel: "Layer notes",
+    notesPlaceholder: "Describe this layer...",
+  },
+} as const
+
+export function InputGroupOverviewDemo({ locale = "zh-CN" }: LocalizedDemoProps) {
+  const demoLabels = labels[locale]
   return (
     <div className="grid w-full max-w-sm gap-8">
       <section className="space-y-3" data-demo="input-group-prefix">
         <h4 className="font-mono text-sm font-semibold tracking-wide text-foreground uppercase">
-          Icon prefix
+          {demoLabels.prefixTitle}
         </h4>
         <InputGroup>
           <InputGroupAddon>
             <IconSearch size={14} stroke={1.75} />
           </InputGroupAddon>
-          <InputGroupInput aria-label="Search layers" placeholder="Search layers..." />
+          <InputGroupInput
+            aria-label={demoLabels.searchLabel}
+            placeholder={demoLabels.searchPlaceholder}
+          />
         </InputGroup>
       </section>
 
       <section className="space-y-3" data-demo="input-group-suffix">
         <h4 className="font-mono text-sm font-semibold tracking-wide text-foreground uppercase">
-          Text suffix
+          {demoLabels.suffixTitle}
         </h4>
         <InputGroup>
-          <InputGroupInput aria-label="Longitude" placeholder="0.00000" />
+          <InputGroupInput aria-label={demoLabels.longitude} placeholder="0.00000" />
           <InputGroupAddon align="inline-end">
             <InputGroupText>deg</InputGroupText>
           </InputGroupAddon>
@@ -37,10 +70,10 @@ export function InputGroupOverviewDemo(_props: LocalizedDemoProps) {
 
       <section className="space-y-3" data-demo="input-group-invalid">
         <h4 className="font-mono text-sm font-semibold tracking-wide text-foreground uppercase">
-          Invalid
+          {demoLabels.invalidTitle}
         </h4>
         <InputGroup>
-          <InputGroupInput aria-label="Invalid EPSG code" aria-invalid defaultValue="EPSG:" />
+          <InputGroupInput aria-label={demoLabels.invalidLabel} aria-invalid defaultValue="EPSG:" />
           <InputGroupAddon align="inline-end">
             <InputGroupText>CRS</InputGroupText>
           </InputGroupAddon>
@@ -49,13 +82,16 @@ export function InputGroupOverviewDemo(_props: LocalizedDemoProps) {
 
       <section className="space-y-3" data-demo="input-group-textarea">
         <h4 className="font-mono text-sm font-semibold tracking-wide text-foreground uppercase">
-          Block addon
+          {demoLabels.blockTitle}
         </h4>
         <InputGroup>
           <InputGroupAddon align="block-start">
-            <InputGroupText>Notes</InputGroupText>
+            <InputGroupText>{demoLabels.notes}</InputGroupText>
           </InputGroupAddon>
-          <InputGroupTextarea aria-label="Layer notes" placeholder="Describe this layer..." />
+          <InputGroupTextarea
+            aria-label={demoLabels.notesLabel}
+            placeholder={demoLabels.notesPlaceholder}
+          />
         </InputGroup>
       </section>
     </div>

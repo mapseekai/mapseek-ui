@@ -49,7 +49,7 @@ export function LoadingScreenDemo({ locale = "zh-CN" }: LocalizedDemoProps) {
         </span>
       </div>
       <div className="grid w-full max-w-3xl gap-3 sm:grid-cols-3">
-        <div className="h-56 border border-border">
+        <div className="h-56 overflow-hidden rounded-lg border border-border">
           <LoadingScreen
             text={demoLabels.map}
             description={detail ? demoLabels.tiles : undefined}
@@ -57,7 +57,7 @@ export function LoadingScreenDemo({ locale = "zh-CN" }: LocalizedDemoProps) {
             variant="spinner"
           />
         </div>
-        <div className="h-56 border border-border">
+        <div className="h-56 overflow-hidden rounded-lg border border-border">
           <LoadingScreen
             text={demoLabels.refresh}
             description={detail ? demoLabels.refreshDescription : undefined}
@@ -65,7 +65,7 @@ export function LoadingScreenDemo({ locale = "zh-CN" }: LocalizedDemoProps) {
             variant="refresh"
           />
         </div>
-        <div className="h-56 border border-border">
+        <div className="h-56 overflow-hidden rounded-lg border border-border">
           <LoadingScreen
             text={demoLabels.waiting}
             description={detail ? demoLabels.waitingDescription : undefined}

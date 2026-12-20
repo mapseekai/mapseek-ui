@@ -1,0 +1,28 @@
+---
+title: "AI Model Selector"
+registryName: ai-model-selector
+category: primitive
+stability: stable
+showcase: ai-model-selector
+---
+
+import { ShowcaseDemo } from "@/components/ShowcaseDemo"
+import { RegistryInstall } from "@/components/RegistryItem"
+
+在可搜索的对话框中为聊天或分析任务选择模型。
+
+## 安装
+
+<RegistryInstall registryName="ai-model-selector" />
+
+## 示例
+
+<ShowcaseDemo registryName="ai-model-selector" demo="overview" title="AI Model Selector" description="打开选择器，搜索模型，使用方向键和回车确认选择。" />
+
+## 用法
+
+将模型列表传给 `models`，将选中模型的 `id` 传给 `value`。在 `onValueChange` 中更新应用状态。省略 `value` 时，按钮显示 `labels.placeholder` 或对话框标题。
+
+每个模型提供唯一的 `id` 和可显示的 `name`。`provider`、`description` 和 `keywords` 可用于补充搜索词。用 `logo` 传入应用自己的图标，用 `disabled` 禁用某个模型或整个选择器。用 `labels` 本地化标题、占位符、搜索框、空状态、选中提示和关闭按钮。
+
+输入搜索词后，第一个可用结果会高亮。如果对话框打开时 `models` 更新，仍匹配且可用的模型会保留高亮，否则高亮移到第一个可用结果。按回车键可选择高亮的模型。

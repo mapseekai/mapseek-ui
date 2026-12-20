@@ -7,7 +7,7 @@ showcase: item
 ---
 
 import { ShowcaseDemo } from "@/components/ShowcaseDemo"
-import { RegistryDependencies, RegistryInstall } from "@/components/RegistryItem"
+import { RegistryInstall } from "@/components/RegistryItem"
 
 A general-purpose content item for lists, settings, and selection surfaces.
 
@@ -19,6 +19,4 @@ A general-purpose content item for lists, settings, and selection surfaces.
 
 <ShowcaseDemo registryName="item" demo="overview" title="Item" description="A general-purpose content item for lists, settings, and selection surfaces." />
 
-## Dependencies
-
-<RegistryDependencies registryName="item" />
+`ItemGroup` provides list semantics. Use `render` on `Item` to supply a link or list item. Default items in a group receive the `listitem` role automatically.

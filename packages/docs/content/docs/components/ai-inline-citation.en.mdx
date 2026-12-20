@@ -1,0 +1,28 @@
+---
+title: "AI Inline Citation"
+registryName: ai-inline-citation
+category: primitive
+stability: stable
+showcase: ai-inline-citation
+---
+
+import { ShowcaseDemo } from "@/components/ShowcaseDemo"
+import { RegistryInstall } from "@/components/RegistryItem"
+
+Place citations alongside a sentence in an AI response so readers can preview and open the sources.
+
+## Installation
+
+<RegistryInstall registryName="ai-inline-citation" />
+
+## Example
+
+<ShowcaseDemo registryName="ai-inline-citation" demo="overview" title="AI Inline Citation" description="Open the citation to switch between two sources and follow their links." />
+
+## Usage
+
+Put the sentence inside `InlineCitation` and pass the references in `sources`. Each source takes a `title` and an absolute HTTP(S) URL in `href`. Add a `description` or `quote` for preview text.
+
+With multiple sources, the previous and next buttons cycle through the previews. An empty list renders the children on their own. A source with an invalid URL still shows its title, description, and quote. Use `labels` to localize the popover title, navigation buttons, and link text.
+
+The popover keeps the current source when you reorder `sources` or add or remove other sources. A stable `id` takes priority. Without one, a URL unique in both lists preserves selection even when its title changes. The title, description, and quote distinguish sources sharing a URL. If sources have identical content or quotes on the same page may change, give each source a stable `id` that is unique within the list. If you remove the current source, the popover shows the source at its former position. If that position is past the end of the list, the popover shows the last source.

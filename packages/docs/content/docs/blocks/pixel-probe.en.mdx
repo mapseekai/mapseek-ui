@@ -7,7 +7,7 @@ showcase: pixel-probe
 ---
 
 import { ShowcaseDemo } from "@/components/ShowcaseDemo"
-import { RegistryDependencies, RegistryInstall } from "@/components/RegistryItem"
+import { RegistryInstall } from "@/components/RegistryItem"
 
 
 PixelProbe is a read-only raster pixel probe panel for TiTiler `/point` or similar query results. It owns the header, semantic field rows, type Tags, lock marker, empty state, copy button, close button, and bounded pixel stepper footer; querying, copy payloads, and close state are handled by the caller.
@@ -51,7 +51,3 @@ Passing `fields={[]}` renders the built-in Empty state while preserving the head
 ## Accessibility
 
 The panel is a section named by `labels.title`, and fields use `dl`, `dt`, and `dd` to preserve name/value relationships. Copy and close buttons use `labels.copy` and `labels.close`, while prev / next buttons use Tooltip for readable descriptions. `labels.locked` and `labels.empty` expose the locked and empty states; field values remain selectable, and units and lock markers stay supplementary.
-
-## Dependencies
-
-<RegistryDependencies registryName="pixel-probe" />

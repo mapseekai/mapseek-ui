@@ -1,5 +1,5 @@
 import { autocompletion } from "@codemirror/autocomplete"
-import { defaultKeymap, history, historyKeymap } from "@codemirror/commands"
+import { defaultKeymap, history, historyKeymap, isolateHistory } from "@codemirror/commands"
 import { json, jsonParseLinter } from "@codemirror/lang-json"
 import {
   bracketMatching,
@@ -17,12 +17,14 @@ import {
   highlightActiveLineGutter,
   keymap,
   lineNumbers,
+  type ViewUpdate,
 } from "@codemirror/view"
 import { tags } from "@lezer/highlight"
-import CodeMirror from "@uiw/react-codemirror"
+import CodeMirror, { ExternalChange } from "@uiw/react-codemirror"
 import stringifyPretty from "json-stringify-pretty-compact"
 import { type CSSProperties, useCallback, useEffect, useId, useMemo, useRef, useState } from "react"
 import { cn } from "@/lib/utils"
+import { createEchoTracker } from "./echo-tracker"
 
 type BuiltInJsonEditorTheme = "app" | "light" | "dark" | "none"
 
@@ -234,7 +236,14 @@ function formatJsonValue(value: unknown) {
   })
 }
 
-export function JsonEditor({
+export function JsonEditor(props: JsonEditorProps) {
+  // Check parent mutations on render without serializing value again on local edits.
+  const observed = JSON.stringify(props.value === undefined ? {} : props.value)
+  return <JsonEditorField {...props} observed={observed} />
+}
+
+function JsonEditorField({
+  observed,
   value,
   onChange,
   title = null,
@@ -247,23 +256,24 @@ export function JsonEditor({
   onFocus,
   onBlur,
   withScroll = false,
-}: JsonEditorProps) {
+}: JsonEditorProps & { observed: string }) {
   const [code, setCode] = useState(() => formatJsonValue(value))
   const [isFocused, setIsFocused] = useState(false)
-  const isFocusedRef = useRef(false)
-  const formattedValueRef = useRef(code)
-  const pendingFormattedValueRef = useRef<string | null>(null)
+  const [echoes] = useState(createEchoTracker)
+  const sync = useRef({ value, observed, deferred: null as string | null, revision: 0 })
   const titleId = useId()
   const labelledBy = title !== null ? titleId : undefined
   const editorAriaLabel = title === null ? ariaLabel : undefined
 
-  const formattedValue = useMemo(() => formatJsonValue(value), [value])
   const resolvedTheme = useMemo(() => resolveJsonEditorTheme(theme), [theme])
   const usesBuiltInPalette = resolvedTheme.variables !== undefined
   const extensions = useMemo(
     () => [
       jsonEditorStructureTheme,
       history(),
+      EditorState.transactionExtender.of((transaction) =>
+        transaction.annotation(ExternalChange) ? { annotations: isolateHistory.of("full") } : null,
+      ),
       keymap.of([...defaultKeymap, ...historyKeymap]),
       lineNumbers(),
       highlightActiveLineGutter(),
@@ -287,60 +297,41 @@ export function JsonEditor({
   )
 
   useEffect(() => {
-    isFocusedRef.current = isFocused
-  }, [isFocused])
-
-  useEffect(() => {
-    if (formattedValueRef.current === formattedValue) {
-      return
-    }
-
-    formattedValueRef.current = formattedValue
-    pendingFormattedValueRef.current = formattedValue
-
-    if (isFocused) {
-      return
-    }
-
-    queueMicrotask(() => {
-      if (isFocusedRef.current || formattedValueRef.current !== formattedValue) {
-        return
+    const state = sync.current
+    if (!Object.is(state.value, value) || state.observed !== observed) {
+      const echo = echoes.take(value, observed)
+      if (echo) {
+        // A delayed acknowledgement cannot cancel a newer external replacement.
+        if (echo !== "replay" && echo.revision === state.revision) state.deferred = null
+      } else if (state.observed !== observed) {
+        state.revision++
+        state.deferred = formatJsonValue(value)
       }
-
-      pendingFormattedValueRef.current = null
-      setCode((currentCode) => (currentCode === formattedValue ? currentCode : formattedValue))
-    })
-  }, [formattedValue, isFocused])
-
-  useEffect(() => {
-    if (isFocused || pendingFormattedValueRef.current === null) {
-      return
+      state.value = value
+      state.observed = observed
     }
+    if (!isFocused && state.deferred !== null) {
+      setCode(state.deferred)
+      state.deferred = null
+    }
+  }, [echoes, isFocused, observed, value])
 
-    const pendingFormattedValue = pendingFormattedValueRef.current
-    queueMicrotask(() => {
-      if (isFocusedRef.current || formattedValueRef.current !== pendingFormattedValue) {
+  const handleUpdate = useCallback(
+    (update: ViewUpdate) => {
+      if (!update.docChanged || update.transactions.some((tr) => tr.annotation(ExternalChange)))
         return
-      }
-
-      pendingFormattedValueRef.current = null
-      setCode((currentCode) =>
-        currentCode === pendingFormattedValue ? currentCode : pendingFormattedValue,
-      )
-    })
-  }, [isFocused])
-
-  const handleChange = useCallback(
-    (nextCode: string) => {
+      const nextCode = update.state.doc.toString()
       setCode(nextCode)
-
+      let parsed: unknown
       try {
-        onChange(JSON.parse(nextCode))
+        parsed = JSON.parse(nextCode)
       } catch {
-        // Keep invalid in-progress JSON visible until the user fixes it.
+        return
       }
+      echoes.record(parsed, sync.current.revision)
+      onChange(parsed)
     },
-    [onChange],
+    [echoes, onChange],
   )
 
   const handleFocus = useCallback(() => {
@@ -356,7 +347,7 @@ export function JsonEditor({
   return (
     <fieldset
       className={cn(
-        "relative m-0 flex h-[360px] max-h-full min-h-0 w-full flex-col overflow-hidden border p-0",
+        "relative m-0 flex h-[360px] max-h-full min-h-0 w-full flex-col overflow-hidden rounded-lg border p-0",
         usesBuiltInPalette &&
           "border-(--json-editor-shell-border) bg-(--json-editor-background) text-(--json-editor-foreground)",
         withScroll && "h-full",
@@ -397,7 +388,7 @@ export function JsonEditor({
       >
         <CodeMirror
           value={code}
-          onChange={handleChange}
+          onUpdate={handleUpdate}
           onFocus={handleFocus}
           onBlur={handleBlur}
           theme="none"

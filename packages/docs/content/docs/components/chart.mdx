@@ -7,7 +7,7 @@ showcase: chart
 ---
 
 import { ShowcaseDemo } from "@/components/ShowcaseDemo"
-import { RegistryDependencies, RegistryInstall } from "@/components/RegistryItem"
+import { RegistryInstall } from "@/components/RegistryItem"
 
 
 Chart 提供 Mapseek UI 对 Recharts 的容器、主题变量、Tooltip 和 Legend 封装。它适合展示要素数量、服务指标和处理进度统计。
@@ -37,8 +37,3 @@ import { ChartContainer, ChartTooltip, ChartTooltipContent, type ChartConfig } f
 ## 无障碍
 
 优先在 Recharts 图表上启用 `accessibilityLayer`，并在页面文案或表格中提供关键数值。不要只用颜色区分序列。
-
-## 依赖
-
-<RegistryDependencies registryName="chart" />
-

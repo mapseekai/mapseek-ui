@@ -11,6 +11,8 @@
     "baseUrl": ".",
     "paths": {
       "@/components": ["./registry"],
+      "@/components/ui": ["./registry/ui"],
+      "@/components/ai-elements/*": ["./registry/ai-elements/*"],
       "@/components/ui/*": ["./registry/ui/*"],
       "@/components/blocks/*": ["./registry/blocks/*"],
       "@/hooks": ["./registry/lib"],

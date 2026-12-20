@@ -7,7 +7,7 @@ showcase: map-switcher
 ---
 
 import { ShowcaseDemo } from "@/components/ShowcaseDemo"
-import { RegistryDependencies, RegistryInstall } from "@/components/RegistryItem"
+import { RegistryInstall } from "@/components/RegistryItem"
 
 
 MapSwitcher is a basemap switcher built on the Dropdown Menu primitives. It exposes Trigger, Panel, and Item as a compound component with two variants: `icon` (layers-icon trigger with a compact list panel) and `image` (thumbnail trigger showing the selected basemap with a thumbnail grid panel). Basemap data, selected value, open state, and basemap side effects stay with the caller.
@@ -45,8 +45,3 @@ The selected basemap and popup open state can be controlled or uncontrolled. The
 ## Accessibility
 
 The component is built on Dropdown Menu: the trigger automatically gets `aria-haspopup="menu"` and `aria-expanded`, the panel uses `role="menu"`, and items use `role="menuitemradio"` with `aria-checked`. Basemap thumbnails need readable labels, and remote images should not be the only source of information.
-
-## Dependencies
-
-<RegistryDependencies registryName="map-switcher" />
-

@@ -4,7 +4,9 @@ import { IconCircleFilled } from "@tabler/icons-react"
 import { cn } from "@/registry/lib/utils"
 
 function RadioGroup({ className, ...props }: RadioGroupPrimitive.Props) {
-  return <RadioGroupPrimitive className={cn("flex", className)} {...props} />
+  return (
+    <RadioGroupPrimitive data-slot="radio-group" className={cn("flex", className)} {...props} />
+  )
 }
 
 function Radio({ className, ...props }: RadioPrimitive.Root.Props) {
@@ -24,4 +26,4 @@ function Radio({ className, ...props }: RadioPrimitive.Root.Props) {
   )
 }
 
-export { Radio, RadioGroup }
+export { Radio, Radio as RadioGroupItem, RadioGroup }

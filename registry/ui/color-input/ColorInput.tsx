@@ -103,11 +103,12 @@ export function ColorInput({
     if (colorValue) onTextChange?.(colorValue)
   }
 
-  const picker = renderPicker?.({
+  const customPicker = renderPicker?.({
     value: displayValue,
     close: () => setOpen(false),
-  }) ?? (
-    <ColorPicker value={pickerValue} onChange={handlePickerChange} className="w-64">
+  })
+  const picker = customPicker ?? (
+    <ColorPicker value={pickerValue} onChange={handlePickerChange} className="h-auto w-64 shrink-0">
       <ColorPickerSelection className="h-48 w-full" />
       <div className="flex flex-col gap-2">
         <ColorPickerHue />
@@ -119,6 +120,19 @@ export function ColorInput({
       </div>
       <ColorPickerFormat />
     </ColorPicker>
+  )
+
+  const pickerContent = (
+    <PopoverContent
+      ref={pickerRef}
+      className={cn(
+        "w-auto p-4",
+        customPicker == null && "max-h-(--available-height) overflow-y-auto overscroll-contain",
+      )}
+      align="start"
+    >
+      {picker}
+    </PopoverContent>
   )
 
   const swatch = hasButton ? (
@@ -186,9 +200,7 @@ export function ColorInput({
             />
             {renderInput(true)}
           </div>
-          <PopoverContent ref={pickerRef} className="w-auto p-4" align="start">
-            {picker}
-          </PopoverContent>
+          {pickerContent}
         </Popover>
       </div>
     )
@@ -201,18 +213,14 @@ export function ColorInput({
         {input}
         <Popover open={effectiveOpen} onOpenChange={setOpen}>
           {swatch}
-          <PopoverContent ref={pickerRef} className="w-auto p-4" align="start">
-            {picker}
-          </PopoverContent>
+          {pickerContent}
         </Popover>
       </>
     ) : (
       <>
         <Popover open={effectiveOpen} onOpenChange={setOpen}>
           {swatch}
-          <PopoverContent ref={pickerRef} className="w-auto p-4" align="start">
-            {picker}
-          </PopoverContent>
+          {pickerContent}
         </Popover>
         {input}
       </>

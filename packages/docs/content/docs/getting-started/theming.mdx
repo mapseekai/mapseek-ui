@@ -15,20 +15,46 @@ Mapseek UI 的基础 token 由 `@mapseek/theme` 提供。安装后，主题 CSS 
 pnpm dlx shadcn@latest add @mapseek/theme
 ```
 
-`@mapseek/theme` 提供 Mapseek UI 组件使用的颜色、半径、无阴影默认值和状态 token。它不是远程样式表；安装后的文件属于应用源码。
+`@mapseek/theme` 提供 Mapseek UI 组件使用的颜色、半径、阴影与层级和状态 token。它不是远程样式表；安装后的文件属于应用源码。
+
+## 圆角令牌
+
+圆角由单一基准变量 `--radius`（默认 `0.25rem` = 4px）乘法派生：`--radius-sm`（2px）、`--radius-md`（4px）、`--radius-lg`（6px）、`--radius-xl`（8px）、`--radius-2xl`（12px）。贴边抽屉、滚动条与行/网格按钮保持 `0px`。在主题之后添加以下覆盖即可一键切回纯直角风格：
+
+```css
+:root {
+  --radius: 0rem;
+}
+```
+
+## 阴影与层级
+
+通用装饰阴影刻度 `--shadow-2xs`–`--shadow-2xl`、`--shadow-inset` 与地图浮动控件 `--shadow-map-float` 均由 `--shadow-color` 驱动，并自动跟随明暗主题；卡片、强调容器和地图控件可按需搭配克制的单层阴影，且始终保留 1px 边界。
+
+菜单和浮层使用 `--elevation-popup`，对话框与抽屉使用 `--elevation-modal`，两者都跟随明暗主题。例如，在 `PopoverContent` 或 `DialogContent` 上传入 `className="shadow-none"` 可单独关闭阴影。全局关闭时，在主题之后添加以下覆盖。透明阴影可以保留焦点环。
+
+```css
+:root, .dark, [data-theme="dark"] {
+  --elevation-popup: 0 0 transparent;
+  --elevation-modal: 0 0 transparent;
+}
+```
+
+旧主题缺少上述变量时，浮层保留原有边界，不显示额外阴影。要启用阴影，请合并浅色和深色主题中的两个变量。
+
+升级整个主题后，已有的 `shadow-sm` 等工具类会开始绘制阴影。要沿用原来的平面外观，可以保留应用里的旧刻度，只合并两个浮层变量。上面的覆盖只关闭浮层阴影。请使用 `0 0 transparent`，直接设置 `none` 会使组合阴影失效，连同边界环一起消失。
+
+`NavigationMenuContent` 在实际浮层内部。要单独关闭导航菜单的阴影，可在应用样式中为 `[data-slot="navigation-menu-popup"]` 设置 `--elevation-popup: 0 0 transparent`。
 
 ## src/app.css
 
-在应用的 `src/app.css` 中导入 shadcn、Tailwind 和 Mapseek 主题输出。典型入口如下：
+在 `components.json` 指定的 CSS 入口引入 Tailwind。CLI 会把主题合并到这个文件，保留应用已有的导入、token 覆盖和 `@source` 规则。
 
 ```css
 @import "tailwindcss";
-@import "tw-animate-css";
-@import "shadcn/tailwind.css";
-@import "./theme.css";
 ```
 
-如果你的项目已经有 `src/app.css`，把 Mapseek theme 导入合并到现有入口，保留应用自己的 token 覆盖和 `@source` 设置。
+Mapseek 组件直接使用 `data-[orientation=horizontal]:flex-col` 等 Tailwind 选择器，主题保留应用原有的 `data-horizontal` 和 `data-vertical` 语义。如果旧版组件依赖方向别名，请先更新相关组件，再清理本地别名。其他组件仍在使用的导入和变体应当保留。
 
 ## 归属边界
 

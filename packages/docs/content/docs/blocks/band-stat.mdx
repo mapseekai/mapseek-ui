@@ -7,7 +7,7 @@ showcase: band-stat
 ---
 
 import { ShowcaseDemo } from "@/components/ShowcaseDemo"
-import { RegistryDependencies, RegistryInstall } from "@/components/RegistryItem"
+import { RegistryInstall } from "@/components/RegistryItem"
 
 
 BandStat 展示单个栅格波段的 min、max、mean、stddev 和 64-bin 直方图，适合放在栅格详情、像元诊断或处理结果页。
@@ -46,8 +46,3 @@ import {
 ## 无障碍
 
 直方图使用 Recharts accessibility layer。数值保持等宽和明确 label；不要只用颜色区分波段。
-
-## 依赖
-
-<RegistryDependencies registryName="band-stat" />
-

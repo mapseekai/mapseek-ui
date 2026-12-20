@@ -1,0 +1,30 @@
+---
+title: "AI Message"
+registryName: ai-message
+category: primitive
+stability: stable
+showcase: ai-message
+---
+
+import { ShowcaseDemo } from "@/components/ShowcaseDemo"
+import { RegistryInstall } from "@/components/RegistryItem"
+
+Present user, assistant, and system messages.
+
+## Installation
+
+<RegistryInstall registryName="ai-message" />
+
+## Example
+
+<ShowcaseDemo registryName="ai-message" demo="overview" title="AI Message" description="Compare the alignment of a question and reply." />
+
+## Usage
+
+Set `Message`’s `from` prop to `user`, `assistant`, or `system` and put the body inside `MessageContent`.
+
+To display alternative responses, put each response in `MessageBranchContent` inside a `MessageBranch`. By default, only the selected response renders at first. Once selected, a response stays mounted while hidden so it keeps its local state. Give each response a stable React `key` if their order can change.
+
+Set `forceMount` on `MessageBranchContent` to render all responses immediately, including during server rendering.
+
+For server-rendered navigation and page numbers, place one `MessageBranchContent` directly inside `MessageBranch`. Wrapped content registers its count after mounting. In controlled mode, `onBranchChange` requests a switch and `branch` determines the visible reply. Use the same branch order and index on the server and the first client render.

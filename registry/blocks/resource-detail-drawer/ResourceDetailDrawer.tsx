@@ -111,12 +111,12 @@ export function ResourceDetailDrawer({
           className,
         )}
       >
-        <SheetHeader className={cn("pr-12", state && "sr-only")}>
-          <SheetTitle className="truncate text-headline-md" title={title}>
+        <SheetHeader reserveClose={true} className={state && "sr-only"}>
+          <SheetTitle truncate={true} title={title}>
             {title}
           </SheetTitle>
           {description && (
-            <SheetDescription className="truncate font-mono text-body-md" title={description}>
+            <SheetDescription truncate={true} title={description}>
               {description}
             </SheetDescription>
           )}
@@ -157,10 +157,7 @@ function DrawerState({
       role={role}
     >
       <EmptyHeader>
-        <EmptyMedia
-          className={state.kind === "error" ? "text-destructive" : undefined}
-          variant="icon"
-        >
+        <EmptyMedia tone={state.kind === "error" ? "destructive" : "default"} variant="icon">
           <StateIcon
             aria-hidden="true"
             className={
@@ -220,7 +217,7 @@ function IconBody({
           <SectionTitle>{detail.tagsTitle}</SectionTitle>
           <div className="flex flex-wrap gap-1">
             {detail.tags.map((t) => (
-              <Tag key={t} className="max-w-full truncate" color="gray" size="sm" title={t}>
+              <Tag truncate={true} key={t} className="max-w-full" color="gray" size="sm" title={t}>
                 {t}
               </Tag>
             ))}
@@ -234,7 +231,7 @@ function IconBody({
             {detail.sizes.map((s) => (
               <div
                 key={s}
-                className="flex flex-col items-center gap-1 border border-border bg-muted p-2"
+                className="flex flex-col items-center gap-1 rounded-md border border-border bg-muted p-2"
               >
                 {detail.svg ? (
                   <img
@@ -311,12 +308,12 @@ function SpriteBody({
             alt={detail.title}
             width={previewWidth}
             height={previewHeight}
-            className="max-h-full max-w-full border border-border object-contain"
+            className="max-h-full max-w-full overflow-hidden rounded-md border border-border object-contain"
             style={CHECKER}
           />
         ) : (
           <div
-            className="grid border border-border"
+            className="grid overflow-hidden rounded-md border border-border"
             style={{
               ...CHECKER,
               gridTemplateColumns: `repeat(${previewColumns}, 36px)`,
@@ -337,12 +334,18 @@ function SpriteBody({
             {detail.sources.map((s) => (
               <div
                 key={`${s.label}:${s.tag}`}
-                className="flex min-w-0 items-center gap-2 border border-border px-2.5 py-1.5 text-body-md"
+                className="flex min-w-0 items-center gap-2 rounded-md border border-border px-2.5 py-1.5 text-body-md"
               >
                 <span className="min-w-0 flex-1 truncate" title={s.label}>
                   {s.label}
                 </span>
-                <Tag className="max-w-[45%] shrink-0 truncate" color="gray" size="sm" title={s.tag}>
+                <Tag
+                  truncate={true}
+                  className="max-w-[45%] shrink-0"
+                  color="gray"
+                  size="sm"
+                  title={s.tag}
+                >
                   {s.tag}
                 </Tag>
               </div>
@@ -365,13 +368,13 @@ function SpriteBody({
             {detail.files.map((f) => (
               <div
                 key={`${f.name}:${f.desc}`}
-                className="flex items-center gap-2 border border-border px-2.5 py-1.5"
+                className="flex items-center gap-2 rounded-md border border-border px-2.5 py-1.5"
               >
                 <div className="min-w-0 flex-1">
                   <div className="truncate font-mono text-body-md" title={f.name}>
                     {f.name}
                   </div>
-                  <div className="break-words text-[10px] text-muted-foreground [overflow-wrap:anywhere]">
+                  <div className="break-words text-[10px] text-muted-foreground wrap-anywhere">
                     {f.desc}
                   </div>
                 </div>
@@ -436,7 +439,7 @@ function FontBody({
           fontClass(detail.family),
         )}
       >
-        <div className="break-words [overflow-wrap:anywhere]">{detail.specimen}</div>
+        <div className="break-words wrap-anywhere">{detail.specimen}</div>
         <div
           className="max-w-full truncate font-mono text-label-sm text-muted-foreground"
           title={detail.title}
@@ -456,7 +459,7 @@ function FontBody({
           <SectionTitle>{detail.sampleTitle}</SectionTitle>
           <div
             className={cn(
-              "break-words border border-border bg-muted px-3 py-2.5 text-headline-lg leading-relaxed [overflow-wrap:anywhere]",
+              "break-words rounded-md border border-border bg-muted px-3 py-2.5 text-headline-lg leading-relaxed wrap-anywhere",
               fontClass(detail.family),
             )}
           >
@@ -515,12 +518,13 @@ function FontBody({
               {slicing.panelTitle}
             </h3>
             <Button
+              tone="muted"
               aria-controls={slicePanelId}
               aria-expanded={true}
               variant="ghost"
               size="sm"
               type="button"
-              className="ml-auto cursor-pointer text-[10px] tracking-normal text-muted-foreground normal-case"
+              className="ml-auto cursor-pointer"
               onClick={() => setOpen(false)}
             >
               {slicing.collapseLabel}
@@ -535,7 +539,7 @@ function FontBody({
                   key={c.id}
                   htmlFor={checkboxId}
                   className={cn(
-                    "flex cursor-pointer items-center gap-2 border border-border px-2 py-1.5",
+                    "flex cursor-pointer items-center gap-2 rounded-md border border-border px-2 py-1.5",
                     isSel ? "bg-primary/5" : "bg-background",
                   )}
                 >
@@ -566,16 +570,17 @@ function FontBody({
             {slicing.customTitle}
           </label>
           <Textarea
+            density="compact"
             id={customCharactersId}
             aria-label={slicing.customTitle}
             name="custom-characters"
             rows={2}
-            className="resize-y p-2 font-mono text-body-sm"
+            className="resize-y"
             value={customChars}
             onChange={(e) => setCustomChars(e.target.value)}
             placeholder={slicing.customPlaceholder}
           />
-          <div className="mt-3 border border-border bg-muted p-2.5">
+          <div className="mt-3 rounded-md border border-border bg-muted p-2.5">
             <KVRow k={slicing.rawSizeLabel} v={slicing.rawSizeValue} />
             <div className="flex justify-between gap-2 py-[5px] text-body-md">
               <span className="text-muted-foreground">{slicing.estimateLabel}</span>

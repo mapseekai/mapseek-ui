@@ -7,7 +7,7 @@ showcase: service-endpoint-row
 ---
 
 import { ShowcaseDemo } from "@/components/ShowcaseDemo"
-import { RegistryDependencies, RegistryInstall } from "@/components/RegistryItem"
+import { RegistryInstall } from "@/components/RegistryItem"
 
 
 ServiceEndpointRow displays one GET endpoint, emphasizes URL template parameters with neutral typography, and provides copy/open actions.
@@ -50,7 +50,3 @@ The copy action uses the Clipboard API through `CopyButton`. It calls `onCopy` a
 ## Accessibility
 
 Copy and open actions must provide `copyLabel` and `openLabel`. The URL is a focusable, horizontally scrollable `code` region that stays LTR and untranslated inside RTL pages. Navigation retains link semantics, while disabled actions remain keyboard-focusable so their tooltip explanation is discoverable.
-
-## Dependencies
-
-<RegistryDependencies registryName="service-endpoint-row" />

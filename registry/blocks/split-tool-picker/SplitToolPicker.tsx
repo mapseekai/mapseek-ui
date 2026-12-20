@@ -1,4 +1,4 @@
-import { IconChevronDown, type Icon as TablerIcon } from "@tabler/icons-react"
+import { IconCheck, IconChevronDown, type Icon as TablerIcon } from "@tabler/icons-react"
 import * as React from "react"
 import { Button } from "@/components/ui/button"
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover"
@@ -70,6 +70,7 @@ function SplitToolPicker({
         <TooltipTrigger
           render={
             <Button
+              selected={active}
               type="button"
               variant="ghost"
               size="icon"
@@ -77,12 +78,7 @@ function SplitToolPicker({
               aria-label={selectedItem.label}
               aria-pressed={active}
               onClick={() => commitValue(selectedItem.id, "primary")}
-              className={cn(
-                "size-8",
-                active
-                  ? "bg-selection-bg text-primary hover:bg-selection-bg hover:text-primary"
-                  : "bg-transparent text-foreground",
-              )}
+              className={"size-8"}
               data-active={active ? "true" : undefined}
             >
               <SelectedIcon />
@@ -99,25 +95,25 @@ function SplitToolPicker({
         <PopoverTrigger
           render={
             <Button
+              selected={open}
+              tone="muted"
               type="button"
               variant="ghost"
               size="icon-xs"
               disabled={disabled}
               aria-label={`${resolvedLabel}${labels.menu}`}
-              className={cn(
-                "h-8 w-4.5 text-muted-foreground",
-                open && "bg-selection-bg text-primary hover:bg-selection-bg hover:text-primary",
-              )}
+              className={"h-8 w-4.5"}
             >
               <IconChevronDown stroke={2.25} />
             </Button>
           }
         />
         <PopoverContent
+          variant="flush"
           side="bottom"
           align="start"
           sideOffset={4}
-          className={cn("w-47.5 gap-0 p-0", contentClassName)}
+          className={cn("w-47.5", contentClassName)}
         >
           <div className="px-3 pt-2 pb-1 text-label-sm leading-none text-muted-foreground uppercase">
             {resolvedLabel}
@@ -128,8 +124,9 @@ function SplitToolPicker({
               const selected = item.id === selectedItem.id
               return (
                 <Button
+                  selected={selected}
                   variant="ghost"
-                  size="sm"
+                  size="menu"
                   key={item.id}
                   type="button"
                   role="option"
@@ -138,17 +135,17 @@ function SplitToolPicker({
                     commitValue(item.id, "menu")
                     setOpen(false)
                   }}
-                  className={cn(
-                    "flex h-auto w-full cursor-pointer items-center gap-2.5 border-y-0 border-r-0 border-l-2 border-l-transparent px-2 py-2 text-left outline-none",
-                    selected
-                      ? "border-l-primary bg-selection-bg text-primary hover:bg-selection-bg hover:text-primary"
-                      : "text-foreground hover:bg-accent/50",
-                  )}
+                  className={
+                    "flex h-auto w-full cursor-pointer items-start justify-start text-left"
+                  }
                 >
                   <Icon
                     data-icon="inline-start"
                     stroke={1.75}
-                    className={selected ? "text-primary" : "text-muted-foreground"}
+                    className={cn(
+                      "mt-0.5 shrink-0",
+                      selected ? "text-primary" : "text-muted-foreground",
+                    )}
                   />
                   <span className="min-w-0 flex-1">
                     <span className="block text-body-md-medium leading-none">{item.label}</span>
@@ -158,11 +155,22 @@ function SplitToolPicker({
                       </span>
                     ) : null}
                   </span>
-                  {item.hint ? (
-                    <span className="font-mono text-[10px] font-medium text-muted-foreground">
-                      {item.hint}
-                    </span>
-                  ) : null}
+                  <span className="mt-0.5 flex shrink-0 items-center gap-1.5">
+                    {item.hint ? (
+                      <span className="font-mono text-[10px] font-medium text-muted-foreground">
+                        {item.hint}
+                      </span>
+                    ) : null}
+                    <IconCheck
+                      aria-hidden="true"
+                      size={14}
+                      stroke={2}
+                      className={cn(
+                        "shrink-0 text-primary transition-opacity",
+                        selected ? "opacity-100" : "opacity-0",
+                      )}
+                    />
+                  </span>
                 </Button>
               )
             })}

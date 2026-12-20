@@ -156,7 +156,7 @@ export function AttrTableDemo({ locale = "zh-CN" }: LocalizedDemoProps) {
         ))}
       </ToggleGroup>
       {section === "schema" ? (
-        <div className="h-[420px] border border-border">
+        <div className="h-[420px] overflow-hidden rounded-lg border border-border">
           <SchemaTable
             attributes={schema}
             searchPlaceholder={demoLabels.search}
@@ -198,7 +198,7 @@ export function AttrTableDemo({ locale = "zh-CN" }: LocalizedDemoProps) {
               </span>
             ) : null}
           </div>
-          <div className="h-[480px] border border-border">{table}</div>
+          <div className="h-[480px] overflow-hidden rounded-lg border border-border">{table}</div>
         </div>
       ) : (
         <div className="flex flex-col gap-2">

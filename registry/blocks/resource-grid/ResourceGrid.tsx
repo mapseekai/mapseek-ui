@@ -113,12 +113,9 @@ export function ResourceGrid({
               {selectable && (
                 <span className="absolute top-2 start-2 z-10">
                   <Checkbox
+                    reveal={true}
                     checked={selected}
                     aria-label={iconSelectionLabel?.(it) ?? it.name}
-                    className={cn(
-                      "bg-background opacity-100 transition-opacity motion-reduce:transition-none pointer-fine:opacity-0 pointer-fine:group-hover:opacity-100 group-focus-within:opacity-100",
-                      selected && "pointer-fine:opacity-100",
-                    )}
                     onClick={(e) => e.stopPropagation()}
                     onKeyDown={(e) => e.stopPropagation()}
                     onCheckedChange={(checked) => onIconSelect?.(it.id, checked === true)}
@@ -126,10 +123,10 @@ export function ResourceGrid({
                 </span>
               )}
               <Button
-                variant="ghost"
-                size="sm"
+                variant="plain"
+                size="card"
                 type="button"
-                className="flex size-full cursor-pointer flex-col items-center justify-center gap-1.5 border-0 bg-transparent p-2.5 text-center [font:inherit] hover:bg-transparent"
+                className="flex size-full cursor-pointer flex-col items-center justify-center text-center"
                 onClick={() => onOpen("icon", it.id)}
                 onContextMenu={(e) => onContextMenu(e, "icon", it.id)}
                 onKeyDown={dispatchKeyboardContextMenu}
@@ -167,7 +164,10 @@ export function ResourceGrid({
             thumbClassName="h-[90px] p-0"
             thumb={
               renderSpritePreview?.(s) ?? (
-                <div className="grid grid-cols-4 border border-border" style={CHECKER}>
+                <div
+                  className="grid grid-cols-4 overflow-hidden rounded-sm border border-border"
+                  style={CHECKER}
+                >
                   {s.previewSeeds.slice(0, 8).map((seed) => (
                     <div key={seed} className="grid size-7 place-items-center">
                       <PlaceholderGlyph size={16} seed={seed} />
@@ -238,10 +238,10 @@ function ResourceCard({
 }) {
   return (
     <Button
-      variant="ghost"
-      size="sm"
+      variant="card"
+      size="content"
       type="button"
-      className="flex h-auto w-full min-w-0 cursor-pointer flex-col items-stretch overflow-hidden border border-border bg-background p-0 text-start transition-[background-color,border-color,color] motion-reduce:transition-none hover:border-primary hover:bg-primary/5"
+      className="flex h-auto w-full min-w-0 cursor-pointer flex-col items-stretch overflow-hidden text-start"
       onClick={onOpen}
       onContextMenu={onContextMenu}
       onKeyDown={dispatchKeyboardContextMenu}

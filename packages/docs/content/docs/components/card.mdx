@@ -7,7 +7,7 @@ showcase: card
 ---
 
 import { ShowcaseDemo } from "@/components/ShowcaseDemo"
-import { RegistryDependencies, RegistryInstall } from "@/components/RegistryItem"
+import { RegistryInstall } from "@/components/RegistryItem"
 
 
 Card 把标题、说明、内容和操作组织成一个边界清晰的内容单元。它适合数据集摘要、导出任务和图层详情，不适合页面级大容器嵌套。
@@ -37,8 +37,3 @@ import { Card, CardAction, CardContent, CardDescription, CardFooter, CardHeader,
 ## 无障碍
 
 Card 本身没有交互语义。需要整卡点击时应使用链接或按钮承载交互，并保证标题、描述和操作目标不会互相冲突。
-
-## 依赖
-
-<RegistryDependencies registryName="card" />
-

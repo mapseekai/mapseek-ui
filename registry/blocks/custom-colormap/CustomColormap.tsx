@@ -49,7 +49,7 @@ export function CustomColormap({
           <span
             data-slot="custom-colormap-preview"
             aria-hidden="true"
-            className="h-6 min-w-40 flex-1 border border-border sm:max-w-64"
+            className="h-6 min-w-40 flex-1 rounded-sm border border-border sm:max-w-64"
             style={{ background: buildColormapGradient(value) }}
           />
           <span className="font-mono text-body-sm text-muted-foreground">
@@ -64,11 +64,12 @@ export function CustomColormap({
       <Dialog open={open} onOpenChange={onOpenChange}>
         <DialogContent
           width={460}
+          className="max-h-[calc(100dvh-2rem)] grid-rows-[auto_minmax(0,1fr)_auto]"
           title={labels.title}
           description={labels.description}
           closeLabel={labels.close}
         >
-          <DialogBody>
+          <DialogBody className="overflow-y-auto overscroll-contain">
             <CustomColormapEditor
               value={draft}
               presets={editorPresets}

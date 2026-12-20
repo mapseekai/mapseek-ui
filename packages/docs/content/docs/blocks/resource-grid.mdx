@@ -7,7 +7,7 @@ showcase: resource-grid
 ---
 
 import { ShowcaseDemo } from "@/components/ShowcaseDemo"
-import { RegistryDependencies, RegistryInstall } from "@/components/RegistryItem"
+import { RegistryInstall } from "@/components/RegistryItem"
 
 
 ResourceGrid 是资源库主区域，按 icon、sprite 和 font 三种 tab 渲染不同密度的卡片布局。
@@ -46,7 +46,3 @@ import {
 ## 无障碍
 
 卡片是按钮，icon 选择复选框应提供 `iconSelectionLabel`，并会在触屏设备上保持可见。卡片名称和元数据会截断，但完整值仍可通过可访问名称、适用位置的原生 `title` 提示或详情页获取。
-
-## 依赖
-
-<RegistryDependencies registryName="resource-grid" />

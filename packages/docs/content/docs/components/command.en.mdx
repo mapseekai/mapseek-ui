@@ -7,7 +7,7 @@ showcase: command
 ---
 
 import { ShowcaseDemo } from "@/components/ShowcaseDemo"
-import { RegistryDependencies, RegistryInstall } from "@/components/RegistryItem"
+import { RegistryInstall } from "@/components/RegistryItem"
 
 
 Command powers command palettes, local action search, and empty search results. It is based on cmdk and reuses Mapseek input-group, grouping, separator, and shortcut styles.
@@ -37,8 +37,3 @@ import { Command, CommandInput, CommandItem, CommandList } from "@/components/ui
 ## Accessibility
 
 Command text should describe the result, not just the verb. With `CommandDialog`, make sure the trigger has an accessible name and Escape returns focus to that trigger.
-
-## Dependencies
-
-<RegistryDependencies registryName="command" />
-

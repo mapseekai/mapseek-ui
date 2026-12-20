@@ -8,6 +8,7 @@ import {
 import { renderToStaticMarkup } from "react-dom/server"
 import { describe, expect, it } from "vitest"
 
+import { DialogBody, DialogContent } from "@/components/ui/dialog"
 import {
   type ColormapPreset,
   CustomColormapEditor,
@@ -42,6 +43,23 @@ function findElementByType(node: ReactNode, type: ElementType): ReactElement | n
 }
 
 describe("CustomColormap", () => {
+  it("keeps the editor scrollable between the title and actions on short screens", () => {
+    const tree = CustomColormap({
+      value: DEFAULT_CUSTOM_COLORMAP,
+      draft: DEFAULT_CUSTOM_COLORMAP,
+      open: true,
+      onOpenChange: () => {},
+      onDraftChange: () => {},
+      onApply: () => {},
+    })
+    expect(findElementByType(tree, DialogContent)?.props).toMatchObject({
+      className: expect.stringContaining("max-h-[calc(100dvh-2rem)]"),
+    })
+    expect(findElementByType(tree, DialogBody)?.props).toMatchObject({
+      className: expect.stringContaining("overflow-y-auto"),
+    })
+  })
+
   it("formats summaries with localized interpolation and color-space labels", () => {
     expect(CUSTOM_COLORMAP_LABELS_ZH_CN.summary(3, "linear", "oklch")).toBe(
       "3 个色停 · 线性 · OKLCH",

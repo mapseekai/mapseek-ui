@@ -7,7 +7,7 @@ showcase: select
 ---
 
 import { ShowcaseDemo } from "@/components/ShowcaseDemo"
-import { RegistryDependencies, RegistryInstall } from "@/components/RegistryItem"
+import { RegistryInstall } from "@/components/RegistryItem"
 
 
 Select is a finite single-value picker for CRS, formats, and modes. It is built on Base UI Select and maps item labels back into the trigger value.
@@ -44,6 +44,4 @@ Use `value/onValueChange` for controlled state and `defaultValue` for static def
 
 Selects without visible labels need `aria-label`. Keyboard users should be able to open with Enter/Space, move with arrow keys, choose with Enter, and close with Escape.
 
-## Dependencies
-
-<RegistryDependencies registryName="select" />
+Long lists expose the `select-scroll-up-button` and `select-scroll-down-button` slots. `Select` still defaults to `modal={false}`.

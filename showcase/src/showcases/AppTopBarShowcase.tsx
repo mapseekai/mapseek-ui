@@ -1,5 +1,4 @@
 import { AppTopBar, type AppTopBarSize } from "@registry/blocks/app-top-bar"
-import { ProductLogo } from "@registry/blocks/product-logo"
 import { Button } from "@registry/ui/button"
 import { IconButton } from "@registry/ui/icon-button"
 import { Separator } from "@registry/ui/separator"
@@ -15,6 +14,7 @@ import {
   IconSettings,
 } from "@tabler/icons-react"
 import { useState } from "react"
+import { demoLogo } from "./demo-logo"
 import type { LocalizedDemoProps } from "./types"
 
 const labels = {
@@ -30,6 +30,7 @@ const labels = {
     centerProjectName: "城市更新分析",
     centerStatus: "草稿",
     centerActionsLabel: "地图工具",
+    centerActionSelected: (action: string) => `已选择${action}工具`,
     centerActionLabels: {
       edit: "编辑",
       map: "地图",
@@ -40,6 +41,8 @@ const labels = {
     sizeExamplesTitle: "尺寸对比",
     sizeProjectName: "示例工程",
     sizeStatus: "草稿",
+    draftRestored: "已恢复草稿",
+    copySaved: "副本已保存",
     totalHeight: (height: string) => `总高 ${height}`,
     labels: { back: "返回", save: "保存" },
   },
@@ -55,6 +58,7 @@ const labels = {
     centerProjectName: "Urban renewal analysis",
     centerStatus: "Draft",
     centerActionsLabel: "Map tools",
+    centerActionSelected: (action: string) => `${action} tool selected`,
     centerActionLabels: {
       edit: "Edit",
       map: "Map",
@@ -65,6 +69,8 @@ const labels = {
     sizeExamplesTitle: "Size comparison",
     sizeProjectName: "Sample project",
     sizeStatus: "Draft",
+    draftRestored: "Draft restored",
+    copySaved: "Copy saved",
     totalHeight: (height: string) => `Total ${height}`,
     labels: { back: "Back", save: "Save" },
   },
@@ -89,22 +95,46 @@ const centerActionItems = [
   { id: "settings", icon: IconSettings },
 ] as const
 
+type CenterAction = (typeof centerActionItems)[number]["id"]
+
 export function AppTopBarDemo({ locale = "zh-CN" }: LocalizedDemoProps) {
   const demoLabels = labels[locale]
   const [dirty, setDirty] = useState(true)
   const [status, setStatus] = useState(demoLabels.statusDirty)
+  const sizeActionStatuses = {
+    back: demoLabels.draftRestored,
+    save: demoLabels.saved,
+    saveAs: demoLabels.copySaved,
+  }
+  const [sizeActions, setSizeActions] = useState<
+    Partial<Record<AppTopBarSize, keyof typeof sizeActionStatuses>>
+  >({})
+
+  function updateSizeAction(size: AppTopBarSize, action: keyof typeof sizeActionStatuses) {
+    setSizeActions((actions) => ({ ...actions, [size]: action }))
+  }
 
   const brand = (
-    <span className="inline-flex items-center gap-1.5 text-foreground">
-      <ProductLogo src="/img/mapseek.png" alt={demoLabels.brandAlt} size={28} />
+    <span className="inline-flex items-center gap-2.5 text-foreground">
+      <img
+        src={demoLogo}
+        alt={demoLabels.brandAlt}
+        width={28}
+        height={28}
+        className="h-7 w-auto shrink-0 object-contain"
+      />
+      <span className="text-sm font-semibold tracking-[-0.02em] whitespace-nowrap max-sm:hidden">
+        {demoLabels.brandAlt}
+      </span>
     </span>
   )
 
   return (
     <section className="flex w-full flex-col gap-6">
       <div className="flex w-full flex-col gap-3">
-        <div className="border-x border-t border-border">
+        <div className="overflow-hidden rounded-md border border-border">
           <AppTopBar
+            className="after:hidden"
             brand={brand}
             projectName={demoLabels.projectName}
             status={
@@ -163,29 +193,51 @@ export function AppTopBarDemo({ locale = "zh-CN" }: LocalizedDemoProps) {
           {demoLabels.sizeExamplesTitle}
         </h4>
         <div className="flex flex-col gap-3">
-          {sizeExamples.map(({ size, outerHeight, actionSize }) => (
-            <div className="flex flex-col gap-1.5" key={size}>
-              <div className="flex items-center justify-between gap-3 text-xs">
-                <span className="font-medium text-foreground">{size}</span>
-                <span className="text-muted-foreground">{demoLabels.totalHeight(outerHeight)}</span>
+          {sizeExamples.map(({ size, outerHeight, actionSize }) => {
+            const action = sizeActions[size]
+            const saved = action === "save" || action === "saveAs"
+
+            return (
+              <div className="flex flex-col gap-1.5" key={size}>
+                <div className="flex items-center justify-between gap-3 text-xs">
+                  <span className="font-medium text-foreground">{size}</span>
+                  <span className="text-muted-foreground">
+                    {demoLabels.totalHeight(outerHeight)}
+                  </span>
+                </div>
+                <div
+                  className="overflow-hidden rounded-md border border-border"
+                  data-demo-size={size}
+                >
+                  <AppTopBar
+                    className="after:hidden"
+                    size={size}
+                    projectName={demoLabels.sizeProjectName}
+                    status={
+                      <Tag color={saved ? "green" : "gray"}>
+                        <span role="status">
+                          {action ? sizeActionStatuses[action] : demoLabels.sizeStatus}
+                        </span>
+                      </Tag>
+                    }
+                    labels={demoLabels.labels}
+                    onBack={() => updateSizeAction(size, "back")}
+                    onSave={() => updateSizeAction(size, "save")}
+                    afterSaveActions={
+                      <Button
+                        type="button"
+                        variant="outline"
+                        size={actionSize}
+                        onClick={() => updateSizeAction(size, "saveAs")}
+                      >
+                        {demoLabels.saveAs}
+                      </Button>
+                    }
+                  />
+                </div>
               </div>
-              <div className="border-x border-t border-border" data-demo-size={size}>
-                <AppTopBar
-                  size={size}
-                  projectName={demoLabels.sizeProjectName}
-                  status={<Tag color="gray">{demoLabels.sizeStatus}</Tag>}
-                  labels={demoLabels.labels}
-                  onBack={() => {}}
-                  onSave={() => {}}
-                  afterSaveActions={
-                    <Button type="button" variant="outline" size={actionSize}>
-                      {demoLabels.saveAs}
-                    </Button>
-                  }
-                />
-              </div>
-            </div>
-          ))}
+            )
+          })}
         </div>
       </div>
     </section>
@@ -194,16 +246,30 @@ export function AppTopBarDemo({ locale = "zh-CN" }: LocalizedDemoProps) {
 
 export function AppTopBarCenterActionsDemo({ locale = "zh-CN" }: LocalizedDemoProps) {
   const demoLabels = labels[locale]
+  const [preview, setPreview] = useState<{
+    activeTool?: CenterAction
+    saved?: boolean
+    lastAction?: CenterAction | "back" | "save"
+  }>({})
+  const { activeTool, saved, lastAction } = preview
+  const actionStatuses = { back: demoLabels.draftRestored, save: demoLabels.saved }
 
   return (
     <section className="flex w-full flex-col gap-3" data-demo="app-top-bar-center-actions">
-      <div className="border-x border-t border-border">
+      <div className="overflow-hidden rounded-md border border-border">
         <AppTopBar
+          className="after:hidden"
           projectName={demoLabels.centerProjectName}
-          status={<Tag color="gray">{demoLabels.centerStatus}</Tag>}
+          status={
+            <Tag color={saved ? "green" : "gray"}>
+              {saved ? demoLabels.saved : demoLabels.centerStatus}
+            </Tag>
+          }
           labels={demoLabels.labels}
-          onBack={() => {}}
-          onSave={() => {}}
+          onBack={() => setPreview({ lastAction: "back" })}
+          onSave={() =>
+            setPreview((previous) => ({ ...previous, saved: true, lastAction: "save" }))
+          }
           centerActions={
             <div
               role="toolbar"
@@ -216,7 +282,12 @@ export function AppTopBarCenterActionsDemo({ locale = "zh-CN" }: LocalizedDemoPr
                   label={demoLabels.centerActionLabels[id]}
                   tooltip
                   size="xl"
+                  variant={activeTool === id ? "primary" : "ghost"}
+                  aria-pressed={activeTool === id}
                   data-demo-action={`app-top-bar-center-${id}`}
+                  onClick={() =>
+                    setPreview((previous) => ({ ...previous, activeTool: id, lastAction: id }))
+                  }
                 >
                   <Icon />
                 </IconButton>
@@ -225,6 +296,16 @@ export function AppTopBarCenterActionsDemo({ locale = "zh-CN" }: LocalizedDemoPr
           }
         />
       </div>
+      <span
+        className="font-mono text-xs text-muted-foreground empty:sr-only"
+        data-demo-status="app-top-bar-center-actions"
+        role="status"
+      >
+        {lastAction === "back" || lastAction === "save"
+          ? actionStatuses[lastAction]
+          : lastAction &&
+            demoLabels.centerActionSelected(demoLabels.centerActionLabels[lastAction])}
+      </span>
     </section>
   )
 }

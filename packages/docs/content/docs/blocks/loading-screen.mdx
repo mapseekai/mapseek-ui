@@ -7,7 +7,7 @@ showcase: loading-screen
 ---
 
 import { ShowcaseDemo } from "@/components/ShowcaseDemo"
-import { RegistryDependencies, RegistryInstall } from "@/components/RegistryItem"
+import { RegistryInstall } from "@/components/RegistryItem"
 
 
 LoadingScreen 是全屏或容器内的加载占位，用于地图初始化、资源列表刷新和长任务等待。
@@ -47,7 +47,3 @@ import {
 ## 无障碍
 
 根节点使用 `role="status"` 和 `aria-live="polite"`，适合非阻塞状态更新。
-
-## 依赖
-
-<RegistryDependencies registryName="loading-screen" />

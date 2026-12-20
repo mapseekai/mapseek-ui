@@ -89,7 +89,7 @@ export function AddFieldFormDemo({ locale = "zh-CN" }: LocalizedDemoProps) {
         </Button>
       </div>
       <div className="grid gap-4 lg:grid-cols-[420px_minmax(0,1fr)]">
-        <div className="min-w-0 border border-border bg-card p-3.5">
+        <div className="min-w-0 rounded-lg border border-border bg-card p-3.5">
           <AddFieldForm
             value={value}
             onChange={setValue}
@@ -109,7 +109,7 @@ export function AddFieldFormDemo({ locale = "zh-CN" }: LocalizedDemoProps) {
           >
             {isValid ? demoLabels.valid : demoLabels.invalid}
           </span>
-          <pre className="m-0 max-h-[300px] min-w-0 overflow-auto border border-border bg-muted/30 p-2 font-mono !text-[10px] !leading-4">
+          <pre className="m-0 max-h-[300px] min-w-0 overflow-auto rounded-md border border-border bg-muted/30 p-2 font-mono !text-[10px] !leading-4">
             {JSON.stringify(value, null, 2)}
           </pre>
         </div>

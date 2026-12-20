@@ -33,7 +33,7 @@ export function ServiceEndpointRow({
   return (
     <div
       data-slot="service-endpoint-row"
-      className="flex w-full min-w-0 max-w-full flex-col gap-2 overflow-hidden border border-border p-3"
+      className="flex w-full min-w-0 max-w-full flex-col gap-2 overflow-hidden rounded-md border border-border p-3"
     >
       <div className="flex items-center justify-between gap-2">
         <div className="flex min-w-0 items-center gap-2">
@@ -64,7 +64,7 @@ export function ServiceEndpointRow({
           translate="no"
           aria-label={url}
           title={url}
-          className="mono scroll-fade-x flex h-8 min-w-0 items-center overflow-x-auto whitespace-nowrap rounded-none border border-input bg-input-surface px-2 text-body-sm text-foreground outline-none focus-visible:border-ring focus-visible:ring-(length:--focus-ring-width) focus-visible:ring-ring/20"
+          className="mono scroll-fade-x flex h-8 min-w-0 items-center overflow-x-auto whitespace-nowrap rounded-md border border-input bg-input-surface px-2 text-body-sm text-foreground outline-none focus-visible:border-ring focus-visible:ring-(length:--focus-ring-width) focus-visible:ring-ring/20"
         >
           {urlSegments.map((segment) => (
             <span

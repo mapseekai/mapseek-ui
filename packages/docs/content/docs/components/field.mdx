@@ -7,7 +7,7 @@ showcase: field
 ---
 
 import { ShowcaseDemo } from "@/components/ShowcaseDemo"
-import { RegistryDependencies, RegistryInstall } from "@/components/RegistryItem"
+import { RegistryInstall } from "@/components/RegistryItem"
 
 
 Field 组合 label、description、error 和控件布局，用于保持表单字段间距、错误状态和响应式方向一致。
@@ -37,7 +37,3 @@ import { Field, FieldDescription, FieldError, FieldLabel } from "@/components/ui
 ## 无障碍
 
 `FieldError` 使用 `role="alert"`。字段 label 应绑定实际控件；必填标签使用 `required`，并在实际控件上保留对应的原生 `required` 或 `aria-required` 语义；错误文本说明格式、影响和修复方式。
-
-## 依赖
-
-<RegistryDependencies registryName="field" />

@@ -1,0 +1,26 @@
+---
+title: "AI Suggestion"
+registryName: ai-suggestion
+category: primitive
+stability: stable
+showcase: ai-suggestion
+---
+
+import { ShowcaseDemo } from "@/components/ShowcaseDemo"
+import { RegistryInstall } from "@/components/RegistryItem"
+
+Offer prompts that users can pick up and edit when starting or continuing a conversation.
+
+## Installation
+
+<RegistryInstall registryName="ai-suggestion" />
+
+## Example
+
+<ShowcaseDemo registryName="ai-suggestion" demo="overview" title="AI Suggestion" description="Activate a suggested map question to copy it into the editable input." />
+
+## Usage
+
+Pass the prompt text as `suggestion`. `onClick` receives that text when the user activates the button. Pass children to show a shorter label or an icon, and provide an accessible name for an icon-only button. `Suggestion` supports the Mapseek Button size, variant, and disabled options.
+
+Wrap several buttons in `Suggestions` for a horizontal row that scrolls when space runs out. Add an `aria-label` to name the group. Users can Tab through the buttons and activate them with Enter or Space.

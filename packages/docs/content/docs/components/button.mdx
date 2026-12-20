@@ -7,7 +7,7 @@ showcase: button
 ---
 
 import { ShowcaseDemo } from "@/components/ShowcaseDemo"
-import { RegistryDependencies, RegistryInstall } from "@/components/RegistryItem"
+import { RegistryInstall } from "@/components/RegistryItem"
 
 
 Button 是 Mapseek UI 的基础操作触发器，用于提交表单、执行地图查询、确认设置或打开后续流程。它作为源码安装到项目中，样式和行为由你的应用直接拥有。
@@ -53,8 +53,3 @@ import { Button, buttonVariants } from "@/components/ui/button"
 ## 无障碍
 
 按钮文本应描述执行结果，不要只写“确定”或“点击”。危险操作使用 `destructive` 变体，并在流程层提供确认或撤销机会。禁用按钮需要由相邻内容说明原因；不要只依赖禁用态传达业务规则。
-
-## 依赖
-
-<RegistryDependencies registryName="button" />
-

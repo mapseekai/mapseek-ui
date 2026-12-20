@@ -1,0 +1,24 @@
+---
+title: "AI Attachments"
+registryName: ai-attachments
+category: primitive
+stability: stable
+showcase: ai-attachments
+---
+
+import { ShowcaseDemo } from "@/components/ShowcaseDemo"
+import { RegistryInstall } from "@/components/RegistryItem"
+
+Display files and source documents in AI messages or prompts.
+
+## Installation
+
+<RegistryInstall registryName="ai-attachments" />
+
+## Example
+
+<ShowcaseDemo registryName="ai-attachments" demo="overview" title="AI Attachments" description="Remove the file to see how the list responds." />
+
+## Usage
+
+Choose the layout with `Attachments`. Pass a file or source document to `Attachment` as `data` and display it with `AttachmentPreview` and `AttachmentInfo`. For removable attachments, pass `onRemove` to `Attachment` and render an `AttachmentRemove` inside it.

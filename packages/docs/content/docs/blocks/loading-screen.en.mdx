@@ -7,7 +7,7 @@ showcase: loading-screen
 ---
 
 import { ShowcaseDemo } from "@/components/ShowcaseDemo"
-import { RegistryDependencies, RegistryInstall } from "@/components/RegistryItem"
+import { RegistryInstall } from "@/components/RegistryItem"
 
 
 LoadingScreen is a fullscreen or container-scoped loading placeholder for map initialization, resource refreshes, and long-running jobs.
@@ -47,7 +47,3 @@ This is the loading branch; empty and error branches should switch to Empty or e
 ## Accessibility
 
 The root uses `role="status"` and `aria-live="polite"`, suitable for non-blocking status updates.
-
-## Dependencies
-
-<RegistryDependencies registryName="loading-screen" />

@@ -7,7 +7,7 @@ showcase: placeholder-glyph
 ---
 
 import { ShowcaseDemo } from "@/components/ShowcaseDemo"
-import { RegistryDependencies, RegistryInstall } from "@/components/RegistryItem"
+import { RegistryInstall } from "@/components/RegistryItem"
 
 
 PlaceholderGlyph hashes a seed into a stable monochrome SVG for resource grids, drawers, and sprite previews before real icons are uploaded.
@@ -41,7 +41,3 @@ The component has no internal state; callers usually fall back to it when real S
 ## Accessibility
 
 Without `title`, the SVG is decorative and hidden from the accessibility tree, which suits named buttons, cards, and sprite cells. When the glyph independently carries image meaning, pass a localized `title`; the component creates a unique title ID and exposes it through `role="img"` and `aria-labelledby`.
-
-## Dependencies
-
-<RegistryDependencies registryName="placeholder-glyph" />

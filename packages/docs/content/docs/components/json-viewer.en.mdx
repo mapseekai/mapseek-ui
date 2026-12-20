@@ -7,7 +7,7 @@ showcase: json-viewer
 ---
 
 import { ShowcaseDemo } from "@/components/ShowcaseDemo"
-import { RegistryDependencies, RegistryInstall } from "@/components/RegistryItem"
+import { RegistryInstall } from "@/components/RegistryItem"
 
 
 JsonViewer displays structured JSON in docs, debug panels, and data detail views. It supports node collapse, expand all, collapse all, copy, and optional colored indentation.
@@ -37,7 +37,3 @@ import { JsonViewer } from "@/components/ui/json-viewer"
 ## Accessibility
 
 Give the JSON region a clear title. Collapsible controls expose `aria-expanded` and associated content, copy controls have readable labels, and all toolbar controls share a 24px height and the design-system focus ring. Deeply nested data should have nearby context for source and important fields.
-
-## Dependencies
-
-<RegistryDependencies registryName="json-viewer" />

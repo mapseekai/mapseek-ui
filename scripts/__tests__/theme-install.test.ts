@@ -78,7 +78,7 @@ it("installs the Mapseek theme with its tokens and dependencies", async () => {
   if (cssAsset === undefined) throw new Error("Missing built CSS asset")
   const builtCss = await readFile(join(fixture, "dist/assets", cssAsset), "utf8")
   expect(builtCss).toMatch(/--primary:oklch\(/)
-  expect(builtCss).toContain("--radius:0.25rem")
+  expect(builtCss).toMatch(/--radius:0?\.25rem[;}]/)
   for (const level of ["popup", "modal"]) {
     expect(builtCss).toContain(`--elevation-${level}:0 `)
     expect(builtCss).toContain(`var(--elevation-${level},0 0 transparent)`)

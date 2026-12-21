@@ -642,7 +642,7 @@ async function assertLocalizedIndexFilter(
   hiddenCard?: string,
 ): Promise<void> {
   await page.goto(withDocsBasePath(path))
-  const search = page.getByLabel(searchLabel, { exact: true })
+  const search = page.getByRole("searchbox", { name: searchLabel, exact: true })
   await expect(search).toBeVisible()
   await search.fill(query)
   await expect(page.locator(`[data-component-card="${expectedCard}"]`)).toBeVisible()
@@ -1077,7 +1077,7 @@ async function openContextMenu(page: Page): Promise<void> {
 }
 
 async function assertToastRendered(page: Page, text: string): Promise<void> {
-  const toast = page.locator("[data-sonner-toast]").filter({ hasText: text }).first()
+  const toast = page.locator("[data-sonner-toast]").filter({ hasText: text })
   await expect(toast).toBeVisible()
   await assertWithinViewport(toast, `toast ${text}`)
 }
@@ -1187,10 +1187,9 @@ export async function assertPrimitiveInteraction(
     await expect(lg).toHaveCSS("width", "36px")
     await expect(lg).toHaveCSS("height", "36px")
 
-    await expect(xs).toHaveCSS("border-radius", "0px")
-    await expect(sm).toHaveCSS("border-radius", "0px")
-    await expect(md).toHaveCSS("border-radius", "0px")
-    await expect(lg).toHaveCSS("border-radius", "0px")
+    for (const button of [xs, sm, md, lg]) {
+      await expect(button).toHaveCSS("border-radius", "4px")
+    }
     await expect(xs).toHaveAttribute(
       "aria-label",
       localized(path, "编辑图层（24px）", "Edit layer (24px)"),
@@ -1276,7 +1275,9 @@ export async function assertPrimitiveInteraction(
     )
     await page.locator('[data-demo="context-menu-unit-kilometers"]').focus()
     await page.keyboard.press("Enter")
-    await expect(page.locator('[data-demo="context-menu-status"]')).toContainText("unit kilometers")
+    await expect(page.locator('[data-demo="context-menu-status"]')).toContainText(
+      localized(path, "单位 千米", "unit kilometers"),
+    )
   }
 
   if (primitive === "dropdown-menu") {
@@ -1309,7 +1310,7 @@ export async function assertPrimitiveInteraction(
     await page.locator('[data-demo="dropdown-menu-format-topojson"]').focus()
     await page.keyboard.press("Enter")
     await expect(page.locator('[data-demo="dropdown-menu-status"]')).toContainText(
-      "export topojson",
+      localized(path, "导出 topojson", "export topojson"),
     )
   }
 
@@ -1365,14 +1366,18 @@ export async function assertPrimitiveInteraction(
       "page",
     )
     await page.locator('[data-demo="pagination-next"]').click()
-    await expect(page.locator('[data-demo="pagination-status"]')).toHaveText("Page 4 of 12")
+    await expect(page.locator('[data-demo="pagination-status"]')).toHaveText(
+      localized(path, "第 4 页，共 12 页", "Page 4 of 12"),
+    )
     await expect(page.locator('[data-demo="pagination-current"]')).toHaveText("4")
     await expect(page.locator('[data-demo="pagination-current"]')).toHaveAttribute(
       "aria-current",
       "page",
     )
     await page.locator('[data-demo="pagination-previous"]').click()
-    await expect(page.locator('[data-demo="pagination-status"]')).toHaveText("Page 3 of 12")
+    await expect(page.locator('[data-demo="pagination-status"]')).toHaveText(
+      localized(path, "第 3 页，共 12 页", "Page 3 of 12"),
+    )
   }
 
   if (primitive === "popover") {
@@ -1468,18 +1473,18 @@ export async function assertPrimitiveInteraction(
   if (primitive === "tabs") {
     const controlled = page.locator('[data-demo="tabs-controlled"]')
     await expect(controlled.locator('[data-demo="tabs-controlled-value"]')).toHaveText(
-      "Selected: schema",
+      localized(path, "当前选中：schema", "Selected: schema"),
     )
     await controlled.locator('[data-demo="tabs-trigger-schema"]').focus()
     await page.keyboard.press("ArrowRight")
     await page.keyboard.press("Enter")
     await expect(controlled.locator('[data-demo="tabs-controlled-value"]')).toHaveText(
-      "Selected: export",
+      localized(path, "当前选中：export", "Selected: export"),
     )
     await page.keyboard.press("ArrowLeft")
     await page.keyboard.press("Enter")
     await expect(controlled.locator('[data-demo="tabs-controlled-value"]')).toHaveText(
-      "Selected: schema",
+      localized(path, "当前选中：schema", "Selected: schema"),
     )
   }
 
@@ -1667,9 +1672,9 @@ export async function assertBlockInteraction(
     })
     await expect(removeButtons).toHaveCount(3)
     for (const removeButton of await removeButtons.all()) {
-      await expect(removeButton).toHaveCSS("opacity", "0")
-      await expect(removeButton).toHaveCSS("width", "14px")
-      await expect(removeButton).toHaveCSS("height", "14px")
+      await expect(removeButton).toHaveCSS("opacity", "1")
+      await expect(removeButton).toHaveCSS("width", "24px")
+      await expect(removeButton).toHaveCSS("height", "24px")
     }
     const firstRemoveButton = removeButtons.first()
     const restingBackground = await firstRemoveButton.evaluate(
@@ -1812,7 +1817,10 @@ export async function assertBlockInteraction(
   if (block === "attr-inspector") {
     const demo = page.locator('[data-demo="attr-inspector"]')
     await demo.locator('[data-demo-action="mode-read"]').click()
-    await expect(demo.locator('[data-demo-action="mode-read"]')).toHaveClass(/bg-primary/)
+    await expect(demo.locator('[data-demo-action="mode-read"]')).toHaveAttribute(
+      "aria-pressed",
+      "true",
+    )
     await demo.locator('[data-demo-action="mode-edit"]').click()
     await demo
       .getByRole("button", { name: localized(path, "GeoJSON", "GeoJSON"), exact: true })
@@ -2238,11 +2246,11 @@ export async function assertBlockInteraction(
     await expect(imageTrigger.locator("img")).toHaveCSS("object-fit", "cover")
     await expect(imageTrigger.locator("span").first()).toHaveCSS("height", "44px")
     await imageTrigger.click()
-    const imageOptions = page.locator(
+    const openOptions = page.locator(
       '[data-slot="map-switcher-panel"][data-open] [data-slot="dropdown-menu-radio-item"]',
     )
-    await expect(imageOptions).toHaveCount(4)
-    const optionBoxes = await imageOptions.evaluateAll((options) =>
+    await expect(openOptions).toHaveCount(4)
+    const optionBoxes = await openOptions.evaluateAll((options) =>
       options.map((option) => {
         const box = option.getBoundingClientRect()
         return { top: box.top, bottom: box.bottom, height: box.height }
@@ -2257,15 +2265,16 @@ export async function assertBlockInteraction(
     const iconTriggerBox = await iconTrigger.boundingBox()
     expect(iconTriggerBox?.height).toBeLessThanOrEqual(32)
     await iconTrigger.click()
-    const iconOptionOffsets = await page
-      .locator('[data-slot="map-switcher-panel"][data-open] [data-slot="dropdown-menu-radio-item"]')
-      .evaluateAll((options) =>
-        options.map((option) => {
-          const optionBox = option.getBoundingClientRect()
-          const firstContentBox = option.firstElementChild?.getBoundingClientRect()
-          return firstContentBox ? firstContentBox.left - optionBox.left : Number.POSITIVE_INFINITY
-        }),
-      )
+    await expect(openOptions).toHaveCount(4)
+    const iconOptionOffsets = await openOptions.evaluateAll((options) =>
+      options.map((option) => {
+        const optionBox = option.getBoundingClientRect()
+        const firstContentBox = option
+          .querySelector(':scope > :not([data-slot="dropdown-menu-radio-item-indicator"])')
+          ?.getBoundingClientRect()
+        return firstContentBox ? firstContentBox.left - optionBox.left : Number.POSITIVE_INFINITY
+      }),
+    )
     expect(iconOptionOffsets.every((offset) => offset <= 10)).toBe(true)
     await iconTrigger.click()
 
@@ -2507,10 +2516,10 @@ export async function assertBlockInteraction(
       name: localized(path, "清除", "Clear"),
       exact: true,
     })
-    // Keyboard opening places focus within the notification row, so the
-    // focus-within state intentionally reveals its destructive action.
-    await expect(clearItemButton).toHaveCSS("opacity", "1")
-    await firstNotification.hover()
+    await page.mouse.move(0, 0)
+    await clearAllButton.focus()
+    await expect(clearItemButton).toHaveCSS("opacity", "0")
+    await firstNotification.locator("span[title]").first().hover()
     await expect(firstNotification).toHaveClass(/hover:bg-accent\/50/)
     await expect(clearItemButton).toHaveCSS("opacity", "1")
     await expect(clearItemButton).toHaveClass(/text-destructive/)
@@ -2727,7 +2736,7 @@ export async function assertBlockInteraction(
     await expect(firstUrl).toHaveAttribute("tabindex", "0")
     await expect(firstUrl).toHaveAttribute("dir", "ltr")
     await expect(firstUrl).toHaveAttribute("translate", "no")
-    await expect(firstUrl).toHaveCSS("border-radius", "0px")
+    await expect(firstUrl).toHaveCSS("border-radius", "4px")
     const [urlBox, copyBox, openBox] = await Promise.all([
       firstUrl.boundingBox(),
       firstCopy.boundingBox(),
@@ -3116,6 +3125,7 @@ async function runPrimitiveCategoryCase(
           viewport,
         })
       ).newPage()
+      page.setDefaultTimeout(15_000)
       try {
         for (const primitive of only
           ? primitivePages.filter((name) => only.includes(name))
@@ -3163,6 +3173,7 @@ async function runBlockCategoryCase(
           viewport,
         })
       ).newPage()
+      page.setDefaultTimeout(15_000)
       try {
         for (const block of only
           ? blockPages.filter((entry) => only.includes(entry.name))

@@ -11,6 +11,8 @@ import { createServer, type ViteDevServer } from "vite"
 import { afterAll, afterEach, beforeAll, beforeEach, expect, it } from "vitest"
 import { BranchFixture } from "./branch-hydration.fixture"
 
+const redoShortcut = process.platform === "darwin" ? "Meta+Shift+z" : "Control+y"
+
 let server: ViteDevServer
 let httpServer: Server
 let browser: Browser
@@ -228,7 +230,7 @@ it("shares a Markdown retry across replies and keeps their own latest content", 
   } finally {
     release()
   }
-  await browserExpect(page.locator("strong")).toHaveText("Second")
+  await browserExpect(page.locator('[data-streamdown="strong"]')).toHaveText("Second")
   await browserExpect(page.locator("li").last()).toContainText("updated again")
   await browserExpect(page.locator("table")).toContainText("North")
   await browserExpect(retries).toHaveCount(0)
@@ -258,7 +260,7 @@ it("retains incomplete JSON after a valid edit, tab switches and undo", async ()
   await editor.click()
   await page.keyboard.press("ControlOrMeta+z")
   await browserExpect(editor).toHaveText('{"ok":true}')
-  await page.keyboard.press("ControlOrMeta+Shift+z")
+  await page.keyboard.press(redoShortcut)
   await browserExpect(editor).toHaveText('{"broken":')
 })
 
@@ -575,7 +577,7 @@ it("undoes and redoes a full JSON replacement and consecutive typing", async () 
   await browserExpect(editor).toHaveText('{"review":123}')
   await page.keyboard.press("ControlOrMeta+z")
   await browserExpect(editor).toHaveText(original)
-  await page.keyboard.press("ControlOrMeta+Shift+z")
+  await page.keyboard.press(redoShortcut)
   await browserExpect(editor).toHaveText('{"review":123}')
   await page.keyboard.press("End")
   await page.keyboard.press("ArrowLeft")
@@ -583,7 +585,7 @@ it("undoes and redoes a full JSON replacement and consecutive typing", async () 
   await browserExpect(editor).toHaveText('{"review":12345}')
   await page.keyboard.press("ControlOrMeta+z")
   await browserExpect(editor).toHaveText('{"review":123}')
-  await page.keyboard.press("ControlOrMeta+Shift+z")
+  await page.keyboard.press(redoShortcut)
   await browserExpect(editor).toHaveText('{"review":12345}')
 }, 30_000)
 
@@ -598,7 +600,7 @@ it("keeps an external JSON replacement coherent across undo and redo", async () 
   await editor.click()
   await page.keyboard.press("ControlOrMeta+z")
   await browserExpect(editor).toHaveText('{"review":123}')
-  await page.keyboard.press("ControlOrMeta+Shift+z")
+  await page.keyboard.press(redoShortcut)
   await browserExpect(editor).toHaveText('{"external": true}')
 }, 30_000)
 

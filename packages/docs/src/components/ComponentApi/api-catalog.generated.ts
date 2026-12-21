@@ -15368,6 +15368,356 @@ export const componentApiCatalog: Readonly<Record<string, readonly ComponentApiE
       ]
     }
   ],
+  "form": [
+    {
+      "name": "Form",
+      "props": [
+        {
+          "name": "children",
+          "type": "ReactNode | ReactNode[]",
+          "required": true,
+          "descriptionZh": "组件属性 children",
+          "descriptionEn": "Component property children"
+        },
+        {
+          "name": "clearErrors",
+          "type": "UseFormClearErrors<TFieldValues>",
+          "required": true,
+          "descriptionZh": "组件属性 clearErrors",
+          "descriptionEn": "Component property clear errors"
+        },
+        {
+          "name": "control",
+          "type": "Control<TFieldValues, TContext, TTransformedValues>",
+          "required": true,
+          "descriptionZh": "组件属性 control",
+          "descriptionEn": "Component property control"
+        },
+        {
+          "name": "formState",
+          "type": "FormState<TFieldValues>",
+          "required": true,
+          "descriptionZh": "组件属性 formState",
+          "descriptionEn": "Component property form state"
+        },
+        {
+          "name": "getErrors",
+          "type": "UseFormGetErrors<TFieldValues>",
+          "required": true,
+          "descriptionZh": "组件属性 getErrors",
+          "descriptionEn": "Component property get errors"
+        },
+        {
+          "name": "getFieldState",
+          "type": "UseFormGetFieldState<TFieldValues>",
+          "required": true,
+          "descriptionZh": "组件属性 getFieldState",
+          "descriptionEn": "Component property get field state"
+        },
+        {
+          "name": "getValues",
+          "type": "UseFormGetValues<TFieldValues>",
+          "required": true,
+          "descriptionZh": "组件属性 getValues",
+          "descriptionEn": "Component property get values"
+        },
+        {
+          "name": "handleSubmit",
+          "type": "UseFormHandleSubmit<TFieldValues, TTransformedValues>",
+          "required": true,
+          "descriptionZh": "组件属性 handleSubmit",
+          "descriptionEn": "Component property handle submit"
+        },
+        {
+          "name": "register",
+          "type": "UseFormRegister<TFieldValues>",
+          "required": true,
+          "descriptionZh": "组件属性 register",
+          "descriptionEn": "Component property register"
+        },
+        {
+          "name": "reset",
+          "type": "UseFormReset<TFieldValues>",
+          "required": true,
+          "descriptionZh": "组件属性 reset",
+          "descriptionEn": "Component property reset"
+        },
+        {
+          "name": "resetDefaultValues",
+          "type": "UseFormResetDefaultValues<TFieldValues>",
+          "required": true,
+          "descriptionZh": "组件属性 resetDefaultValues",
+          "descriptionEn": "Component property reset default values"
+        },
+        {
+          "name": "resetField",
+          "type": "UseFormResetField<TFieldValues>",
+          "required": true,
+          "descriptionZh": "组件属性 resetField",
+          "descriptionEn": "Component property reset field"
+        },
+        {
+          "name": "setError",
+          "type": "UseFormSetError<TFieldValues>",
+          "required": true,
+          "descriptionZh": "组件属性 setError",
+          "descriptionEn": "Component property set error"
+        },
+        {
+          "name": "setFocus",
+          "type": "UseFormSetFocus<TFieldValues>",
+          "required": true,
+          "descriptionZh": "组件属性 setFocus",
+          "descriptionEn": "Component property set focus"
+        },
+        {
+          "name": "setValue",
+          "type": "UseFormSetValue<TFieldValues>",
+          "required": true,
+          "descriptionZh": "组件属性 setValue",
+          "descriptionEn": "Component property set value"
+        },
+        {
+          "name": "setValues",
+          "type": "UseFormSetValues<TFieldValues>",
+          "required": true,
+          "descriptionZh": "组件属性 setValues",
+          "descriptionEn": "Component property set values"
+        },
+        {
+          "name": "subscribe",
+          "type": "UseFormSubscribe<TFieldValues>",
+          "required": true,
+          "descriptionZh": "组件属性 subscribe",
+          "descriptionEn": "Component property subscribe"
+        },
+        {
+          "name": "trigger",
+          "type": "UseFormTrigger<TFieldValues>",
+          "required": true,
+          "descriptionZh": "组件属性 trigger",
+          "descriptionEn": "Component property trigger"
+        },
+        {
+          "name": "unregister",
+          "type": "UseFormUnregister<TFieldValues>",
+          "required": true,
+          "descriptionZh": "组件属性 unregister",
+          "descriptionEn": "Component property unregister"
+        },
+        {
+          "name": "watch",
+          "type": "UseFormWatch<TFieldValues>",
+          "required": true,
+          "descriptionZh": "组件属性 watch",
+          "descriptionEn": "Component property watch"
+        }
+      ]
+    },
+    {
+      "name": "FormControl",
+      "props": [
+        {
+          "name": "children",
+          "type": "ReactElement<Record<string, unknown>, string | JSXElementConstructor<any>>",
+          "required": true,
+          "descriptionZh": "组件属性 children",
+          "descriptionEn": "Component property children"
+        }
+      ]
+    },
+    {
+      "name": "FormDescription",
+      "props": [
+        {
+          "name": "size",
+          "type": "\"default\" | \"sm\"",
+          "enumValues": [
+            "\"default\"",
+            "\"sm\""
+          ],
+          "required": false,
+          "descriptionZh": "组件尺寸",
+          "descriptionEn": "Component size"
+        }
+      ]
+    },
+    {
+      "name": "FormField",
+      "props": [
+        {
+          "name": "name",
+          "type": "TName",
+          "required": true,
+          "descriptionZh": "组件属性 name",
+          "descriptionEn": "Component property name"
+        },
+        {
+          "name": "control",
+          "type": "Control<TFieldValues, any, TFieldValues>",
+          "required": false,
+          "descriptionZh": "组件属性 control",
+          "descriptionEn": "Component property control"
+        },
+        {
+          "name": "defaultValue",
+          "type": "PathValueImpl<TFieldValues, TName>",
+          "required": false,
+          "descriptionZh": "默认值（非受控）",
+          "descriptionEn": "Default value (uncontrolled)"
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "enumValues": [
+            "false",
+            "true"
+          ],
+          "required": false,
+          "descriptionZh": "是否禁用交互",
+          "descriptionEn": "Whether interaction is disabled"
+        },
+        {
+          "name": "exact",
+          "type": "boolean",
+          "enumValues": [
+            "false",
+            "true"
+          ],
+          "required": false,
+          "descriptionZh": "组件属性 exact",
+          "descriptionEn": "Component property exact"
+        },
+        {
+          "name": "rules",
+          "type": "Omit<RegisterOptions<TFieldValues, TName>, \"disabled\" | \"valueAsNumber\" | \"valueAsDate\" | \"se...",
+          "required": false,
+          "descriptionZh": "组件属性 rules",
+          "descriptionEn": "Component property rules"
+        },
+        {
+          "name": "shouldUnregister",
+          "type": "boolean",
+          "enumValues": [
+            "false",
+            "true"
+          ],
+          "required": false,
+          "descriptionZh": "组件属性 shouldUnregister",
+          "descriptionEn": "Component property should unregister"
+        },
+        {
+          "name": "render",
+          "type": "({ field, fieldState, formState, }: { field: ControllerRenderProps<TFieldValues, TName>; fiel...",
+          "required": true,
+          "descriptionZh": "自定义渲染宿主元素或组件",
+          "descriptionEn": "Custom element or render function override"
+        }
+      ]
+    },
+    {
+      "name": "FormItem",
+      "props": [
+        {
+          "name": "density",
+          "type": "\"default\" | \"compact\" | \"comfortable\"",
+          "enumValues": [
+            "\"default\"",
+            "\"compact\"",
+            "\"comfortable\""
+          ],
+          "required": false,
+          "descriptionZh": "内容密度",
+          "descriptionEn": "Content density"
+        },
+        {
+          "name": "variant",
+          "type": "\"option\" | \"default\"",
+          "enumValues": [
+            "\"option\"",
+            "\"default\""
+          ],
+          "required": false,
+          "descriptionZh": "视觉样式变体",
+          "descriptionEn": "Visual style variant"
+        },
+        {
+          "name": "orientation",
+          "type": "\"horizontal\" | \"vertical\" | \"responsive\"",
+          "enumValues": [
+            "\"horizontal\"",
+            "\"vertical\"",
+            "\"responsive\""
+          ],
+          "required": false,
+          "descriptionZh": "排列方向（水平或垂直）",
+          "descriptionEn": "Layout orientation"
+        }
+      ]
+    },
+    {
+      "name": "FormLabel",
+      "props": [
+        {
+          "name": "tone",
+          "type": "\"default\" | \"destructive\" | \"muted\"",
+          "enumValues": [
+            "\"default\"",
+            "\"destructive\"",
+            "\"muted\""
+          ],
+          "required": false,
+          "descriptionZh": "语义色调或语调",
+          "descriptionEn": "Semantic tone"
+        },
+        {
+          "name": "align",
+          "type": "\"default\" | \"control\"",
+          "enumValues": [
+            "\"default\"",
+            "\"control\""
+          ],
+          "required": false,
+          "descriptionZh": "浮层对齐方式",
+          "descriptionEn": "Alignment relative to anchor"
+        },
+        {
+          "name": "required",
+          "type": "boolean",
+          "enumValues": [
+            "false",
+            "true"
+          ],
+          "required": false,
+          "descriptionZh": "组件属性 required",
+          "descriptionEn": "Component property required"
+        },
+        {
+          "name": "spacing",
+          "type": "\"default\" | \"wide\"",
+          "enumValues": [
+            "\"default\"",
+            "\"wide\""
+          ],
+          "required": false,
+          "descriptionZh": "子项间距档位",
+          "descriptionEn": "Spacing between items"
+        }
+      ]
+    },
+    {
+      "name": "FormMessage",
+      "props": [
+        {
+          "name": "errors",
+          "type": "({ message?: string; })[]",
+          "required": false,
+          "descriptionZh": "组件属性 errors",
+          "descriptionEn": "Component property errors"
+        }
+      ]
+    }
+  ],
   "geojson-view": [
     {
       "name": "GeoJSONView",
@@ -16288,6 +16638,119 @@ export const componentApiCatalog: Readonly<Record<string, readonly ComponentApiE
           "required": false,
           "descriptionZh": "内联样式对象",
           "descriptionEn": "Style applied to the element, or a function that returns a style object based on the component's state."
+        }
+      ]
+    }
+  ],
+  "input-otp": [
+    {
+      "name": "InputOTP",
+      "props": [
+        {
+          "name": "maxLength",
+          "type": "number",
+          "required": true,
+          "descriptionZh": "组件属性 maxLength",
+          "descriptionEn": "Component property max length"
+        },
+        {
+          "name": "containerClassName",
+          "type": "string",
+          "required": false,
+          "descriptionZh": "外层容器附加类名",
+          "descriptionEn": "Additional class name for outer container"
+        },
+        {
+          "name": "nonce",
+          "type": "string",
+          "required": false,
+          "descriptionZh": "组件属性 nonce",
+          "descriptionEn": "Component property nonce"
+        },
+        {
+          "name": "noScriptCSSFallback",
+          "type": "string",
+          "required": false,
+          "descriptionZh": "组件属性 noScriptCSSFallback",
+          "descriptionEn": "Component property no script c s s fallback"
+        },
+        {
+          "name": "pasteTransformer",
+          "type": "((pasted: string) => string)",
+          "required": false,
+          "descriptionZh": "组件属性 pasteTransformer",
+          "descriptionEn": "Component property paste transformer"
+        },
+        {
+          "name": "pushPasswordManagerStrategy",
+          "type": "\"none\" | \"increase-width\"",
+          "enumValues": [
+            "\"none\"",
+            "\"increase-width\""
+          ],
+          "required": false,
+          "descriptionZh": "组件属性 pushPasswordManagerStrategy",
+          "descriptionEn": "Component property push password manager strategy"
+        },
+        {
+          "name": "textAlign",
+          "type": "\"center\" | \"left\" | \"right\"",
+          "enumValues": [
+            "\"center\"",
+            "\"left\"",
+            "\"right\""
+          ],
+          "required": false,
+          "descriptionZh": "组件属性 textAlign",
+          "descriptionEn": "Component property text align"
+        },
+        {
+          "name": "value",
+          "type": "string",
+          "required": false,
+          "descriptionZh": "受控当前值",
+          "descriptionEn": "Controlled value"
+        },
+        {
+          "name": "onChange",
+          "type": "((newValue: string) => unknown)",
+          "required": false,
+          "descriptionZh": "值变更时回调",
+          "descriptionEn": "Callback fired when value changes"
+        },
+        {
+          "name": "onComplete",
+          "type": "((...args: any[]) => unknown)",
+          "required": false,
+          "descriptionZh": "complete 相关事件回调",
+          "descriptionEn": "Callback fired for complete"
+        },
+        {
+          "name": "render",
+          "type": "InputOTPRenderFn",
+          "required": false,
+          "descriptionZh": "自定义渲染宿主元素或组件",
+          "descriptionEn": "Custom element or render function override"
+        }
+      ]
+    },
+    {
+      "name": "InputOTPGroup",
+      "props": []
+    },
+    {
+      "name": "InputOTPSeparator",
+      "props": []
+    },
+    {
+      "name": "InputOTPSlot",
+      "props": [
+        {
+          "name": "index",
+          "type": "number",
+          "required": true,
+          "descriptionZh": "组件属性 index",
+          "descriptionEn": "Component property index"
         }
       ]
     }
@@ -21157,6 +21620,220 @@ export const componentApiCatalog: Readonly<Record<string, readonly ComponentApiE
       ]
     }
   ],
+  "resizable": [
+    {
+      "name": "ResizableHandle",
+      "props": [
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "enumValues": [
+            "false",
+            "true"
+          ],
+          "required": false,
+          "descriptionZh": "是否禁用交互",
+          "descriptionEn": "When disabled, the separator cannot be used to resize its neighboring panels."
+        },
+        {
+          "name": "disableDoubleClick",
+          "type": "boolean",
+          "enumValues": [
+            "false",
+            "true"
+          ],
+          "required": false,
+          "descriptionZh": "控制 disable double click",
+          "descriptionEn": "When true, double-clicking this Separator will not reset its Panel to its default size."
+        },
+        {
+          "name": "elementRef",
+          "type": "Ref<HTMLDivElement>",
+          "required": false,
+          "descriptionZh": "Ref attached to the root HTMLDivElement.",
+          "descriptionEn": "Ref attached to the root HTMLDivElement."
+        },
+        {
+          "name": "withHandle",
+          "type": "boolean",
+          "enumValues": [
+            "false",
+            "true"
+          ],
+          "required": false,
+          "descriptionZh": "组件属性 withHandle",
+          "descriptionEn": "Component property with handle"
+        }
+      ]
+    },
+    {
+      "name": "ResizablePanel",
+      "props": [
+        {
+          "name": "collapsedSize",
+          "type": "string | number",
+          "required": false,
+          "descriptionZh": "Panel size when collapsed; defaults to 0%.",
+          "descriptionEn": "Panel size when collapsed; defaults to 0%."
+        },
+        {
+          "name": "collapsible",
+          "type": "boolean",
+          "enumValues": [
+            "false",
+            "true"
+          ],
+          "required": false,
+          "descriptionZh": "This panel can be collapsed.",
+          "descriptionEn": "This panel can be collapsed."
+        },
+        {
+          "name": "defaultSize",
+          "type": "string | number",
+          "required": false,
+          "descriptionZh": "Default size of Panel within its parent group; default is auto-assigned based on the total number of Panels.",
+          "descriptionEn": "Default size of Panel within its parent group; default is auto-assigned based on the total number of Panels."
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "enumValues": [
+            "false",
+            "true"
+          ],
+          "required": false,
+          "descriptionZh": "是否禁用交互",
+          "descriptionEn": "When disabled, a panel cannot be resized either directly or indirectly (by resizing another panel)."
+        },
+        {
+          "name": "elementRef",
+          "type": "Ref<HTMLDivElement>",
+          "required": false,
+          "descriptionZh": "Ref attached to the root HTMLDivElement.",
+          "descriptionEn": "Ref attached to the root HTMLDivElement."
+        },
+        {
+          "name": "groupResizeBehavior",
+          "type": "\"preserve-relative-size\" | \"preserve-pixel-size\"",
+          "enumValues": [
+            "\"preserve-relative-size\"",
+            "\"preserve-pixel-size\""
+          ],
+          "required": false,
+          "descriptionZh": "How should this Panel behave if the parent Group is resized? Defaults to preserve-relative-size.",
+          "descriptionEn": "How should this Panel behave if the parent Group is resized? Defaults to preserve-relative-size."
+        },
+        {
+          "name": "maxSize",
+          "type": "string | number",
+          "required": false,
+          "descriptionZh": "Maximum size of Panel within its parent group; defaults to \"100%\".",
+          "descriptionEn": "Maximum size of Panel within its parent group; defaults to \"100%\"."
+        },
+        {
+          "name": "minSize",
+          "type": "string | number",
+          "required": false,
+          "descriptionZh": "Minimum size of Panel within its parent group; defaults to 0%.",
+          "descriptionEn": "Minimum size of Panel within its parent group; defaults to 0%."
+        },
+        {
+          "name": "panelRef",
+          "type": "Ref<PanelImperativeHandle>",
+          "required": false,
+          "descriptionZh": "Exposes the following imperative API: - collapse(): void - expand(): void - getSize(): number - isCollapsed(): boolea...",
+          "descriptionEn": "Exposes the following imperative API: - collapse(): void - expand(): void - getSize(): number - isCollapsed(): boolea..."
+        },
+        {
+          "name": "onResize",
+          "type": "((panelSize: PanelSize, id: string | number, prevPanelSize: PanelSize) => void)",
+          "required": false,
+          "descriptionZh": "resize 相关事件回调",
+          "descriptionEn": "Called when panel sizes change."
+        }
+      ]
+    },
+    {
+      "name": "ResizablePanelGroup",
+      "props": [
+        {
+          "name": "defaultLayout",
+          "type": "Layout",
+          "required": false,
+          "descriptionZh": "Default layout for the Group.",
+          "descriptionEn": "Default layout for the Group."
+        },
+        {
+          "name": "disableCursor",
+          "type": "boolean",
+          "enumValues": [
+            "false",
+            "true"
+          ],
+          "required": false,
+          "descriptionZh": "控制 disable cursor",
+          "descriptionEn": "This library sets custom mouse cursor styles to indicate drag state. Use this prop to disable that behavior for Panel..."
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "enumValues": [
+            "false",
+            "true"
+          ],
+          "required": false,
+          "descriptionZh": "是否禁用交互",
+          "descriptionEn": "Disable resize functionality."
+        },
+        {
+          "name": "elementRef",
+          "type": "Ref<HTMLDivElement>",
+          "required": false,
+          "descriptionZh": "Ref attached to the root HTMLDivElement.",
+          "descriptionEn": "Ref attached to the root HTMLDivElement."
+        },
+        {
+          "name": "groupRef",
+          "type": "Ref<GroupImperativeHandle>",
+          "required": false,
+          "descriptionZh": "Exposes the following imperative API: - getLayout(): Layout - setLayout(layout: Layout): void",
+          "descriptionEn": "Exposes the following imperative API: - getLayout(): Layout - setLayout(layout: Layout): void"
+        },
+        {
+          "name": "orientation",
+          "type": "\"horizontal\" | \"vertical\"",
+          "enumValues": [
+            "\"horizontal\"",
+            "\"vertical\""
+          ],
+          "required": false,
+          "descriptionZh": "排列方向（水平或垂直）",
+          "descriptionEn": "Specifies the resizable orientation (\"horizontal\" or \"vertical\"); defaults to \"horizontal\""
+        },
+        {
+          "name": "resizeTargetMinimumSize",
+          "type": "{ coarse: number; fine: number; }",
+          "required": false,
+          "descriptionZh": "Minimum size of the resizable hit target area (either Separator or Panel edge) This threshold ensures are large enoug...",
+          "descriptionEn": "Minimum size of the resizable hit target area (either Separator or Panel edge) This threshold ensures are large enoug..."
+        },
+        {
+          "name": "onLayoutChange",
+          "type": "((layout: Layout) => void)",
+          "required": false,
+          "descriptionZh": "layout change 相关事件回调",
+          "descriptionEn": "Called when the Group's layout is changing."
+        },
+        {
+          "name": "onLayoutChanged",
+          "type": "((layout: Layout, meta: LayoutChangedMeta) => void)",
+          "required": false,
+          "descriptionZh": "layout changed 相关事件回调",
+          "descriptionEn": "Called after the Group's layout has been changed."
+        }
+      ]
+    }
+  ],
   "resource-detail-drawer": [
     {
       "name": "ResourceDetailDrawer",
@@ -22744,6 +23421,526 @@ export const componentApiCatalog: Readonly<Record<string, readonly ComponentApiE
           "required": false,
           "descriptionZh": "A payload to pass to the dialog when it is opened.",
           "descriptionEn": "A payload to pass to the dialog when it is opened."
+        },
+        {
+          "name": "className",
+          "type": "string | ((state) => string)",
+          "required": false,
+          "descriptionZh": "附加 CSS 类名",
+          "descriptionEn": "CSS class applied to the element, or a function that returns a class based on the component's state."
+        },
+        {
+          "name": "render",
+          "type": "ReactElement | RenderFn",
+          "required": false,
+          "descriptionZh": "自定义渲染宿主元素或组件",
+          "descriptionEn": "Allows you to replace the component's HTML element with a different tag, or compose it with another component."
+        },
+        {
+          "name": "style",
+          "type": "CSSProperties | ((state) => CSSProperties)",
+          "required": false,
+          "descriptionZh": "内联样式对象",
+          "descriptionEn": "Style applied to the element, or a function that returns a style object based on the component's state."
+        }
+      ]
+    }
+  ],
+  "sidebar": [
+    {
+      "name": "Sidebar",
+      "props": [
+        {
+          "name": "variant",
+          "type": "\"inset\" | \"sidebar\" | \"floating\"",
+          "enumValues": [
+            "\"inset\"",
+            "\"sidebar\"",
+            "\"floating\""
+          ],
+          "required": false,
+          "defaultValue": "\"sidebar\"",
+          "descriptionZh": "视觉样式变体",
+          "descriptionEn": "Visual style variant"
+        },
+        {
+          "name": "collapsible",
+          "type": "\"none\" | \"icon\" | \"offcanvas\"",
+          "enumValues": [
+            "\"none\"",
+            "\"icon\"",
+            "\"offcanvas\""
+          ],
+          "required": false,
+          "defaultValue": "\"offcanvas\"",
+          "descriptionZh": "组件属性 collapsible",
+          "descriptionEn": "Component property collapsible"
+        },
+        {
+          "name": "side",
+          "type": "\"left\" | \"right\"",
+          "enumValues": [
+            "\"left\"",
+            "\"right\""
+          ],
+          "required": false,
+          "defaultValue": "\"left\"",
+          "descriptionZh": "浮层弹出方位",
+          "descriptionEn": "Preferred placement side"
+        }
+      ]
+    },
+    {
+      "name": "SidebarContent",
+      "props": []
+    },
+    {
+      "name": "SidebarFooter",
+      "props": []
+    },
+    {
+      "name": "SidebarGroup",
+      "props": []
+    },
+    {
+      "name": "SidebarGroupAction",
+      "props": [
+        {
+          "name": "render",
+          "type": "ReactElement | RenderFn",
+          "required": false,
+          "descriptionZh": "自定义渲染宿主元素或组件",
+          "descriptionEn": "Allows you to replace the component's HTML element with a different tag, or compose it with another component."
+        }
+      ]
+    },
+    {
+      "name": "SidebarGroupContent",
+      "props": []
+    },
+    {
+      "name": "SidebarGroupLabel",
+      "props": [
+        {
+          "name": "render",
+          "type": "ReactElement | RenderFn",
+          "required": false,
+          "descriptionZh": "自定义渲染宿主元素或组件",
+          "descriptionEn": "Allows you to replace the component's HTML element with a different tag, or compose it with another component."
+        }
+      ]
+    },
+    {
+      "name": "SidebarHeader",
+      "props": []
+    },
+    {
+      "name": "SidebarInput",
+      "props": [
+        {
+          "name": "controlSize",
+          "type": "\"default\" | \"sm\" | \"xs\"",
+          "enumValues": [
+            "\"default\"",
+            "\"sm\"",
+            "\"xs\""
+          ],
+          "required": false,
+          "descriptionZh": "控件高度尺寸",
+          "descriptionEn": "Control height size"
+        },
+        {
+          "name": "tone",
+          "type": "\"code\" | \"default\" | \"muted\"",
+          "enumValues": [
+            "\"code\"",
+            "\"default\"",
+            "\"muted\""
+          ],
+          "required": false,
+          "descriptionZh": "语义色调或语调",
+          "descriptionEn": "Semantic tone"
+        },
+        {
+          "name": "leadingIcon",
+          "type": "boolean",
+          "enumValues": [
+            "false",
+            "true"
+          ],
+          "required": false,
+          "descriptionZh": "是否包含前置图标（预留左内边距）",
+          "descriptionEn": "Whether a leading icon is rendered"
+        },
+        {
+          "name": "numeric",
+          "type": "boolean",
+          "enumValues": [
+            "false",
+            "true"
+          ],
+          "required": false,
+          "descriptionZh": "启用等宽数字排版（tabular-nums）",
+          "descriptionEn": "Use tabular monospace numerals"
+        }
+      ]
+    },
+    {
+      "name": "SidebarInset",
+      "props": []
+    },
+    {
+      "name": "SidebarMenu",
+      "props": []
+    },
+    {
+      "name": "SidebarMenuAction",
+      "props": [
+        {
+          "name": "showOnHover",
+          "type": "boolean",
+          "enumValues": [
+            "false",
+            "true"
+          ],
+          "required": false,
+          "defaultValue": "false",
+          "descriptionZh": "控制 show on hover",
+          "descriptionEn": "Controls show on hover"
+        },
+        {
+          "name": "render",
+          "type": "ReactElement | RenderFn",
+          "required": false,
+          "descriptionZh": "自定义渲染宿主元素或组件",
+          "descriptionEn": "Allows you to replace the component's HTML element with a different tag, or compose it with another component."
+        }
+      ]
+    },
+    {
+      "name": "SidebarMenuBadge",
+      "props": []
+    },
+    {
+      "name": "SidebarMenuButton",
+      "props": [
+        {
+          "name": "size",
+          "type": "\"default\" | \"sm\" | \"lg\"",
+          "enumValues": [
+            "\"default\"",
+            "\"sm\"",
+            "\"lg\""
+          ],
+          "required": false,
+          "defaultValue": "\"default\"",
+          "descriptionZh": "组件尺寸",
+          "descriptionEn": "Component size"
+        },
+        {
+          "name": "variant",
+          "type": "\"default\" | \"outline\"",
+          "enumValues": [
+            "\"default\"",
+            "\"outline\""
+          ],
+          "required": false,
+          "defaultValue": "\"default\"",
+          "descriptionZh": "视觉样式变体",
+          "descriptionEn": "Visual style variant"
+        },
+        {
+          "name": "isActive",
+          "type": "boolean",
+          "enumValues": [
+            "false",
+            "true"
+          ],
+          "required": false,
+          "defaultValue": "false",
+          "descriptionZh": "控制 is active",
+          "descriptionEn": "Controls is active"
+        },
+        {
+          "name": "tooltip",
+          "type": "string | (TooltipPopupProps & Pick<TooltipPositionerProps, \"align\" | \"alignOffset\" | \"side\" |...",
+          "required": false,
+          "descriptionZh": "是否自动包裹文字提示",
+          "descriptionEn": "Wrap trigger in a tooltip"
+        },
+        {
+          "name": "render",
+          "type": "ReactElement | RenderFn",
+          "required": false,
+          "descriptionZh": "自定义渲染宿主元素或组件",
+          "descriptionEn": "Allows you to replace the component's HTML element with a different tag, or compose it with another component."
+        }
+      ]
+    },
+    {
+      "name": "SidebarMenuItem",
+      "props": []
+    },
+    {
+      "name": "SidebarMenuSkeleton",
+      "props": [
+        {
+          "name": "showIcon",
+          "type": "boolean",
+          "enumValues": [
+            "false",
+            "true"
+          ],
+          "required": false,
+          "defaultValue": "false",
+          "descriptionZh": "控制 show icon",
+          "descriptionEn": "Controls show icon"
+        }
+      ]
+    },
+    {
+      "name": "SidebarMenuSub",
+      "props": []
+    },
+    {
+      "name": "SidebarMenuSubButton",
+      "props": [
+        {
+          "name": "size",
+          "type": "\"sm\" | \"md\"",
+          "enumValues": [
+            "\"sm\"",
+            "\"md\""
+          ],
+          "required": false,
+          "defaultValue": "\"md\"",
+          "descriptionZh": "组件尺寸",
+          "descriptionEn": "Component size"
+        },
+        {
+          "name": "isActive",
+          "type": "boolean",
+          "enumValues": [
+            "false",
+            "true"
+          ],
+          "required": false,
+          "defaultValue": "false",
+          "descriptionZh": "控制 is active",
+          "descriptionEn": "Controls is active"
+        },
+        {
+          "name": "render",
+          "type": "ReactElement | RenderFn",
+          "required": false,
+          "descriptionZh": "自定义渲染宿主元素或组件",
+          "descriptionEn": "Allows you to replace the component's HTML element with a different tag, or compose it with another component."
+        }
+      ]
+    },
+    {
+      "name": "SidebarMenuSubItem",
+      "props": []
+    },
+    {
+      "name": "SidebarProvider",
+      "props": [
+        {
+          "name": "defaultOpen",
+          "type": "boolean",
+          "enumValues": [
+            "false",
+            "true"
+          ],
+          "required": false,
+          "defaultValue": "true",
+          "descriptionZh": "默认展开/打开状态（非受控）",
+          "descriptionEn": "Default open state (uncontrolled)"
+        },
+        {
+          "name": "open",
+          "type": "boolean",
+          "enumValues": [
+            "false",
+            "true"
+          ],
+          "required": false,
+          "descriptionZh": "受控展开/打开状态",
+          "descriptionEn": "Controlled open state"
+        },
+        {
+          "name": "onOpenChange",
+          "type": "((open: boolean) => void)",
+          "required": false,
+          "descriptionZh": "展开/打开状态变化时回调",
+          "descriptionEn": "Callback fired when open state changes"
+        }
+      ]
+    },
+    {
+      "name": "SidebarRail",
+      "props": []
+    },
+    {
+      "name": "SidebarSeparator",
+      "props": [
+        {
+          "name": "orientation",
+          "type": "Orientation",
+          "enumValues": [
+            "\"horizontal\"",
+            "\"vertical\""
+          ],
+          "required": false,
+          "descriptionZh": "排列方向（水平或垂直）",
+          "descriptionEn": "The orientation of the separator."
+        },
+        {
+          "name": "className",
+          "type": "string | ((state) => string)",
+          "required": false,
+          "descriptionZh": "附加 CSS 类名",
+          "descriptionEn": "CSS class applied to the element, or a function that returns a class based on the component's state."
+        },
+        {
+          "name": "render",
+          "type": "ReactElement | RenderFn",
+          "required": false,
+          "descriptionZh": "自定义渲染宿主元素或组件",
+          "descriptionEn": "Allows you to replace the component's HTML element with a different tag, or compose it with another component."
+        },
+        {
+          "name": "style",
+          "type": "CSSProperties | ((state) => CSSProperties)",
+          "required": false,
+          "descriptionZh": "内联样式对象",
+          "descriptionEn": "Style applied to the element, or a function that returns a style object based on the component's state."
+        }
+      ]
+    },
+    {
+      "name": "SidebarTrigger",
+      "props": [
+        {
+          "name": "size",
+          "type": "\"menu\" | \"content\" | \"default\" | \"sm\" | \"lg\" | \"resize\" | \"card\" | \"swatch\" | \"xs\" | \"icon\" |...",
+          "enumValues": [
+            "\"menu\"",
+            "\"content\"",
+            "\"default\"",
+            "\"sm\"",
+            "\"lg\"",
+            "\"resize\"",
+            "\"card\"",
+            "\"swatch\"",
+            "\"xs\"",
+            "\"icon\"",
+            "\"icon-xs\"",
+            "\"icon-sm\"",
+            "\"icon-lg\"",
+            "\"tile\""
+          ],
+          "required": false,
+          "descriptionZh": "组件尺寸",
+          "descriptionEn": "Component size"
+        },
+        {
+          "name": "tone",
+          "type": "\"default\" | \"destructive\" | \"muted\" | \"primary\"",
+          "enumValues": [
+            "\"default\"",
+            "\"destructive\"",
+            "\"muted\"",
+            "\"primary\""
+          ],
+          "required": false,
+          "descriptionZh": "语义色调或语调",
+          "descriptionEn": "Semantic tone"
+        },
+        {
+          "name": "variant",
+          "type": "\"link\" | \"map\" | \"menu\" | \"nav\" | \"default\" | \"destructive\" | \"secondary\" | \"outline\" | \"ghos...",
+          "enumValues": [
+            "\"link\"",
+            "\"map\"",
+            "\"menu\"",
+            "\"nav\"",
+            "\"default\"",
+            "\"destructive\"",
+            "\"secondary\"",
+            "\"outline\"",
+            "\"ghost\"",
+            "\"resize\"",
+            "\"row\"",
+            "\"date\"",
+            "\"plain\"",
+            "\"field\"",
+            "\"card\"",
+            "\"dashed\"",
+            "\"segment-grid\"",
+            "\"swatch\"",
+            "\"category\"",
+            "\"dismiss\"",
+            "\"nav-leaf\""
+          ],
+          "required": false,
+          "descriptionZh": "视觉样式变体",
+          "descriptionEn": "Visual style variant"
+        },
+        {
+          "name": "focusableWhenDisabled",
+          "type": "boolean",
+          "enumValues": [
+            "false",
+            "true"
+          ],
+          "required": false,
+          "descriptionZh": "禁用态是否保留焦点能力",
+          "descriptionEn": "Whether the button should be focusable when disabled."
+        },
+        {
+          "name": "motion",
+          "type": "\"none\" | \"default\"",
+          "enumValues": [
+            "\"none\"",
+            "\"default\""
+          ],
+          "required": false,
+          "descriptionZh": "动效模式开关",
+          "descriptionEn": "Motion behavior mode"
+        },
+        {
+          "name": "nativeButton",
+          "type": "boolean",
+          "enumValues": [
+            "false",
+            "true"
+          ],
+          "required": false,
+          "descriptionZh": "是否渲染为原生 button 语义",
+          "descriptionEn": "Whether the component renders a native <button> element when replacing it via the render prop. Set to false if the re..."
+        },
+        {
+          "name": "reveal",
+          "type": "boolean",
+          "enumValues": [
+            "false",
+            "true"
+          ],
+          "required": false,
+          "descriptionZh": "仅在悬停或聚焦时显示",
+          "descriptionEn": "Reveal only on hover or focus"
+        },
+        {
+          "name": "selected",
+          "type": "boolean",
+          "enumValues": [
+            "false",
+            "true"
+          ],
+          "required": false,
+          "descriptionZh": "是否为选中态",
+          "descriptionEn": "Whether the element is selected"
         },
         {
           "name": "className",
@@ -24892,6 +26089,339 @@ export const componentApiCatalog: Readonly<Record<string, readonly ComponentApiE
           "defaultValue": "\"default\"",
           "descriptionZh": "内容密度",
           "descriptionEn": "Content density"
+        }
+      ]
+    }
+  ],
+  "toast": [
+    {
+      "name": "Toast",
+      "props": [
+        {
+          "name": "toast",
+          "type": "ToastRootToastObject<any>",
+          "required": true,
+          "descriptionZh": "The toast to render.",
+          "descriptionEn": "The toast to render."
+        },
+        {
+          "name": "swipeDirection",
+          "type": "\"left\" | \"right\" | \"up\" | \"down\" | (\"left\" | \"right\" | \"up\" | \"down\")[]",
+          "required": false,
+          "descriptionZh": "Direction(s) in which the toast can be swiped to dismiss.",
+          "descriptionEn": "Direction(s) in which the toast can be swiped to dismiss."
+        },
+        {
+          "name": "className",
+          "type": "string | ((state) => string)",
+          "required": false,
+          "descriptionZh": "附加 CSS 类名",
+          "descriptionEn": "CSS class applied to the element, or a function that returns a class based on the component's state."
+        },
+        {
+          "name": "render",
+          "type": "ReactElement | RenderFn",
+          "required": false,
+          "descriptionZh": "自定义渲染宿主元素或组件",
+          "descriptionEn": "Allows you to replace the component's HTML element with a different tag, or compose it with another component."
+        },
+        {
+          "name": "style",
+          "type": "CSSProperties | ((state) => CSSProperties)",
+          "required": false,
+          "descriptionZh": "内联样式对象",
+          "descriptionEn": "Style applied to the element, or a function that returns a style object based on the component's state."
+        }
+      ]
+    },
+    {
+      "name": "ToastAction",
+      "props": [
+        {
+          "name": "nativeButton",
+          "type": "boolean",
+          "enumValues": [
+            "false",
+            "true"
+          ],
+          "required": false,
+          "descriptionZh": "是否渲染为原生 button 语义",
+          "descriptionEn": "Whether the component renders a native <button> element when replacing it via the render prop. Set to false if the re..."
+        },
+        {
+          "name": "className",
+          "type": "string | ((state) => string)",
+          "required": false,
+          "descriptionZh": "附加 CSS 类名",
+          "descriptionEn": "CSS class applied to the element, or a function that returns a class based on the component's state."
+        },
+        {
+          "name": "render",
+          "type": "ReactElement | RenderFn",
+          "required": false,
+          "descriptionZh": "自定义渲染宿主元素或组件",
+          "descriptionEn": "Allows you to replace the component's HTML element with a different tag, or compose it with another component."
+        },
+        {
+          "name": "style",
+          "type": "CSSProperties | ((state) => CSSProperties)",
+          "required": false,
+          "descriptionZh": "内联样式对象",
+          "descriptionEn": "Style applied to the element, or a function that returns a style object based on the component's state."
+        }
+      ]
+    },
+    {
+      "name": "ToastClose",
+      "props": [
+        {
+          "name": "nativeButton",
+          "type": "boolean",
+          "enumValues": [
+            "false",
+            "true"
+          ],
+          "required": false,
+          "descriptionZh": "是否渲染为原生 button 语义",
+          "descriptionEn": "Whether the component renders a native <button> element when replacing it via the render prop. Set to false if the re..."
+        },
+        {
+          "name": "className",
+          "type": "string | ((state) => string)",
+          "required": false,
+          "descriptionZh": "附加 CSS 类名",
+          "descriptionEn": "CSS class applied to the element, or a function that returns a class based on the component's state."
+        },
+        {
+          "name": "render",
+          "type": "ReactElement | RenderFn",
+          "required": false,
+          "descriptionZh": "自定义渲染宿主元素或组件",
+          "descriptionEn": "Allows you to replace the component's HTML element with a different tag, or compose it with another component."
+        },
+        {
+          "name": "style",
+          "type": "CSSProperties | ((state) => CSSProperties)",
+          "required": false,
+          "descriptionZh": "内联样式对象",
+          "descriptionEn": "Style applied to the element, or a function that returns a style object based on the component's state."
+        }
+      ]
+    },
+    {
+      "name": "ToastContent",
+      "props": [
+        {
+          "name": "className",
+          "type": "string | ((state) => string)",
+          "required": false,
+          "descriptionZh": "附加 CSS 类名",
+          "descriptionEn": "CSS class applied to the element, or a function that returns a class based on the component's state."
+        },
+        {
+          "name": "render",
+          "type": "ReactElement | RenderFn",
+          "required": false,
+          "descriptionZh": "自定义渲染宿主元素或组件",
+          "descriptionEn": "Allows you to replace the component's HTML element with a different tag, or compose it with another component."
+        },
+        {
+          "name": "style",
+          "type": "CSSProperties | ((state) => CSSProperties)",
+          "required": false,
+          "descriptionZh": "内联样式对象",
+          "descriptionEn": "Style applied to the element, or a function that returns a style object based on the component's state."
+        }
+      ]
+    },
+    {
+      "name": "ToastDescription",
+      "props": [
+        {
+          "name": "className",
+          "type": "string | ((state) => string)",
+          "required": false,
+          "descriptionZh": "附加 CSS 类名",
+          "descriptionEn": "CSS class applied to the element, or a function that returns a class based on the component's state."
+        },
+        {
+          "name": "render",
+          "type": "ReactElement | RenderFn",
+          "required": false,
+          "descriptionZh": "自定义渲染宿主元素或组件",
+          "descriptionEn": "Allows you to replace the component's HTML element with a different tag, or compose it with another component."
+        },
+        {
+          "name": "style",
+          "type": "CSSProperties | ((state) => CSSProperties)",
+          "required": false,
+          "descriptionZh": "内联样式对象",
+          "descriptionEn": "Style applied to the element, or a function that returns a style object based on the component's state."
+        }
+      ]
+    },
+    {
+      "name": "Toaster",
+      "props": [
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "required": false,
+          "descriptionZh": "组件属性 children",
+          "descriptionEn": "Component property children"
+        },
+        {
+          "name": "limit",
+          "type": "number",
+          "required": false,
+          "descriptionZh": "The maximum number of toasts that can be displayed at once. When the limit is exceeded, the oldest toasts are marked ...",
+          "descriptionEn": "The maximum number of toasts that can be displayed at once. When the limit is exceeded, the oldest toasts are marked ..."
+        },
+        {
+          "name": "timeout",
+          "type": "number",
+          "required": false,
+          "defaultValue": "2500",
+          "descriptionZh": "The default amount of time (in ms) before a toast is auto dismissed. A value of 0 will prevent the toast from being d...",
+          "descriptionEn": "The default amount of time (in ms) before a toast is auto dismissed. A value of 0 will prevent the toast from being d..."
+        },
+        {
+          "name": "toastManager",
+          "type": "ToastManager<any>",
+          "required": false,
+          "defaultValue": "toast",
+          "descriptionZh": "A global manager for toasts to use outside of a React component.",
+          "descriptionEn": "A global manager for toasts to use outside of a React component."
+        }
+      ]
+    },
+    {
+      "name": "ToastIcon",
+      "props": [
+        {
+          "name": "type",
+          "type": "string",
+          "required": true,
+          "descriptionZh": "组件属性 type",
+          "descriptionEn": "Component property type"
+        }
+      ]
+    },
+    {
+      "name": "ToastPortal",
+      "props": [
+        {
+          "name": "container",
+          "type": "HTMLElement | ShadowRoot | RefObject<HTMLElement | ShadowRoot>",
+          "required": false,
+          "descriptionZh": "A parent element to render the portal element into.",
+          "descriptionEn": "A parent element to render the portal element into."
+        },
+        {
+          "name": "className",
+          "type": "string | ((state) => string)",
+          "required": false,
+          "descriptionZh": "附加 CSS 类名",
+          "descriptionEn": "CSS class applied to the element, or a function that returns a class based on the component's state."
+        },
+        {
+          "name": "render",
+          "type": "ReactElement | RenderFn",
+          "required": false,
+          "descriptionZh": "自定义渲染宿主元素或组件",
+          "descriptionEn": "Allows you to replace the component's HTML element with a different tag, or compose it with another component."
+        },
+        {
+          "name": "style",
+          "type": "CSSProperties | ((state) => CSSProperties)",
+          "required": false,
+          "descriptionZh": "内联样式对象",
+          "descriptionEn": "Style applied to the element, or a function that returns a style object based on the component's state."
+        }
+      ]
+    },
+    {
+      "name": "ToastProvider",
+      "props": [
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "required": false,
+          "descriptionZh": "组件属性 children",
+          "descriptionEn": "Component property children"
+        },
+        {
+          "name": "limit",
+          "type": "number",
+          "required": false,
+          "descriptionZh": "The maximum number of toasts that can be displayed at once. When the limit is exceeded, the oldest toasts are marked ...",
+          "descriptionEn": "The maximum number of toasts that can be displayed at once. When the limit is exceeded, the oldest toasts are marked ..."
+        },
+        {
+          "name": "timeout",
+          "type": "number",
+          "required": false,
+          "descriptionZh": "The default amount of time (in ms) before a toast is auto dismissed. A value of 0 will prevent the toast from being d...",
+          "descriptionEn": "The default amount of time (in ms) before a toast is auto dismissed. A value of 0 will prevent the toast from being d..."
+        },
+        {
+          "name": "toastManager",
+          "type": "ToastManager<any>",
+          "required": false,
+          "descriptionZh": "A global manager for toasts to use outside of a React component.",
+          "descriptionEn": "A global manager for toasts to use outside of a React component."
+        }
+      ]
+    },
+    {
+      "name": "ToastTitle",
+      "props": [
+        {
+          "name": "className",
+          "type": "string | ((state) => string)",
+          "required": false,
+          "descriptionZh": "附加 CSS 类名",
+          "descriptionEn": "CSS class applied to the element, or a function that returns a class based on the component's state."
+        },
+        {
+          "name": "render",
+          "type": "ReactElement | RenderFn",
+          "required": false,
+          "descriptionZh": "自定义渲染宿主元素或组件",
+          "descriptionEn": "Allows you to replace the component's HTML element with a different tag, or compose it with another component."
+        },
+        {
+          "name": "style",
+          "type": "CSSProperties | ((state) => CSSProperties)",
+          "required": false,
+          "descriptionZh": "内联样式对象",
+          "descriptionEn": "Style applied to the element, or a function that returns a style object based on the component's state."
+        }
+      ]
+    },
+    {
+      "name": "ToastViewport",
+      "props": [
+        {
+          "name": "className",
+          "type": "string | ((state) => string)",
+          "required": false,
+          "descriptionZh": "附加 CSS 类名",
+          "descriptionEn": "CSS class applied to the element, or a function that returns a class based on the component's state."
+        },
+        {
+          "name": "render",
+          "type": "ReactElement | RenderFn",
+          "required": false,
+          "descriptionZh": "自定义渲染宿主元素或组件",
+          "descriptionEn": "Allows you to replace the component's HTML element with a different tag, or compose it with another component."
+        },
+        {
+          "name": "style",
+          "type": "CSSProperties | ((state) => CSSProperties)",
+          "required": false,
+          "descriptionZh": "内联样式对象",
+          "descriptionEn": "Style applied to the element, or a function that returns a style object based on the component's state."
         }
       ]
     }

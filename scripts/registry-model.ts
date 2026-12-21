@@ -83,6 +83,11 @@ export const BASE_COMPONENTS = [
   "attachment",
   "marker",
   "message-scroller",
+  "toast",
+  "form",
+  "input-otp",
+  "resizable",
+  "sidebar",
 ] as const
 export const AI_ELEMENTS = [
   "ai-conversation",

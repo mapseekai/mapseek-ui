@@ -2499,6 +2499,9 @@ export async function assertBlockInteraction(
     await expect(trigger).toHaveAccessibleName(
       localized(path, "通知中心, TOTAL: 3", "Notification center, TOTAL: 3"),
     )
+    await trigger.evaluate((element) =>
+      element.scrollIntoView({ block: "center", behavior: "instant" }),
+    )
     await openMenuWithKeyboard(page, trigger, page.locator('[data-slot="popover-content"]').last())
     const popover = page.locator('[data-slot="popover-content"]').last()
     await expect(popover).toContainText("TOTAL")
@@ -2519,9 +2522,12 @@ export async function assertBlockInteraction(
     await page.mouse.move(0, 0)
     await clearAllButton.focus()
     await expect(clearItemButton).toHaveCSS("opacity", "0")
-    await firstNotification.locator("span[title]").first().hover()
+    await expect(async () => {
+      await firstNotification.hover()
+      expect(await firstNotification.evaluate((row) => row.matches(":hover"))).toBe(true)
+      await expect(clearItemButton).toHaveCSS("opacity", "1", { timeout: 1000 })
+    }).toPass({ timeout: 5000 })
     await expect(firstNotification).toHaveClass(/hover:bg-accent\/50/)
-    await expect(clearItemButton).toHaveCSS("opacity", "1")
     await expect(clearItemButton).toHaveClass(/text-destructive/)
     await page.mouse.move(0, 0)
     await clearItemButton.focus()

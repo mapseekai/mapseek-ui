@@ -1,9 +1,11 @@
-import { Button } from "@/components/ui/button"
+import { RadioGroup as RadioGroupPrimitive, Radio as RadioPrimitive } from "@base-ui/react"
+import type { CSSProperties } from "react"
 import { cn } from "@/lib/utils"
 import { COLORMAP_GRADIENTS, NAMED_COLORMAPS } from "./colormaps"
 import type { ColormapName } from "./types"
 
 export interface ColormapPickerProps {
+  ariaLabel: string
   value: ColormapName
   onChange: (next: ColormapName) => void
   /** Which colormaps to offer (default: all named + custom). */
@@ -22,6 +24,7 @@ export interface ColormapPickerProps {
  * Standalone-reusable; also used inside RasterStylePanel.
  */
 export function ColormapPicker({
+  ariaLabel,
   value,
   onChange,
   options,
@@ -34,44 +37,42 @@ export function ColormapPicker({
   const visibleOptions =
     options ?? (value === "custom" ? [...NAMED_COLORMAPS, "custom" as const] : NAMED_COLORMAPS)
   return (
-    <div
-      className={cn("grid gap-1", disabled && "pointer-events-none opacity-50", className)}
-      style={{ gridTemplateColumns: `repeat(${columns}, 1fr)` }}
+    <RadioGroupPrimitive
+      aria-label={ariaLabel}
+      disabled={disabled}
+      value={value}
+      onValueChange={(next) => {
+        const colormap = next as ColormapName
+        onChange(colormap)
+        if (colormap === "custom") onEditCustom?.()
+      }}
+      className={cn(
+        "grid grid-cols-2 gap-1 sm:grid-cols-[repeat(var(--colormap-columns),minmax(0,1fr))]",
+        className,
+      )}
+      style={{ "--colormap-columns": columns } as CSSProperties}
     >
       {visibleOptions.map((c) => {
         const active = c === value
         return (
-          <Button
-            selected={active}
-            variant="ghost"
-            size="tile"
+          <RadioPrimitive.Root
             key={c}
-            type="button"
-            onClick={() => {
-              onChange(c)
-              if (c === "custom") onEditCustom?.()
-            }}
+            value={c}
+            disabled={disabled}
             data-selected={active}
-            className={"flex h-auto cursor-pointer flex-col"}
+            className="group flex h-auto min-w-0 cursor-pointer flex-col gap-1 rounded-sm border border-transparent p-1 text-foreground outline-none transition-colors focus-visible:ring-3 focus-visible:ring-ring/20 data-checked:bg-selection-bg data-checked:text-primary data-checked:hover:bg-selection-bg data-checked:hover:text-primary disabled:pointer-events-none disabled:opacity-50"
           >
             <span
-              className={cn(
-                "h-3.5 w-full rounded-sm border border-border",
-                active && "border-primary ring-1 ring-primary",
-              )}
+              aria-hidden="true"
+              className="h-3.5 w-full rounded-sm border border-border group-data-checked:border-primary group-data-checked:ring-1 group-data-checked:ring-primary"
               style={{ background: COLORMAP_GRADIENTS[c] }}
             />
-            <span
-              className={cn(
-                "font-mono text-[10px] wrap-anywhere whitespace-normal tracking-[0.04em] lowercase text-muted-foreground",
-                active && "text-primary",
-              )}
-            >
+            <span className="min-w-0 whitespace-normal wrap-anywhere font-mono text-label-md lowercase text-muted-foreground group-data-checked:text-primary">
               {c === "custom" ? customLabel : c}
             </span>
-          </Button>
+          </RadioPrimitive.Root>
         )
       })}
-    </div>
+    </RadioGroupPrimitive>
   )
 }

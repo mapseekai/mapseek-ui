@@ -2,9 +2,35 @@ import type { RasterStylePanelLabels } from "./labels"
 import type { ColormapPreset } from "./types"
 
 export const DEFAULT_RASTER_STYLE_PANEL_LABELS = {
+  mosaicSelection: "像素选择",
+  mosaicSelectionModes: {
+    first: "首个",
+    highest: "最高",
+    lowest: "最低",
+    mean: "平均值",
+    median: "中位数",
+  },
   colormapNone: "无配色",
   colormapNamed: "预设配色",
   colormapCustom: "自定义配色",
+  renderMode: "渲染方式",
+  renderSingle: "单波段",
+  renderRgb: "RGB 合成",
+  colormapStopValue: (position) => `色带节点 ${position} 数值`,
+  colormapStopColor: (position) => `色带节点 ${position} 颜色`,
+  addColormapStop: "添加色带节点",
+  removeColormapStop: (position) => `删除色带节点 ${position}`,
+  colormapNoDataColor: "色带无数据颜色",
+  customNoData: "自定义无数据值",
+  customStretchMinimum: (position) => `自定义拉伸 ${position} 最小值`,
+  customStretchMaximum: (position) => `自定义拉伸 ${position} 最大值`,
+  stretchPercentileLow: "拉伸百分位下限",
+  stretchPercentileHigh: "拉伸百分位上限",
+  stretchStandardDeviation: "拉伸标准差",
+  invalidNumber: (label) => `${label}不是有效数值`,
+  invalidColor: (label) => `${label}不是有效颜色`,
+  decrementValue: (label) => `减小${label}`,
+  incrementValue: (label) => `增大${label}`,
 } satisfies RasterStylePanelLabels
 
 export const DEFAULT_COLORMAP_PRESETS: ColormapPreset[] = [

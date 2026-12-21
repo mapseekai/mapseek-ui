@@ -7,12 +7,13 @@ vi.mock(
 )
 vi.mock("@/components/ui/input", async () => await import("../../ui/input"))
 vi.mock("@/components/ui/input-number", async () => await import("../../ui/input-number"))
+vi.mock("@/components/ui/field", async () => await import("../../ui/field"))
 vi.mock("@/lib/utils", async () => await import("../../lib/utils"))
 vi.mock("@/registry/lib/utils", async () => await import("../../lib/utils"))
 
-import { StretchControl } from "./StretchControl"
+import { StretchControl, type StretchControlLabels } from "./StretchControl"
 
-const labels = {
+const labels: StretchControlLabels = {
   modes: {
     custom: "Custom",
     minmax: "Min max",
@@ -23,6 +24,14 @@ const labels = {
   sigmaHint: "sigma =",
   sigmaSuffix: "mean +/- sigma",
   auto: "Auto",
+  customMinimum: (position) => `Range ${position} minimum copy`,
+  customMaximum: (position) => `Range ${position} maximum copy`,
+  percentileLow: "Percentile low copy",
+  percentileHigh: "Percentile high copy",
+  standardDeviation: "Sigma copy",
+  invalidNumber: (label) => `${label} is invalid`,
+  decrementValue: (label) => `Decrease ${label}`,
+  incrementValue: (label) => `Increase ${label}`,
 }
 
 const inputTag = (html: string, label: string) =>
@@ -34,9 +43,11 @@ describe("StretchControl", () => {
       <StretchControl value={{ mode: "stddev", sigma: 2 }} labels={labels} onChange={() => {}} />,
     )
 
-    const input = inputTag(html, "Stretch standard deviation")
+    const input = inputTag(html, "Sigma copy")
 
     expect(input).toContain('data-slot="input-number-input"')
+    expect(html).toContain('aria-label="Decrease Sigma copy"')
+    expect(html).toContain('aria-label="Increase Sigma copy"')
     expect(html).toContain('data-slot="input-number"')
     expect(html).toContain('data-step="any"')
     expect(html).toContain("pe-14")
@@ -52,8 +63,8 @@ describe("StretchControl", () => {
       />,
     )
 
-    const low = inputTag(html, "Stretch percentile low")
-    const high = inputTag(html, "Stretch percentile high")
+    const low = inputTag(html, "Percentile low copy")
+    const high = inputTag(html, "Percentile high copy")
 
     expect(low).toContain('data-slot="input-number-input"')
     expect(high).toContain('data-slot="input-number-input"')
@@ -71,12 +82,25 @@ describe("StretchControl", () => {
       />,
     )
 
-    const minimum = inputTag(html, "Custom stretch 1 minimum")
-    const maximum = inputTag(html, "Custom stretch 1 maximum")
+    const minimum = inputTag(html, "Range 1 minimum copy")
+    const maximum = inputTag(html, "Range 1 maximum copy")
 
     expect(minimum).toContain('data-slot="input-number-input"')
     expect(maximum).toContain('data-slot="input-number-input"')
     expect(html.match(/data-slot="input-number"/g) ?? []).toHaveLength(2)
     expect(html.match(/data-step="any"/g) ?? []).toHaveLength(2)
+  })
+
+  it("describes an invalid standard-deviation draft inline", () => {
+    const html = renderToStaticMarkup(
+      <StretchControl value={{ mode: "stddev", sigma: 0 }} labels={labels} onChange={() => {}} />,
+    )
+
+    const input = inputTag(html, "Sigma copy") ?? ""
+    expect(input).toContain('aria-invalid="true"')
+    expect(input).toMatch(/aria-describedby="[^"]+"/)
+    expect(html).toContain('data-slot="field-error"')
+    expect(html).toContain('role="alert"')
+    expect(html).toContain("Sigma copy is invalid")
   })
 })

@@ -2896,15 +2896,78 @@ export async function assertBlockInteraction(
 
   if (block === "raster-style-panel") {
     const demo = page.locator('[data-demo="raster-style-panel"]')
+    const panel = demo.locator('[data-slot="field-group"]')
+    const viewportWidth = page.viewportSize()?.width ?? 0
+    const gridColumnCount = (locator: Locator) =>
+      locator.evaluate((element) => {
+        const template = getComputedStyle(element).gridTemplateColumns.trim()
+        let count = 0
+        let depth = 0
+        let inTrack = false
+        for (const character of template) {
+          if (/\s/u.test(character) && depth === 0) {
+            inTrack = false
+            continue
+          }
+          if (!inTrack) {
+            count += 1
+            inTrack = true
+          }
+          if (character === "(") depth += 1
+          if (character === ")") depth -= 1
+        }
+        return count
+      })
+
+    await expect(panel).toBeVisible()
     await assertNoHorizontalOverflow(demo, `${path} raster style panel`)
-    await expect(demo).toContainText(localized(path, "波段", "Band"))
-    await expect(demo).toContainText(localized(path, "瓦片", "Tile"))
-    await expect(demo).toContainText(localized(path, "最小最大", "Min max"))
-    await demo.getByRole("radio", { name: localized(path, "RGB 合成", "RGB composite") }).click()
+    const firstFieldColumnCount = await gridColumnCount(
+      panel.locator(':scope > [data-slot="field"]').first(),
+    )
+    expect(firstFieldColumnCount).toBe(viewportWidth < 640 ? 1 : 2)
+    const picker = demo
+      .getByRole("radiogroup", { name: localized(path, "配色", "Colormap"), exact: true })
+      .last()
+    const pickerColumnCount = await gridColumnCount(picker)
+    expect(pickerColumnCount).toBe(viewportWidth < 640 ? 2 : 4)
+
+    const renderGroup = demo.getByRole("radiogroup", {
+      name: localized(path, "渲染方式", "Render mode"),
+      exact: true,
+    })
+    const singleRadio = renderGroup.getByRole("radio", {
+      name: localized(path, "单波段", "Single band"),
+      exact: true,
+    })
+    const rgbRadio = renderGroup.getByRole("radio", {
+      name: localized(path, "RGB 合成", "RGB composite"),
+      exact: true,
+    })
+    await singleRadio.focus()
+    await singleRadio.press("ArrowRight")
+    await expect(rgbRadio).toHaveAttribute("aria-checked", "true")
+    await expect(rgbRadio).toBeFocused()
+    const focusRing = await rgbRadio.evaluate((element) => getComputedStyle(element).boxShadow)
+    expect(focusRing).not.toBe("none")
     await expect(demo.locator('[data-demo-status="raster-style-panel"]')).toContainText(
       localized(path, "RGB 合成", "RGB composite"),
     )
-    await demo.locator('[data-demo-action="raster-style-panel-save"]').click()
+    const sigma = demo.getByRole("textbox", {
+      name: localized(path, "拉伸标准差", "Stretch standard deviation"),
+      exact: true,
+    })
+    const save = demo.locator('[data-demo-action="raster-style-panel-save"]')
+    await sigma.click()
+    await sigma.press("ControlOrMeta+A")
+    await sigma.press("0")
+    await expect(sigma).toHaveValue("0")
+    await expect(sigma).toHaveAttribute("aria-invalid", "true")
+    await expect(save).toBeDisabled()
+    await sigma.press("ControlOrMeta+A")
+    await sigma.press("2")
+    await expect(sigma).toHaveValue("2")
+    await expect(save).toBeEnabled()
+    await save.click()
     await expect(demo.locator('[data-demo-status="raster-style-panel"]')).toContainText(
       localized(path, "已保存样式", "Saved style"),
     )
@@ -2912,6 +2975,48 @@ export async function assertBlockInteraction(
     await expect(demo.locator('[data-demo-status="raster-style-panel"]')).toContainText(
       localized(path, "重置", "Reset"),
     )
+
+    const colormapMode = demo
+      .getByRole("radiogroup", { name: localized(path, "配色", "Colormap"), exact: true })
+      .first()
+    await colormapMode
+      .getByRole("radio", { name: localized(path, "自定义配色", "Custom"), exact: true })
+      .click()
+    const dialog = page.getByRole("dialog", {
+      name: localized(path, "自定义配色方案", "Custom colormap"),
+      exact: true,
+    })
+    await expect(dialog).toBeVisible()
+    let removeButtons = dialog.getByRole("button", {
+      name: localized(path, "删除色停", "Remove stop"),
+      exact: true,
+    })
+    await expect(removeButtons).toHaveCount(2)
+    for (const button of await removeButtons.all()) await expect(button).toBeDisabled()
+    await dialog
+      .getByRole("button", { name: localized(path, "添加色停", "Add stop"), exact: true })
+      .click()
+    removeButtons = dialog.getByRole("button", {
+      name: localized(path, "删除色停", "Remove stop"),
+      exact: true,
+    })
+    await expect(removeButtons).toHaveCount(3)
+    await expect(removeButtons.first()).toBeEnabled()
+    const removeBox = await removeButtons.first().boundingBox()
+    expect(Math.round(removeBox?.width ?? 0)).toBe(24)
+    expect(Math.round(removeBox?.height ?? 0)).toBe(24)
+    await removeButtons.first().hover()
+    const removeHoverBackground = await removeButtons
+      .first()
+      .evaluate((element) => getComputedStyle(element).backgroundColor)
+    expect(removeHoverBackground).not.toBe("rgba(0, 0, 0, 0)")
+    await removeButtons.first().click()
+    removeButtons = dialog.getByRole("button", {
+      name: localized(path, "删除色停", "Remove stop"),
+      exact: true,
+    })
+    await expect(removeButtons).toHaveCount(2)
+    for (const button of await removeButtons.all()) await expect(button).toBeDisabled()
   }
 
   if (block === "style-color-input") {

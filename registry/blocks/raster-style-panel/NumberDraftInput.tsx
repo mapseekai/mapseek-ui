@@ -1,11 +1,11 @@
-import { useEffect, useRef, useState } from "react"
+import { useEffect, useId, useRef, useState } from "react"
+import { Field, FieldError } from "@/components/ui/field"
 import { InputNumber } from "@/components/ui/input-number"
 
 export type NumberDraftReporter = (key: string, valid: boolean | null) => void
 
 /** @deprecated Use the InputNumber reserveControls prop. */
-export const RASTER_INPUT_NUMBER_CLASS =
-  "[&_[data-slot=input-number-group]]:pe-14 [&_[data-slot=input-number-controls]]:absolute [&_[data-slot=input-number-controls]]:end-0 [&_[data-slot=input-number-controls]]:top-0"
+export const RASTER_INPUT_NUMBER_CLASS = ""
 
 export interface NumberDraftInputProps {
   id: string
@@ -16,6 +16,10 @@ export interface NumberDraftInputProps {
   validate?: (value: number) => boolean
   min?: number
   max?: number
+  decrementLabel?: string
+  incrementLabel?: string
+  errorMessage: string
+  disabled?: boolean
 }
 
 export function NumberDraftInput({
@@ -27,8 +31,14 @@ export function NumberDraftInput({
   validate = (next) => Number.isFinite(next),
   min,
   max,
+  decrementLabel,
+  incrementLabel,
+  errorMessage,
+  disabled,
 }: NumberDraftInputProps) {
   const [draft, setDraft] = useState<number | null>(value)
+  const [invalid, setInvalid] = useState(() => !Number.isFinite(value) || !validate(value))
+  const errorId = `${useId()}-error`
   const reportRef = useRef(report)
   const validateRef = useRef(validate)
   const onValidRef = useRef(onValid)
@@ -41,25 +51,36 @@ export function NumberDraftInput({
 
   useEffect(() => {
     setDraft(value)
-    reportRef.current?.(id, validateRef.current(value))
+    const valid = Number.isFinite(value) && validateRef.current(value)
+    setInvalid(!valid)
+    reportRef.current?.(id, valid)
     return () => reportRef.current?.(id, null)
   }, [id, value])
 
   return (
-    <InputNumber
-      allowOutOfRange
-      aria-label={label}
-      reserveControls
-      max={max}
-      min={min}
-      step="any"
-      value={draft}
-      onValueChange={(next) => {
-        setDraft(next)
-        const valid = next !== null && Number.isFinite(next) && validateRef.current(next)
-        reportRef.current?.(id, valid)
-        if (valid) onValidRef.current(next)
-      }}
-    />
+    <Field data-invalid={invalid || undefined}>
+      <InputNumber
+        allowOutOfRange
+        aria-label={label}
+        aria-invalid={invalid || undefined}
+        aria-describedby={invalid ? errorId : undefined}
+        reserveControls
+        decrementLabel={decrementLabel}
+        disabled={disabled}
+        incrementLabel={incrementLabel}
+        max={max}
+        min={min}
+        step="any"
+        value={draft}
+        onValueChange={(next) => {
+          setDraft(next)
+          const valid = next !== null && Number.isFinite(next) && validateRef.current(next)
+          setInvalid(!valid)
+          reportRef.current?.(id, valid)
+          if (valid) onValidRef.current(next)
+        }}
+      />
+      {invalid ? <FieldError id={errorId}>{errorMessage}</FieldError> : null}
+    </Field>
   )
 }

@@ -143,6 +143,7 @@ export interface RasterStylePanelProps {
   value: RasterStyleValue
   onChange: (next: RasterStyleValue) => void
   onValidityChange?: (valid: boolean) => void
+  disabled?: boolean
   /** Changes when authoritative profile data is replaced, even if scalar values are equal. */
   resetKey?: string | number
   /** Total bands available in the raster. Enables single-band/RGB choices. */
@@ -199,6 +200,7 @@ export interface CustomColormapLabels {
 export interface CustomColormapEditorProps {
   value: CustomColormap
   onChange: (next: CustomColormap) => void
+  disabled?: boolean
   /** Preset gradients shown under "import"; defaults to DEFAULT_COLORMAP_PRESETS. */
   presets?: ColormapPreset[]
   labels: CustomColormapLabels

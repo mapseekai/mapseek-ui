@@ -20829,6 +20829,13 @@ export const componentApiCatalog: Readonly<Record<string, readonly ComponentApiE
       "name": "ColormapPicker",
       "props": [
         {
+          "name": "ariaLabel",
+          "type": "string",
+          "required": true,
+          "descriptionZh": "组件属性 ariaLabel",
+          "descriptionEn": "Component property aria label"
+        },
+        {
           "name": "customLabel",
           "type": "string",
           "required": true,
@@ -20926,6 +20933,17 @@ export const componentApiCatalog: Readonly<Record<string, readonly ComponentApiE
           "descriptionEn": "Controlled value"
         },
         {
+          "name": "disabled",
+          "type": "boolean",
+          "enumValues": [
+            "false",
+            "true"
+          ],
+          "required": false,
+          "descriptionZh": "是否禁用交互",
+          "descriptionEn": "Whether interaction is disabled"
+        },
+        {
           "name": "minStops",
           "type": "number",
           "required": false,
@@ -20995,6 +21013,17 @@ export const componentApiCatalog: Readonly<Record<string, readonly ComponentApiE
           "required": false,
           "descriptionZh": "Optional authoritative bounds for custom stretch and colormap stop values.",
           "descriptionEn": "Optional authoritative bounds for custom stretch and colormap stop values."
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "enumValues": [
+            "false",
+            "true"
+          ],
+          "required": false,
+          "descriptionZh": "是否禁用交互",
+          "descriptionEn": "Whether interaction is disabled"
         },
         {
           "name": "mosaic",
@@ -21084,6 +21113,17 @@ export const componentApiCatalog: Readonly<Record<string, readonly ComponentApiE
           "required": false,
           "descriptionZh": "组件属性 dataRange",
           "descriptionEn": "Component property data range"
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "enumValues": [
+            "false",
+            "true"
+          ],
+          "required": false,
+          "descriptionZh": "是否禁用交互",
+          "descriptionEn": "Whether interaction is disabled"
         },
         {
           "name": "outputCount",

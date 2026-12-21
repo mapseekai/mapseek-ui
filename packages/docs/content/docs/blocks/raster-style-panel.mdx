@@ -32,16 +32,18 @@ import {
 
 ## 用法
 
-由调用方持有 `value`，在 `onChange` 中写回样式草稿。传入 `bandCount`、`autoRange` 和完整 `labels` 后，面板会根据单波段或 RGB 合成切换可用控件。该面板只负责样式设置，不展示栅格元数据。自定义拉伸和内联自定义色带值需要可信的最小/最大边界时，传入 `dataRange`；数值字段使用基础 `InputNumber`，NoData 有意不受该范围约束。
+由调用方持有 `value`，在 `onChange` 中写回样式草稿。传入 `bandCount`、`autoRange` 和 `labels` 后，面板会根据单波段或 RGB 合成切换可用控件。该面板只负责样式设置，不展示栅格元数据。自定义拉伸和内联自定义色带值需要可信的最小/最大边界时，传入 `dataRange`；数值字段使用基础 `InputNumber`，NoData 有意不受该范围约束。
+
+设置 `disabled` 会真实禁用选择器、单选项、输入框、步进按钮和色带操作，键盘与指针都不能再触发修改。组件自带中文内部文案；通过 `RasterStylePanelLabels` 中的字段或生成函数可以覆盖色带节点、拉伸范围、错误提示以及增减按钮等可访问名称。字段行在 640px 以下折叠为单列，配色选项切换为两列。
 
 ## 公开导出与 Props
 
-导出 `RasterStylePanel`、`ColormapPicker`、`StretchControl`、色带工具、默认预设，以及 `RasterStyleValue`、`RasterStyleLabels`、`RasterStylePanelProps` 等类型。
+导出 `RasterStylePanel`、`ColormapPicker`、`StretchControl`、色带工具、默认预设，以及 `RasterStyleValue`、`RasterStyleLabels`、`RasterStylePanelLabels`、`RasterStylePanelProps` 等类型。`RasterStylePanelProps.disabled` 用于禁用整个编辑器。
 
 ## 加载、空态、错误与状态
 
-组件自身不拉取栅格元数据；外层负责加载和错误状态。`onValidityChange` 用于禁用保存按钮，`resetKey` 用于 authoritative 数据替换后重置草稿输入。
+组件自身不拉取栅格元数据；外层负责加载和错误状态。无效草稿会在对应字段旁渲染 `FieldError`，并通过 `aria-invalid` 与 `aria-describedby` 关联错误；`onValidityChange` 仍可用于禁用保存按钮。`resetKey` 用于 authoritative 数据替换后重置草稿输入。
 
 ## 无障碍
 
-所有表单控件需要由调用方提供本地化 label。校验错误不要只改变颜色，应同步到状态栏或保存按钮禁用状态。
+字段使用 `FieldGroup`、`FieldLabel` 或 `FieldLegend` 建立可点击、可朗读的标签关系。渲染方式、拼接像素选择和配色选择使用单选组语义，当前状态与键盘焦点不依赖颜色表达。内置文案可全部注入本地化版本；外层若展示保存或重置结果，应使用单一的礼貌 live region 播报状态。

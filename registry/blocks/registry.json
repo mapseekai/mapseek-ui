@@ -874,6 +874,7 @@
         "@mapseek/button",
         "@mapseek/button-radio-group",
         "@mapseek/color-input",
+        "@mapseek/field",
         "@mapseek/input",
         "@mapseek/input-number",
         "@mapseek/select",
@@ -953,7 +954,7 @@
           "target": "@components/blocks/raster-style-panel/types.ts"
         }
       ],
-      "dependencies": ["@tabler/icons-react"]
+      "dependencies": ["@base-ui/react", "@tabler/icons-react"]
     },
     {
       "name": "resource-detail-drawer",

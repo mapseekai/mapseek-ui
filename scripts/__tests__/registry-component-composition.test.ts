@@ -39,7 +39,9 @@ describe("registry component composition", () => {
     )
 
     expect(trigger).not.toContain("hover:bg-")
-    expect(select).toContain("data-highlighted:bg-accent data-highlighted:text-accent-foreground")
+    expect(select).toContain(
+      "data-highlighted:bg-accent/50 data-highlighted:text-accent-foreground",
+    )
   })
 
   it("renders one Base UI slider thumb for scalar values", async () => {
@@ -96,6 +98,13 @@ describe("registry component composition", () => {
     )
   })
 
+  it("publishes RasterStylePanel with its direct Field dependency", async () => {
+    const item = await blockRegistryItem("raster-style-panel")
+
+    expect(item.registryDependencies).toEqual(expect.arrayContaining(["@mapseek/field"]))
+    expect(item.files.map((file) => file.path)).toContain("raster-style-panel/numeric-range.ts")
+  })
+
   it("uses one typography style for add-field form labels", async () => {
     const addFieldForm = await readFile("registry/blocks/add-field-form/AddFieldForm.tsx", "utf8")
 
@@ -143,18 +152,16 @@ describe("registry component composition", () => {
     )
   })
 
-  it("marks selected split-tool options on the left edge only", async () => {
+  it("marks selected split-tool options with a trailing checkmark and soft selection", async () => {
     const splitToolPicker = await readFile(
       "registry/blocks/split-tool-picker/SplitToolPicker.tsx",
       "utf8",
     )
 
-    expect(splitToolPicker).toContain('variant="menu"')
-    const button = await readFile("registry/ui/button.tsx", "utf8")
-    expect(button).toContain("border-y-0 border-e-0 border-s-2 border-s-transparent")
+    expect(splitToolPicker).toContain('variant="ghost"')
     expect(splitToolPicker).toContain("selected={selected}")
-    expect(button).toContain("data-[selected=true]:border-s-primary")
-    expect(splitToolPicker).not.toContain("border-selection-bg")
+    expect(splitToolPicker).toContain("items-start")
+    expect(splitToolPicker).toContain("IconCheck")
   })
 
   it("uses a persistent selection surface and semantics for layer-panel items", async () => {

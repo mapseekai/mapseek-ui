@@ -1,3 +1,5 @@
+"use client"
+
 import { IconAlertTriangle, IconTrash } from "@tabler/icons-react"
 import * as React from "react"
 import { cn } from "@/registry/lib/utils"
@@ -33,6 +35,13 @@ function ConfirmProvider({ children }: { children: React.ReactNode }) {
     pendingRef.current = pending
   }, [pending])
 
+  React.useEffect(() => {
+    return () => {
+      pendingRef.current?.resolve(false)
+      pendingRef.current = null
+    }
+  }, [])
+
   const confirm = React.useCallback<ConfirmFn>((options) => {
     // Concurrency guard: if another confirm is still open, resolve it false
     // first so the previous awaiter does not leak.
@@ -41,13 +50,16 @@ function ConfirmProvider({ children }: { children: React.ReactNode }) {
       prev.resolve(false)
     }
     return new Promise<boolean>((resolve) => {
-      setPending({ options, resolve })
+      const next: PendingConfirm = { options, resolve }
+      pendingRef.current = next
+      setPending(next)
     })
   }, [])
 
   const close = React.useCallback((value: boolean) => {
     const current = pendingRef.current
     if (!current) return
+    pendingRef.current = null
     current.resolve(value)
     setPending(null)
   }, [])
@@ -83,7 +95,7 @@ function ConfirmProvider({ children }: { children: React.ReactNode }) {
             )}
             <DialogFooter>
               <Button variant="outline" size="sm" onClick={() => close(false)}>
-                {options.cancelText ?? "取消"}
+                {options.cancelText ?? "Cancel"}
               </Button>
               <Button
                 variant={isDestructive ? "destructive" : "default"}
@@ -91,7 +103,7 @@ function ConfirmProvider({ children }: { children: React.ReactNode }) {
                 onClick={() => close(true)}
               >
                 {isDestructive && <IconTrash size={14} stroke={1.8} className="-ml-0.5 shrink-0" />}
-                {options.confirmText ?? (isDestructive ? "删除" : "确认")}
+                {options.confirmText ?? (isDestructive ? "Delete" : "Confirm")}
               </Button>
             </DialogFooter>
           </DialogContent>

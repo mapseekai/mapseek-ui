@@ -29,7 +29,7 @@ describe("Sidebar", () => {
     expect(markup).toContain('data-slot="sidebar-menu-button"')
     expect(markup).toContain("text-body-sm")
     expect(markup).toContain("text-body-md")
-    expect(markup).toContain("rounded-none")
+    expect(markup).toContain("rounded-md")
   })
 
   it("exports a mobile hook that is safe to import during server rendering", () => {

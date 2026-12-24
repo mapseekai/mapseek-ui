@@ -42,7 +42,6 @@ jobs:
       - name: Verify and build documentation
         env:
           NEXT_PUBLIC_BASE_PATH: /mapseek-ui
-          VITE_BASE_PATH: /mapseek-ui/showcase/
         run: pnpm run docs:verify
 
       - name: Configure GitHub Pages

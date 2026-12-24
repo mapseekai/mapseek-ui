@@ -21,7 +21,7 @@ Present user, assistant, and system messages.
 
 ## Usage
 
-Set `Message`’s `from` prop to `user`, `assistant`, or `system` and put the body inside `MessageContent`.
+Set `Message`'s `from` prop to `user`, `assistant`, or `system` and put the body inside `MessageContent`.
 
 To display alternative responses, put each response in `MessageBranchContent` inside a `MessageBranch`. By default, only the selected response renders at first. Once selected, a response stays mounted while hidden so it keeps its local state. Give each response a stable React `key` if their order can change.
 

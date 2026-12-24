@@ -1,4 +1,4 @@
-import type { CrsItem } from "../crs-picker"
+import type { CrsItem } from "@/components/blocks/crs-picker"
 
 import type { MapCoordinateStatusLabels } from "./labels"
 

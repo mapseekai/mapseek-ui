@@ -14,7 +14,10 @@ it("gives raster fields and colormap options responsive columns", async () => {
 })
 
 it("keeps raster status in one polite atomic live region", async () => {
-  const showcase = await readFile("showcase/src/showcases/RasterStylePanelShowcase.tsx", "utf8")
+  const showcase = await readFile(
+    "packages/docs/src/showcases/RasterStylePanelShowcase.tsx",
+    "utf8",
+  )
 
   expect(showcase).toContain('aria-live="polite"')
   expect(showcase).toContain("aria-atomic")

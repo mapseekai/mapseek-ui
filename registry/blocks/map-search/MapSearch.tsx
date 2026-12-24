@@ -1,3 +1,5 @@
+"use client"
+
 import { IconChevronLeft, IconMapPin, IconSearch, IconX } from "@tabler/icons-react"
 import * as React from "react"
 
@@ -100,7 +102,12 @@ function MapSearch({
   const longitudeErrorId = React.useId()
   const latitudeErrorId = React.useId()
 
+  const didMountRef = React.useRef(false)
   React.useEffect(() => {
+    if (!didMountRef.current) {
+      didMountRef.current = true
+      return
+    }
     if (collapsed) expandButtonRef.current?.focus()
   }, [collapsed])
 

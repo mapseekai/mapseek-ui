@@ -67,16 +67,30 @@ export function getMediaCategory(data: AttachmentData): AttachmentMediaCategory 
   }
 }
 
-export function getAttachmentLabel(data: AttachmentData) {
-  if (data.type === "source-document") return data.title || data.filename || "Source"
-  return data.filename || (getMediaCategory(data) === "image" ? "Image" : "Attachment")
+export interface AttachmentLabels {
+  source?: string
+  image?: string
+  attachment?: string
+}
+
+export function getAttachmentLabel(data: AttachmentData, labels?: AttachmentLabels) {
+  if (data.type === "source-document")
+    return data.title || data.filename || labels?.source || "Source"
+  return (
+    data.filename ||
+    (getMediaCategory(data) === "image"
+      ? (labels?.image ?? "Image")
+      : (labels?.attachment ?? "Attachment"))
+  )
 }
 
 const AttachmentsContext = createContext<AttachmentVariant | null>(null)
+const AttachmentsLabelsContext = createContext<AttachmentLabels | undefined>(undefined)
 const AttachmentContext = createContext<{
   data: AttachmentData
   mediaCategory: AttachmentMediaCategory
   variant: AttachmentVariant
+  labels?: AttachmentLabels
   onRemove?: () => void
 } | null>(null)
 
@@ -86,46 +100,62 @@ export function useAttachmentContext() {
   return context
 }
 
-export type AttachmentsProps = ComponentProps<"ul"> & { variant?: AttachmentVariant }
+export type AttachmentsProps = ComponentProps<"ul"> & {
+  variant?: AttachmentVariant
+  labels?: AttachmentLabels
+}
 
 export function Attachments({
   className,
   children,
   variant = "inline",
+  labels,
   ...props
 }: AttachmentsProps) {
   return (
     <AttachmentsContext.Provider value={variant}>
-      <ul
-        aria-label="Attachments"
-        className={cn(
-          "flex gap-1.5",
-          variant === "list" ? "flex-col" : "flex-wrap items-start",
-          className,
-        )}
-        data-slot="attachments"
-        data-variant={variant}
-        {...props}
-      >
-        {children}
-      </ul>
+      <AttachmentsLabelsContext.Provider value={labels}>
+        <ul
+          aria-label="Attachments"
+          className={cn(
+            "flex gap-1.5",
+            variant === "list" ? "flex-col" : "flex-wrap items-start",
+            className,
+          )}
+          data-slot="attachments"
+          data-variant={variant}
+          {...props}
+        >
+          {children}
+        </ul>
+      </AttachmentsLabelsContext.Provider>
     </AttachmentsContext.Provider>
   )
 }
 
 export type AttachmentProps = HTMLAttributes<HTMLElement> & {
   data: AttachmentData
+  labels?: AttachmentLabels
   onRemove?: () => void
 }
 
-export function Attachment({ className, data, onRemove, children, ...props }: AttachmentProps) {
+export function Attachment({
+  className,
+  data,
+  labels: labelsProp,
+  onRemove,
+  children,
+  ...props
+}: AttachmentProps) {
   const listVariant = useContext(AttachmentsContext)
+  const listLabels = useContext(AttachmentsLabelsContext)
   const variant = listVariant ?? "inline"
+  const labels = labelsProp ?? listLabels
   const mediaCategory = getMediaCategory(data)
   const Element = listVariant ? "li" : "div"
 
   return (
-    <AttachmentContext.Provider value={{ data, mediaCategory, variant, onRemove }}>
+    <AttachmentContext.Provider value={{ data, mediaCategory, variant, labels, onRemove }}>
       <Element
         className={cn(
           "relative flex min-w-0 max-w-full gap-1.5 rounded-md border border-border bg-card text-body-sm",
@@ -147,7 +177,7 @@ export function Attachment({ className, data, onRemove, children, ...props }: At
 export type AttachmentPreviewProps = ComponentProps<"div">
 
 export function AttachmentPreview({ className, children, ...props }: AttachmentPreviewProps) {
-  const { data, mediaCategory, variant } = useAttachmentContext()
+  const { data, mediaCategory, variant, labels } = useAttachmentContext()
   const Icon = mediaIcons[mediaCategory]
   const image = data.type === "file" && mediaCategory === "image" && data.url
   const size = variant === "grid" ? 88 : variant === "list" ? 28 : 20
@@ -166,7 +196,7 @@ export function AttachmentPreview({ className, children, ...props }: AttachmentP
       {children ??
         (image ? (
           <img
-            alt={getAttachmentLabel(data)}
+            alt={getAttachmentLabel(data, labels)}
             className="size-full object-cover"
             height={size}
             src={image}
@@ -187,8 +217,8 @@ export function AttachmentInfo({
   showMediaType = false,
   ...props
 }: AttachmentInfoProps) {
-  const { data } = useAttachmentContext()
-  const label = getAttachmentLabel(data)
+  const { data, labels } = useAttachmentContext()
+  const label = getAttachmentLabel(data, labels)
 
   return (
     <div className={cn("min-w-0 flex-1", className)} data-slot="attachment-info" {...props}>

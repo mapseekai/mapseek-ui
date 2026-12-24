@@ -43,7 +43,7 @@ export function MessageContent({ className, ...props }: MessageContentProps) {
     <div
       className={cn(
         "min-w-0 wrap-break-word text-body-md",
-        "group-data-[role=user]/message:border group-data-[role=user]/message:border-border group-data-[role=user]/message:bg-secondary group-data-[role=user]/message:px-3 group-data-[role=user]/message:py-2",
+        "group-data-[role=user]/message:rounded-md group-data-[role=user]/message:border group-data-[role=user]/message:border-border group-data-[role=user]/message:bg-secondary group-data-[role=user]/message:px-3 group-data-[role=user]/message:py-2",
         className,
       )}
       data-slot="message-content"

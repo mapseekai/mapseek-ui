@@ -29,6 +29,7 @@ export type ProcessingTimelineLabels = {
   emptyTitle: string
   emptyDescription: string
   log: string
+  states?: Partial<Record<NonNullable<TimelineStep["state"]>, string>>
 }
 
 export type ProcessingTimelineProps = {

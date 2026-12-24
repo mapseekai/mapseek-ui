@@ -1,3 +1,5 @@
+"use client"
+
 import { IconSearch } from "@tabler/icons-react"
 import { useId, useMemo, useState } from "react"
 import { CopyButton } from "@/components/ui/copy-button"

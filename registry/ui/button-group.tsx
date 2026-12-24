@@ -1,3 +1,5 @@
+"use client"
+
 import { mergeProps } from "@base-ui/react/merge-props"
 import { useRender } from "@base-ui/react/use-render"
 import { cva, type VariantProps } from "class-variance-authority"
@@ -44,7 +46,7 @@ function ButtonGroupText({ className, render, ...props }: useRender.ComponentPro
     props: mergeProps<"div">(
       {
         className: cn(
-          "flex h-auto items-center rounded-md border border-border bg-muted px-2.5 text-body-md text-muted-foreground",
+          "flex h-auto items-center rounded-md border border-border bg-muted px-2.5 text-body-md text-foreground",
           className,
         ),
       },

@@ -22,7 +22,7 @@ export function ComponentApi({ registryName, locale }: ComponentApiProps) {
       ? {
           heading: "API Reference",
           subtitle:
-            "Configurable props extracted from component TypeScript definitions. Standard HTML and Base UI attributes are also inherited.",
+            "Props extracted from component TypeScript definitions. Standard HTML and Base UI attributes are also passed through.",
           prop: "Property",
           desc: "Description",
           type: "Type",
@@ -33,7 +33,7 @@ export function ComponentApi({ registryName, locale }: ComponentApiProps) {
       : {
           heading: "API 参数",
           subtitle:
-            "以下参数由组件 TypeScript 类型定义自动提取，其余原生 HTML / Base UI 属性均默认透传支持。",
+            "参数由组件 TypeScript 类型定义自动提取，其余原生 HTML 与 Base UI 属性默认透传。",
           prop: "参数",
           desc: "说明",
           type: "类型",
@@ -66,7 +66,9 @@ export function ComponentApi({ registryName, locale }: ComponentApiProps) {
           <div key={entry.name} id={anchorFor(entry.name)} className={styles.block}>
             <div className={styles.blockHeader}>
               <h3 className={styles.blockTitle}>{entry.name}</h3>
-              <span className={styles.propCount}>{entry.props.length} props</span>
+              <span className={styles.propCount}>
+                {locale === "en" ? `${entry.props.length} props` : `${entry.props.length} 个参数`}
+              </span>
             </div>
 
             {entry.props.length > 0 ? (

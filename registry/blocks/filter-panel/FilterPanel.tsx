@@ -1,3 +1,5 @@
+"use client"
+
 import { IconAdjustmentsAlt, IconCode, IconEye, IconPlus, IconX } from "@tabler/icons-react"
 import * as React from "react"
 import { Button } from "@/components/ui/button"

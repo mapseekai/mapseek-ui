@@ -379,6 +379,192 @@
           "target": "@components/ai-elements/inline-citation.tsx"
         }
       ]
+    },
+    {
+      "name": "ai-chain-of-thought",
+      "type": "registry:component",
+      "title": "AI Chain of Thought",
+      "description": "Collapsible reasoning steps with icons, descriptions, and search result badges.",
+      "categories": ["ai"],
+      "registryDependencies": [
+        "@mapseek/theme",
+        "@mapseek/utils",
+        "@mapseek/badge",
+        "@mapseek/collapsible"
+      ],
+      "dependencies": ["@tabler/icons-react"],
+      "files": [
+        {
+          "path": "chain-of-thought.tsx",
+          "type": "registry:component",
+          "target": "@components/ai-elements/chain-of-thought.tsx"
+        }
+      ]
+    },
+    {
+      "name": "ai-chat",
+      "type": "registry:component",
+      "title": "AI Chat",
+      "description": "Scrollable chat thread shell composed from Message Scroller and Message.",
+      "categories": ["ai"],
+      "registryDependencies": [
+        "@mapseek/theme",
+        "@mapseek/utils",
+        "@mapseek/message",
+        "@mapseek/message-scroller"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "chat.tsx",
+          "type": "registry:component",
+          "target": "@components/ai-elements/chat.tsx"
+        }
+      ]
+    },
+    {
+      "name": "ai-checkpoint",
+      "type": "registry:component",
+      "title": "AI Checkpoint",
+      "description": "Conversation checkpoint divider with optional restore action and tooltip.",
+      "categories": ["ai"],
+      "registryDependencies": [
+        "@mapseek/theme",
+        "@mapseek/utils",
+        "@mapseek/button",
+        "@mapseek/separator",
+        "@mapseek/tooltip"
+      ],
+      "dependencies": ["@tabler/icons-react"],
+      "files": [
+        {
+          "path": "checkpoint.tsx",
+          "type": "registry:component",
+          "target": "@components/ai-elements/checkpoint.tsx"
+        }
+      ]
+    },
+    {
+      "name": "ai-context",
+      "type": "registry:component",
+      "title": "AI Context",
+      "description": "Model context window token usage indicator with hover breakdown.",
+      "categories": ["ai"],
+      "registryDependencies": [
+        "@mapseek/theme",
+        "@mapseek/utils",
+        "@mapseek/button",
+        "@mapseek/hover-card",
+        "@mapseek/progress"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "context.tsx",
+          "type": "registry:component",
+          "target": "@components/ai-elements/context.tsx"
+        }
+      ]
+    },
+    {
+      "name": "ai-file-tree",
+      "type": "registry:component",
+      "title": "AI File Tree",
+      "description": "Expandable repository file tree with selection and inline actions.",
+      "categories": ["ai"],
+      "registryDependencies": ["@mapseek/theme", "@mapseek/utils", "@mapseek/collapsible"],
+      "dependencies": ["@tabler/icons-react"],
+      "files": [
+        {
+          "path": "file-tree.tsx",
+          "type": "registry:component",
+          "target": "@components/ai-elements/file-tree.tsx"
+        }
+      ]
+    },
+    {
+      "name": "ai-stack-trace",
+      "type": "registry:component",
+      "title": "AI Stack Trace",
+      "description": "Parsed error stack trace viewer with collapsible frames and copy action.",
+      "categories": ["ai"],
+      "registryDependencies": [
+        "@mapseek/theme",
+        "@mapseek/utils",
+        "@mapseek/button",
+        "@mapseek/collapsible"
+      ],
+      "dependencies": ["@tabler/icons-react"],
+      "files": [
+        {
+          "path": "stack-trace.tsx",
+          "type": "registry:component",
+          "target": "@components/ai-elements/stack-trace.tsx"
+        }
+      ]
+    },
+    {
+      "name": "ai-subagent",
+      "type": "registry:component",
+      "title": "AI Subagent",
+      "description": "Collapsible subagent run displaying status, nested tool steps, and result.",
+      "categories": ["ai"],
+      "registryDependencies": [
+        "@mapseek/theme",
+        "@mapseek/utils",
+        "@mapseek/badge",
+        "@mapseek/collapsible"
+      ],
+      "dependencies": ["@tabler/icons-react"],
+      "files": [
+        {
+          "path": "subagent.tsx",
+          "type": "registry:component",
+          "target": "@components/ai-elements/subagent.tsx"
+        }
+      ]
+    },
+    {
+      "name": "ai-terminal",
+      "type": "registry:component",
+      "title": "AI Terminal",
+      "description": "Streaming command output viewer with built-in ANSI formatting and controls.",
+      "categories": ["ai"],
+      "registryDependencies": [
+        "@mapseek/theme",
+        "@mapseek/utils",
+        "@mapseek/button",
+        "@mapseek/ai-shimmer"
+      ],
+      "dependencies": ["@tabler/icons-react"],
+      "files": [
+        {
+          "path": "terminal.tsx",
+          "type": "registry:component",
+          "target": "@components/ai-elements/terminal.tsx"
+        }
+      ]
+    },
+    {
+      "name": "ai-test-results",
+      "type": "registry:component",
+      "title": "AI Test Results",
+      "description": "Test suite summary, progress bar, case statuses, and failure stack traces.",
+      "categories": ["ai"],
+      "registryDependencies": [
+        "@mapseek/theme",
+        "@mapseek/utils",
+        "@mapseek/badge",
+        "@mapseek/collapsible"
+      ],
+      "dependencies": ["@tabler/icons-react"],
+      "files": [
+        {
+          "path": "test-results.tsx",
+          "type": "registry:component",
+          "target": "@components/ai-elements/test-results.tsx"
+        }
+      ]
     }
   ]
 }

@@ -10,7 +10,7 @@ import { ShowcaseDemo } from "@/components/ShowcaseDemo"
 import { RegistryInstall } from "@/components/RegistryItem"
 
 
-CrsPicker 是坐标参考系选择器。它把内置 EPSG、搜索、分组和受控选择组合成一个地图产品常用控件；坐标转换、投影能力校验和地图引擎重载由调用方处理。
+CrsPicker 提供坐标参考系的两种统一形态：基于命令面板的 `CrsPicker`（适合弹窗与面板内常驻搜索）和基于下拉框的 `CrsCombobox`（适合表单字段选择，内置 CGCS2000 3°/6° 分带）。两者共享统一的 EPSG 数据源与分组结构；坐标转换、投影能力校验和地图引擎重载由调用方处理。
 
 ## 安装
 
@@ -20,7 +20,9 @@ CrsPicker 是坐标参考系选择器。它把内置 EPSG、搜索、分组和�
 
 ```tsx
 import {
+  CrsCombobox,
   CrsPicker,
+  type CrsComboboxProps,
   type CrsItem,
   type CrsPickerLabels,
   type CrsPickerProps,
@@ -29,15 +31,15 @@ import {
 
 ## 受控 CRS 选择
 
-<ShowcaseDemo registryName="crs-picker" title="受控 CRS 选择" description="示例保留 allowedEpsgs 子集、自定义 extraItems、EPSG 覆盖和受控 onChange 日志。" minHeight={560} />
+<ShowcaseDemo registryName="crs-picker" title="受控 CRS 选择" description="示例覆盖 CrsPicker（allowedEpsgs 子集、自定义 extraItems、受控日志）与 CrsCombobox（表单下拉选择）。" minHeight={560} />
 
 ## 用法
 
-默认不传 `allowedEpsgs` 时展示全部内置条目。每项固定显示两行：EPSG 编号与 CRS 名称。需要限制地图引擎支持范围时传入 `allowedEpsgs`；需要追加工程私有 CRS 或覆盖内置名称时传入 `extraItems`。受控模式下传 `value` 和 `onChange`，非受控模式下传 `defaultValue`。
+默认不传 `allowedEpsgs` 时展示全部内置条目。每项固定显示两行：EPSG 编号与 CRS 名称。需要限制地图引擎支持范围时传入 `allowedEpsgs`；需要追加工程私有 CRS 或覆盖内置名称时传入 `extraItems`。表单字段场景使用 `CrsCombobox`，命令面板或弹窗内常驻搜索使用 `CrsPicker`。
 
 ## 公开导出与 Props
 
-导出 `CrsPicker`、`buildCrsList`、`DEFAULT_CRS_ITEMS`、`DEFAULT_CRS_PICKER_LABELS`、`CrsItem`、`CrsKind`、`CrsPickerProps` 和 `CrsPickerLabels`。关键 props 是 `value`、`defaultValue`、`onChange`、`allowedEpsgs`、`extraItems`、`labels` 和 `className`。
+导出 `CrsPicker`、`CrsCombobox`、`buildCrsList`、`buildExtendedCrsList`、`DEFAULT_CRS_ITEMS`、`EXTENDED_CRS_ITEMS`、`DEFAULT_CRS_PICKER_LABELS`、`DEFAULT_CRS_COMBOBOX_LABELS`、`CrsItem`、`CrsKind`、`CrsPickerProps`、`CrsPickerLabels`、`CrsComboboxProps` 和 `CrsComboboxLabels`。
 
 ## 受控状态
 

@@ -23,7 +23,7 @@ import { InputNumber } from "@/components/ui/input-number"
 
 ## 用法
 
-<ShowcaseDemo registryName="input-number" demo="overview" title="单位与步进控制" description="展示单位、聚焦态按钮、范围、步长、受控值和禁用状态。" minHeight={430} />
+<ShowcaseDemo registryName="input-number" demo="overview" title="单位与步进控制" description="展示单位、聚焦态按钮、短输入框自适应宽度、范围、步长、受控值和禁用状态。" minHeight={560} />
 
 ```tsx
 const [distance, setDistance] = useState<number | null>(12)
@@ -43,11 +43,17 @@ const [distance, setDistance] = useState<number | null>(12)
 
 `InputNumber` 支持 Base UI Number Field 的 `value`、`defaultValue`、`onValueChange`、`onValueCommitted`、`min`、`max`、`step`、`disabled`、`readOnly`、`required`、`name` 和格式化属性。`unit` 接受任意 React 节点；`step` 默认值为 `1`，空值为 `null`。
 
-可使用 `decrementLabel` 和 `incrementLabel` 自定义两个图标按钮的无障碍名称。
+可使用 `controls`（`"auto" | "inline" | "compact" | "stacked" | "none"`，默认 `"auto"`）控制加减按钮的展示策略；可使用 `decrementLabel` 和 `incrementLabel` 自定义两个图标按钮的无障碍名称。
 
 ## 状态
 
-未聚焦时显示 `unit`。输入框或任一步进按钮获得焦点时，单位隐藏并显示两个按钮；焦点离开整个组件后恢复单位。按钮和键盘方向键都会遵守 `min`、`max` 与 `step`。
+未聚焦时显示 `unit`（窄框下按内容宽度自然贴右，不再强占固定留白）。输入框或任一步进按钮获得焦点时，默认 `controls="auto"` 会按组件自身宽度切换 `− / +` 按钮：
+
+- `≥ 140px`：标准并排按钮（共 `56px`，每键 `28px`）；
+- `84px ~ 139px`：紧凑并排按钮（共 `40px`，每键 `20px`）；
+- `< 84px`：右侧上下叠放 `+ / −` 按钮（上加下减，仅占 `20px`）。
+
+焦点离开整个组件后恢复单位。按钮和键盘方向键都会遵守 `min`、`max` 与 `step`。
 
 ## 无障碍
 

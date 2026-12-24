@@ -5,12 +5,14 @@ import { describe, expect, it, vi } from "vitest"
 import { Attachment, AttachmentInfo, AttachmentRemove, Attachments } from "./attachments"
 import { CodeBlock } from "./code-block"
 import {
+  Message,
   MessageBranch,
   MessageBranchContent,
   MessageBranchNext,
   MessageBranchPage,
   MessageBranchPrevious,
   MessageBranchSelector,
+  MessageContent,
 } from "./message"
 import {
   PromptInput,
@@ -229,5 +231,15 @@ describe("AI Elements", () => {
     )
     expect(code).toContain("&lt;example&gt;")
     expect(code).toContain('data-line="2"')
+  })
+
+  it("applies the standard medium radius to user message bubbles", () => {
+    const html = renderToStaticMarkup(
+      <Message from="user">
+        <MessageContent>What is React?</MessageContent>
+      </Message>,
+    )
+
+    expect(html).toContain("group-data-[role=user]/message:rounded-md")
   })
 })

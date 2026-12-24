@@ -23,6 +23,7 @@ export type CodeBlockProps = ComponentProps<"div"> & {
   code: string
   language: string
   showLineNumbers?: boolean
+  retryLabel?: string
 }
 
 interface HighlightResult {
@@ -37,6 +38,7 @@ export function CodeBlock({
   code,
   language,
   showLineNumbers,
+  retryLabel = "Retry highlighting",
   children,
   ...props
 }: CodeBlockProps) {
@@ -128,7 +130,7 @@ export function CodeBlock({
             type="button"
             variant="ghost"
           >
-            Retry highlighting
+            {retryLabel}
           </Button>
         )}
       </div>
@@ -196,7 +198,14 @@ export function CodeBlockCopyButton({
   const code = useContext(CodeBlockContext)
   const [status, setStatus] = useState<"idle" | "copied" | "error">("idle")
   const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined)
-  useEffect(() => () => clearTimeout(timer.current), [])
+  const mounted = useRef(true)
+  useEffect(() => {
+    mounted.current = true
+    return () => {
+      mounted.current = false
+      clearTimeout(timer.current)
+    }
+  }, [])
 
   if (code === null) throw new Error("CodeBlockCopyButton requires a CodeBlock parent")
   const Icon = status === "copied" ? IconCheck : IconCopy
@@ -215,13 +224,17 @@ export function CodeBlockCopyButton({
           clearTimeout(timer.current)
           try {
             await navigator.clipboard.writeText(code)
+            if (!mounted.current) return
             setStatus("copied")
             onCopy?.()
           } catch (error) {
+            if (!mounted.current) return
             setStatus("error")
             onError?.(error)
           }
-          timer.current = setTimeout(() => setStatus("idle"), timeout)
+          timer.current = setTimeout(() => {
+            if (mounted.current) setStatus("idle")
+          }, timeout)
         }}
       >
         {children ?? <Icon aria-hidden />}

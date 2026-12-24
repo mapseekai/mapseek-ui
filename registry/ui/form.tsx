@@ -45,11 +45,12 @@ function useFormField() {
   const fieldContext = React.useContext(FormFieldContext)
   const itemContext = React.useContext(FormItemContext)
   const { getFieldState, formState } = useFormContext()
-  const fieldState = getFieldState(fieldContext.name, formState)
 
   if (!fieldContext.name) {
     throw new Error("useFormField must be used within <FormField>")
   }
+
+  const fieldState = getFieldState(fieldContext.name, formState)
 
   return {
     id: itemContext.id,
@@ -92,13 +93,19 @@ type FormControlProps = {
 
 function FormControl({ children }: FormControlProps) {
   const { error, formDescriptionId, formItemId, formMessageId } = useFormField()
-  const describedBy = error ? `${formDescriptionId} ${formMessageId}` : formDescriptionId
+  const childProps = children.props
+  const existingDescribedBy =
+    typeof childProps["aria-describedby"] === "string" ? childProps["aria-describedby"] : undefined
+  const describedBy = [existingDescribedBy, formDescriptionId, error ? formMessageId : undefined]
+    .filter(Boolean)
+    .join(" ")
+  const id = typeof childProps.id === "string" ? childProps.id : formItemId
 
   return React.cloneElement(children, {
     "aria-describedby": describedBy,
-    "aria-invalid": !!error,
+    "aria-invalid": childProps["aria-invalid"] ?? !!error,
     "data-slot": "form-control",
-    id: formItemId,
+    id,
   })
 }
 

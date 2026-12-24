@@ -1,3 +1,5 @@
+"use client"
+
 import { IconAlertTriangle, IconTable } from "@tabler/icons-react"
 import { useVirtualizer } from "@tanstack/react-virtual"
 import { useEffect, useRef, useState } from "react"

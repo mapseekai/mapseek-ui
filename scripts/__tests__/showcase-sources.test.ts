@@ -8,15 +8,11 @@ import {
 
 it("keeps copied demos isolated and lists only additional example dependencies", () => {
   expect(showcaseSources.breadcrumb).not.toContain("AlertDialog")
-  expect(showcaseExtras.breadcrumb).toBeUndefined()
+  expect(showcaseExtras.breadcrumb).toEqual(["@mapseek/button", "@mapseek/dropdown-menu"])
   expect(showcaseExtras.attachment).toEqual(["@tabler/icons-react"])
-  expect(showcaseExtras["button-group"]).toEqual(["@mapseek/button"])
+  expect(showcaseExtras["button-group"]).toEqual(["@mapseek/button", "@mapseek/dropdown-menu"])
   expect(showcaseExtras["ai-tool"]).toBeUndefined()
   expect(showcaseExtras["add-field-form"]).toBeUndefined()
-  expect(showcaseExtras["style-filter-editor"]).not.toContain("@tabler/icons-react")
-  expect(showcaseSources.sonner).toContain("<Toaster")
-  expect(showcaseSources["app-top-bar"]).not.toContain("/img/mapseek.png")
-  expect(showcaseSources["app-top-bar"]).toContain("data:image/svg+xml")
 })
 
 it("compiles copied examples with installed component aliases and no Showcase helper files", () => {

@@ -83,7 +83,7 @@ function DialogContent({
       >
         {title && (
           <DialogHeader
-            className={cn("border-b border-border px-4", variant === "panel" ? "py-4" : "py-2")}
+            className={cn("border-b border-border px-4", variant === "panel" ? "py-4" : "py-3")}
           >
             <DialogTitle>{title}</DialogTitle>
             {description && <DialogDescription>{description}</DialogDescription>}
@@ -140,10 +140,12 @@ function DialogHeader({
 function DialogFooter({
   className,
   showCloseButton = false,
+  closeLabel = "Close",
   children,
   ...props
 }: React.ComponentProps<"div"> & {
   showCloseButton?: boolean
+  closeLabel?: string
 }) {
   return (
     <div
@@ -157,7 +159,9 @@ function DialogFooter({
     >
       {children}
       {showCloseButton && (
-        <DialogPrimitive.Close render={<Button variant="outline" />}>Close</DialogPrimitive.Close>
+        <DialogPrimitive.Close render={<Button variant="outline" />}>
+          {closeLabel}
+        </DialogPrimitive.Close>
       )}
     </div>
   )

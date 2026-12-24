@@ -1,3 +1,5 @@
+"use client"
+
 import { IconChevronDown, type Icon as TablerIcon } from "@tabler/icons-react"
 import * as React from "react"
 import { Button } from "@/components/ui/button"
@@ -117,7 +119,7 @@ function ToggleConfigPopover({
                   aria-label={resolvedTriggerLabel}
                   className={cn("h-8 w-[18px]", triggerClassName)}
                 >
-                  <IconChevronDown stroke={2.25} className="text-muted-foreground" />
+                  <IconChevronDown stroke={2.25} />
                 </Button>
               }
             />

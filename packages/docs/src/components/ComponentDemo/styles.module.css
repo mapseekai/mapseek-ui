@@ -377,12 +377,6 @@
   box-sizing: border-box;
 }
 
-.preview:not(#\#):not(#\#):not(#\#):not(#\#):not(#\#) [data-slot="layer-style-editor-header"] h2 {
-  margin: 0;
-  font-size: 13px;
-  line-height: 1;
-}
-
 .preview:not(#\#):not(#\#):not(#\#):not(#\#):not(#\#) [data-slot="accordion"] h3 {
   margin: 0;
   font-size: inherit;

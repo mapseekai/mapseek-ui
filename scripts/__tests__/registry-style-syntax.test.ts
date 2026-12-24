@@ -36,7 +36,11 @@ describe("registry style syntax", () => {
       ),
     ).toEqual([])
     expect(await violations(/\bboxShadow\s*:\s*(?:["'](?!none["'])|[^\s"'])/g)).toEqual([])
-    expect(await violations(/["']--shadow["']\s*:\s*["'](?!none["'])/g)).toEqual([])
+    expect(
+      await violations(
+        /["']--shadow["']\s*:\s*["'](?!none["']|var\(--elevation-(?:popup|modal), 0 0 transparent\)["'])/g,
+      ),
+    ).toEqual([])
 
     const files = await sourceFiles()
     for (const [level, components] of Object.entries({
@@ -48,6 +52,7 @@ describe("registry style syntax", () => {
         "navigation-menu",
         "popover",
         "select",
+        "toast",
       ],
       modal: ["alert-dialog", "dialog", "sheet"],
     })) {

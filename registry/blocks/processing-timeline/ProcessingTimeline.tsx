@@ -59,7 +59,7 @@ export function ProcessingTimeline({ steps, labels, onLogClick }: ProcessingTime
             <div className="relative flex w-5 flex-col items-center">
               <span
                 role="img"
-                aria-label={`${step.label}: ${state}`}
+                aria-label={`${step.label}: ${labels.states?.[state] ?? state}`}
                 className={cn(
                   "z-10 flex size-5 shrink-0 items-center justify-center rounded-full",
                   MARKER_STATE[state],
@@ -158,7 +158,10 @@ function getEventRows(events: TimelineEvent[]) {
 }
 
 function ProgressDetail({ step }: { step: TimelineStep }) {
-  const percent = typeof step.percent === "number" ? Math.max(0, Math.min(100, step.percent)) : null
+  const percent =
+    typeof step.percent === "number" && Number.isFinite(step.percent)
+      ? Math.max(0, Math.min(100, step.percent))
+      : null
   const progressMessage = typeof step.message === "string" ? step.message : undefined
 
   return (

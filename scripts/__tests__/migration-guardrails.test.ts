@@ -15,9 +15,7 @@ async function tsxFiles(directory: string): Promise<string[]> {
 
 describe("migration guardrails", () => {
   it("keeps business-facing components on registry form controls", async () => {
-    const roots = ["registry/blocks", "showcase/src", "packages/docs/src"].map((path) =>
-      join(repoRoot, path),
-    )
+    const roots = ["registry/blocks", "packages/docs/src"].map((path) => join(repoRoot, path))
     const files = (await Promise.all(roots.map(tsxFiles))).flat()
     const violations: string[] = []
 

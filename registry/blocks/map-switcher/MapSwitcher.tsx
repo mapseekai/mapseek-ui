@@ -1,3 +1,5 @@
+"use client"
+
 import { IconChevronDown, IconStack2 } from "@tabler/icons-react"
 import * as React from "react"
 import { Button } from "@/components/ui/button"
@@ -188,6 +190,7 @@ function MapSwitcherTrigger({ label = "Basemap", className }: MapSwitcherTrigger
           size="content"
           type="button"
           title={item?.label}
+          aria-label={item?.label ?? label}
           className={cn("group flex h-auto w-[76px] cursor-pointer flex-col", className)}
         >
           {/* Top area: thumbnail or color block */}
@@ -242,14 +245,14 @@ function MapSwitcherPanel({ className, children }: MapSwitcherPanelProps) {
       align="end"
       sideOffset={4}
       data-slot="map-switcher-panel"
-      className={cn(variant === "image" && "w-[196px] whitespace-normal", className)}
+      className={cn(variant === "image" && "whitespace-normal", className)}
     >
-      <DropdownMenuRadioGroup
-        value={selectedId ?? ""}
-        onValueChange={onSelect}
-        className={variant === "image" ? "grid grid-cols-2" : undefined}
-      >
-        {children}
+      <DropdownMenuRadioGroup value={selectedId ?? ""} onValueChange={onSelect}>
+        {variant === "image" ? (
+          <div className="grid grid-cols-2 gap-1.5 p-0.5">{children}</div>
+        ) : (
+          children
+        )}
       </DropdownMenuRadioGroup>
     </DropdownMenuContent>
   )

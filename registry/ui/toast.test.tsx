@@ -12,14 +12,14 @@ import { describe, expect, it } from "vitest"
 import { createToastManager, Toast, Toaster, ToastIcon } from "./toast"
 
 describe("Toast", () => {
-  it("uses a sharp, bordered, shadowless typed surface", () => {
+  it("uses a token-rounded, bordered, popup-elevated typed surface", () => {
     const element = Toast({ toast: {} as ToastPrimitive.Root.Props["toast"] }) as ReactElement<{
       className: string
     }>
 
-    expect(element.props.className).toContain("rounded-none")
+    expect(element.props.className).toContain("rounded-md")
     expect(element.props.className).toContain("border-border")
-    expect(element.props.className).toContain("shadow-none")
+    expect(element.props.className).toContain("--elevation-popup,0_0_transparent")
     expect(element.props.className).toContain("data-[type=success]:border-primary")
     expect(element.props.className).toContain("data-[type=error]:border-destructive")
     expect(element.props.className).toContain("data-[type=warning]:border-warning")

@@ -4,7 +4,7 @@ import ts from "typescript"
 import { loadCatalog } from "./registry-model"
 
 const repoRoot = resolve(import.meta.dirname, "..")
-const showcaseDir = join(repoRoot, "showcase/src/showcases")
+const showcaseDir = join(repoRoot, "packages/docs/src/showcases")
 const outputPath = join(
   repoRoot,
   "packages/docs/src/components/ShowcaseDemo/source-catalog.generated.ts",

@@ -1,7 +1,7 @@
 ---
-version: alpha
+version: "0.0.1"
 name: Mapseek UI
-description: "A compact, micro-radius design system for GIS analysis, map styling, data inspection, and resource management. It uses neutral OKLCH surfaces, a reserved green action color, a single monospaced interface voice, and a token-driven radius scale that switches cleanly to zero radius."
+description: "A compact, micro-radius design system for GIS analysis, map styling, data inspection, and resource management. It uses neutral OKLCH surfaces, a reserved green action color, Geist Sans for interface copy paired with Geist Mono for technical data, and a token-driven radius scale that switches cleanly to zero radius."
 colors:
   background: "oklch(0.9760 0.0030 149)"
   foreground: "oklch(0.2200 0.0120 149)"
@@ -15,7 +15,7 @@ colors:
   secondary-foreground: "oklch(0.2600 0.0450 149)"
   muted: "oklch(0.9420 0.0050 149)"
   muted-foreground: "oklch(0.4600 0.0200 149)"
-  accent: "oklch(0.8900 0.0060 149)"
+  accent: "oklch(0.9350 0.0040 149)"
   accent-foreground: "oklch(0.2200 0.0120 149)"
   destructive: "oklch(0.5550 0.1950 25)"
   warning: "oklch(0.5550 0.1550 60)"
@@ -30,85 +30,85 @@ colors:
   selection-bg-deep: "oklch(0.8300 0.0900 149)"
 typography:
   headline-lg:
-    fontFamily: "Geist Mono Variable, ui-monospace, SF Mono, Menlo, monospace"
+    fontFamily: "Geist Variable, -apple-system, BlinkMacSystemFont, PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, ui-sans-serif, system-ui, sans-serif"
     fontSize: 18px
     fontWeight: 600
     lineHeight: 1.2
     letterSpacing: "-0.02em"
   headline-md:
-    fontFamily: "Geist Mono Variable, ui-monospace, SF Mono, Menlo, monospace"
+    fontFamily: "Geist Variable, -apple-system, BlinkMacSystemFont, PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, ui-sans-serif, system-ui, sans-serif"
     fontSize: 15px
     fontWeight: 600
     lineHeight: 1.25
     letterSpacing: "-0.02em"
   headline-sm:
-    fontFamily: "Geist Mono Variable, ui-monospace, SF Mono, Menlo, monospace"
+    fontFamily: "Geist Variable, -apple-system, BlinkMacSystemFont, PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, ui-sans-serif, system-ui, sans-serif"
     fontSize: 14px
     fontWeight: 500
     lineHeight: 1.3
     letterSpacing: "-0.01em"
   body-base:
-    fontFamily: "Geist Mono Variable, ui-monospace, SF Mono, Menlo, monospace"
+    fontFamily: "Geist Variable, -apple-system, BlinkMacSystemFont, PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, ui-sans-serif, system-ui, sans-serif"
     fontSize: 16px
     fontWeight: 400
     lineHeight: 1.5
     letterSpacing: 0px
   body-lg:
-    fontFamily: "Geist Mono Variable, ui-monospace, SF Mono, Menlo, monospace"
-    fontSize: 13px
+    fontFamily: "Geist Variable, -apple-system, BlinkMacSystemFont, PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, ui-sans-serif, system-ui, sans-serif"
+    fontSize: 14px
     fontWeight: 400
     lineHeight: 1.5
     letterSpacing: 0px
   body-lg-medium:
-    fontFamily: "Geist Mono Variable, ui-monospace, SF Mono, Menlo, monospace"
-    fontSize: 13px
+    fontFamily: "Geist Variable, -apple-system, BlinkMacSystemFont, PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, ui-sans-serif, system-ui, sans-serif"
+    fontSize: 14px
     fontWeight: 500
     lineHeight: 1.5
     letterSpacing: 0px
   body-md:
-    fontFamily: "Geist Mono Variable, ui-monospace, SF Mono, Menlo, monospace"
-    fontSize: 13px
+    fontFamily: "Geist Variable, -apple-system, BlinkMacSystemFont, PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, ui-sans-serif, system-ui, sans-serif"
+    fontSize: 14px
     fontWeight: 400
     lineHeight: 1.3333
     letterSpacing: 0px
   body-md-medium:
-    fontFamily: "Geist Mono Variable, ui-monospace, SF Mono, Menlo, monospace"
-    fontSize: 13px
+    fontFamily: "Geist Variable, -apple-system, BlinkMacSystemFont, PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, ui-sans-serif, system-ui, sans-serif"
+    fontSize: 14px
     fontWeight: 500
     lineHeight: 1.3333
     letterSpacing: 0px
   body-md-strong:
-    fontFamily: "Geist Mono Variable, ui-monospace, SF Mono, Menlo, monospace"
-    fontSize: 13px
+    fontFamily: "Geist Variable, -apple-system, BlinkMacSystemFont, PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, ui-sans-serif, system-ui, sans-serif"
+    fontSize: 14px
     fontWeight: 600
     lineHeight: 1.3333
     letterSpacing: 0px
   body-sm:
-    fontFamily: "Geist Mono Variable, ui-monospace, SF Mono, Menlo, monospace"
-    fontSize: 11px
+    fontFamily: "Geist Variable, -apple-system, BlinkMacSystemFont, PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, ui-sans-serif, system-ui, sans-serif"
+    fontSize: 12px
     fontWeight: 400
     lineHeight: 1.5
     letterSpacing: 0px
   body-sm-medium:
-    fontFamily: "Geist Mono Variable, ui-monospace, SF Mono, Menlo, monospace"
-    fontSize: 11px
+    fontFamily: "Geist Variable, -apple-system, BlinkMacSystemFont, PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, ui-sans-serif, system-ui, sans-serif"
+    fontSize: 12px
     fontWeight: 500
     lineHeight: 1.5
     letterSpacing: 0px
   label-sm:
-    fontFamily: "Geist Mono Variable, ui-monospace, SF Mono, Menlo, monospace"
+    fontFamily: "Geist Variable, -apple-system, BlinkMacSystemFont, PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, ui-sans-serif, system-ui, sans-serif"
     fontSize: 11px
     fontWeight: 500
     lineHeight: 1.2
     letterSpacing: "0.04em"
   label-md:
-    fontFamily: "Geist Mono Variable, ui-monospace, SF Mono, Menlo, monospace"
+    fontFamily: "Geist Variable, -apple-system, BlinkMacSystemFont, PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, ui-sans-serif, system-ui, sans-serif"
     fontSize: 10px
     fontWeight: 500
     lineHeight: 1.2
     letterSpacing: "0.04em"
   data-display:
-    fontFamily: "Geist Mono Variable, ui-monospace, SF Mono, Menlo, monospace"
+    fontFamily: "Geist Mono Variable, ui-monospace, SF Mono, Menlo, Consolas, PingFang SC, Microsoft YaHei, monospace"
     fontSize: 42px
     fontWeight: 600
     lineHeight: 1
@@ -259,15 +259,15 @@ components:
 
 Mapseek UI 是 GIS 分析、地图样式配置、数据检查与资源管理的工作界面。它采用**精度优先的技术极简主义**：紧凑、沉静，并清晰表达状态。它应像经过校准的专业仪器，而不是营销网站。地图、栅格、图表、坐标、模式和资源元数据是视觉内容；界面框架只负责组织和操作这些内容。
 
-界面的核心节奏是近中性的画布、带 1px 边界的方形表面，以及仅用于当前动作、焦点或选择的克制绿色。单一等宽字体让坐标、标识符、计数和数据值在长时间桌面工作中易于扫描和比较。
+界面的核心节奏是近中性的画布、带 1px 边界的微圆角表面，以及仅用于当前动作、焦点或选择的克制绿色。Geist Sans 保证界面文案与长面板清晰易读，Geist Mono 则让坐标、标识符、计数和数据值在长时间桌面工作中保持整齐对齐。
 
 **关键特征：**
 
 - 中性亮暗画布；绿色具备功能性，而非装饰性。
-- Geist Mono Variable 用于所有 UI 文字和技术数据。
+- Geist Variable（搭配中文黑体回退）用于 UI 正文与标题；Geist Mono Variable 专用于坐标、标识符、统计与代码等技术数据。
 - 由 `--radius: 0.25rem` 派生的微圆角刻度（`sm: 2px`、`md: 4px`、`lg: 6px`、`xl: 8px`）；覆写 `--radius: 0rem` 即可无损切回纯直角。
 - 控件高度使用 24px、28px、32px、36px、40px，并遵循 4px 间距节奏；40px 的 `xl` 档位仅用于顶级图标工具组。
-- 以边界和底色变化作为结构基础，并在卡片、强调面板、地图控件和浮层上搭配克制的阴影。
+- 以边界和底色变化作为结构基础，并在卡片、强调面板、地图控件和浮层上搭配单层阴影。
 - 选中、加载、空、错误和禁用状态绝不只依赖颜色。
 - 桌面优先的数据与面板布局在空间收窄时仍可理解。
 
@@ -276,7 +276,7 @@ Mapseek UI 是 GIS 分析、地图样式配置、数据检查与资源管理的�
 - `registry/theme/registry.json` 拥有运行时主题变量，包括深色值、阴影与层级刻度、动效、图表、分类和侧栏令牌。
 - `registry/ui/` 拥有基础组件的变体、尺寸、键盘行为和可访问性。
 - `registry/blocks/` 将基础组件组合为 GIS 与资源管理模式。
-- `packages/docs/` 与 `showcase/` 是视觉验收面。
+- `packages/docs/` 是视觉验收面（示例源码位于 `packages/docs/src/showcases/`）。
 - 本文件 front matter 镜像组件消费的主亮色主题变量。未在这里表示的运行时扩展应使用 `registry/theme/registry.json`，不得创建竞争令牌。
 
 ## Colors
@@ -308,7 +308,7 @@ Mapseek 使用由低彩度中性色包围的绿色轴 OKLCH 调色板。主绿�
 
 ## Typography
 
-Mapseek 将 **Geist Mono Variable** 同时作为 UI 与数据字体。统一的技术字体让坐标、文件名、字段名、时间戳、存储量和类代码值可比较，而无需切换视觉语言。
+Mapseek 将 **Geist Variable**（搭配中文系统黑体回退）作为 UI 正文与标题字体，将 **Geist Mono Variable** 专用于坐标、文件名、字段名、时间戳、存储量和类代码值等技术数据。同家族字体配对既保持统一视觉语言，也让说明文字与结构化数据拥有清晰层级。
 
 ### Hierarchy
 
@@ -369,12 +369,12 @@ Mapseek 将 **Geist Mono Variable** 同时作为 UI 与数据字体。统一的�
 
 ## Elevation & Depth
 
-Mapseek 采用**边界优先、表面优先**的层级，并在需要帮助建立空间层次处搭配克制的装饰与浮层阴影。始终保留清晰的 1px 边界作为结构轮廓；阴影用于强化层级，而非取代边界。
+Mapseek 采用**边界优先、表面优先**的层级，并在需要帮助建立空间层次处搭配单层装饰与浮层阴影。始终保留清晰的 1px 边界作为结构轮廓；阴影用于强化层级，而非取代边界。
 
 | 层级 | 处理方式 | 用途 |
 |---|---|---|
 | Flat | 仅背景 | 应用框架、地图画布、内容区域 |
-| Structured | 1px `{colors.border}`，可选克制阴影（`--shadow-xs` / `--shadow-sm`） | 面板、表格、卡片、成组控件、强调容器 |
+| Structured | 1px `{colors.border}`，可选单层阴影（`--shadow-xs` / `--shadow-sm`） | 面板、表格、卡片、成组控件、强调容器 |
 | Selected | 选中填充加主色边缘或指示器 | 当前行、资源、图层或导航项 |
 | Floating | 带 1px 边界或 ring 的 Popover 表面，搭配 `--elevation-popup`（菜单/浮层）或 `--elevation-modal`（弹窗/抽屉） | 菜单、popover、dialog、sheet、toast |
 | Map floating | 带边界且对比清晰的表面，搭配 `--shadow-map-float` | 直接位于地图内容上方的控件 |
@@ -421,7 +421,7 @@ Mapseek 使用**由 Token 驱动的微圆角体系**，基于 `--radius`（默�
 
 修改后运行 `pnpm lint:all`。通过 Oxlint（`.oxlintrc.json`）运行
 `shadcn/no-restyle`、`shadcn/no-raw-colors`、`shadcn/no-unknown-classes` 与
-`shadcn/require-static-classes`；`showcase/src` 与 `examples` 同时启用
+`shadcn/require-static-classes`；`packages/docs/src/showcases` 与 `examples` 同时启用
 `shadcn/no-inline-styles`。其中 `shadcn/no-restyle` 检查基础组件的调用处，
 `registry/ui` 负责样式实现。`className` 仅用于位置、宽度、溢出和响应式布局；
 可复用外观和状态通过基础组件属性表达：
@@ -474,9 +474,9 @@ Mapseek 使用**由 Token 驱动的微圆角体系**，基于 `--radius`（默�
 - **`badge`** 高 20px、水平内边距 8px，仅承载短促的高强调状态或计数。默认表面为品牌绿底配反白文字；`secondary`、着色 `destructive`、`outline`（primary 描边与文字）、`ghost`、`link` 变体覆盖其余层级。
 - **`tag`** 基于 Badge 改造，是用于低干扰分类、简短元数据和轻量状态的静态短文本标签。`xs`/`sm`/`default`/`lg`/`xl` 高度依次为 12px、16px、20px、24px、28px。默认使用柔和浅底描边，支持分类色（`green`/`blue`/`yellow`/`orange`/`purple`/`cyan`/`gray`）以及语义色 `info`、`destructive`。这是 24–40px 控件高度体系之外的标签例外；每档保持零圆角，并同步调整内边距、间距和直接 SVG 尺寸。不得在 Tag 中放置长值，也不得将其用作链接或按钮。
 - **`Badge` 与 `Tag` 的选用边界。** 短状态或计数需要高强调时选 `Badge`；在密集内容旁承载静态分类、元数据或柔和语义状态标签时选 `Tag`。
-- **progress、skeleton、empty、sonner、notification center** 的反馈范围应匹配任务范围；持久状态不得只存在于短暂 toast。
+- **progress、skeleton、empty、toast、notification center** 的反馈范围应匹配任务范围；持久状态不得只存在于短暂 toast。
 - **MapControls、MapCoordinateStatus、MapSwitcher** 使用地图专用浮动层级，并保留标签或 tooltip。
-- **ResourceSidebar、ResourceGrid、LayerPanel、LayerStyleEditor、AttrTable、AttrInspector、GeoJSONView、JSONEditor** 应保持与基础组件一致的数据密度、注入标签、溢出处理和状态可见性。
+- **LayerPanel、AttrTable、AttrInspector、JSONEditor** 应保持与基础组件一致的数据密度、注入标签、溢出处理和状态可见性。
 
 ### 对话与 AI 组件
 

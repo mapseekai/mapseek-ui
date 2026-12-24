@@ -1,3 +1,5 @@
+"use client"
+
 import {
   IconBookmark,
   IconColorSwatch,
@@ -115,7 +117,7 @@ export function CustomColormapEditor({
           title={labels.stops}
           trailing={`${stops.length} ${labels.stopsUnit}`}
         />
-        <div className="flex flex-wrap items-center gap-1">
+        <div className="flex flex-wrap items-center gap-2.5 pt-1">
           {stops.map((color, i) => (
             <span key={stopIds[i] ?? color} className="group/stop relative size-7 shrink-0">
               <div className="size-7 [&_button]:size-7">
@@ -129,14 +131,14 @@ export function CustomColormapEditor({
                 />
               </div>
               <Button
-                size="icon-xs"
+                size="icon-2xs"
                 variant="dismiss"
                 type="button"
                 disabled={disabled || !canRemove}
                 aria-label={labels.removeStop}
                 title={labels.removeStop}
                 onClick={() => removeStop(i)}
-                className="absolute -top-2 left-1/2 -translate-x-1/2"
+                className="absolute -top-1.5 -right-1.5"
               >
                 <IconX aria-hidden="true" />
               </Button>

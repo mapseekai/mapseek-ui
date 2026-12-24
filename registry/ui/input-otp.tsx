@@ -9,16 +9,40 @@ import { cn } from "@/registry/lib/utils"
 function InputOTP({
   className,
   containerClassName,
+  value,
+  defaultValue,
+  onChange,
   ...props
 }: React.ComponentProps<typeof OTPInput> & {
   containerClassName?: string
 }) {
+  const [uncontrolledValue, setUncontrolledValue] = React.useState(() =>
+    typeof defaultValue === "string" ? defaultValue : "",
+  )
+  const isControlled = value !== undefined
+  const resolvedValue = isControlled
+    ? value
+    : defaultValue !== undefined
+      ? uncontrolledValue
+      : undefined
+  const handleChange = React.useCallback(
+    (nextValue: string) => {
+      if (!isControlled && defaultValue !== undefined) {
+        setUncontrolledValue(nextValue)
+      }
+      onChange?.(nextValue)
+    },
+    [defaultValue, isControlled, onChange],
+  )
+
   return (
     <OTPInput
       data-slot="input-otp"
       containerClassName={cn("flex items-center gap-2 has-disabled:opacity-50", containerClassName)}
       spellCheck={false}
       className={cn("disabled:cursor-not-allowed", className)}
+      onChange={handleChange}
+      {...(resolvedValue !== undefined ? { value: resolvedValue } : {})}
       {...props}
     />
   )
@@ -29,7 +53,7 @@ function InputOTPGroup({ className, ...props }: React.ComponentProps<"div">) {
     <div
       data-slot="input-otp-group"
       className={cn(
-        "flex items-center has-aria-invalid:border-destructive has-aria-invalid:ring-(length:--focus-ring-width) has-aria-invalid:ring-destructive/20",
+        "flex items-center rounded-md has-aria-invalid:border-destructive has-aria-invalid:ring-(length:--focus-ring-width) has-aria-invalid:ring-destructive/20",
         className,
       )}
       {...props}
@@ -52,7 +76,7 @@ function InputOTPSlot({
       data-slot="input-otp-slot"
       data-active={isActive}
       className={cn(
-        "relative flex size-8 items-center justify-center border-y border-r border-input font-mono text-body-lg tabular-nums transition-colors outline-none first:border-l aria-invalid:border-destructive data-[active=true]:z-10 data-[active=true]:border-ring data-[active=true]:ring-(length:--focus-ring-width) data-[active=true]:ring-ring/20 data-[active=true]:aria-invalid:border-destructive data-[active=true]:aria-invalid:ring-destructive/20 focus-visible:border-ring focus-visible:ring-(length:--focus-ring-width) focus-visible:ring-ring/20 rounded-none",
+        "relative flex size-8 items-center justify-center border-y border-r border-input font-mono text-body-lg tabular-nums transition-colors outline-none first:rounded-s-md first:border-l last:rounded-e-md aria-invalid:border-destructive data-[active=true]:z-10 data-[active=true]:border-ring data-[active=true]:ring-(length:--focus-ring-width) data-[active=true]:ring-ring/20 data-[active=true]:aria-invalid:border-destructive data-[active=true]:aria-invalid:ring-destructive/20 focus-visible:border-ring focus-visible:ring-(length:--focus-ring-width) focus-visible:ring-ring/20",
         className,
       )}
       {...props}
@@ -71,13 +95,14 @@ function InputOTPSeparator({ className, ...props }: React.ComponentProps<"div">)
   return (
     <div
       data-slot="input-otp-separator"
+      aria-hidden="true"
       className={cn(
         "flex items-center text-muted-foreground [&_svg:not([class*='size-'])]:size-4",
         className,
       )}
       {...props}
     >
-      <IconMinus />
+      <IconMinus aria-hidden="true" />
     </div>
   )
 }

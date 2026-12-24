@@ -1,5 +1,10 @@
 import { useEffect, useState } from "react"
 import { createRoot, hydrateRoot } from "react-dom/client"
+import { AddFieldFormDemo } from "../../packages/docs/src/showcases/AddFieldFormShowcase"
+import { AiQueueOverviewDemo } from "../../packages/docs/src/showcases/AiQueueShowcase"
+import { AttrInspectorDemo } from "../../packages/docs/src/showcases/AttrInspectorShowcase"
+import { JsonViewerOverviewDemo } from "../../packages/docs/src/showcases/JsonViewerShowcase"
+import { RasterStylePanelDemo } from "../../packages/docs/src/showcases/RasterStylePanelShowcase"
 import { CodeBlock } from "../../registry/ai-elements/code-block"
 import { InlineCitation } from "../../registry/ai-elements/inline-citation"
 import { LazyMessageResponse } from "../../registry/ai-elements/lazy-markdown"
@@ -13,12 +18,6 @@ import { AttrTableSheet } from "../../registry/blocks/attr-table/attr-table-shee
 import { useTableSheetState } from "../../registry/blocks/attr-table/use-table-sheet-state"
 import { JsonEditor } from "../../registry/blocks/json-editor/JsonEditor"
 import { ColorInput } from "../../registry/ui/color-input/ColorInput"
-import { AddFieldFormDemo } from "../../showcase/src/showcases/AddFieldFormShowcase"
-import { AiQueueOverviewDemo } from "../../showcase/src/showcases/AiQueueShowcase"
-import { AttrInspectorDemo } from "../../showcase/src/showcases/AttrInspectorShowcase"
-import { JsonViewerOverviewDemo } from "../../showcase/src/showcases/JsonViewerShowcase"
-import { LayerStyleEditorDemo } from "../../showcase/src/showcases/LayerStyleEditorShowcase"
-import { RasterStylePanelDemo } from "../../showcase/src/showcases/RasterStylePanelShowcase"
 
 import { BranchFixture } from "./branch-hydration.fixture"
 
@@ -157,7 +156,6 @@ function Fixture() {
   if (component === "replies") return <Replies />
   if (component === "add-field-form") return <AddFieldFormDemo />
   if (component === "attr-inspector") return <AttrInspectorDemo />
-  if (component === "layer-style-editor") return <LayerStyleEditorDemo />
   if (component === "raster-style-panel") return <RasterStylePanelDemo />
   if (component === "code-block") {
     return <CodeBlock code={'{\r  "count": 1\r}'} language="json" showLineNumbers />

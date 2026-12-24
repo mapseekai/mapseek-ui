@@ -95,6 +95,8 @@ describe("MapSwitcher", () => {
     // Trigger label row shows the selected item's label.
     expect(html).toContain("Satellite")
     expect(html.match(/data-variant="tile"/g)).toHaveLength(items.length)
+    expect(html).toContain('data-primitive="radio-group"')
+    expect(html).toContain('class="grid grid-cols-2 gap-1.5 p-0.5"')
     expect(html).toMatch(/<button\b[^>]*data-variant="map"[^>]*\bgap-0\b/)
     // Thumbnail labels use the label-md token, never raw pixel sizes.
     expect(html).toContain("text-label-md")

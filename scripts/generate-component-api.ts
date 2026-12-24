@@ -2,6 +2,7 @@ import { existsSync } from "node:fs"
 import { mkdir, readFile, writeFile } from "node:fs/promises"
 import { dirname, join, resolve } from "node:path"
 import ts from "typescript"
+import { COMMON_PROP_DESCRIPTIONS, SCOPED_PROP_DESCRIPTIONS } from "./api-descriptions"
 
 type RegistryFileEntry = {
   readonly path: string
@@ -39,89 +40,97 @@ const outputPath = join(
   "packages/docs/src/components/ComponentApi/api-catalog.generated.ts",
 )
 
-const COMMON_DESCRIPTIONS: Readonly<Record<string, readonly [string, string]>> = {
-  variant: ["视觉样式变体", "Visual style variant"],
-  size: ["组件尺寸", "Component size"],
-  controlSize: ["控件高度尺寸", "Control height size"],
-  color: ["语义颜色", "Semantic color"],
-  tone: ["语义色调或语调", "Semantic tone"],
-  selected: ["是否为选中态", "Whether the element is selected"],
-  reveal: ["仅在悬停或聚焦时显示", "Reveal only on hover or focus"],
-  motion: ["动效模式开关", "Motion behavior mode"],
-  disabled: ["是否禁用交互", "Whether interaction is disabled"],
-  loading: ["是否处于加载状态", "Whether the component is in a loading state"],
-  readOnly: ["是否为只读状态", "Whether the control is read-only"],
-  checked: ["受控选中状态", "Controlled checked state"],
-  defaultChecked: ["默认选中状态（非受控）", "Default checked state (uncontrolled)"],
-  onCheckedChange: ["选中状态变化时回调", "Callback fired when checked state changes"],
-  value: ["受控当前值", "Controlled value"],
-  defaultValue: ["默认值（非受控）", "Default value (uncontrolled)"],
-  onValueChange: ["值变化时回调", "Callback fired when the value changes"],
-  open: ["受控展开/打开状态", "Controlled open state"],
-  defaultOpen: ["默认展开/打开状态（非受控）", "Default open state (uncontrolled)"],
-  onOpenChange: ["展开/打开状态变化时回调", "Callback fired when open state changes"],
-  orientation: ["排列方向（水平或垂直）", "Layout orientation"],
-  density: ["内容密度", "Content density"],
-  side: ["浮层弹出方位", "Preferred placement side"],
-  align: ["浮层对齐方式", "Alignment relative to anchor"],
-  sideOffset: ["浮层与锚点的间距（px）", "Distance from the anchor (px)"],
-  alignOffset: ["对齐方向偏移量（px）", "Offset along the alignment axis (px)"],
-  placeholder: ["占位提示文本", "Placeholder text"],
-  label: ["可访问名称或标签文本", "Accessible label text"],
-  labels: ["可注入的界面文案映射", "Injectable localized UI labels"],
-  title: ["标题内容", "Title content"],
-  description: ["描述说明文本", "Description text"],
-  icon: ["图标节点", "Icon element"],
-  leadingIcon: ["是否包含前置图标（预留左内边距）", "Whether a leading icon is rendered"],
-  numeric: ["启用等宽数字排版（tabular-nums）", "Use tabular monospace numerals"],
-  truncate: ["单行省略截断", "Truncate overflowing text with ellipsis"],
-  asChild: ["将行为合并到子元素", "Merge behavior onto child element"],
-  render: ["自定义渲染宿主元素或组件", "Custom element or render function override"],
-  className: ["附加 CSS 类名", "Additional CSS class name"],
-  style: ["内联样式对象", "Inline style object"],
-  min: ["最小值", "Minimum value"],
-  max: ["最大值", "Maximum value"],
-  step: ["步进值", "Increment step"],
-  spacing: ["子项间距档位", "Spacing between items"],
-  width: ["宽度模式", "Width sizing mode"],
-  height: ["高度设置", "Height value"],
-  content: ["待展示或复制的内容", "Content to display or copy"],
-  copiedLabel: ["复制完成提示文案", "Label shown after copying"],
-  duration: ["状态持续时间（ms）", "Duration in milliseconds"],
-  textSize: ["文字按钮尺寸", "Text button size"],
-  iconSize: ["图标按钮尺寸", "Icon button size"],
-  layers: ["图层数据列表", "List of layer items"],
-  selectedId: ["当前选中项 ID", "Currently selected item ID"],
-  query: ["受控搜索关键词", "Controlled search query"],
-  visibleOnly: ["仅显示可见项开关", "Show visible items only"],
-  collapsed: ["是否折叠面板", "Whether the panel is collapsed"],
-  collapsedGroups: ["处于折叠状态的分组集合", "Set of collapsed group IDs"],
-  onSelect: ["选中项时回调", "Callback fired when an item is selected"],
-  onChange: ["值变更时回调", "Callback fired when value changes"],
-  onClose: ["关闭时回调", "Callback fired on close"],
-  onClick: ["点击时回调", "Callback fired on click"],
-  onQueryChange: ["搜索关键词变化时回调", "Callback fired when search query changes"],
-  onVisibleOnlyChange: ["仅看可见筛选变化时回调", "Callback fired when visibility filter changes"],
-  onToggleGroup: ["切换分组折叠态时回调", "Callback fired when toggling a group"],
-  onToggleVisibility: ["切换图层可见性时回调", "Callback fired when toggling visibility"],
-  keepMounted: ["隐藏时保持 DOM 挂载", "Keep DOM mounted while hidden"],
-  loopFocus: ["方向键焦点循环", "Loop keyboard focus at boundaries"],
-  activateOnFocus: ["方向键聚焦时自动激活", "Activate item automatically on focus"],
-  nativeButton: ["是否渲染为原生 button 语义", "Whether rendered as a native button"],
-  focusableWhenDisabled: ["禁用态是否保留焦点能力", "Keep focusable when disabled"],
-  showLineNumbers: ["是否显示代码行号", "Whether to show line numbers"],
-  language: ["代码语言标识", "Code language identifier"],
-  code: ["代码文本内容", "Source code string"],
-  tooltip: ["是否自动包裹文字提示", "Wrap trigger in a tooltip"],
-  inset: ["左侧缩进对齐图标列", "Indent content to align with icon column"],
-  containerClassName: ["外层容器附加类名", "Additional class name for outer container"],
-  trackClassName: ["轨道附加类名", "Additional class name for track"],
-  indicatorClassName: ["指示器附加类名", "Additional class name for indicator"],
-}
-
 const TAIL_PROPS = new Set(["render", "className", "style"])
 const VARIANT_PROPS = new Set(["variant", "size", "controlSize", "color", "tone", "density"])
 const IGNORED_BASE_PROPS = new Set(["ref", "key"])
+const IGNORED_DOM_PROPS = new Set([
+  "dangerouslySetInnerHTML",
+  "suppressContentEditableWarning",
+  "suppressHydrationWarning",
+])
+const NATIVE_DOM_EVENT_PROPS = new Set([
+  "onAbort",
+  "onAnimationEnd",
+  "onAnimationIteration",
+  "onAnimationStart",
+  "onAuxClick",
+  "onBeforeInput",
+  "onBlur",
+  "onCanPlay",
+  "onCanPlayThrough",
+  "onChange",
+  "onClick",
+  "onCompositionEnd",
+  "onCompositionStart",
+  "onCompositionUpdate",
+  "onContextMenu",
+  "onCopy",
+  "onCut",
+  "onDoubleClick",
+  "onDrag",
+  "onDragEnd",
+  "onDragEnter",
+  "onDragExit",
+  "onDragLeave",
+  "onDragOver",
+  "onDragStart",
+  "onDrop",
+  "onDurationChange",
+  "onEmptied",
+  "onEncrypted",
+  "onEnded",
+  "onError",
+  "onFocus",
+  "onGotPointerCapture",
+  "onInput",
+  "onInvalid",
+  "onKeyDown",
+  "onKeyPress",
+  "onKeyUp",
+  "onLoad",
+  "onLoadedData",
+  "onLoadedMetadata",
+  "onLoadStart",
+  "onLostPointerCapture",
+  "onMouseDown",
+  "onMouseEnter",
+  "onMouseLeave",
+  "onMouseMove",
+  "onMouseOut",
+  "onMouseOver",
+  "onMouseUp",
+  "onPaste",
+  "onPause",
+  "onPlay",
+  "onPlaying",
+  "onPointerCancel",
+  "onPointerDown",
+  "onPointerEnter",
+  "onPointerLeave",
+  "onPointerMove",
+  "onPointerOut",
+  "onPointerOver",
+  "onPointerUp",
+  "onProgress",
+  "onRateChange",
+  "onReset",
+  "onScroll",
+  "onSeeked",
+  "onSeeking",
+  "onSelect",
+  "onStalled",
+  "onSubmit",
+  "onSuspend",
+  "onTimeUpdate",
+  "onTouchCancel",
+  "onTouchEnd",
+  "onTouchMove",
+  "onTouchStart",
+  "onTransitionEnd",
+  "onVolumeChange",
+  "onWaiting",
+  "onWheel",
+])
 
 function simplifyTypeString(raw: string): string {
   let text = raw.trim().replace(/\s+/gu, " ")
@@ -166,40 +175,32 @@ function extractEnumValues(type: ts.Type, checker: ts.TypeChecker): string[] | u
   return values
 }
 
-function humanizePropName(name: string): string {
-  return name
-    .replace(/([A-Z])/gu, " $1")
-    .trim()
-    .toLowerCase()
-}
+function buildDescription(
+  itemName: string,
+  componentName: string,
+  propName: string,
+  jsDoc: string,
+): readonly [string, string] {
+  const scoped =
+    SCOPED_PROP_DESCRIPTIONS[`${itemName}.${componentName}.${propName}`] ??
+    SCOPED_PROP_DESCRIPTIONS[`${itemName}.${propName}`]
+  if (scoped) {
+    return scoped
+  }
 
-function buildDescription(name: string, jsDoc: string): readonly [string, string] {
-  const known = COMMON_DESCRIPTIONS[name]
-  const firstSentence = jsDoc
+  const common = COMMON_PROP_DESCRIPTIONS[propName]
+  if (common) {
+    return common
+  }
+
+  const cleanedEn = jsDoc
     .split(/\r?\n\r?\n/u)[0]
     ?.replace(/\s+/gu, " ")
     .replace(/`([^`]+)`/gu, "$1")
     .trim()
-  const clippedEn =
-    firstSentence && firstSentence.length > 120
-      ? `${firstSentence.slice(0, 117)}...`
-      : firstSentence
-
-  if (known) {
-    return [known[0], clippedEn || known[1]]
-  }
-  if (/^on[A-Z]/u.test(name)) {
-    const target = humanizePropName(name.slice(2))
-    return [`${target} 相关事件回调`, clippedEn || `Callback fired for ${target}`]
-  }
-  if (/^(is|has|show|hide|enable|disable|allow|can)[A-Z]/u.test(name)) {
-    const target = humanizePropName(name)
-    return [`控制 ${target}`, clippedEn || `Controls ${target}`]
-  }
-  return [
-    clippedEn || `组件属性 ${name}`,
-    clippedEn || `Component property ${humanizePropName(name)}`,
-  ]
+  throw new Error(
+    `Missing bilingual API description for ${itemName}.${componentName}.${propName} (JSDoc: ${cleanedEn || "none"})`,
+  )
 }
 
 function extractCvaDefaults(sourceFile: ts.SourceFile): Map<string, string> {
@@ -360,7 +361,14 @@ async function main() {
         const seen = new Set<string>()
         for (const prop of paramType.getProperties()) {
           const propName = prop.getName()
-          if (IGNORED_BASE_PROPS.has(propName) || seen.has(propName)) continue
+          if (
+            IGNORED_BASE_PROPS.has(propName) ||
+            IGNORED_DOM_PROPS.has(propName) ||
+            /^on[A-Z].*Capture$/u.test(propName) ||
+            seen.has(propName)
+          ) {
+            continue
+          }
           const decls = prop.getDeclarations() ?? []
           const isNativeReactProp = decls.some((d) => {
             const fn = d.getSourceFile().fileName
@@ -369,6 +377,12 @@ async function main() {
             )
           })
           if (isNativeReactProp) continue
+
+          const isExternalDomEvent =
+            NATIVE_DOM_EVENT_PROPS.has(propName) &&
+            decls.length > 0 &&
+            decls.every((d) => d.getSourceFile().fileName.includes("node_modules/"))
+          if (isExternalDomEvent) continue
 
           seen.add(propName)
           const propType = checker.getTypeOfSymbolAtLocation(prop, sf)
@@ -381,7 +395,12 @@ async function main() {
             (exportedComponents.length === 0 && baseCandidates.length > 0
               ? cvaDefaults.get(propName)
               : undefined)
-          const [descriptionZh, descriptionEn] = buildDescription(propName, jsDoc)
+          const [descriptionZh, descriptionEn] = buildDescription(
+            item.name,
+            exportName,
+            propName,
+            jsDoc,
+          )
 
           props.push({
             name: propName,

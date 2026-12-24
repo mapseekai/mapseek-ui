@@ -1,3 +1,5 @@
+"use client"
+
 import { autocompletion } from "@codemirror/autocomplete"
 import { defaultKeymap, history, historyKeymap, isolateHistory } from "@codemirror/commands"
 import { json, jsonParseLinter } from "@codemirror/lang-json"
@@ -238,7 +240,13 @@ function formatJsonValue(value: unknown) {
 
 export function JsonEditor(props: JsonEditorProps) {
   // Check parent mutations on render without serializing value again on local edits.
-  const observed = JSON.stringify(props.value === undefined ? {} : props.value)
+  let observed = "{}"
+  try {
+    const serialized = JSON.stringify(props.value === undefined ? {} : props.value)
+    observed = typeof serialized === "string" ? serialized : "{}"
+  } catch {
+    observed = "{}"
+  }
   return <JsonEditorField {...props} observed={observed} />
 }
 

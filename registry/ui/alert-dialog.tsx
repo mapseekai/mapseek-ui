@@ -39,7 +39,7 @@ function AlertDialogContent({
   const classes = (extra?: string) =>
     cn(
       "shadow-(--elevation-modal,0_0_transparent)",
-      "group/alert-dialog-content fixed top-1/2 start-1/2 z-50 grid -translate-x-1/2 -translate-y-1/2 gap-4 rounded-xl border border-border bg-popover p-4 text-body-md text-popover-foreground outline-none duration-100 data-open:animate-in data-open:fade-in-0 data-open:zoom-in-95 data-closed:animate-out data-closed:fade-out-0 data-closed:zoom-out-95 rtl:translate-x-1/2",
+      "group/alert-dialog-content fixed top-1/2 start-1/2 z-50 grid -translate-x-1/2 -translate-y-1/2 gap-4 rounded-xl bg-popover p-4 text-body-md text-popover-foreground ring-1 ring-foreground/10 outline-none duration-100 data-open:animate-in data-open:fade-in-0 data-open:zoom-in-95 data-closed:animate-out data-closed:fade-out-0 data-closed:zoom-out-95 rtl:translate-x-1/2",
       size === "sm" ? "w-[calc(100%-2rem)] max-w-xs" : "w-full max-w-[calc(100%-2rem)] sm:max-w-sm",
       extra,
     )
@@ -91,7 +91,7 @@ function AlertDialogMedia({ className, ...props }: React.ComponentProps<"div">) 
     <div
       data-slot="alert-dialog-media"
       className={cn(
-        "mb-2 inline-flex size-10 items-center justify-center rounded-md bg-muted [&>svg:not([class*='size-'])]:size-6",
+        "mb-2 inline-flex size-10 items-center justify-center rounded-lg bg-muted [&>svg:not([class*='size-'])]:size-6",
         className,
       )}
       {...props}

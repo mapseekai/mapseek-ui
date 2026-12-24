@@ -15,8 +15,9 @@ import {
   useRef,
   useState,
 } from "react"
-import { Button } from "@/components/ui/button"
-import { Input } from "@/components/ui/input"
+import { cn } from "@/registry/lib/utils"
+import { Button } from "@/registry/ui/button"
+import { Input } from "@/registry/ui/input"
 import {
   Select,
   SelectContent,
@@ -24,8 +25,7 @@ import {
   SelectItem,
   SelectTrigger,
   SelectValue,
-} from "@/components/ui/select"
-import { cn } from "@/lib/utils"
+} from "@/registry/ui/select"
 
 type ColorPickerContextValue = {
   hue: number
@@ -67,17 +67,13 @@ export const ColorPicker = ({
   className,
   ...props
 }: ColorPickerProps) => {
-  const selectedColor = Color(value || defaultValue)
-  const defaultColor = Color(defaultValue)
+  const initialColor = Color(value ?? defaultValue)
+  const safeChannel = (n: number, fallback: number) => (Number.isFinite(n) ? n : fallback)
 
-  const [hue, setHue] = useState(selectedColor.hue() || defaultColor.hue() || 0)
-  const [saturation, setSaturation] = useState(
-    selectedColor.saturationl() || defaultColor.saturationl() || 100,
-  )
-  const [lightness, setLightness] = useState(
-    selectedColor.lightness() || defaultColor.lightness() || 50,
-  )
-  const [alpha, setAlpha] = useState(selectedColor.alpha() * 100 || defaultColor.alpha() * 100)
+  const [hue, setHue] = useState(() => safeChannel(initialColor.hue(), 0))
+  const [saturation, setSaturation] = useState(() => safeChannel(initialColor.saturationl(), 0))
+  const [lightness, setLightness] = useState(() => safeChannel(initialColor.lightness(), 0))
+  const [alpha, setAlpha] = useState(() => safeChannel(initialColor.alpha(), 1) * 100)
   const [mode, setMode] = useState("hex")
   const previousModeRef = useRef(mode)
   // The notify effect below fires on every state change. When the value
@@ -205,21 +201,27 @@ export const ColorPickerSelection = memo(({ className, ...props }: ColorPickerSe
             hsl(${hue}, 100%, 50%)`
   }, [hue])
 
+  const updateFromClientPoint = useCallback(
+    (clientX: number, clientY: number) => {
+      if (!containerRef.current) return
+      const rect = containerRef.current.getBoundingClientRect()
+      if (rect.width <= 0 || rect.height <= 0) return
+
+      const x = Math.max(0, Math.min(1, (clientX - rect.left) / rect.width))
+      const y = Math.max(0, Math.min(1, (clientY - rect.top) / rect.height))
+      setSaturation(x * 100)
+      const top = x < 0.01 ? 100 : 50 + 50 * (1 - x)
+      setLightness(top * (1 - y))
+    },
+    [setSaturation, setLightness],
+  )
+
   const handlePointerMove = useCallback(
     (event: PointerEvent) => {
       if (!isDragging) return
-      if (!containerRef.current) return
-
-      const rect = containerRef.current.getBoundingClientRect()
-      const x = Math.max(0, Math.min(1, (event.clientX - rect.left) / rect.width))
-      const y = Math.max(0, Math.min(1, (event.clientY - rect.top) / rect.height))
-      setSaturation(x * 100)
-      const topLightness = x < 0.01 ? 100 : 50 + 50 * (1 - x)
-      const lightness = topLightness * (1 - y)
-
-      setLightness(lightness)
+      updateFromClientPoint(event.clientX, event.clientY)
     },
-    [isDragging, setSaturation, setLightness],
+    [isDragging, updateFromClientPoint],
   )
 
   useEffect(() => {
@@ -250,14 +252,41 @@ export const ColorPickerSelection = memo(({ className, ...props }: ColorPickerSe
     }
   }, [isDragging, handlePointerMove])
 
+  const handleKeyDown = (event: React.KeyboardEvent<HTMLDivElement>) => {
+    const step = event.shiftKey ? 10 : 1
+    if (event.key === "ArrowLeft") {
+      event.preventDefault()
+      setSaturation(Math.max(0, saturation - step))
+    } else if (event.key === "ArrowRight") {
+      event.preventDefault()
+      setSaturation(Math.min(100, saturation + step))
+    } else if (event.key === "ArrowUp") {
+      event.preventDefault()
+      setLightness(Math.min(topLightness, lightness + step))
+    } else if (event.key === "ArrowDown") {
+      event.preventDefault()
+      setLightness(Math.max(0, lightness - step))
+    }
+  }
+
   return (
     <div
-      className={cn("relative size-full cursor-crosshair touch-none select-none", className)}
+      role="slider"
+      tabIndex={0}
+      aria-label="Color saturation and lightness"
+      aria-valuemin={0}
+      aria-valuemax={100}
+      aria-valuenow={Math.round(saturation)}
+      className={cn(
+        "relative size-full cursor-crosshair touch-none select-none focus-visible:outline-none focus-visible:ring-(length:--focus-ring-width) focus-visible:ring-ring/20",
+        className,
+      )}
+      onKeyDown={handleKeyDown}
       onPointerDown={(e) => {
         e.preventDefault()
         setIsDragging(true)
-        e.currentTarget.setPointerCapture(e.pointerId)
-        handlePointerMove(e.nativeEvent)
+        e.currentTarget.setPointerCapture?.(e.pointerId)
+        updateFromClientPoint(e.clientX, e.clientY)
       }}
       ref={containerRef}
       style={{
@@ -396,7 +425,6 @@ export const ColorPickerEyeDropper = ({
       ) {
         return
       }
-      console.error("EyeDropper failed:", error)
     }
   }
 

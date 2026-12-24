@@ -1,4 +1,6 @@
-import { useEffect, useId, useRef, useState } from "react"
+"use client"
+
+import { useEffect, useId, useMemo, useRef, useState } from "react"
 import { ButtonRadioGroup, ButtonRadioGroupItem } from "@/components/ui/button-radio-group"
 import { Field, FieldError } from "@/components/ui/field"
 import { InputNumber } from "@/components/ui/input-number"
@@ -280,7 +282,21 @@ export function StretchControl({
 }: StretchControlProps) {
   const mode = value.mode
   const percent = value.percent ?? [2, 98]
-  const normalizedDataRange = normalizeDataRange(dataRange)
+  const dataRangeMin = dataRange?.[0]
+  const dataRangeMax = dataRange?.[1]
+  const normalizedDataRange = useMemo(
+    () =>
+      dataRangeMin === undefined || dataRangeMax === undefined
+        ? undefined
+        : normalizeDataRange([dataRangeMin, dataRangeMax]),
+    [dataRangeMin, dataRangeMax],
+  )
+  const autoMin = autoRange?.[0] ?? 0
+  const autoMax = autoRange?.[1] ?? 1
+  const defaultCustomRanges = useMemo<[number, number][]>(
+    () => Array.from({ length: outputCount }, () => [autoMin, autoMax]),
+    [outputCount, autoMin, autoMax],
+  )
   const controlLabels = {
     customMinimum: labels.customMinimum ?? DEFAULT_RASTER_STYLE_PANEL_LABELS.customStretchMinimum,
     customMaximum: labels.customMaximum ?? DEFAULT_RASTER_STYLE_PANEL_LABELS.customStretchMaximum,
@@ -354,7 +370,7 @@ export function StretchControl({
         <CustomRangesDraft
           disabled={disabled}
           key={`custom-${resetKey ?? "initial"}`}
-          value={value.ranges ?? Array.from({ length: outputCount }, () => autoRange ?? [0, 1])}
+          value={value.ranges ?? defaultCustomRanges}
           outputCount={outputCount}
           dataRange={normalizedDataRange}
           labels={controlLabels}

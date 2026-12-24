@@ -93,9 +93,16 @@ export function PlanAction(props: PlanActionProps) {
   return <CardAction data-slot="plan-action" {...props} />
 }
 
-export type PlanTriggerProps = ComponentProps<typeof CollapsibleTrigger>
+export type PlanTriggerProps = ComponentProps<typeof CollapsibleTrigger> & {
+  label?: string
+}
 
-export function PlanTrigger({ className, children, ...props }: PlanTriggerProps) {
+export function PlanTrigger({
+  className,
+  children,
+  label = "Toggle plan",
+  ...props
+}: PlanTriggerProps) {
   const hasChildren = children !== null && children !== undefined && typeof children !== "boolean"
 
   return (
@@ -115,7 +122,7 @@ export function PlanTrigger({ className, children, ...props }: PlanTriggerProps)
             aria-hidden
             className="motion-safe:transition-transform group-data-[panel-open]/plan-trigger:rotate-180"
           />
-          <span className="sr-only">Toggle plan</span>
+          <span className="sr-only">{label}</span>
         </>
       )}
     </CollapsibleTrigger>

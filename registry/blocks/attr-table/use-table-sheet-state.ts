@@ -42,19 +42,18 @@ export type TableSheetState = {
  * pre-promotion height in `prevHeight`. Exiting fullscreen restores it.
  */
 export function useTableSheetState(): TableSheetState {
-  const [viewportHeight, setViewportHeight] = useState(() =>
-    typeof window === "undefined" ? 800 : window.innerHeight,
-  )
-  const [height, setHeightState] = useState(() => defaultHeight(viewportHeight))
-  const [prevHeight, setPrevHeight] = useState(() => defaultHeight(viewportHeight))
+  const [viewportHeight, setViewportHeight] = useState(800)
+  const [height, setHeightState] = useState(() => defaultHeight(800))
+  const [prevHeight, setPrevHeight] = useState(() => defaultHeight(800))
   const [fullscreen, setFullscreen] = useState(false)
   const draggingRef = useRef(false)
 
   useEffect(() => {
     if (typeof window === "undefined") return
-    const onResize = () => setViewportHeight(window.innerHeight)
-    window.addEventListener("resize", onResize)
-    return () => window.removeEventListener("resize", onResize)
+    const syncViewport = () => setViewportHeight(window.innerHeight)
+    syncViewport()
+    window.addEventListener("resize", syncViewport)
+    return () => window.removeEventListener("resize", syncViewport)
   }, [])
 
   // Clamp height when viewport shrinks below current height.

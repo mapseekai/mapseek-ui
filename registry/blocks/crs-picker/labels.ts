@@ -7,3 +7,11 @@ export interface CrsPickerLabels {
   readonly geographic: string
   readonly projected: string
 }
+
+export interface CrsComboboxLabels {
+  readonly inputLabel: string
+  readonly searchPlaceholder: string
+  readonly geographic: string
+  readonly projected: string
+  readonly noResults: string
+}

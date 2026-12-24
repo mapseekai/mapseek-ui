@@ -179,7 +179,7 @@ export function PromptInput({
   children,
   accept,
   maxFiles,
-  maxFileSize,
+  maxFileSize = 10 * 1024 * 1024,
   multiple = true,
   globalDrop = false,
   status = "ready",
@@ -309,16 +309,18 @@ export function PromptInput({
         ? Object.create(event, { currentTarget: { value: form, enumerable: true } })
         : event
       await onSubmit({ text, files: messageFiles }, submitEvent)
-      if (
-        textRevision.current === revision &&
-        form.isConnected &&
-        textarea?.form === form &&
-        textarea.dataset.controlled !== "true" &&
-        textarea.value === text &&
-        !textarea.matches(":disabled")
-      ) {
-        if (textInput) textInput.clear()
-        else textarea.value = ""
+      if (textRevision.current === revision && form.isConnected) {
+        if (
+          textarea?.form === form &&
+          textarea.dataset.controlled !== "true" &&
+          textarea.value === text &&
+          !textarea.matches(":disabled")
+        ) {
+          if (textInput) textInput.clear()
+          else textarea.value = ""
+        } else if (!textarea && textInput && textInput.value === text) {
+          textInput.clear()
+        }
       }
       const submitted = new Set(snapshot)
       replaceFiles(pendingFiles.current.filter((entry) => !submitted.has(entry)))

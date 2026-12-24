@@ -2,7 +2,7 @@
 
 import { IconChevronDown } from "@tabler/icons-react"
 import { defaultFilter } from "cmdk"
-import { type ComponentProps, type ReactNode, useLayoutEffect, useState } from "react"
+import { type ComponentProps, type ReactNode, useEffect, useState } from "react"
 
 import { cn } from "@/registry/lib/utils"
 import { Button } from "@/registry/ui/button"
@@ -92,7 +92,7 @@ export function ModelSelector({
     if (activeIndex < 0) activeIndex = matches.findIndex((model) => !model.disabled)
   }
   const activeModel = matches[activeIndex]
-  useLayoutEffect(() => {
+  useEffect(() => {
     if (activeIndex >= 0) activeItem?.scrollIntoView({ block: "nearest" })
   }, [activeItem, activeIndex])
 

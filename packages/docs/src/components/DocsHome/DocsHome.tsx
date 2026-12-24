@@ -26,7 +26,7 @@ const RADIUS_PRESETS: readonly {
   readonly labelZh: string
   readonly labelEn: string
 }[] = [
-  { id: "4", labelZh: "4px 微圆角", labelEn: "4px Crisp" },
+  { id: "4", labelZh: "4px 默认圆角", labelEn: "4px Default" },
   { id: "3", labelZh: "3px 紧凑", labelEn: "3px Tight" },
   { id: "0", labelZh: "0px 直角", labelEn: "0px Sharp" },
 ]
@@ -53,7 +53,7 @@ export function DocsHome({ locale }: DocsHomeProps) {
           eyebrow: "Mapseek UI · Spatial Design System",
           headline: "Source-owned components for maps, spatial data, and operational UI.",
           subline:
-            "Built for high-density GIS workbenches, vector style editors, and AI-assisted map agents. Copy straight into your source tree via shadcn registry.",
+            "Includes GIS workbenches, vector style editors, and AI chat components. Install source files directly into your repository via shadcn registry.",
           ctaBlocks: "Explore GIS Blocks",
           ctaComponents: "Browse Primitives",
           ctaInstall: "Installation",
@@ -63,7 +63,7 @@ export function DocsHome({ locale }: DocsHomeProps) {
           statTotal: "Registry Items",
           tokenTitle: "Live Radius Token",
           tokenDesc:
-            "Switch --radius across the sample card to compare crisp micro-rounding against zero-radius geometry.",
+            "Switch --radius on the sample card to compare 4px, 3px, and 0px corner styles.",
           sampleTag: "Vector Layer",
           sampleTitle: "Road Network Style",
           sampleInputPlaceholder: "Filter by highway class...",
@@ -74,17 +74,17 @@ export function DocsHome({ locale }: DocsHomeProps) {
             "Controlled panels for layer trees, MapLibre style editing, attribute tables, CRS pickers, and resource catalogs.",
           domainUiTitle: "Core UI Primitives",
           domainUiDesc:
-            "Accessible, high-density interactive primitives styled with semantic tokens and crisp micro-radius geometry.",
+            "Accessible interactive primitives styled with semantic tokens and a shared 4px base radius.",
           domainAiTitle: "AI & Chat Elements",
           domainAiDesc:
-            "Streaming markdown, tool traces, reasoning blocks, artifacts, and prompt inputs for geospatial copilots.",
+            "Streaming markdown, tool traces, reasoning blocks, artifacts, and prompt inputs for map assistants.",
           viewAll: "View all",
         }
       : {
           eyebrow: "Mapseek UI · 空间数据设计系统",
-          headline: "面向地图、空间数据与运维界面的源码级组件库。",
+          headline: "面向地图、空间数据与运维界面的源码组件库。",
           subline:
-            "专为高密度 GIS 工作台、矢量样式编辑器与 AI 地图助手打造。通过 shadcn registry 直接拷贝源码入库，完全自主可控。",
+            "包含基础交互原语、GIS 业务面板和 AI 对话组件。通过 shadcn registry 直接将源码复制到项目仓库，由应用团队自行维护。",
           ctaBlocks: "浏览 GIS 业务组件",
           ctaComponents: "浏览基础原语",
           ctaInstall: "安装指南",
@@ -93,7 +93,7 @@ export function DocsHome({ locale }: DocsHomeProps) {
           statAi: "AI 与对话",
           statTotal: "组件总数",
           tokenTitle: "圆角 Token 实时对比",
-          tokenDesc: "在右侧真实组件样板上实时切换 --radius，直观对比微圆角与直角工程质感。",
+          tokenDesc: "切换右侧样板的 --radius 变量，对比 4px、3px 和 0px 直角效果。",
           sampleTag: "矢量图层",
           sampleTitle: "道路网络样式",
           sampleInputPlaceholder: "按道路等级筛选要素…",
@@ -103,10 +103,9 @@ export function DocsHome({ locale }: DocsHomeProps) {
           domainBlocksDesc:
             "覆盖图层面板、样式表达式编辑器、属性表、坐标系选择器、像元探测与资源运维抽屉。",
           domainUiTitle: "基础原语与高密度表单",
-          domainUiDesc:
-            "统一语义 Token、微圆角与克制装饰阴影，适配高信息密度的数据工具栏与属性表单。",
+          domainUiDesc: "使用统一的语义 Token 和 4px 基准圆角，适配数据工具栏与属性表单。",
           domainAiTitle: "AI Agent 与对话要素",
-          domainAiDesc: "内置流式消息、工具调用追踪、推理折叠、引用来源与成果面板，开箱即用。",
+          domainAiDesc: "提供流式消息、工具调用追踪、推理折叠、引用来源与成果面板。",
           viewAll: "查看全部",
         }
 
@@ -120,10 +119,10 @@ export function DocsHome({ locale }: DocsHomeProps) {
       href: `${prefix}/blocks`,
       chips: [
         { label: "LayerPanel", href: `${prefix}/blocks/layer-panel` },
-        { label: "LayerStyleEditor", href: `${prefix}/blocks/layer-style-editor` },
+        { label: "RasterStylePanel", href: `${prefix}/blocks/raster-style-panel` },
         { label: "AttrTable", href: `${prefix}/blocks/attr-table` },
         { label: "MapControls", href: `${prefix}/blocks/map-controls` },
-        { label: "ResourceGrid", href: `${prefix}/blocks/resource-grid` },
+        { label: "StorageMeter", href: `${prefix}/blocks/storage-meter` },
       ],
     },
     {

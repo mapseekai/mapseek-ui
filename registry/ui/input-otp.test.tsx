@@ -1,5 +1,4 @@
 import { OTPInputContext } from "input-otp"
-import type { ReactElement } from "react"
 import { renderToStaticMarkup } from "react-dom/server"
 import { describe, expect, it, vi } from "vitest"
 
@@ -23,7 +22,7 @@ function renderSlot(slot: {
 }
 
 describe("InputOTP", () => {
-  it("uses square slots with the contract focus ring", () => {
+  it("uses token-rounded slots with the contract focus ring", () => {
     const markup = renderSlot({
       char: null,
       hasFakeCaret: false,
@@ -31,7 +30,8 @@ describe("InputOTP", () => {
       placeholderChar: null,
     })
 
-    expect(markup).toContain("rounded-none")
+    expect(markup).toContain("first:rounded-s-md")
+    expect(markup).toContain("last:rounded-e-md")
     expect(markup).toContain("border-input")
     expect(markup).toContain("focus-visible:border-ring")
     expect(markup).toContain("focus-visible:ring-(length:--focus-ring-width)")
@@ -39,18 +39,44 @@ describe("InputOTP", () => {
   })
 
   it("marks the root, groups, and separators with component slots", () => {
-    const input = InputOTP({
-      children: <InputOTPGroup />,
-      maxLength: 1,
-      onChange: () => undefined,
-      value: "",
-    }) as ReactElement<{ "data-slot": string }>
-    const group = InputOTPGroup({}) as ReactElement<{ "data-slot": string }>
-    const separator = InputOTPSeparator({}) as ReactElement<{ "data-slot": string }>
+    const markup = renderToStaticMarkup(
+      <InputOTP maxLength={1} onChange={() => undefined} value="">
+        <InputOTPGroup>
+          <InputOTPSlot index={0} />
+        </InputOTPGroup>
+        <InputOTPSeparator />
+      </InputOTP>,
+    )
 
-    expect(input.props["data-slot"]).toBe("input-otp")
-    expect(group.props["data-slot"]).toBe("input-otp-group")
-    expect(separator.props["data-slot"]).toBe("input-otp-separator")
+    expect(markup).toContain('data-slot="input-otp"')
+    expect(markup).toContain('data-slot="input-otp-group"')
+    expect(markup).toContain('data-slot="input-otp-separator"')
+  })
+
+  it("supports defaultValue without triggering a controlled/uncontrolled error", () => {
+    const errorSpy = vi.spyOn(console, "error").mockImplementation(() => undefined)
+    try {
+      const markup = renderToStaticMarkup(
+        <InputOTP maxLength={6} defaultValue="123456">
+          <InputOTPGroup>
+            <InputOTPSlot index={0} />
+            <InputOTPSlot index={1} />
+            <InputOTPSlot index={2} />
+            <InputOTPSlot index={3} />
+            <InputOTPSlot index={4} />
+            <InputOTPSlot index={5} />
+          </InputOTPGroup>
+        </InputOTP>,
+      )
+
+      for (const digit of ["1", "2", "3", "4", "5", "6"]) {
+        expect(markup).toContain(`>${digit}<`)
+      }
+      expect(markup).toContain('value="123456"')
+      expect(errorSpy).not.toHaveBeenCalled()
+    } finally {
+      errorSpy.mockRestore()
+    }
   })
 
   it("renders a controlled value into its matching slot", () => {

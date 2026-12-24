@@ -88,6 +88,7 @@ const items: NotificationCenterItem[] = [
     sourceLabel: "Tileset",
     statusLabel: "Failed",
     statusTone: "failed",
+    timestamp: "Just now",
   },
 ]
 
@@ -128,20 +129,46 @@ describe("NotificationCenter", () => {
     expect(html).toContain('aria-atomic="true"')
   })
 
-  it("positions the count badge relative to its trigger", () => {
-    const html = renderNotificationCenter()
-    const trigger = html.match(/<button\b[^>]*data-slot="popover-trigger"[^>]*>.*?<\/button>/)?.[0]
+  it("positions the count badge relative to its trigger and highlights failures", () => {
+    const failedHtml = renderNotificationCenter()
+    const failedTrigger = failedHtml.match(
+      /<button\b[^>]*data-slot="popover-trigger"[^>]*>.*?<\/button>/,
+    )?.[0]
 
-    expect(trigger).toMatch(/^<button\b[^>]*class="[^"]*\brelative\b/)
-    expect(trigger).toMatch(/<span[^>]*class="[^"]*\babsolute\b[^>]*>3<\/span>/)
+    expect(failedTrigger).toMatch(/^<button\b[^>]*class="[^"]*\brelative\b/)
+    expect(failedTrigger).toMatch(
+      /<span[^>]*class="[^"]*\babsolute\b[^"]*\bbg-destructive\b[^>]*>3<\/span>/,
+    )
+
+    const healthyHtml = renderNotificationCenter({
+      items: items.filter((item) => item.statusTone !== "failed"),
+    })
+    const healthyTrigger = healthyHtml.match(
+      /<button\b[^>]*data-slot="popover-trigger"[^>]*>.*?<\/button>/,
+    )?.[0]
+
+    expect(healthyTrigger).toMatch(
+      /<span[^>]*class="[^"]*\babsolute\b[^"]*\bbg-primary\b[^>]*>2<\/span>/,
+    )
   })
 
-  it("reveals item clear actions on hover or keyboard focus while preserving touch access", () => {
+  it("renders status filter tabs and optional timestamps", () => {
+    const html = renderNotificationCenter()
+    const tabs = html.match(/role="tab"/g) ?? []
+
+    expect(html).toContain('role="tablist"')
+    expect(tabs).toHaveLength(4)
+    expect(html).toContain("Just now")
+  })
+
+  it("reveals subtle item clear actions on hover or keyboard focus while preserving touch access", () => {
     const html = renderNotificationCenter()
     const destructiveActions =
       html.match(/<button\b[^>]*class="[^"]*bg-destructive\/10[^"]*"[^>]*>/g) ?? []
+    const clearItemActions = html.match(/<button\b[^>]*aria-label="Clear"[^>]*>/g) ?? []
 
-    expect(destructiveActions).toHaveLength(items.length + 1)
+    expect(destructiveActions).toHaveLength(0)
+    expect(clearItemActions).toHaveLength(items.length)
     expect(html).toContain("group-hover:opacity-100")
     expect(html).toContain("group-focus-within:opacity-100")
     expect(html).toContain("[@media(hover:none)]:opacity-100")

@@ -1,3 +1,5 @@
+"use client"
+
 import { useEffect, useId, useRef, useState } from "react"
 import { Field, FieldError } from "@/components/ui/field"
 import { InputNumber } from "@/components/ui/input-number"

@@ -1,21 +1,25 @@
 import { renderToStaticMarkup } from "react-dom/server"
 import { expect, it } from "vitest"
-import { ButtonGroupOverviewDemo } from "../../showcase/src/showcases/ButtonGroupShowcase"
-import { CardOverviewDemo } from "../../showcase/src/showcases/CardShowcase"
-import { EmptyOverviewDemo } from "../../showcase/src/showcases/EmptyShowcase"
-import { ItemOverviewDemo } from "../../showcase/src/showcases/ItemShowcase"
+import { ButtonGroupOverviewDemo } from "../../packages/docs/src/showcases/ButtonGroupShowcase"
+import { CardOverviewDemo } from "../../packages/docs/src/showcases/CardShowcase"
+import { EmptyOverviewDemo } from "../../packages/docs/src/showcases/EmptyShowcase"
+import { ItemOverviewDemo } from "../../packages/docs/src/showcases/ItemShowcase"
 
 it.each([
-  { locale: "en", scaleLabel: "Map scale" },
-  { locale: "zh-CN", scaleLabel: "地图比例尺" },
-] as const)("gives the map scale an accessible name in $locale", ({ locale, scaleLabel }) => {
-  const html = renderToStaticMarkup(<ButtonGroupOverviewDemo locale={locale} />)
+  { locale: "en", goBack: "Go Back", moreOptions: "More Options" },
+  { locale: "zh-CN", goBack: "返回", moreOptions: "更多操作" },
+] as const)(
+  "gives icon-only button-group actions accessible names in $locale",
+  ({ locale, goBack, moreOptions }) => {
+    const html = renderToStaticMarkup(<ButtonGroupOverviewDemo locale={locale} />)
 
-  expect(html).toContain(`aria-label="${scaleLabel}"`)
-  expect(html).toMatch(/<output\b[^>]*>1:20,000<\/output>/)
-})
+    expect(html).toContain(`aria-label="${goBack}"`)
+    expect(html).toContain(`aria-label="${moreOptions}"`)
+    expect(html).toContain('aria-haspopup="menu"')
+  },
+)
 
-it("renders export and project feedback as status outputs", () => {
+it("associates card form labels with controls and renders empty state actions", () => {
   const html = renderToStaticMarkup(
     <>
       <CardOverviewDemo locale="en" />
@@ -23,28 +27,19 @@ it("renders export and project feedback as status outputs", () => {
     </>,
   )
 
-  expect(html).toMatch(/<output\b[^>]*>Includes 12 layers · about 87 MB<\/output>/)
-  expect(html).toMatch(/<output\b[^>]*>Create a new project or open an existing one\.<\/output>/)
+  expect(html).toContain('for="card-demo-email"')
+  expect(html).toContain('id="card-demo-email"')
+  expect(html).toContain('for="card-demo-password"')
+  expect(html).toContain('id="card-demo-password"')
+  expect(html).toContain("Create Project")
+  expect(html).toContain("Import Project")
 })
 
-it("connects each item action to its own initially hidden details", () => {
-  const html = renderToStaticMarkup(
-    <>
-      <ItemOverviewDemo locale="en" />
-      <ItemOverviewDemo locale="en" />
-    </>,
-  )
-  const openButtons = html.match(/<button\b[^>]*>Open<\/button>/g) ?? []
-  const detailsIds = openButtons.map((button) => button.match(/aria-controls="([^"]+)"/)?.[1])
-  const details = html.match(/<div\b[^>]*data-slot="item-footer"[^>]*>/g) ?? []
+it("renders interactive and linked item demos with clear semantics", () => {
+  const html = renderToStaticMarkup(<ItemOverviewDemo locale="en" />)
 
-  expect(openButtons).toHaveLength(2)
-  expect(detailsIds.every(Boolean)).toBe(true)
-  expect(new Set(detailsIds).size).toBe(2)
-  expect(details).toHaveLength(2)
-  for (const [index, button] of openButtons.entries()) {
-    expect(button).toContain('aria-expanded="false"')
-    expect(details[index]).toContain(`id="${detailsIds[index]}"`)
-    expect(details[index]).toContain('hidden=""')
-  }
+  expect(html).toContain("Basic Item")
+  expect(html).toMatch(/<button\b[^>]*>Action<\/button>/)
+  expect(html).toMatch(/<a\b[^>]*href="#verified"[^>]*>/)
+  expect(html).toContain("Your profile has been verified.")
 })

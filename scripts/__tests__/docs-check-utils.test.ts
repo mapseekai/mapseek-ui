@@ -149,7 +149,6 @@ it("keeps Task9C navigation feedback and overlay primitive coverage in the share
       "pagination",
       "popover",
       "sheet",
-      "sonner",
       "tabs",
       "tooltip",
     ]),
@@ -160,13 +159,7 @@ it("keeps Task9C navigation feedback and overlay primitive coverage in the share
 
 it("keeps Task10D style block coverage in the shared required docs manifest", () => {
   expect([...requiredRegistryDocs.keys()]).toEqual(
-    expect.arrayContaining([
-      "raster-style-panel",
-      "style-color-input",
-      "style-filter-editor",
-      "style-function-editor",
-      "toggle-config-popover",
-    ]),
+    expect.arrayContaining(["raster-style-panel", "toggle-config-popover"]),
   )
   expect(requiredRegistryDocs.get("raster-style-panel")?.category).toBe("block")
   expect(requiredRegistryDocs.get("toggle-config-popover")?.category).toBe("block")

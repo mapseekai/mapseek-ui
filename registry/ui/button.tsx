@@ -35,7 +35,7 @@ const buttonVariants = cva(
         resize:
           "border-0 bg-border/40 hover:bg-primary/40 focus-visible:ring-1 disabled:cursor-default data-[hidden=true]:opacity-0",
         dismiss:
-          "rounded-full border-border bg-background hover:bg-(--background) hover:border-destructive",
+          "rounded-full border-border bg-background text-muted-foreground hover:bg-(--background) hover:border-destructive hover:text-destructive",
         date: "border-border bg-card hover:border-border-strong hover:bg-accent/50 aria-expanded:border-primary/55 aria-expanded:bg-selection-bg aria-expanded:text-primary",
         menu: "border-y-0 border-e-0 border-s-2 border-s-transparent text-foreground hover:bg-accent/50 data-[selected=true]:border-s-primary",
         nav: "relative justify-start gap-2 border-0 bg-transparent px-2.5 text-start text-body-md-strong text-foreground hover:bg-accent/50 before:absolute before:inset-y-0 before:left-0 before:w-0.5 before:bg-primary before:opacity-0",
@@ -49,6 +49,7 @@ const buttonVariants = cva(
         sm: "h-7 gap-1 px-2.5 has-data-[icon=inline-end]:pe-1.5 has-data-[icon=inline-start]:ps-1.5 [&_svg:not([class*='size-'])]:size-3.5",
         lg: "h-9 gap-1.5 px-2.5 has-data-[icon=inline-end]:pe-2 has-data-[icon=inline-start]:ps-2",
         icon: "size-8",
+        "icon-2xs": "size-4 p-0 [&_svg:not([class*='size-'])]:size-2.5",
         "icon-xs": "size-6 [&_svg:not([class*='size-'])]:size-3",
         "icon-sm": "size-7",
         "icon-lg": "size-9",

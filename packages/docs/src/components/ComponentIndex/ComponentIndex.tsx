@@ -23,12 +23,14 @@ export type ComponentIndexProps = {
 }
 
 function normalize(value: string): string {
-  return value.toLocaleLowerCase("en").replace(/[^a-z0-9]/gu, "")
+  return value.toLocaleLowerCase("en").replace(/[^\p{L}\p{N}]/gu, "")
 }
 
 function matchesQuery(item: RegistryDocItem, query: string): boolean {
   if (!query) return true
-  return [item.title, item.name, item.description].some((value) => normalize(value).includes(query))
+  return [item.title, item.name, item.descriptionZh, item.descriptionEn].some((value) =>
+    normalize(value).includes(query),
+  )
 }
 
 function hrefForItem(category: RegistryDocItem["category"], name: string, locale: "en" | "zh-CN") {
@@ -150,7 +152,9 @@ export function ComponentIndex({
                     <IconArrowUpRight size={15} className={styles.arrow} aria-hidden="true" />
                   </div>
                   <span className={styles.title}>{item.title}</span>
-                  <span className={styles.description}>{item.description}</span>
+                  <span className={styles.description}>
+                    {locale === "en" ? item.descriptionEn : item.descriptionZh}
+                  </span>
                   <code className={styles.command}>@mapseek/{item.name}</code>
                 </Link>
               </li>

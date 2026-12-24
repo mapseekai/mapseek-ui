@@ -319,12 +319,6 @@ export const requiredRegistryDocs: ReadonlyMap<string, RequiredRegistryDoc> = ne
     },
   ],
   [
-    "sonner",
-    {
-      category: "primitive",
-    },
-  ],
-  [
     "slider",
     {
       category: "primitive",
@@ -379,19 +373,7 @@ export const requiredRegistryDocs: ReadonlyMap<string, RequiredRegistryDoc> = ne
     },
   ],
   [
-    "app-top-bar",
-    {
-      category: "block",
-    },
-  ],
-  [
     "band-stat",
-    {
-      category: "block",
-    },
-  ],
-  [
-    "loading-screen",
     {
       category: "block",
     },
@@ -403,19 +385,7 @@ export const requiredRegistryDocs: ReadonlyMap<string, RequiredRegistryDoc> = ne
     },
   ],
   [
-    "toolbar",
-    {
-      category: "block",
-    },
-  ],
-  [
     "notification-center",
-    {
-      category: "block",
-    },
-  ],
-  [
-    "placeholder-glyph",
     {
       category: "block",
     },
@@ -427,31 +397,7 @@ export const requiredRegistryDocs: ReadonlyMap<string, RequiredRegistryDoc> = ne
     },
   ],
   [
-    "resource-detail-drawer",
-    {
-      category: "block",
-    },
-  ],
-  [
-    "resource-grid",
-    {
-      category: "block",
-    },
-  ],
-  [
-    "resource-status",
-    {
-      category: "block",
-    },
-  ],
-  [
     "service-endpoint-row",
-    {
-      category: "block",
-    },
-  ],
-  [
-    "stat-strip",
     {
       category: "block",
     },
@@ -487,25 +433,7 @@ export const requiredRegistryDocs: ReadonlyMap<string, RequiredRegistryDoc> = ne
     },
   ],
   [
-    "coordinate-system-combobox",
-    {
-      category: "block",
-    },
-  ],
-  [
-    "custom-colormap",
-    {
-      category: "block",
-    },
-  ],
-  [
     "filter-panel",
-    {
-      category: "block",
-    },
-  ],
-  [
-    "geojson-view",
     {
       category: "block",
     },
@@ -518,18 +446,6 @@ export const requiredRegistryDocs: ReadonlyMap<string, RequiredRegistryDoc> = ne
   ],
   [
     "layer-panel",
-    {
-      category: "block",
-    },
-  ],
-  [
-    "layer-editor-group",
-    {
-      category: "block",
-    },
-  ],
-  [
-    "layer-style-editor",
     {
       category: "block",
     },
@@ -559,12 +475,6 @@ export const requiredRegistryDocs: ReadonlyMap<string, RequiredRegistryDoc> = ne
     },
   ],
   [
-    "number-range-input",
-    {
-      category: "block",
-    },
-  ],
-  [
     "pixel-probe",
     {
       category: "block",
@@ -584,24 +494,6 @@ export const requiredRegistryDocs: ReadonlyMap<string, RequiredRegistryDoc> = ne
   ],
   [
     "raster-style-panel",
-    {
-      category: "block",
-    },
-  ],
-  [
-    "style-color-input",
-    {
-      category: "block",
-    },
-  ],
-  [
-    "style-filter-editor",
-    {
-      category: "block",
-    },
-  ],
-  [
-    "style-function-editor",
     {
       category: "block",
     },

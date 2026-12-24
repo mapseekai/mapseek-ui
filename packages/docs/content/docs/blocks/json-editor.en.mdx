@@ -50,7 +50,7 @@ The editor compares compact `JSON.stringify` results exactly, including key orde
 
 Each editor remembers the eight most recent distinct edits for matching new copies and primitives. Large snapshots share unchanged text blocks across adjacent edits within that editor. When a replacement has no reusable blocks, the editor can store the serialized text directly. Each unrelated replacement can still cost a full snapshot. Each instance has its own history.
 
-If the parent retains original objects or recognized copies, their snapshots can survive eviction. Limit the parent’s undo or request history and release unused references. A new copy outside the window may replace the draft. An ambiguous return spanning two revisions cannot cancel a pending replacement. Filter stale responses in the parent because `value` carries no revision.
+If the parent retains original objects or recognized copies, their snapshots can survive eviction. Limit the parent's undo or request history and release unused references. A new copy outside the window may replace the draft. An ambiguous return spanning two revisions cannot cancel a pending replacement. Filter stale responses in the parent because `value` carries no revision.
 
 To discard an unfinished draft even when the saved value is unchanged, change the React `key`. This remounts the editor, clears undo history and loses focus. Passing the same content again can look like an acknowledgement.
 

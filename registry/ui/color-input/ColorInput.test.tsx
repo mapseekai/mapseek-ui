@@ -2,7 +2,7 @@ import { renderToStaticMarkup } from "react-dom/server"
 import { expect, it, vi } from "vitest"
 import { ColorInput } from "./ColorInput"
 
-vi.mock("@/components/ui/popover", () => ({
+vi.mock("@/registry/ui/popover", () => ({
   Popover: "div",
   PopoverTrigger: () => null,
   PopoverContent: ({ className }: { className: string }) => <section className={className} />,

@@ -73,7 +73,14 @@
       }
     },
     {
-      "files": ["showcase/src/**", "examples/**"],
+      "files": ["packages/docs/src/showcases/**"],
+      "rules": {
+        "shadcn/require-static-classes": "error",
+        "shadcn/no-inline-styles": "error"
+      }
+    },
+    {
+      "files": ["examples/**"],
       "rules": {
         "shadcn/no-inline-styles": "error"
       }

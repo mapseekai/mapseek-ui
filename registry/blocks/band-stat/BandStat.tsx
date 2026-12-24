@@ -6,7 +6,7 @@ import {
   ChartTooltipContent,
 } from "@/components/ui/chart"
 import { Tag } from "@/components/ui/tag"
-import { cn } from "@/registry/lib/utils"
+import { cn } from "@/lib/utils"
 import type { BandStatLabels, BandStatProps } from "./types"
 
 /**
@@ -27,9 +27,10 @@ export function BandStat({ data, labels }: BandStatProps) {
     count,
     range: binRangeLabel(index, data.histogram.length, data.min, data.max),
   }))
-  const xTickIndexes = [0, 0.25, 0.5, 0.75, 1].map((ratio) =>
-    Math.round((data.histogram.length - 1) * ratio),
-  )
+  const xTickIndexes =
+    data.histogram.length === 0
+      ? []
+      : [0, 0.25, 0.5, 0.75, 1].map((ratio) => Math.round((data.histogram.length - 1) * ratio))
   const yTicks =
     maxBin === 0
       ? [0]
@@ -147,6 +148,8 @@ export function BandStat({ data, labels }: BandStatProps) {
               />
               <ChartTooltip
                 cursor={{ fill: "var(--muted)", fillOpacity: 0.55 }}
+                isAnimationActive={false}
+                useTranslate3d
                 content={
                   <ChartTooltipContent
                     indicator="line"

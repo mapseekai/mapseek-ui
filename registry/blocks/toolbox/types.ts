@@ -8,7 +8,6 @@ export type ToolboxTool = {
   readonly description: string
   readonly group: string
   readonly icon: Icon
-  readonly parameterKind?: "distance"
 }
 
 export type ToolboxLabels = {
@@ -25,9 +24,6 @@ export type ToolboxLabels = {
   readonly unfavorite: (tool: string) => string
   readonly back: string
   readonly parameters: string
-  readonly inputLayer: string
-  readonly distance: string
-  readonly distanceRequired: string
   readonly parametersValid: string
   readonly completed: string
   readonly run: (tool: string) => string

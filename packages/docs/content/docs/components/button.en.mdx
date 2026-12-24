@@ -30,7 +30,7 @@ Examples use the default shadcn installation alias. If you customize `aliases.ui
 
 ## Variants
 
-<ShowcaseDemo registryName="button" demo="variants" title="Variants" description="Six variants cover every level from primary action to inline link; keep a single primary per area." minHeight={120} />
+<ShowcaseDemo registryName="button" demo="variants" title="Variants" description="Six variants distinguish primary, secondary, and inline link actions; keep one primary button per area." minHeight={120} />
 
 ## Sizes
 
@@ -48,8 +48,8 @@ import { Button, buttonVariants } from "@/components/ui/button"
 
 ## Button vs IconButton
 
-Use `Button` for explicit text commands such as “Save”, “Run query”, or “Delete layer”. Use `IconButton` for icon-only tool actions and provide an accessible name; the `icon`, `icon-xs`, `icon-sm`, and `icon-lg` Button sizes are only appropriate when you intentionally need Button semantics with icon sizing.
+Use `Button` for explicit text commands such as "Save", "Run query", or "Delete layer". Use `IconButton` for icon-only tool actions and provide an accessible name; the `icon`, `icon-xs`, `icon-sm`, and `icon-lg` Button sizes are only appropriate when you intentionally need Button semantics with icon sizing.
 
 ## Accessibility
 
-Button text should describe the result of the action, not just say “OK” or “Click”. Use the `destructive` variant for dangerous actions, and provide confirmation or undo at the workflow layer. Disabled buttons need nearby context that explains why the action is unavailable; do not rely on the disabled state alone to communicate business rules.
+Button text should describe the action result instead of vague labels like "OK" or "Click". Use the `destructive` variant for dangerous actions, and provide confirmation or undo at the workflow layer. Disabled buttons need nearby context that explains why the action is unavailable; do not rely on the disabled state alone to communicate business rules.

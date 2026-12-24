@@ -59,13 +59,6 @@ describe("registry component composition", () => {
     expect(command).toContain("description={description}")
   })
 
-  it("groups layer-style actions inside DropdownMenuGroup", async () => {
-    const editor = await readFile("registry/blocks/layer-style-editor/LayerStyleEditor.tsx", "utf8")
-
-    expect(editor).toContain("DropdownMenuGroup")
-    expect(editor).toMatch(/<DropdownMenuGroup>[\s\S]*actions\.map[\s\S]*<\/DropdownMenuGroup>/)
-  })
-
   it("composes schema forms with Field primitives", async () => {
     const schemaForm = await readFile("registry/blocks/schema-form/SchemaForm.tsx", "utf8")
     const registryItem = await blockRegistryItem("schema-form")
@@ -126,19 +119,21 @@ describe("registry component composition", () => {
     expect(dateEditField).not.toContain('size="sm"')
   })
 
-  it("composes toolbox detail with Separator Alert and Field", async () => {
+  it("composes toolbox detail with Separator Alert and renderDetail slot", async () => {
     const toolDetail = await readFile("registry/blocks/toolbox/ToolDetail.tsx", "utf8")
     const registryItem = await blockRegistryItem("toolbox")
 
     expect(toolDetail).toContain("Separator")
     expect(toolDetail).toContain("Alert")
-    expect(toolDetail).toContain("FieldGroup")
-    expect(toolDetail).toContain("FieldLabel")
+    expect(toolDetail).toContain("renderDetail")
     expect(toolDetail).not.toContain("border-t border-border")
     expect(toolDetail).not.toContain("bg-primary/10")
+    expect(toolDetail).not.toContain("distance")
     expect(registryItem.registryDependencies).toEqual(
-      expect.arrayContaining(["@mapseek/alert", "@mapseek/field", "@mapseek/separator"]),
+      expect.arrayContaining(["@mapseek/alert", "@mapseek/separator"]),
     )
+    expect(registryItem.registryDependencies).not.toContain("@mapseek/field")
+    expect(registryItem.registryDependencies).not.toContain("@mapseek/input")
   })
 
   it("uses a neutral hover treatment for tool rows", async () => {
@@ -194,25 +189,17 @@ describe("registry component composition", () => {
     expect(layerGroup).toContain('selected ? "primary" : "default"')
   })
 
-  it("renders the toolbar with a border and no shadow", async () => {
-    const toolbar = await readFile("registry/blocks/toolbar/Toolbar.tsx", "utf8")
-    const floatingToolbar = toolbar.match(/<div className="max-w-full[^"]+">/)?.[0]
-
-    expect(floatingToolbar).toContain("border border-border bg-card")
-    expect(floatingToolbar).not.toContain("shadow")
-  })
-
-  it("composes raster custom-colormap editing through the existing dialog block", async () => {
+  it("composes raster custom-colormap editing through the merged dialog module", async () => {
     const [panel, dialog, showcase] = await Promise.all([
       readFile("registry/blocks/raster-style-panel/RasterStylePanel.tsx", "utf8"),
-      readFile("registry/blocks/custom-colormap/CustomColormap.tsx", "utf8"),
-      readFile("showcase/src/showcases/RasterStylePanelShowcase.tsx", "utf8"),
+      readFile("registry/blocks/raster-style-panel/CustomColormapDialog.tsx", "utf8"),
+      readFile("packages/docs/src/showcases/RasterStylePanelShowcase.tsx", "utf8"),
     ])
 
     expect(panel).toContain("onEditCustomColormap?.(next)")
     expect(panel).toContain("custom && !onEditCustomColormap")
     expect(dialog).toContain("showTrigger = true")
-    expect(showcase).toContain("<CustomColormap")
+    expect(showcase).toContain("CustomColormapDialog")
     expect(showcase).toContain("showTrigger={false}")
   })
 
@@ -232,18 +219,24 @@ describe("registry component composition", () => {
     expect(registryItem.registryDependencies).toContain("@mapseek/button-radio-group")
   })
 
-  it("registers CoordinateSystemCombobox with the shared Combobox primitive", async () => {
-    const registryItem = await blockRegistryItem("coordinate-system-combobox")
+  it("registers CrsCombobox inside crs-picker with the shared Combobox primitive", async () => {
+    const registryItem = await blockRegistryItem("crs-picker")
 
     expect(registryItem.registryDependencies).toEqual(
-      expect.arrayContaining(["@mapseek/combobox", "@mapseek/labels", "@mapseek/utils"]),
+      expect.arrayContaining([
+        "@mapseek/command",
+        "@mapseek/combobox",
+        "@mapseek/labels",
+        "@mapseek/utils",
+      ]),
     )
     expect(registryItem.dependencies).toContain("@tabler/icons-react")
     expect(registryItem.files.map((file) => file.path)).toEqual(
       expect.arrayContaining([
-        "coordinate-system-combobox/CoordinateSystemCombobox.tsx",
-        "coordinate-system-combobox/built-in-coordinate-systems.ts",
-        "coordinate-system-combobox/types.ts",
+        "crs-picker/CrsPicker.tsx",
+        "crs-picker/CrsCombobox.tsx",
+        "crs-picker/built-in-crs.ts",
+        "crs-picker/types.ts",
       ]),
     )
   })

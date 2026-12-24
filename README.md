@@ -14,10 +14,9 @@ pnpm install
 pnpm docs:dev
 ```
 
-`pnpm docs:dev` 会同时启动文档站点和 Showcase：
+`pnpm docs:dev` 启动文档站点：
 
 - 文档站点：<http://localhost:3000/>
-- Showcase：<http://localhost:5173/>
 
 常用检查命令：
 
@@ -35,8 +34,8 @@ pnpm registry:validate
 variant/size 或在组件定义中调整；`registry/ui` 是基础组件定义，不受该规则限制）、
 `shadcn/no-raw-colors`、`shadcn/no-unknown-classes`（含必要钩子类白名单，
 测试文件跳过未知类检查）与 `shadcn/require-static-classes`（覆盖 `registry/blocks`、
-`showcase/src` 与 `examples`，避免动态拼接绕过 `no-restyle`；豁免 Base UI 回调、
-CSS Modules 与具名 slot className 透传文件），并在 `showcase/src` 与 `examples`
+`packages/docs/src/showcases` 与 `examples`，避免动态拼接绕过 `no-restyle`；豁免 Base UI 回调、
+CSS Modules 与具名 slot className 透传文件），并在 `packages/docs/src/showcases` 与 `examples`
 中启用 `shadcn/no-inline-styles`；生成文件和构建产物不参与检查。
 检查不会自动修改源码；新增样式应先扩展基础组件的语义属性，再由区块使用。
 
@@ -74,7 +73,6 @@ pnpm verify:examples add-field-form attachment ai-markdown
 在线地址：
 
 - 文档站点：<https://mapseekai.github.io/mapseek-ui/>
-- Showcase：<https://mapseekai.github.io/mapseek-ui/showcase/>
 
 然后安装组件、区块、主题或工具：
 
@@ -143,6 +141,5 @@ pnpm dlx shadcn@4.16.1 add @mapseek/ai-question
 ## 项目结构
 
 - `registry/`：组件、区块、主题和工具源码。
-- `packages/docs/`：文档站点源码。
-- `showcase/`：独立 Showcase 源码。
+- `packages/docs/`：文档站点与内置示例源码（`packages/docs/src/showcases/`）。
 - `scripts/`：registry 构建、校验和文档检查脚本。

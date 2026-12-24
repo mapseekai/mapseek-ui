@@ -36,10 +36,10 @@ describe("CopyButton", () => {
     expect(html).toContain('data-slot="copy-button"')
     expect(html).toContain('data-primitive="icon-button"')
     expect(html).toContain('data-size="xs"')
-    expect(html).toContain('aria-label="复制"')
+    expect(html).toContain('aria-label="Copy"')
     expect(html).toContain("tabler-icon-clipboard")
     expect(html).not.toContain("size-3.5")
-    expect(html).not.toContain(">复制</button>")
+    expect(html).not.toContain(">Copy</button>")
   })
 
   it("lets icon consumers opt into the shared 32px action size", () => {

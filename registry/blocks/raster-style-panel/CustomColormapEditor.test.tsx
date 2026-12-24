@@ -42,14 +42,14 @@ const value = {
 }
 
 describe("CustomColormapEditor", () => {
-  it("renders 24px dismiss remove actions with a destructive hover border", () => {
+  it("renders 16px dismiss remove actions with a destructive hover border", () => {
     const html = renderToStaticMarkup(
       <CustomColormapEditor value={value} labels={labels} onChange={() => {}} />,
     )
     const remove = html.match(/<button(?=[^>]*aria-label="Remove stop")[^>]*>/)?.[0] ?? ""
 
     expect(remove).toContain('data-variant="dismiss"')
-    expect(remove).toContain("size-6")
+    expect(remove).toContain("size-4")
     expect(remove).toContain("bg-background")
     expect(remove).toContain("hover:border-destructive")
     expect(remove).not.toContain("size-3.5")

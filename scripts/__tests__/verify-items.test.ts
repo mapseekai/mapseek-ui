@@ -79,11 +79,6 @@ describe("assertInstalledItemDestination", () => {
     ).resolves.toBeUndefined()
   })
 
-  it("accepts a theme-only item without utilities", async () => {
-    await writeFixture("src/components/ui/sonner.tsx")
-    await expect(assertInstalledItemDestination(fixtureRoot, "sonner")).resolves.toBeUndefined()
-  })
-
   it("accepts a multi-file UI item through its directory index", async () => {
     await writeFixture("src/components/ui/color-input/index.ts")
     await writeFixture("src/lib/utils.ts")

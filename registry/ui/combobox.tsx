@@ -1,3 +1,5 @@
+"use client"
+
 import { Combobox as ComboboxPrimitive } from "@base-ui/react/combobox"
 import { IconCheck, IconChevronDown, IconX } from "@tabler/icons-react"
 import * as React from "react"
@@ -34,10 +36,16 @@ function ComboboxValue({ ...props }: ComboboxPrimitive.Value.Props) {
   return <ComboboxPrimitive.Value data-slot="combobox-value" {...props} />
 }
 
-function ComboboxTrigger({ className, children, ...props }: ComboboxPrimitive.Trigger.Props) {
+function ComboboxTrigger({
+  className,
+  children,
+  "aria-label": ariaLabel,
+  ...props
+}: ComboboxPrimitive.Trigger.Props) {
   return (
     <ComboboxPrimitive.Trigger
       data-slot="combobox-trigger"
+      aria-label={ariaLabel ?? (children ? undefined : "Toggle options")}
       className={cn("[&_svg:not([class*='size-'])]:size-3.5 cursor-pointer", className)}
       {...props}
     >
@@ -51,10 +59,15 @@ function ComboboxTrigger({ className, children, ...props }: ComboboxPrimitive.Tr
   )
 }
 
-function ComboboxClear({ className, ...props }: ComboboxPrimitive.Clear.Props) {
+function ComboboxClear({
+  className,
+  "aria-label": ariaLabel = "Clear",
+  ...props
+}: ComboboxPrimitive.Clear.Props) {
   return (
     <ComboboxPrimitive.Clear
       data-slot="combobox-clear"
+      aria-label={ariaLabel}
       className={className}
       {...props}
       render={
@@ -225,8 +238,7 @@ function ComboboxEmpty({ className, ...props }: ComboboxPrimitive.Empty.Props) {
     <ComboboxPrimitive.Empty
       data-slot="combobox-empty"
       className={cn(
-        "hidden w-full items-center justify-center py-2 text-center text-body-md text-muted-foreground",
-        "data-[state=visible]:flex",
+        "flex w-full items-center justify-center py-2 text-center text-body-md text-muted-foreground empty:hidden",
         className,
       )}
       {...props}

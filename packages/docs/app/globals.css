@@ -7,7 +7,6 @@
 @source "../../../node_modules/streamdown/dist/*.js";
 @source "../../../node_modules/@streamdown/cjk/dist/*.js";
 @source "../../../registry/**/*.{ts,tsx}";
-@source "../../../showcase/src/showcases/**/*.{ts,tsx}";
 @source "../src/**/*.{ts,tsx}";
 @source "../content/**/*.{md,mdx}";
 

@@ -31,7 +31,7 @@ import { Tag, tagVariants, type TagColor, type TagSize, type TagVariant } from "
 
 ## States and Behavior
 
-`color` supports the category colors `green`, `blue`, `yellow`, `orange`, `purple`, `cyan`, and `gray`, plus the semantic colors `info` and `destructive`. `green` is the default and maps to the theme primary color; category colors map to `cat-*` tokens, `gray` uses the neutral muted surface, and `info` / `destructive` map to semantic status tokens.
+`color` supports the category colors `green`, `blue`, `yellow`, `orange`, `purple`, `cyan`, and `gray`, plus the semantic colors `info` and `destructive`. `green` is the default and maps to the theme primary color; category colors map to `cat-*` tokens, `gray` uses the neutral muted background, and `info` / `destructive` map to semantic status tokens.
 
 `variant` supports `outline` (default) and `solid`. `solid` removes the border, uses the full semantic category color, and applies `primary-foreground`, which is white in the light theme and dark text in the dark theme as defined by the design tokens.
 
@@ -41,4 +41,4 @@ Place a decorative SVG before the text to add an inline icon. Tag automatically 
 
 ## Accessibility
 
-Use self-explanatory text such as “In review” instead of relying on color alone. Tag does not currently provide a clickable use case; use a link or button with a clear purpose for navigation or actions.
+Use self-explanatory text such as "In review" instead of relying on color alone. Tag does not currently provide a clickable use case; use a link or button with a clear purpose for navigation or actions.

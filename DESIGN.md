@@ -1,7 +1,7 @@
 ---
-version: alpha
+version: "0.0.1"
 name: Mapseek UI
-description: "A compact, micro-radius design system for GIS analysis, map styling, data inspection, and resource management. It uses neutral OKLCH surfaces, a reserved green action color, a single monospaced interface voice, and a token-driven radius scale that switches cleanly to zero radius."
+description: "A compact, micro-radius design system for GIS analysis, map styling, data inspection, and resource management. It uses neutral OKLCH surfaces, a reserved green action color, Geist Sans for interface copy paired with Geist Mono for technical data, and a token-driven radius scale that switches cleanly to zero radius."
 colors:
   background: "oklch(0.9760 0.0030 149)"
   foreground: "oklch(0.2200 0.0120 149)"
@@ -15,7 +15,7 @@ colors:
   secondary-foreground: "oklch(0.2600 0.0450 149)"
   muted: "oklch(0.9420 0.0050 149)"
   muted-foreground: "oklch(0.4600 0.0200 149)"
-  accent: "oklch(0.8900 0.0060 149)"
+  accent: "oklch(0.9350 0.0040 149)"
   accent-foreground: "oklch(0.2200 0.0120 149)"
   destructive: "oklch(0.5550 0.1950 25)"
   warning: "oklch(0.5550 0.1550 60)"
@@ -30,85 +30,85 @@ colors:
   selection-bg-deep: "oklch(0.8300 0.0900 149)"
 typography:
   headline-lg:
-    fontFamily: "Geist Mono Variable, ui-monospace, SF Mono, Menlo, monospace"
+    fontFamily: "Geist Variable, -apple-system, BlinkMacSystemFont, PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, ui-sans-serif, system-ui, sans-serif"
     fontSize: 18px
     fontWeight: 600
     lineHeight: 1.2
     letterSpacing: "-0.02em"
   headline-md:
-    fontFamily: "Geist Mono Variable, ui-monospace, SF Mono, Menlo, monospace"
+    fontFamily: "Geist Variable, -apple-system, BlinkMacSystemFont, PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, ui-sans-serif, system-ui, sans-serif"
     fontSize: 15px
     fontWeight: 600
     lineHeight: 1.25
     letterSpacing: "-0.02em"
   headline-sm:
-    fontFamily: "Geist Mono Variable, ui-monospace, SF Mono, Menlo, monospace"
+    fontFamily: "Geist Variable, -apple-system, BlinkMacSystemFont, PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, ui-sans-serif, system-ui, sans-serif"
     fontSize: 14px
     fontWeight: 500
     lineHeight: 1.3
     letterSpacing: "-0.01em"
   body-base:
-    fontFamily: "Geist Mono Variable, ui-monospace, SF Mono, Menlo, monospace"
+    fontFamily: "Geist Variable, -apple-system, BlinkMacSystemFont, PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, ui-sans-serif, system-ui, sans-serif"
     fontSize: 16px
     fontWeight: 400
     lineHeight: 1.5
     letterSpacing: 0px
   body-lg:
-    fontFamily: "Geist Mono Variable, ui-monospace, SF Mono, Menlo, monospace"
-    fontSize: 13px
+    fontFamily: "Geist Variable, -apple-system, BlinkMacSystemFont, PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, ui-sans-serif, system-ui, sans-serif"
+    fontSize: 14px
     fontWeight: 400
     lineHeight: 1.5
     letterSpacing: 0px
   body-lg-medium:
-    fontFamily: "Geist Mono Variable, ui-monospace, SF Mono, Menlo, monospace"
-    fontSize: 13px
+    fontFamily: "Geist Variable, -apple-system, BlinkMacSystemFont, PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, ui-sans-serif, system-ui, sans-serif"
+    fontSize: 14px
     fontWeight: 500
     lineHeight: 1.5
     letterSpacing: 0px
   body-md:
-    fontFamily: "Geist Mono Variable, ui-monospace, SF Mono, Menlo, monospace"
-    fontSize: 13px
+    fontFamily: "Geist Variable, -apple-system, BlinkMacSystemFont, PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, ui-sans-serif, system-ui, sans-serif"
+    fontSize: 14px
     fontWeight: 400
     lineHeight: 1.3333
     letterSpacing: 0px
   body-md-medium:
-    fontFamily: "Geist Mono Variable, ui-monospace, SF Mono, Menlo, monospace"
-    fontSize: 13px
+    fontFamily: "Geist Variable, -apple-system, BlinkMacSystemFont, PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, ui-sans-serif, system-ui, sans-serif"
+    fontSize: 14px
     fontWeight: 500
     lineHeight: 1.3333
     letterSpacing: 0px
   body-md-strong:
-    fontFamily: "Geist Mono Variable, ui-monospace, SF Mono, Menlo, monospace"
-    fontSize: 13px
+    fontFamily: "Geist Variable, -apple-system, BlinkMacSystemFont, PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, ui-sans-serif, system-ui, sans-serif"
+    fontSize: 14px
     fontWeight: 600
     lineHeight: 1.3333
     letterSpacing: 0px
   body-sm:
-    fontFamily: "Geist Mono Variable, ui-monospace, SF Mono, Menlo, monospace"
-    fontSize: 11px
+    fontFamily: "Geist Variable, -apple-system, BlinkMacSystemFont, PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, ui-sans-serif, system-ui, sans-serif"
+    fontSize: 12px
     fontWeight: 400
     lineHeight: 1.5
     letterSpacing: 0px
   body-sm-medium:
-    fontFamily: "Geist Mono Variable, ui-monospace, SF Mono, Menlo, monospace"
-    fontSize: 11px
+    fontFamily: "Geist Variable, -apple-system, BlinkMacSystemFont, PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, ui-sans-serif, system-ui, sans-serif"
+    fontSize: 12px
     fontWeight: 500
     lineHeight: 1.5
     letterSpacing: 0px
   label-sm:
-    fontFamily: "Geist Mono Variable, ui-monospace, SF Mono, Menlo, monospace"
+    fontFamily: "Geist Variable, -apple-system, BlinkMacSystemFont, PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, ui-sans-serif, system-ui, sans-serif"
     fontSize: 11px
     fontWeight: 500
     lineHeight: 1.2
     letterSpacing: "0.04em"
   label-md:
-    fontFamily: "Geist Mono Variable, ui-monospace, SF Mono, Menlo, monospace"
+    fontFamily: "Geist Variable, -apple-system, BlinkMacSystemFont, PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, ui-sans-serif, system-ui, sans-serif"
     fontSize: 10px
     fontWeight: 500
     lineHeight: 1.2
     letterSpacing: "0.04em"
   data-display:
-    fontFamily: "Geist Mono Variable, ui-monospace, SF Mono, Menlo, monospace"
+    fontFamily: "Geist Mono Variable, ui-monospace, SF Mono, Menlo, Consolas, PingFang SC, Microsoft YaHei, monospace"
     fontSize: 42px
     fontWeight: 600
     lineHeight: 1
@@ -259,15 +259,15 @@ components:
 
 Mapseek UI is the working interface for GIS analysis, map styling, data inspection, and resource management. Its character is **precision-first technical minimalism**: compact, calm, and explicit about state. It should feel like a calibrated professional instrument, not a marketing site. Maps, rasters, charts, coordinates, schemas, and resource metadata are the visual content; chrome exists to organize and operate on that content.
 
-The defining visual rhythm is a near-neutral canvas, square 1px-bounded surfaces, and a restrained green that only signals the current action, focus, or selection. A single monospaced typeface keeps coordinates, identifiers, counts, and data values easy to scan and compare during long desktop sessions.
+The defining visual rhythm is a near-neutral canvas, micro-radius 1px-bounded surfaces, and a restrained green that only signals the current action, focus, or selection. Geist Sans keeps interface copy and long panels crisp and scannable, while Geist Mono keeps coordinates, identifiers, counts, and data values aligned during long desktop sessions.
 
 **Key characteristics:**
 
 - Neutral light and dark canvases; green is functional rather than decorative.
-- Geist Mono Variable for all UI text and technical data.
-- Token-driven micro-radius scale derived from `--radius: 0.25rem` (`sm: 2px`, `md: 4px`, `lg: 6px`, `xl: 8px`); override `--radius: 0rem` to revert cleanly to zero radius.
+- Geist Variable (with CJK sans-serif fallbacks) for UI copy and headings; Geist Mono Variable for coordinates, identifiers, statistics, and code.
+- Token-driven micro-radius scale derived from `--radius: 0.25rem` (`sm: 2px`, `md: 4px`, `lg: 6px`, `xl: 8px`); override `--radius: 0rem` to revert to zero radius.
 - Compact 24px, 28px, 32px, 36px, and 40px control sizes on a 4px spacing rhythm; reserve the 40px `xl` tier for top-level icon-tool clusters.
-- Use borders and surface contrast as the structural base, and pair cards, accented panels, map controls, and floating overlays with restrained shadows.
+- Use borders and surface contrast as the structural base, and pair cards, accented panels, map controls, and floating overlays with single-layer shadows.
 - Selected, loading, empty, error, and disabled states never rely on color alone.
 - Desktop-first data and panel layouts remain understandable when space narrows.
 
@@ -276,7 +276,7 @@ The defining visual rhythm is a near-neutral canvas, square 1px-bounded surfaces
 - `registry/theme/registry.json` owns the runtime theme variables, including dark-theme values, shadow and elevation scales, motion, charts, categories, and sidebar tokens.
 - `registry/ui/` owns primitive variants, sizing, keyboard behavior, and accessibility.
 - `registry/blocks/` composes primitives into GIS and resource-management patterns.
-- `packages/docs/` and `showcase/` are the visual acceptance surfaces.
+- `packages/docs/` is the visual acceptance surface (embedded demos live in `packages/docs/src/showcases/`).
 - This front matter mirrors the primary light-theme variables consumed by components. When a runtime extension is not represented here, use `registry/theme/registry.json`; do not create a competing token.
 
 ## Colors
@@ -308,7 +308,7 @@ Chart and category palettes are runtime extensions. Preserve their declared orde
 
 ## Typography
 
-Mapseek uses **Geist Mono Variable** as its UI and data family. This single technical voice makes coordinates, filenames, field names, timestamps, storage figures, and code-like values comparable without switching visual language.
+Mapseek uses **Geist Variable** (with system CJK sans-serif fallbacks) for interface copy and headings, paired with **Geist Mono Variable** for technical data such as coordinates, filenames, field names, timestamps, storage figures, and code-like values. Keeping both families inside Geist preserves a single visual language while giving prose and structured data clear typographic separation.
 
 ### Hierarchy
 
@@ -332,7 +332,7 @@ Mapseek uses **Geist Mono Variable** as its UI and data family. This single tech
 ### Type Rules
 
 - Use weights 400, 500, and 600. The data-display token is an exception, not a general page-heading style.
-- **Legacy scale naming:** `label-sm` (11px) is intentionally larger than `label-md` (10px) for backward compatibility—do not swap them by name. `body-lg` and `body-md` share the 13px size and differ only in line height (1.5 vs 1.3333); pick by content density.
+- **Legacy scale naming:** `label-sm` (11px) is intentionally larger than `label-md` (10px) for backward compatibility. Do not swap them by name. `body-lg` and `body-md` share the 13px size and differ only in line height (1.5 vs 1.3333); pick by content density.
 - Apply uppercase tracking only to brief taxonomy or eyebrow labels, never to sentences or buttons.
 - Use tabular numerals for coordinates, statistics, storage, timestamps, and counts.
 - Long identifiers and data values must truncate with a discoverable full value or scroll horizontally; never shrink them into unreadability.
@@ -369,12 +369,12 @@ The layout system is desktop-first and built on a 4px baseline, with 2px and 6px
 
 ## Elevation & Depth
 
-Mapseek is **border-first and surface-first**, paired with restrained decorative and elevation shadows where depth helps orient the user. Always keep a crisp 1px border as the structural boundary; shadows reinforce hierarchy rather than replacing borders.
+Mapseek is **border-first and surface-first**, paired with single-layer decorative and elevation shadows where depth helps orient the user. Always keep a 1px border as the structural boundary; shadows reinforce hierarchy rather than replacing borders.
 
 | Level | Treatment | Use |
 |---|---|---|
 | Flat | Background only | App shell, map canvas, content regions |
-| Structured | 1px `{colors.border}`, optional restrained shadow (`--shadow-xs` / `--shadow-sm`) | Panels, tables, cards, grouped controls, emphasized containers |
+| Structured | 1px `{colors.border}`, optional single-layer shadow (`--shadow-xs` / `--shadow-sm`) | Panels, tables, cards, grouped controls, emphasized containers |
 | Selected | Selection fill plus primary edge or indicator | Current row, resource, layer, or navigation item |
 | Floating | Popover surface with 1px border/ring plus `--elevation-popup` (menus/popovers) or `--elevation-modal` (dialogs/sheets) | Menus, popovers, dialogs, sheets, toasts |
 | Map floating | Bordered surface with clear contrast plus `--shadow-map-float` | Controls directly above map content |
@@ -421,7 +421,7 @@ Components follow a fixed ownership model: theme → primitives → domain block
 
 Run `pnpm lint:all` after changes. `shadcn/no-restyle`, `shadcn/no-raw-colors`,
 `shadcn/no-unknown-classes`, and `shadcn/require-static-classes` run via Oxlint
-(`.oxlintrc.json`); `showcase/src` and `examples` also enforce `shadcn/no-inline-styles`.
+(`.oxlintrc.json`); `packages/docs/src/showcases` and `examples` also enforce `shadcn/no-inline-styles`.
 `shadcn/no-restyle` checks primitive consumers while `registry/ui` owns the implementations.
 Keep `className` for placement, width, overflow,
 and responsive layout. Put reusable appearance and state in primitive props:
@@ -475,9 +475,9 @@ primitives. Do not disable lint or move arbitrary styles into alternate props to
 - **`badge`** is 20px high with 8px horizontal padding and holds short, high-emphasis states or counts. The default surface is primary green with primary-foreground text; `secondary`, tinted `destructive`, `outline` (primary border and text), `ghost`, and `link` variants cover the remaining hierarchy.
 - **`tag`** is a Badge-derived, static short-text label for low-noise categories, brief metadata, and lightweight state. Its `xs`/`sm`/`default`/`lg`/`xl` heights are 12px, 16px, 20px, 24px, and 28px. It uses soft tinted outlines supporting category colors (`green`/`blue`/`yellow`/`orange`/`purple`/`cyan`/`gray`) plus semantic `info` and `destructive` tones. This is a label exception to the 24–40px control-height scale; every tier retains zero radius and scales padding, gap, and direct SVG dimensions together. Do not put long values in a Tag, and do not use it as a link or button.
 - **Choosing `Badge` vs `Tag`.** Pick `Badge` when a short status or counter needs high emphasis; pick `Tag` for static taxonomy, metadata, and soft semantic status labels that should stay quiet alongside dense content.
-- **Progress, skeleton, empty, sonner, and notification center** match feedback scope. Persistent state must not live only in a temporary toast.
+- **Progress, skeleton, empty, toast, and notification center** match feedback scope. Persistent state must not live only in a temporary toast.
 - **MapControls, MapCoordinateStatus, and MapSwitcher** use map-specific floating elevation and retain labels or tooltips.
-- **ResourceSidebar, ResourceGrid, LayerPanel, LayerStyleEditor, AttrTable, AttrInspector, GeoJSONView, and JSONEditor** keep data density, injected labels, overflow handling, and state visibility consistent with the primitives.
+- **LayerPanel, AttrTable, AttrInspector, and JSONEditor** keep data density, injected labels, overflow handling, and state visibility consistent with the primitives.
 
 ### Chat and AI Elements
 

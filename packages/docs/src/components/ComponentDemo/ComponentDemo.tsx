@@ -134,7 +134,10 @@ export function ComponentDemo({
 
   const renderStageControls = (isFullscreen: boolean) => (
     <div className={styles.stageControls}>
-      <fieldset className={styles.segmentGroup} aria-label="Viewport">
+      <fieldset
+        className={styles.segmentGroup}
+        aria-label={locale === "zh-CN" ? "预览视口" : "Viewport"}
+      >
         {VIEWPORT_OPTIONS.map((option) => (
           <Button
             key={option.id}

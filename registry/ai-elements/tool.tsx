@@ -120,7 +120,7 @@ export function ToolContent({ children, ...props }: ToolContentProps) {
   )
 }
 
-function formatToolValue(value: unknown) {
+function formatToolValue(value: unknown, fallback = "[Value could not be serialized]") {
   try {
     return (
       JSON.stringify(
@@ -130,17 +130,27 @@ function formatToolValue(value: unknown) {
       ) ?? String(value)
     )
   } catch {
-    return "[Value could not be serialized]"
+    return fallback
   }
 }
 
-export type ToolInputProps = ComponentProps<"div"> & { input: unknown; label?: string }
+export type ToolInputProps = ComponentProps<"div"> & {
+  input: unknown
+  label?: string
+  unserializableLabel?: string
+}
 
-export function ToolInput({ className, input, label = "Parameters", ...props }: ToolInputProps) {
+export function ToolInput({
+  className,
+  input,
+  label = "Parameters",
+  unserializableLabel,
+  ...props
+}: ToolInputProps) {
   return (
     <div className={cn("flex flex-col gap-1.5", className)} data-slot="tool-input" {...props}>
       <p className="text-body-sm text-muted-foreground">{label}</p>
-      <CodeBlock code={formatToolValue(input)} language="json" />
+      <CodeBlock code={formatToolValue(input, unserializableLabel)} language="json" />
     </div>
   )
 }
@@ -149,6 +159,7 @@ export type ToolOutputProps = ComponentProps<"div"> & {
   output?: unknown
   errorText?: string | null
   label?: string
+  unserializableLabel?: string
   renderOutput?: (output: unknown) => ReactNode
 }
 
@@ -157,6 +168,7 @@ export function ToolOutput({
   output,
   errorText,
   label,
+  unserializableLabel,
   renderOutput,
   ...props
 }: ToolOutputProps) {
@@ -167,7 +179,7 @@ export function ToolOutput({
     if (renderOutput) content = renderOutput(output)
     else if (isValidElement(output)) content = output
     else if (typeof output === "string") content = <CodeBlock code={output} language="text" />
-    else content = <CodeBlock code={formatToolValue(output)} language="json" />
+    else content = <CodeBlock code={formatToolValue(output, unserializableLabel)} language="json" />
   }
 
   return (

@@ -300,7 +300,7 @@ it("disables the sheet height transition when reduced motion is preferred", asyn
 })
 
 it("keeps the sheet showcase scrim light and free of a decorative background", async () => {
-  const showcase = await readFile("showcase/src/showcases/AttrTableShowcase.tsx", "utf8")
+  const showcase = await readFile("packages/docs/src/showcases/AttrTableShowcase.tsx", "utf8")
 
   expect(showcase).toContain('className="fixed inset-0 z-50 bg-black/10"')
   expect(showcase).not.toContain("repeating-linear-gradient")

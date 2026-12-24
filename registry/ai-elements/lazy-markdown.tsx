@@ -32,7 +32,14 @@ function subscribe(listener: () => void) {
   }
 }
 
-export function LazyMessageResponse(props: MessageResponseProps) {
+export type LazyMessageResponseProps = MessageResponseProps & {
+  retryLabel?: string
+}
+
+export function LazyMessageResponse({
+  retryLabel = "Retry Markdown",
+  ...props
+}: LazyMessageResponseProps) {
   const response = useSyncExternalStore<ParserState>(
     subscribe,
     () => parser,
@@ -61,7 +68,7 @@ export function LazyMessageResponse(props: MessageResponseProps) {
           disabled={response === "retrying"}
           onClick={loadParser}
         >
-          Retry Markdown
+          {retryLabel}
         </button>
       )}
     </>

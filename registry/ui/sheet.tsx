@@ -31,7 +31,7 @@ function SheetBackdrop({
     <DialogPrimitive.Backdrop
       data-slot="sheet-backdrop"
       className={cn(
-        "fixed inset-0 z-[1060] bg-black/10 transition-opacity duration-150 motion-reduce:transition-none supports-backdrop-filter:backdrop-blur-xs data-[ending-style]:opacity-0 data-[starting-style]:opacity-0",
+        "fixed inset-0 z-50 bg-black/10 transition-opacity duration-150 motion-reduce:transition-none supports-backdrop-filter:backdrop-blur-xs data-[ending-style]:opacity-0 data-[starting-style]:opacity-0",
         className,
       )}
       {...props}
@@ -40,7 +40,7 @@ function SheetBackdrop({
 }
 
 const sheetVariants = cva(
-  "fixed z-[1060] flex flex-col border-border bg-background outline-none transition-[opacity,transform] duration-150 motion-reduce:transition-none focus-visible:ring-(length:--focus-ring-width) focus-visible:ring-ring/20 data-[ending-style]:opacity-0 data-[starting-style]:opacity-0",
+  "fixed z-50 flex flex-col border-border bg-background outline-none transition-[opacity,transform] duration-150 motion-reduce:transition-none focus-visible:ring-(length:--focus-ring-width) focus-visible:ring-ring/20 data-[ending-style]:opacity-0 data-[starting-style]:opacity-0",
   {
     variants: {
       side: {
@@ -62,6 +62,7 @@ type SheetContentProps = Omit<React.ComponentProps<typeof DialogPrimitive.Popup>
   VariantProps<typeof sheetVariants> & {
     hideClose?: boolean
     showCloseButton?: boolean
+    closeLabel?: string
   }
 
 function SheetContent({
@@ -70,6 +71,7 @@ function SheetContent({
   children,
   hideClose,
   showCloseButton = true,
+  closeLabel = "Close",
   ...props
 }: SheetContentProps) {
   const classes = (extra?: string) =>
@@ -91,7 +93,7 @@ function SheetContent({
         {showCloseButton && !hideClose && (
           <SheetClose
             className="absolute top-3 inset-e-3 grid size-8 cursor-pointer place-items-center rounded-md text-muted-foreground hover:bg-accent/50 hover:text-foreground focus-visible:outline-none focus-visible:ring-(length:--focus-ring-width) focus-visible:ring-ring/20"
-            aria-label="关闭"
+            aria-label={closeLabel}
           >
             <IconX aria-hidden="true" size={14} />
           </SheetClose>

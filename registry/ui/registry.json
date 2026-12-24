@@ -394,7 +394,7 @@
         "@mapseek/textarea",
         "@mapseek/utils"
       ],
-      "dependencies": ["@base-ui/react", "class-variance-authority"],
+      "dependencies": ["class-variance-authority"],
       "files": [
         {
           "path": "input-group.tsx",
@@ -734,22 +734,6 @@
       ]
     },
     {
-      "name": "sonner",
-      "type": "registry:ui",
-      "title": "Sonner",
-      "description": "Themed toast notifications.",
-      "categories": ["feedback"],
-      "registryDependencies": ["@mapseek/theme"],
-      "dependencies": ["@tabler/icons-react", "next-themes", "sonner"],
-      "files": [
-        {
-          "path": "sonner.tsx",
-          "type": "registry:ui",
-          "target": "@ui/sonner.tsx"
-        }
-      ]
-    },
-    {
       "name": "table",
       "type": "registry:ui",
       "title": "Table",
@@ -975,7 +959,7 @@
       "title": "Toast",
       "description": "Base UI transient notifications with semantic types, descriptions, and actions.",
       "categories": ["feedback"],
-      "registryDependencies": ["@mapseek/theme", "@mapseek/button", "@mapseek/utils"],
+      "registryDependencies": ["@mapseek/theme", "@mapseek/utils"],
       "dependencies": ["@base-ui/react", "@tabler/icons-react"],
       "files": [{ "path": "toast.tsx", "type": "registry:ui", "target": "@ui/toast.tsx" }]
     },
@@ -985,12 +969,7 @@
       "title": "Form",
       "description": "Accessible form fields composed with React Hook Form.",
       "categories": ["input"],
-      "registryDependencies": [
-        "@mapseek/theme",
-        "@mapseek/field",
-        "@mapseek/label",
-        "@mapseek/utils"
-      ],
+      "registryDependencies": ["@mapseek/theme", "@mapseek/field", "@mapseek/utils"],
       "dependencies": ["react-hook-form"],
       "files": [{ "path": "form.tsx", "type": "registry:ui", "target": "@ui/form.tsx" }]
     },

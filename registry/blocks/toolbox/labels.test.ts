@@ -6,7 +6,8 @@ it("ends toolbox search placeholders with an ellipsis", () => {
   expect(TOOLBOX_LABELS_EN.search.endsWith("…")).toBe(true)
 })
 
-it("injects required-distance validation copy", () => {
-  expect(TOOLBOX_LABELS_ZH_CN.distanceRequired).toBe("请输入缓冲距离")
-  expect(TOOLBOX_LABELS_EN.distanceRequired).toBe("Enter a buffer distance")
+it("exposes parameter status copy without buffer-specific labels", () => {
+  expect(TOOLBOX_LABELS_ZH_CN.parametersValid).toBe("参数有效，可以运行工具")
+  expect(TOOLBOX_LABELS_EN.parametersValid).toBe("Parameters are valid. The tool is ready to run.")
+  expect("distanceRequired" in TOOLBOX_LABELS_ZH_CN).toBe(false)
 })

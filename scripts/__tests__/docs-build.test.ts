@@ -98,9 +98,9 @@ it("scans the real registry and showcase sources for Tailwind utilities", async 
   const globals = await readFile("packages/docs/app/globals.css", "utf8")
 
   expect(globals).toContain('@source "../../../registry/**/*.{ts,tsx}";')
-  expect(globals).toContain('@source "../../../showcase/src/showcases/**/*.{ts,tsx}";')
+  expect(globals).toContain('@source "../src/**/*.{ts,tsx}";')
   expect(globals).not.toContain('@source "../../../../registry/')
-  expect(globals).not.toContain('@source "../../../../showcase/')
+  expect(globals).not.toContain("showcase/src/showcases")
 })
 
 it("keeps every docs scrollbar square", async () => {
@@ -298,7 +298,7 @@ it("omits obsolete registry JSON related-link sections", async () => {
 
 it("uses direct demo descriptions and readable showcase section headings", async () => {
   const docs = await filesUnder("packages/docs/content/docs", ".mdx")
-  const showcaseFiles = await filesUnder("showcase/src/showcases", ".tsx")
+  const showcaseFiles = await filesUnder("packages/docs/src/showcases", ".tsx")
   const docSources = await Promise.all(docs.map((file) => readFile(file, "utf8")))
   const showcaseSources = await Promise.all(showcaseFiles.map((file) => readFile(file, "utf8")))
 
@@ -316,32 +316,41 @@ it("uses direct demo descriptions and readable showcase section headings", async
     '<h4 className="font-mono text-sm font-semibold tracking-wide text-foreground uppercase">',
   )
 
-  const dialogShowcase = await readFile("showcase/src/showcases/DialogShowcase.tsx", "utf8")
+  const dialogShowcase = await readFile("packages/docs/src/showcases/DialogShowcase.tsx", "utf8")
   expect(dialogShowcase).toContain('<div className="flex flex-col items-start gap-3">')
 
-  const avatarShowcase = await readFile("showcase/src/showcases/AvatarShowcase.tsx", "utf8")
+  const avatarShowcase = await readFile("packages/docs/src/showcases/AvatarShowcase.tsx", "utf8")
   expect(avatarShowcase).toContain('<div className="w-full space-y-8">')
 
-  const emptyShowcase = await readFile("showcase/src/showcases/EmptyShowcase.tsx", "utf8")
+  const emptyShowcase = await readFile("packages/docs/src/showcases/EmptyShowcase.tsx", "utf8")
   expect(emptyShowcase).toContain('<div className="grid w-full max-w-xl">')
   expect(emptyShowcase).not.toContain("md:grid-cols-3")
 
-  const fieldShowcase = await readFile("showcase/src/showcases/FieldShowcase.tsx", "utf8")
+  const fieldShowcase = await readFile("packages/docs/src/showcases/FieldShowcase.tsx", "utf8")
   expect(fieldShowcase).toContain('<div className="grid w-full max-w-sm gap-8">')
 
-  const inputGroupShowcase = await readFile("showcase/src/showcases/InputGroupShowcase.tsx", "utf8")
+  const inputGroupShowcase = await readFile(
+    "packages/docs/src/showcases/InputGroupShowcase.tsx",
+    "utf8",
+  )
   expect(inputGroupShowcase).toContain('<div className="grid w-full max-w-sm gap-8">')
 
-  const labelShowcase = await readFile("showcase/src/showcases/LabelShowcase.tsx", "utf8")
+  const labelShowcase = await readFile("packages/docs/src/showcases/LabelShowcase.tsx", "utf8")
   expect(labelShowcase).toContain('<div className="grid w-full max-w-sm gap-8">')
 
-  const selectShowcase = await readFile("showcase/src/showcases/SelectShowcase.tsx", "utf8")
+  const selectShowcase = await readFile("packages/docs/src/showcases/SelectShowcase.tsx", "utf8")
   expect(selectShowcase).toContain('<div className="grid w-full max-w-xs gap-8">')
 
-  const accordionShowcase = await readFile("showcase/src/showcases/AccordionShowcase.tsx", "utf8")
+  const accordionShowcase = await readFile(
+    "packages/docs/src/showcases/AccordionShowcase.tsx",
+    "utf8",
+  )
   expect(accordionShowcase).toContain('<div className="grid w-full max-w-lg gap-8">')
 
-  const skeletonShowcase = await readFile("showcase/src/showcases/SkeletonShowcase.tsx", "utf8")
+  const skeletonShowcase = await readFile(
+    "packages/docs/src/showcases/SkeletonShowcase.tsx",
+    "utf8",
+  )
   expect(skeletonShowcase).toContain('<div className="grid w-full max-w-sm gap-8">')
   expect(skeletonShowcase).not.toContain("md:grid-cols-2")
 })

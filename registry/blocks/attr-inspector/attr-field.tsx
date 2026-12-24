@@ -1,3 +1,5 @@
+"use client"
+
 import { IconCalendar, IconLock } from "@tabler/icons-react"
 import { useEffect, useRef, useState } from "react"
 import { Button } from "@/components/ui/button"
@@ -25,6 +27,56 @@ import { inferAttrFieldKind } from "./infer-hint"
 import type { AttrFieldKind, AttrFieldMeta } from "./types"
 
 type CalendarModule = typeof import("@/components/ui/calendar")
+
+let cachedCalendarModule: CalendarModule | undefined
+let calendarModulePromise: Promise<CalendarModule> | undefined
+let calendarPreloadFailed = false
+
+const CALENDAR_SKELETON_DAYS = Array.from({ length: 28 }, (_, index) => `day-${index + 1}`)
+
+function loadCalendarModule(): Promise<CalendarModule> {
+  if (cachedCalendarModule) {
+    return Promise.resolve(cachedCalendarModule)
+  }
+  if (!calendarModulePromise) {
+    calendarPreloadFailed = false
+    calendarModulePromise = import("@/components/ui/calendar").then(
+      (mod) => {
+        cachedCalendarModule = mod
+        calendarPreloadFailed = false
+        return mod
+      },
+      (error) => {
+        calendarModulePromise = undefined
+        calendarPreloadFailed = true
+        throw error
+      },
+    )
+  }
+  return calendarModulePromise
+}
+
+function preloadCalendarModule() {
+  if (cachedCalendarModule || calendarModulePromise || calendarPreloadFailed) return
+  void loadCalendarModule().catch(() => undefined)
+}
+
+function CalendarLoadingFallback() {
+  return (
+    <div aria-hidden="true" className="flex w-54 flex-col gap-3 p-2">
+      <div className="flex h-7 items-center justify-between px-1">
+        <span className="size-6 rounded-sm bg-muted motion-safe:animate-pulse" />
+        <span className="h-4 w-24 rounded-sm bg-muted motion-safe:animate-pulse" />
+        <span className="size-6 rounded-sm bg-muted motion-safe:animate-pulse" />
+      </div>
+      <div className="grid grid-cols-7 gap-1">
+        {CALENDAR_SKELETON_DAYS.map((slot) => (
+          <span key={slot} className="size-7 rounded-sm bg-muted/70 motion-safe:animate-pulse" />
+        ))}
+      </div>
+    </div>
+  )
+}
 
 const inputBase = "w-full"
 
@@ -96,12 +148,48 @@ function DateEditField({
   onChange: (key: string, value: unknown) => void
 }) {
   const [open, setOpen] = useState(false)
-  const [calendar, setCalendar] = useState<CalendarModule | "loading" | "failed">()
+  const [calendar, setCalendar] = useState<
+    CalendarModule | "loading" | "preload-failed" | "failed" | undefined
+  >(() => cachedCalendarModule ?? (calendarPreloadFailed ? "preload-failed" : undefined))
   const popupRef = useRef<HTMLDivElement>(null)
   const openedByTouch = useRef(false)
+  const mountedRef = useRef(true)
   const selectedDate = parseDateValue(value)
   const loading = calendar === "loading"
+  const failed = calendar === "failed" || calendar === "preload-failed"
   const Calendar = typeof calendar === "object" ? calendar.Calendar : undefined
+
+  useEffect(() => {
+    mountedRef.current = true
+    const cached = cachedCalendarModule
+    if (cached) {
+      setCalendar((current) => (typeof current === "object" ? current : cached))
+      return () => {
+        mountedRef.current = false
+      }
+    }
+    if (calendarPreloadFailed) {
+      setCalendar((current) => (current === undefined ? "preload-failed" : current))
+      return () => {
+        mountedRef.current = false
+      }
+    }
+    let active = true
+    void loadCalendarModule().then(
+      (mod) => {
+        if (active) setCalendar(mod)
+      },
+      () => {
+        if (active) {
+          setCalendar((current) => (current === undefined ? "preload-failed" : current))
+        }
+      },
+    )
+    return () => {
+      active = false
+      mountedRef.current = false
+    }
+  }, [])
 
   useEffect(() => {
     if (!open || !calendar || calendar === "loading" || openedByTouch.current) return
@@ -117,9 +205,25 @@ function DateEditField({
 
   function handleOpenChange(nextOpen: boolean) {
     setOpen(nextOpen)
-    if (nextOpen && (calendar === undefined || calendar === "failed")) {
+    if (!nextOpen || typeof calendar === "object") return
+    if (cachedCalendarModule) {
+      setCalendar(cachedCalendarModule)
+      return
+    }
+    if (calendar === "preload-failed" || (calendar === undefined && calendarPreloadFailed)) {
+      setCalendar("failed")
+      return
+    }
+    if (calendar === undefined || calendar === "failed") {
       setCalendar("loading")
-      void import("@/components/ui/calendar").then(setCalendar, () => setCalendar("failed"))
+      void loadCalendarModule().then(
+        (mod) => {
+          if (mountedRef.current) setCalendar(mod)
+        },
+        () => {
+          if (mountedRef.current) setCalendar("failed")
+        },
+      )
     }
   }
 
@@ -133,6 +237,8 @@ function DateEditField({
             size="default"
             aria-label={name}
             className={cn(inputBase, "justify-between")}
+            onPointerEnter={preloadCalendarModule}
+            onFocus={preloadCalendarModule}
           >
             <span>{value || "—"}</span>
             <IconCalendar data-icon="inline-end" />
@@ -143,19 +249,14 @@ function DateEditField({
         ref={popupRef}
         variant="flush"
         align="start"
-        className={loading ? "grid h-64 w-52 place-items-center" : "w-auto"}
+        className="w-auto"
         aria-busy={loading || undefined}
         initialFocus={(interaction) => {
           openedByTouch.current = interaction === "touch"
           return openedByTouch.current ? popupRef.current : true
         }}
       >
-        {loading && (
-          <IconCalendar
-            aria-hidden="true"
-            className="size-5 text-muted-foreground motion-safe:animate-pulse"
-          />
-        )}
+        {loading && <CalendarLoadingFallback />}
         {Calendar && (
           <Calendar
             mode="single"
@@ -168,7 +269,7 @@ function DateEditField({
             }}
           />
         )}
-        {calendar === "failed" && (
+        {failed && (
           <Input
             type="date"
             aria-label={name}

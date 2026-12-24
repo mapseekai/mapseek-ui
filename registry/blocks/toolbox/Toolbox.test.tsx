@@ -32,8 +32,6 @@ const openProps: ToolboxProps = {
   favoriteIds: new Set(),
   recentIds: [],
   activeToolId: undefined,
-  inputLayerName: "Land use",
-  distance: "100",
   completed: false,
   open: true,
   tab: "all",
@@ -43,7 +41,6 @@ const openProps: ToolboxProps = {
   onQueryChange: vi.fn(),
   onFavoriteChange: vi.fn(),
   onOpenTool: vi.fn(),
-  onDistanceChange: vi.fn(),
   onRun: vi.fn(),
 }
 

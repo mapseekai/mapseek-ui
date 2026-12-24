@@ -5,6 +5,8 @@ import { tmpdir } from "node:os"
 import { join } from "node:path"
 import { fileURLToPath } from "node:url"
 import { type Browser, expect as browserExpect, chromium, type Page } from "@playwright/test"
+import tailwindcss from "@tailwindcss/vite"
+import react from "@vitejs/plugin-react"
 import { createElement } from "react"
 import { renderToString } from "react-dom/server"
 import { createServer, type ViteDevServer } from "vite"
@@ -24,17 +26,15 @@ let cacheDir: string
 beforeAll(async () => {
   cacheDir = await mkdtemp(join(tmpdir(), "mapseek-interaction-tests-"))
   httpServer = createHttpServer()
+  const repoRoot = fileURLToPath(new URL("../../", import.meta.url))
   server = await createServer({
-    configFile: "showcase/vite.config.ts",
-    root: fileURLToPath(new URL("../../", import.meta.url)),
+    configFile: false,
+    root: repoRoot,
     cacheDir,
     appType: "custom",
-    server: { middlewareMode: true, hmr: false, ws: { server: httpServer }, watch: null },
-    optimizeDeps: {
-      entries: ["scripts/__tests__/interaction-regressions.fixture.tsx"],
-      include: ["@codemirror/commands"],
-    },
     plugins: [
+      react(),
+      tailwindcss(),
       {
         name: "interaction-test-page",
         configureServer(vite) {
@@ -61,6 +61,46 @@ beforeAll(async () => {
         },
       },
     ],
+    resolve: {
+      alias: [
+        {
+          find: /^\.\/code-block-shiki$/,
+          replacement: fileURLToPath(new URL("./shiki.ts", import.meta.url)),
+        },
+        {
+          find: "@/components/ui",
+          replacement: fileURLToPath(new URL("../../registry/ui", import.meta.url)),
+        },
+        {
+          find: "@/components/blocks",
+          replacement: fileURLToPath(new URL("../../registry/blocks", import.meta.url)),
+        },
+        {
+          find: "@/lib/utils",
+          replacement: fileURLToPath(new URL("../../registry/lib/utils.ts", import.meta.url)),
+        },
+        {
+          find: "@/lib/mapseek-labels",
+          replacement: fileURLToPath(new URL("../../registry/lib/labels.ts", import.meta.url)),
+        },
+        {
+          find: "@/lib/svg-data-uri",
+          replacement: fileURLToPath(
+            new URL("../../registry/lib/svg-data-uri.ts", import.meta.url),
+          ),
+        },
+        { find: "@", replacement: repoRoot },
+        {
+          find: "@registry",
+          replacement: fileURLToPath(new URL("../../registry", import.meta.url)),
+        },
+      ],
+    },
+    server: { middlewareMode: true, hmr: false, ws: { server: httpServer }, watch: null },
+    optimizeDeps: {
+      entries: ["scripts/__tests__/interaction-regressions.fixture.tsx"],
+      include: ["@codemirror/commands"],
+    },
   })
   // Finish the static import crawl and dependency writes before navigation.
   // Under parallel test load, cold prebundling can exceed the action timeout.
@@ -237,43 +277,11 @@ it("shares a Markdown retry across replies and keeps their own latest content", 
   expect(requests).toBe(1)
 })
 
-it("retains incomplete JSON after a valid edit, tab switches and undo", async () => {
-  await page.goto(`${baseUrl}interaction-test?component=layer-style-editor`)
-  const editor = page.locator(".cm-content")
-  await browserExpect(editor).toHaveCount(0)
-  const tab = (name: string) => page.getByRole("tab", { name, exact: true })
-  await tab("JSON").click()
-  await editor.click()
-  for (const text of ['{"ok":true}', '{"broken":']) {
-    await page.keyboard.press("ControlOrMeta+a")
-    await page.keyboard.insertText(text)
-    await browserExpect(editor).toHaveText(text)
-  }
-  await tab("样式").click()
-  await browserExpect(editor).toBeHidden()
-  await tab("数据").click()
-  await tab("JSON").click()
-  await browserExpect(
-    page.locator(".cm-lintRange-error, .cm-lint-marker-error").first(),
-  ).toBeVisible()
-  await browserExpect(editor).toHaveText('{"broken":')
-  await editor.click()
-  await page.keyboard.press("ControlOrMeta+z")
-  await browserExpect(editor).toHaveText('{"ok":true}')
-  await page.keyboard.press(redoShortcut)
-  await browserExpect(editor).toHaveText('{"broken":')
-})
-
-it("restores the same style JSON on retry", async () => {
-  await failFirstImport("layer-style-editor", "registry/blocks/json-editor/index.ts")
-  await page.getByRole("tab", { name: "JSON" }).click()
-  const preview = await page.locator("pre").innerText()
-  await page.getByRole("button", { name: "重试" }).click()
-  await browserExpect(page.locator(".cm-content")).toHaveText(preview, { useInnerText: true })
-})
-
 it("keeps edited NoData and the original colormap when cancelling after retry", async () => {
-  await failFirstImport("raster-style-panel", "registry/blocks/custom-colormap/index.ts")
+  await failFirstImport(
+    "raster-style-panel",
+    "registry/blocks/raster-style-panel/CustomColormapDialog.tsx",
+  )
   await page.locator('input[value="-9999"]').fill("-7777")
   await page.getByText("自定义配色", { exact: true }).click()
   await page.getByRole("button", { name: "重试" }).click()
@@ -287,7 +295,7 @@ it("keeps edited NoData and the original colormap when cancelling after retry", 
 })
 
 it("retries highlighting without changing the code", async () => {
-  await failFirstImport("code-block", "showcase/src/shiki.ts")
+  await failFirstImport("code-block", "scripts/__tests__/shiki.ts")
   const code = page.locator("pre code")
   const original = await code.textContent()
   await page.getByRole("button", { name: "Retry highlighting" }).click()

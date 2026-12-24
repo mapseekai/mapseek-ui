@@ -1,5 +1,7 @@
+"use client"
+
 import { IconTools } from "@tabler/icons-react"
-import { useMemo } from "react"
+import { type ReactNode, useMemo } from "react"
 import { Button } from "@/components/ui/button"
 import { cn } from "@/lib/utils"
 import { TOOLBOX_LABELS_ZH_CN } from "./labels"
@@ -12,9 +14,9 @@ export type ToolboxProps = {
   readonly favoriteIds: ReadonlySet<string>
   readonly recentIds: readonly string[]
   readonly activeToolId: string | undefined
-  readonly inputLayerName: string
-  readonly distance: string
   readonly completed: boolean
+  readonly canRun?: boolean
+  readonly renderDetail?: (tool: ToolboxTool) => ReactNode
   readonly open: boolean
   readonly tab: ToolboxTab
   readonly query: string
@@ -25,7 +27,6 @@ export type ToolboxProps = {
   readonly onQueryChange: (query: string) => void
   readonly onFavoriteChange: (id: string, favored: boolean) => void
   readonly onOpenTool: (id?: string) => void
-  readonly onDistanceChange: (distance: string) => void
   readonly onRun: (id: string) => void
 }
 
@@ -34,9 +35,9 @@ export function Toolbox({
   favoriteIds,
   recentIds,
   activeToolId,
-  inputLayerName,
-  distance,
   completed,
+  canRun = true,
+  renderDetail,
   open,
   tab,
   query,
@@ -47,7 +48,6 @@ export function Toolbox({
   onQueryChange,
   onFavoriteChange,
   onOpenTool,
-  onDistanceChange,
   onRun,
 }: ToolboxProps) {
   const visibleTools = useMemo(() => {
@@ -86,11 +86,10 @@ export function Toolbox({
         <ToolDetail
           tool={activeTool}
           favored={favoriteIds.has(activeTool.id)}
-          inputLayerName={inputLayerName}
-          distance={distance}
           completed={completed}
+          canRun={canRun}
+          renderDetail={renderDetail}
           labels={labels}
-          onDistanceChange={onDistanceChange}
           onFavoriteChange={onFavoriteChange}
           onBack={() => onOpenTool()}
           onOpenChange={onOpenChange}

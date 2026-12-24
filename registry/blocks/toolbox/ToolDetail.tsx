@@ -6,22 +6,19 @@ import {
   IconTools,
   IconX,
 } from "@tabler/icons-react"
-import { useId } from "react"
+import type { ReactNode } from "react"
 import { Alert, AlertDescription } from "@/components/ui/alert"
 import { Button } from "@/components/ui/button"
-import { Field, FieldError, FieldGroup, FieldLabel } from "@/components/ui/field"
-import { Input } from "@/components/ui/input"
 import { Separator } from "@/components/ui/separator"
 import type { ToolboxLabels, ToolboxTool } from "./types"
 
 export type ToolDetailProps = {
   readonly tool: ToolboxTool
   readonly favored: boolean
-  readonly inputLayerName: string
-  readonly distance: string
   readonly completed: boolean
+  readonly canRun?: boolean
+  readonly renderDetail?: (tool: ToolboxTool) => ReactNode
   readonly labels: ToolboxLabels
-  readonly onDistanceChange: (distance: string) => void
   readonly onFavoriteChange: (id: string, favored: boolean) => void
   readonly onBack: () => void
   readonly onOpenChange: (open: boolean) => void
@@ -31,22 +28,17 @@ export type ToolDetailProps = {
 export function ToolDetail({
   tool,
   favored,
-  inputLayerName,
-  distance,
   completed,
+  canRun = true,
+  renderDetail,
   labels,
-  onDistanceChange,
   onFavoriteChange,
   onBack,
   onOpenChange,
   onRun,
 }: ToolDetailProps) {
   const ToolIcon = tool.icon
-  const fieldId = useId()
-  const inputLayerId = `${fieldId}-input-layer`
-  const distanceId = `${fieldId}-distance`
-  const distanceErrorId = `${fieldId}-distance-error`
-  const distanceValid = tool.parameterKind !== "distance" || distance.trim().length > 0
+  const detailContent = renderDetail?.(tool)
 
   return (
     <>
@@ -90,42 +82,14 @@ export function ToolDetail({
           </div>
         </div>
         <Separator className="my-4" />
-        <h3 className="mb-3 text-body-md-strong">{labels.parameters}</h3>
-        <FieldGroup density="compact">
-          <Field density="compact">
-            <FieldLabel htmlFor={inputLayerId}>{labels.inputLayer}</FieldLabel>
-            <Input
-              id={inputLayerId}
-              name="toolbox-input-layer"
-              autoComplete="off"
-              value={inputLayerName}
-              readOnly
-            />
-          </Field>
-          {tool.parameterKind === "distance" && (
-            <Field density="compact" data-invalid={!distanceValid || undefined}>
-              <FieldLabel htmlFor={distanceId} required>
-                {labels.distance}
-              </FieldLabel>
-              <Input
-                id={distanceId}
-                name="toolbox-distance"
-                autoComplete="off"
-                inputMode="decimal"
-                required
-                aria-invalid={!distanceValid}
-                aria-describedby={!distanceValid ? distanceErrorId : undefined}
-                value={distance}
-                onChange={(event) => onDistanceChange(event.target.value)}
-              />
-              <FieldError id={distanceErrorId}>
-                {!distanceValid ? labels.distanceRequired : null}
-              </FieldError>
-            </Field>
-          )}
-        </FieldGroup>
-        {distanceValid && (
-          <Alert className="mt-4">
+        {detailContent != null && (
+          <>
+            <h3 className="mb-3 text-body-md-strong">{labels.parameters}</h3>
+            {detailContent}
+          </>
+        )}
+        {canRun && (
+          <Alert className={detailContent != null ? "mt-4" : undefined}>
             <IconCircleCheck aria-hidden="true" />
             <AlertDescription>{labels.parametersValid}</AlertDescription>
           </Alert>
@@ -138,7 +102,7 @@ export function ToolDetail({
             {labels.completed}
           </div>
         )}
-        <Button className="w-full" disabled={!distanceValid} onClick={() => onRun(tool.id)}>
+        <Button className="w-full" disabled={!canRun} onClick={() => onRun(tool.id)}>
           <IconTools data-icon="inline-start" aria-hidden="true" />
           {labels.run(tool.label)}
         </Button>

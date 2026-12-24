@@ -23,7 +23,6 @@
       "@/lib/svg-data-uri": ["../../registry/lib/svg-data-uri.ts"],
       "@/registry/*": ["../../registry/*"],
       "@registry/*": ["../../registry/*"],
-      "@showcase/*": ["../../showcase/src/*"],
       "@/*": ["./*"]
     },
     "plugins": [

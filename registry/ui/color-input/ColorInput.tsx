@@ -2,10 +2,10 @@
 
 import Color from "color"
 import { useCallback, useEffect, useId, useRef, useState } from "react"
-import { Button } from "@/components/ui/button"
-import { Input } from "@/components/ui/input"
-import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover"
-import { cn } from "@/lib/utils"
+import { cn } from "@/registry/lib/utils"
+import { Button } from "@/registry/ui/button"
+import { Input } from "@/registry/ui/input"
+import { Popover, PopoverContent, PopoverTrigger } from "@/registry/ui/popover"
 
 import {
   ColorPicker,
@@ -43,7 +43,9 @@ export function ColorInput({
   const swatchRef = useRef<HTMLButtonElement>(null)
   const inputPointerStartedOpenRef = useRef(false)
   const [uncontrolledOpen, setUncontrolledOpen] = useState(false)
-  const displayValue = value ?? defaultValue
+  const [uncontrolledValue, setUncontrolledValue] = useState(defaultValue)
+  const isValueControlled = value !== undefined
+  const displayValue = value ?? uncontrolledValue
   let pickerValue = "#000000"
   try {
     Color(displayValue)
@@ -81,7 +83,8 @@ export function ColorInput({
       if (
         !(target instanceof Node) ||
         pickerRef.current?.contains(target) ||
-        swatchRef.current?.contains(target)
+        swatchRef.current?.contains(target) ||
+        inputRef.current?.contains(target)
       ) {
         return
       }
@@ -94,12 +97,13 @@ export function ColorInput({
   }, [effectiveOpen, setOpen])
 
   const handlePickerChange = (nextValue: unknown, formatted?: string) => {
+    const colorValue = formatPickerValue(nextValue, formatted)
+    if (!isValueControlled && colorValue) setUncontrolledValue(colorValue)
     if (onPickerChange) {
       onPickerChange(nextValue, formatted)
       return
     }
 
-    const colorValue = formatPickerValue(nextValue, formatted)
     if (colorValue) onTextChange?.(colorValue)
   }
 
@@ -165,7 +169,11 @@ export function ColorInput({
       disabled={disabled}
       placeholder={inputPlaceholder ?? defaultValue}
       value={displayValue}
-      onChange={(event) => onTextChange?.(event.target.value)}
+      onChange={(event) => {
+        const nextText = event.target.value
+        if (!isValueControlled) setUncontrolledValue(nextText)
+        onTextChange?.(nextText)
+      }}
       onPointerDown={() => {
         inputPointerStartedOpenRef.current = effectiveOpen
       }}

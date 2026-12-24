@@ -11,6 +11,7 @@ export type NotificationCenterItem = {
   sourceLabel: string
   statusLabel: string
   statusTone: NotificationCenterStatusTone
+  timestamp?: string
 }
 
 export type NotificationCenterLabels = {
@@ -30,6 +31,9 @@ export type NotificationCenterLabels = {
   processing: string
   completed: string
   failed: string
+  all?: string
+  filterEmptyTitle?: string
+  filterEmptyDescription?: string
 }
 
 export type NotificationCenterProps = {

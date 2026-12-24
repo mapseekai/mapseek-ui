@@ -26,7 +26,7 @@
     "docs:check-i18n": "tsx scripts/check-docs-i18n.ts",
     "docs:check-examples": "tsx scripts/check-docs-examples.ts",
     "docs:visual": "tsx scripts/run-docs-visual.ts",
-    "docs:verify": "pnpm run lint:all && pnpm run design:lint && pnpm run typecheck && pnpm run registry:validate && pnpm run docs:check-i18n && pnpm run docs:check-examples && pnpm run docs:build && pnpm test && pnpm run docs:visual && pnpm run verify:items button app-top-bar layer-panel"
+    "docs:verify": "pnpm run lint:all && pnpm run design:lint && pnpm run typecheck && pnpm run registry:validate && pnpm run docs:check-i18n && pnpm run docs:check-examples && pnpm run docs:build && pnpm test && pnpm run docs:visual && pnpm run verify:items button map-controls layer-panel"
   },
   "packageManager": "pnpm@10.14.0",
   "engines": {
@@ -43,6 +43,7 @@
     "@codemirror/search": "^6.7.1",
     "@codemirror/state": "^6.7.1",
     "@codemirror/view": "^6.43.7",
+    "@fontsource-variable/geist": "^5.3.1",
     "@fontsource-variable/geist-mono": "^5.3.0",
     "@google/design.md": "0.4.0",
     "@lezer/highlight": "^1.2.3",
@@ -77,7 +78,6 @@
     "recharts": "3.10.1",
     "shadcn": "^4.16.1",
     "shiki": "^4.6.1",
-    "sonner": "^2.0.7",
     "streamdown": "^2.8.3",
     "tailwind-merge": "^3.6.0",
     "tailwindcss": "^4.3.3",

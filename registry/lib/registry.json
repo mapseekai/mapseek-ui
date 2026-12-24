@@ -4,6 +4,8 @@
     {
       "name": "utils",
       "type": "registry:lib",
+      "title": "Utils",
+      "description": "Shared className merge helper (cn) and third-party notices.",
       "dependencies": ["clsx", "tailwind-merge"],
       "files": [
         { "path": "utils.ts", "type": "registry:lib", "target": "@lib/utils.ts" },
@@ -17,16 +19,22 @@
     {
       "name": "labels",
       "type": "registry:lib",
+      "title": "Labels",
+      "description": "Shared UI label utilities and defaults for Mapseek blocks.",
       "files": [{ "path": "labels.ts", "type": "registry:lib", "target": "@lib/mapseek-labels.ts" }]
     },
     {
       "name": "basemaps",
       "type": "registry:lib",
+      "title": "Basemaps",
+      "description": "Built-in basemap definitions and presets for map switchers.",
       "files": [{ "path": "basemaps.ts", "type": "registry:lib", "target": "@lib/basemaps.ts" }]
     },
     {
       "name": "svg-data-uri",
       "type": "registry:lib",
+      "title": "SVG Data URI",
+      "description": "Helper to encode inline SVG markup as safe data URIs.",
       "files": [
         { "path": "svg-data-uri.ts", "type": "registry:lib", "target": "@lib/svg-data-uri.ts" }
       ]
@@ -34,6 +42,8 @@
     {
       "name": "use-mobile",
       "type": "registry:lib",
+      "title": "Use Mobile",
+      "description": "React hook for responsive mobile viewport detection.",
       "files": [{ "path": "use-mobile.ts", "type": "registry:lib", "target": "@lib/use-mobile.ts" }]
     }
   ]

@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from "vitest"
 
-import { defineCategory } from "../../showcase/src/showcases/types"
+import { defineCategory } from "../../packages/docs/src/showcases/types"
 
 describe("showcase component selection", () => {
   it("prefers the overview demo and ignores legacy Showcase exports", async () => {

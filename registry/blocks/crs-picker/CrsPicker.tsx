@@ -1,3 +1,5 @@
+"use client"
+
 import { IconMap2, IconWorld, type Icon as TablerIcon } from "@tabler/icons-react"
 import * as React from "react"
 import {

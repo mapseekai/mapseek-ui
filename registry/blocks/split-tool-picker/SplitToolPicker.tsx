@@ -1,3 +1,5 @@
+"use client"
+
 import { IconCheck, IconChevronDown, type Icon as TablerIcon } from "@tabler/icons-react"
 import * as React from "react"
 import { Button } from "@/components/ui/button"

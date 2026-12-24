@@ -2,7 +2,7 @@ import type { ReactNode } from "react"
 import { renderToStaticMarkup } from "react-dom/server"
 import { describe, expect, it, vi } from "vitest"
 
-vi.mock("@/registry/lib/utils", () => ({
+vi.mock("@/lib/utils", () => ({
   cn: (...values: Array<string | undefined>) => values.filter(Boolean).join(" "),
 }))
 vi.mock("@/components/ui/tag", async () => import("../../ui/tag"))
@@ -76,5 +76,25 @@ describe("BandStat", () => {
 
     expect(html).toContain(`title="${name}"`)
     expect(html).toMatch(/class="[^"]*min-w-0[^"]*truncate[^"]*"/)
+  })
+
+  it("renders safely when histogram is empty", () => {
+    const html = renderToStaticMarkup(
+      <BandStat
+        data={{
+          band: "B1",
+          name: "Empty band",
+          type: "UINT16",
+          min: 0,
+          max: 100,
+          mean: 0,
+          stddev: 0,
+          histogram: [],
+        }}
+        labels={labels}
+      />,
+    )
+
+    expect(html).toContain("Empty band")
   })
 })

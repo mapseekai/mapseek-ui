@@ -1,3 +1,5 @@
+"use client"
+
 import { IconChevronRight } from "@tabler/icons-react"
 import type { JSX } from "react"
 import React, { useMemo } from "react"
@@ -139,12 +141,12 @@ const JsonViewer: React.FC<JsonViewerProps> = ({
   collapseOn = "click",
   defaultExpanded = false,
   title,
-  expandAllLabel = "全部展开",
-  collapseAllLabel = "全部收起",
-  copyLabel = "复制",
-  copiedLabel = "已复制",
-  itemLabel = "项",
-  itemsLabel = "项",
+  expandAllLabel = "Expand all",
+  collapseAllLabel = "Collapse all",
+  copyLabel = "Copy",
+  copiedLabel = "Copied",
+  itemLabel = "item",
+  itemsLabel = "items",
   copyContent,
   copyFeedbackDurationMs = 3000,
 }) => {
@@ -173,7 +175,13 @@ const JsonViewer: React.FC<JsonViewerProps> = ({
 
   const expandAll = () => setExpandedPaths(generateAllPaths(data))
   const collapseAll = () => setExpandedPaths(new Set<string>(["root"]))
-  const serializedData = useMemo(() => JSON.stringify(data, null, 2), [data])
+  const serializedData = useMemo(() => {
+    try {
+      return JSON.stringify(data, null, 2) ?? String(data)
+    } catch {
+      return "[Unserializable value]"
+    }
+  }, [data])
   const resolvedCopyContent = copyContent ?? serializedData
 
   const lineCount = useMemo(

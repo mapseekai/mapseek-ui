@@ -27,7 +27,7 @@ function Menubar({ className, ...props }: MenubarPrimitive.Props) {
     <MenubarPrimitive
       data-slot="menubar"
       className={cn(
-        "flex h-8 items-center rounded-md border border-border bg-muted p-0.5",
+        "flex h-8 items-center gap-0.5 rounded-md border border-border bg-card p-0.5",
         className,
       )}
       {...props}
@@ -48,13 +48,18 @@ function MenubarPortal({ ...props }: React.ComponentProps<typeof DropdownMenuPor
 }
 
 function MenubarTrigger({ className, ...props }: React.ComponentProps<typeof DropdownMenuTrigger>) {
+  const classes = (extra?: string) =>
+    cn(
+      "flex h-full cursor-pointer items-center rounded-sm px-2 text-body-md-medium text-foreground transition-colors outline-none select-none hover:bg-accent/50 focus-visible:bg-accent/50 focus-visible:ring-(length:--focus-ring-width) focus-visible:ring-ring/20 aria-expanded:bg-selection-bg aria-expanded:text-primary data-popup-open:bg-selection-bg data-popup-open:text-primary",
+      extra,
+    )
+
   return (
     <DropdownMenuTrigger
       data-slot="menubar-trigger"
-      className={cn(
-        "h-7 rounded-sm px-2 text-body-md outline-none hover:bg-accent/50 focus:bg-accent/50",
-        className,
-      )}
+      className={
+        typeof className === "function" ? (state) => classes(className(state)) : classes(className)
+      }
       {...props}
     />
   )

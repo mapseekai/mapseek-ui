@@ -1,6 +1,6 @@
 import { access } from "node:fs/promises"
 import { expect, it } from "vitest"
-import { blockShowcases } from "../../showcase/src/showcases/block-catalog"
+import { blockShowcases } from "../../packages/docs/src/showcases/block-catalog"
 import { requiredRegistryDocs } from "../docs-required-registry-docs"
 import { loadCatalog } from "../registry-model"
 

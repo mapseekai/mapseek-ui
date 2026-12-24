@@ -85,7 +85,7 @@ it("vertically centers confirm dialog title content in the legacy title row", as
 it("maps button radio group sizes to the Button height scale", async () => {
   const [component, showcase] = await Promise.all([
     readComponent("button-radio-group"),
-    readFile("showcase/src/showcases/ButtonRadioGroupShowcase.tsx", "utf8"),
+    readFile("packages/docs/src/showcases/ButtonRadioGroupShowcase.tsx", "utf8"),
   ])
 
   expect(component).toContain('size = "default"')
@@ -102,7 +102,10 @@ it("maps button radio group sizes to the Button height scale", async () => {
 })
 
 it("keeps the dynamic button radio group example beside the size comparison", async () => {
-  const showcase = await readFile("showcase/src/showcases/ButtonRadioGroupShowcase.tsx", "utf8")
+  const showcase = await readFile(
+    "packages/docs/src/showcases/ButtonRadioGroupShowcase.tsx",
+    "utf8",
+  )
 
   expect(showcase).toContain('data-demo="button-radio-group-controlled"')
   expect(showcase).toContain('data-demo-action="button-radio-group-add"')
@@ -112,7 +115,7 @@ it("keeps the dynamic button radio group example beside the size comparison", as
 it("provides a soft button radio selected state without replacing the default variant", async () => {
   const [component, showcase] = await Promise.all([
     readComponent("button-radio-group"),
-    readFile("showcase/src/showcases/ButtonRadioGroupShowcase.tsx", "utf8"),
+    readFile("packages/docs/src/showcases/ButtonRadioGroupShowcase.tsx", "utf8"),
   ])
 
   expect(component).toContain('variant = "default"')
@@ -178,8 +181,6 @@ it("uses the label-md token for semantic taxonomy labels", async () => {
     pixelProbe,
     crsPicker,
     colormapEditor,
-    resourceDrawer,
-    resourceGrid,
     storageMeter,
     coordinateStatus,
     bandStat,
@@ -190,8 +191,6 @@ it("uses the label-md token for semantic taxonomy labels", async () => {
     readFile("registry/blocks/pixel-probe/PixelProbe.tsx", "utf8"),
     readFile("registry/blocks/crs-picker/CrsPicker.tsx", "utf8"),
     readFile("registry/blocks/raster-style-panel/CustomColormapEditor.tsx", "utf8"),
-    readFile("registry/blocks/resource-detail-drawer/ResourceDetailDrawer.tsx", "utf8"),
-    readFile("registry/blocks/resource-grid/ResourceGrid.tsx", "utf8"),
     readFile("registry/blocks/storage-meter/StorageMeter.tsx", "utf8"),
     readFile("registry/blocks/map-coordinate-status/MapCoordinateStatus.tsx", "utf8"),
     readFile("registry/blocks/band-stat/BandStat.tsx", "utf8"),
@@ -205,8 +204,6 @@ it("uses the label-md token for semantic taxonomy labels", async () => {
     pixelProbe,
     crsPicker,
     colormapEditor,
-    resourceDrawer,
-    resourceGrid,
     storageMeter,
     coordinateStatus,
     bandStat,
@@ -218,20 +215,16 @@ it("uses the label-md token for semantic taxonomy labels", async () => {
   expect(pixelProbe).not.toContain("text-label-md font-normal")
   expect(crsPicker).not.toContain("tracking-[0.07em]")
   expect(colormapEditor).not.toContain("tracking-[0.06em]")
-  expect(resourceDrawer).not.toContain("tracking-[0.06em]")
 })
 
 it("keeps dialog and editor titles on their full typography tokens", async () => {
-  const [alertDialog, sheet, resourceDrawer] = await Promise.all([
+  const [alertDialog, sheet] = await Promise.all([
     readComponent("alert-dialog"),
     readComponent("sheet"),
-    readFile("registry/blocks/resource-detail-drawer/ResourceDetailDrawer.tsx", "utf8"),
   ])
 
   expect(alertDialog).toContain('className={cn("text-headline-md", className)}')
   expect(sheet).toContain("text-headline-md")
-  expect(resourceDrawer).toContain("text-data-display")
-  expect(resourceDrawer).not.toContain("text-5xl")
 })
 
 it("uses semantic surfaces for slider thumb contrast in both themes", async () => {
@@ -249,7 +242,7 @@ it("disables combobox popup transitions for reduced motion", async () => {
 
 it("keeps long coordinate-system names compact while exposing their full value", async () => {
   const coordinateSystemCombobox = await readFile(
-    "registry/blocks/coordinate-system-combobox/CoordinateSystemCombobox.tsx",
+    "registry/blocks/crs-picker/CrsCombobox.tsx",
     "utf8",
   )
 

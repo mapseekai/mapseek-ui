@@ -1,3 +1,5 @@
+"use client"
+
 import {
   IconAlertTriangle,
   IconBell,
@@ -6,9 +8,9 @@ import {
   IconLoader2,
   IconMap2,
   IconRefresh,
-  IconTrash,
   IconX,
 } from "@tabler/icons-react"
+import { useState } from "react"
 
 import { Button } from "@/components/ui/button"
 import {
@@ -28,6 +30,7 @@ import {
   PopoverTrigger,
 } from "@/components/ui/popover"
 import { Skeleton } from "@/components/ui/skeleton"
+import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { Tag } from "@/components/ui/tag"
 import { cn } from "@/lib/utils"
 
@@ -37,22 +40,24 @@ import type {
   NotificationCenterStatusTone,
 } from "./types"
 
-const TONE_STYLE: Record<NotificationCenterStatusTone, { icon: string; pill: string }> = {
+type NotificationFilter = "all" | "processing" | "success" | "failed"
+
+const TONE_STYLE: Record<NotificationCenterStatusTone, { icon: string; badge: string }> = {
   processing: {
     icon: "text-warning",
-    pill: "border-warning/30 bg-warning/10 text-warning",
+    badge: "bg-warning/10 text-warning",
   },
   success: {
     icon: "text-primary",
-    pill: "border-primary/25 bg-primary/10 text-primary",
+    badge: "bg-primary/10 text-primary",
   },
   failed: {
     icon: "text-destructive",
-    pill: "border-destructive/30 bg-destructive/10 text-destructive",
+    badge: "bg-destructive/10 text-destructive",
   },
   idle: {
     icon: "text-muted-foreground",
-    pill: "border-border bg-background text-muted-foreground",
+    badge: "bg-muted text-muted-foreground",
   },
 }
 
@@ -66,15 +71,48 @@ export function NotificationCenter({
   onClearAll,
   onClearItem,
 }: NotificationCenterProps) {
+  const [activeFilter, setActiveFilter] = useState<NotificationFilter>("all")
   const total = items.length
   const counts = getCounts(items)
   const newestItems = [...items].reverse()
+  const filteredItems =
+    activeFilter === "all"
+      ? newestItems
+      : newestItems.filter((item) => item.statusTone === activeFilter)
   const stateText = isLoading
     ? labels.loadingTitle
     : isError
       ? labels.errorTitle
       : `${labels.total}: ${total}`
   const showSummary = total > 0 && !isLoading && !isError
+  const badgeTone =
+    counts.failed > 0
+      ? "bg-destructive text-destructive-foreground"
+      : "bg-primary text-primary-foreground"
+
+  const filterTabs: {
+    key: NotificationFilter
+    label: string
+    count: number
+    dotClass?: string
+    countClass?: string
+  }[] = [
+    { key: "all", label: labels.all ?? labels.total, count: total },
+    {
+      key: "processing",
+      label: labels.processing,
+      count: counts.processing,
+      dotClass: counts.processing > 0 ? "bg-warning" : undefined,
+    },
+    { key: "success", label: labels.completed, count: counts.success },
+    {
+      key: "failed",
+      label: labels.failed,
+      count: counts.failed,
+      dotClass: counts.failed > 0 ? "bg-destructive" : undefined,
+      countClass: counts.failed > 0 ? "text-destructive" : undefined,
+    },
+  ]
 
   return (
     <Popover>
@@ -85,7 +123,10 @@ export function NotificationCenter({
         {showSummary ? (
           <span
             aria-hidden="true"
-            className="mono pointer-events-none absolute top-0.5 inset-e-0.5 h-3 min-w-3 rounded-sm border border-primary bg-background px-px text-center text-[8px] font-semibold leading-[11px] text-primary"
+            className={cn(
+              "mono tnum pointer-events-none absolute top-0 inset-e-0 inline-flex h-3.5 min-w-3.5 items-center justify-center rounded-full px-1 text-[9px] font-semibold leading-none ring-1 ring-background",
+              badgeTone,
+            )}
           >
             {total > 9 ? "9+" : total}
           </span>
@@ -97,40 +138,63 @@ export function NotificationCenter({
       <PopoverContent
         variant="flush"
         align="end"
-        className="max-h-(--available-height) w-[360px] max-w-[calc(100vw-2rem)] overflow-x-hidden overflow-y-auto overscroll-contain"
+        className="max-h-(--available-height) w-[388px] max-w-[calc(100vw-2rem)] overflow-x-hidden overflow-y-auto overscroll-contain"
       >
-        <div className="flex items-start justify-between gap-3 border-b border-border px-3 py-2.5">
-          <div className="min-w-0">
-            <div className="flex items-center gap-2">
-              <PopoverTitle truncate={true} title={labels.title}>
-                {labels.title}
-              </PopoverTitle>
-              <Tag
-                role="status"
-                aria-live="polite"
-                color={streamActive ? "green" : "gray"}
-                size="sm"
-              >
-                {streamActive ? labels.streamActive : labels.streamIdle}
-              </Tag>
-            </div>
-            <PopoverDescription numeric={true} className="mt-1">
-              {stateText}
-            </PopoverDescription>
+        <div className="flex items-center justify-between gap-2 border-b border-border px-3.5 py-2.5">
+          <div className="flex min-w-0 items-center gap-2">
+            <PopoverTitle truncate={true} title={labels.title}>
+              {labels.title}
+            </PopoverTitle>
+            <span
+              role="status"
+              aria-live="polite"
+              className={cn(
+                "inline-flex shrink-0 items-center gap-1.5 rounded-full px-2 py-0.5 text-label-md font-medium leading-none",
+                streamActive ? "bg-primary/10 text-primary" : "bg-muted text-muted-foreground",
+              )}
+            >
+              <span
+                aria-hidden="true"
+                className={cn(
+                  "size-1.5 rounded-full",
+                  streamActive ? "bg-primary" : "bg-muted-foreground/50",
+                )}
+              />
+              {streamActive ? labels.streamActive : labels.streamIdle}
+            </span>
           </div>
+          <PopoverDescription className="sr-only">{stateText}</PopoverDescription>
           {showSummary && onClearAll ? (
-            <Button variant="destructive" size="xs" onClick={onClearAll}>
-              <IconTrash aria-hidden="true" data-icon="inline-start" stroke={1.75} />
+            <Button variant="ghost" size="xs" tone="muted" onClick={onClearAll}>
               {labels.clearAll}
             </Button>
           ) : null}
         </div>
 
         {showSummary ? (
-          <div className="grid grid-cols-3 border-b border-border">
-            <SummaryCell label={labels.processing} value={counts.processing} />
-            <SummaryCell label={labels.completed} value={counts.success} />
-            <SummaryCell label={labels.failed} value={counts.failed} />
+          <div className="border-b border-border bg-muted/30 px-2.5 py-1.5">
+            <Tabs
+              variant="flush"
+              value={activeFilter}
+              onValueChange={(value) => setActiveFilter(value as NotificationFilter)}
+            >
+              <TabsList aria-label={labels.title} className="w-full">
+                {filterTabs.map((tab) => (
+                  <TabsTrigger key={tab.key} value={tab.key}>
+                    {tab.dotClass ? (
+                      <span
+                        aria-hidden="true"
+                        className={cn("size-1.5 shrink-0 rounded-full", tab.dotClass)}
+                      />
+                    ) : null}
+                    <span className="truncate">{tab.label}</span>
+                    <span className={cn("mono tnum text-label-md", tab.countClass)}>
+                      {tab.count}
+                    </span>
+                  </TabsTrigger>
+                ))}
+              </TabsList>
+            </Tabs>
           </div>
         ) : null}
 
@@ -140,9 +204,16 @@ export function NotificationCenter({
           <ErrorState labels={labels} onRetry={onRetry} />
         ) : total === 0 ? (
           <EmptyState labels={labels} />
+        ) : filteredItems.length === 0 ? (
+          <EmptyState
+            labels={{
+              emptyTitle: labels.filterEmptyTitle ?? labels.emptyTitle,
+              emptyDescription: labels.filterEmptyDescription ?? labels.emptyDescription,
+            }}
+          />
         ) : (
-          <ul className="min-h-16 max-h-[420px] overflow-y-auto overscroll-contain">
-            {newestItems.map((item) => (
+          <ul className="min-h-16 max-h-[420px] divide-y divide-border/50 overflow-y-auto overscroll-contain">
+            {filteredItems.map((item) => (
               <NotificationRow
                 key={item.key}
                 item={item}
@@ -157,26 +228,22 @@ export function NotificationCenter({
   )
 }
 
-function SummaryCell({ label, value }: { label: string; value: number }) {
-  return (
-    <div className="border-r border-border px-3 py-1.5 last:border-r-0">
-      <div className="mono tnum text-body-md-strong text-foreground">{value}</div>
-      <div className="mt-0.5 text-body-sm text-muted-foreground">{label}</div>
-    </div>
-  )
-}
-
 function LoadingState({ label }: { label: string }) {
   return (
-    <div className="flex flex-col gap-3 p-3" role="status" aria-label={label}>
+    <div className="divide-y divide-border/50" role="status" aria-label={label}>
       {[0, 1, 2].map((i) => (
-        <div key={i} className="grid grid-cols-[3px_24px_minmax(0,1fr)] gap-2">
-          <Skeleton className="h-12 w-[3px]" />
-          <Skeleton className="size-6" />
-          <div className="flex flex-col gap-2">
+        <div key={i} className="flex items-start gap-2.5 px-3.5 py-2.5">
+          <Skeleton className="mt-0.5 size-7 shrink-0" />
+          <div className="flex min-w-0 flex-1 flex-col gap-1.5">
+            <div className="flex items-center justify-between gap-2">
+              <Skeleton className="h-3.5 w-3/5" />
+              <Skeleton className="h-4 w-12 shrink-0" />
+            </div>
             <Skeleton className="h-3 w-4/5" />
-            <Skeleton className="h-3 w-3/5" />
-            <Skeleton className="h-3 w-1/3" />
+            <div className="flex items-center justify-between gap-2 pt-0.5">
+              <Skeleton className="h-3.5 w-2/5" />
+              <Skeleton className="h-3 w-10 shrink-0" />
+            </div>
           </div>
         </div>
       ))}
@@ -184,7 +251,11 @@ function LoadingState({ label }: { label: string }) {
   )
 }
 
-function EmptyState({ labels }: Pick<NotificationCenterProps, "labels">) {
+function EmptyState({
+  labels,
+}: {
+  labels: Pick<NotificationCenterProps["labels"], "emptyTitle" | "emptyDescription">
+}) {
   return (
     <Empty size="sm" role="status">
       <EmptyHeader>
@@ -205,9 +276,7 @@ function ErrorState({ labels, onRetry }: Pick<NotificationCenterProps, "labels" 
         <EmptyMedia variant="icon">
           <IconAlertTriangle aria-hidden="true" size={14} stroke={1.75} />
         </EmptyMedia>
-        <EmptyTitle>
-          <span className="mono">{labels.errorTitle}</span>
-        </EmptyTitle>
+        <EmptyTitle>{labels.errorTitle}</EmptyTitle>
         <EmptyDescription>{labels.errorDescription}</EmptyDescription>
       </EmptyHeader>
       <EmptyContent>
@@ -230,56 +299,82 @@ function NotificationRow({
   onClearItem?: NotificationCenterProps["onClearItem"]
 }) {
   return (
-    <li className="group grid grid-cols-[24px_minmax(0,1fr)_auto] gap-2 px-3 py-2 hover:bg-accent/50">
-      <span className="mt-0.5 grid size-6 place-items-center rounded-sm border border-border bg-background text-muted-foreground">
+    <li className="group flex items-start gap-2.5 px-3.5 py-2.5 transition-colors hover:bg-accent/50">
+      <span className="mt-0.5 grid size-7 shrink-0 place-items-center rounded-md border border-border/70 bg-muted/40 text-muted-foreground">
         {item.sourceType === "TILESET" ? (
-          <IconMap2 aria-hidden="true" size={14} stroke={1.75} />
+          <IconMap2 aria-hidden="true" size={15} stroke={1.75} />
         ) : (
-          <IconDatabase aria-hidden="true" size={14} stroke={1.75} />
+          <IconDatabase aria-hidden="true" size={15} stroke={1.75} />
         )}
       </span>
-      <div className="min-w-0">
-        <div className="flex min-w-0 items-center gap-2">
-          <span className="truncate text-body-md-medium text-foreground" title={item.title}>
+      <div className="min-w-0 flex-1">
+        <div className="flex items-center justify-between gap-2">
+          <span className="min-w-0 truncate text-body-md-medium text-foreground" title={item.title}>
             {item.title}
           </span>
-          <StatusPill item={item} />
+          <div className="relative flex shrink-0 items-center justify-end gap-1">
+            <StatusBadge item={item} hideOnHover={Boolean(onClearItem)} />
+            {onClearItem ? (
+              <Button
+                reveal={true}
+                variant="ghost"
+                size="icon-xs"
+                tone="muted"
+                aria-label={labels.clearOne}
+                title={labels.clearOne}
+                className="pointer-events-none absolute inset-e-0 group-hover:pointer-events-auto group-focus-within:pointer-events-auto [@media(hover:none)]:static [@media(hover:none)]:pointer-events-auto"
+                onClick={() => onClearItem(item)}
+              >
+                <IconX aria-hidden="true" stroke={1.75} />
+              </Button>
+            ) : null}
+          </div>
         </div>
         <div
-          className="mt-0.5 truncate text-body-md text-muted-foreground"
+          className="mt-0.5 truncate text-body-sm text-muted-foreground"
           title={item.description}
         >
           {item.description}
         </div>
-        <div className="mono mt-0.5 flex min-w-0 items-center gap-2 text-body-sm text-muted-foreground">
-          <span className="shrink-0">{item.sourceLabel}</span>
-          <span className="min-w-0 truncate" title={item.sourceUid} translate="no">
-            {item.sourceUid}
-          </span>
+        <div className="mt-1.5 flex min-w-0 items-center justify-between gap-2">
+          <div className="flex min-w-0 items-center gap-1.5">
+            <Tag color="gray" size="sm" className="shrink-0">
+              {item.sourceLabel}
+            </Tag>
+            <span
+              className="mono min-w-0 truncate text-label-md text-muted-foreground/80"
+              title={item.sourceUid}
+              translate="no"
+            >
+              {item.sourceUid}
+            </span>
+          </div>
+          {item.timestamp ? (
+            <span className="shrink-0 text-label-md text-muted-foreground/75 tabular-nums">
+              {item.timestamp}
+            </span>
+          ) : null}
         </div>
       </div>
-      {onClearItem ? (
-        <Button
-          reveal={true}
-          variant="destructive"
-          size="xs"
-          className="pointer-events-none self-start group-hover:pointer-events-auto group-focus-within:pointer-events-auto [@media(hover:none)]:pointer-events-auto"
-          onClick={() => onClearItem(item)}
-        >
-          {labels.clearOne}
-        </Button>
-      ) : null}
     </li>
   )
 }
 
-function StatusPill({ item }: { item: NotificationCenterItem }) {
+function StatusBadge({
+  item,
+  hideOnHover,
+}: {
+  item: NotificationCenterItem
+  hideOnHover: boolean
+}) {
   const tone = TONE_STYLE[item.statusTone]
   return (
     <span
       className={cn(
-        "inline-flex shrink-0 items-center gap-1 rounded-sm border px-1.5 py-0.5 text-body-sm leading-none",
-        tone.pill,
+        "inline-flex shrink-0 items-center gap-1 rounded-sm px-1.5 py-0.5 text-label-md font-medium leading-none",
+        tone.badge,
+        hideOnHover &&
+          "transition-opacity group-hover:opacity-0 group-focus-within:opacity-0 motion-reduce:transition-none [@media(hover:none)]:opacity-100",
       )}
     >
       <StatusIcon tone={item.statusTone} className={tone.icon} />

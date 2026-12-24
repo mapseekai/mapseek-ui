@@ -1,3 +1,5 @@
+"use client"
+
 import { type ReactNode, useCallback, useEffect, useId, useRef, useState } from "react"
 import { Button } from "@/components/ui/button"
 import { ButtonRadioGroup, ButtonRadioGroupItem } from "@/components/ui/button-radio-group"
@@ -19,7 +21,6 @@ import {
   SelectValue,
 } from "@/components/ui/select"
 import { resolveLabels } from "@/lib/mapseek-labels"
-import { cn } from "@/lib/utils"
 import { ColormapPicker } from "./ColormapPicker"
 import { DEFAULT_RASTER_STYLE_PANEL_LABELS } from "./defaults"
 import { buildColormapGradient } from "./gradient"
@@ -71,21 +72,34 @@ interface RasterFieldProps {
 }
 
 function RasterField({ label, controlId, disabled, children }: RasterFieldProps) {
-  return (
-    <Field
-      data-disabled={disabled || undefined}
-      className="grid grid-cols-1 sm:grid-cols-[72px_minmax(0,1fr)]"
-    >
-      {controlId ? (
+  if (controlId) {
+    return (
+      <Field
+        data-disabled={disabled || undefined}
+        className="grid grid-cols-1 sm:grid-cols-[72px_minmax(0,1fr)]"
+      >
         <FieldLabel htmlFor={controlId} className={labelCls}>
           {label}
         </FieldLabel>
-      ) : (
-        <FieldLegend variant="label" className={cn(labelCls, "mb-0")}>
+        <FieldContent className="min-w-0">{children}</FieldContent>
+      </Field>
+    )
+  }
+
+  return (
+    <Field data-disabled={disabled || undefined} className="block">
+      <FieldLegend variant="label" className="sr-only mb-0">
+        {label}
+      </FieldLegend>
+      <div className="grid grid-cols-1 gap-2 sm:grid-cols-[72px_minmax(0,1fr)]">
+        <span
+          aria-hidden="true"
+          className="text-body-md-medium leading-snug text-foreground group-data-[disabled=true]/field:opacity-50 sm:pt-1"
+        >
           {label}
-        </FieldLegend>
-      )}
-      <FieldContent className="min-w-0">{children}</FieldContent>
+        </span>
+        <FieldContent className="min-w-0">{children}</FieldContent>
+      </div>
     </Field>
   )
 }

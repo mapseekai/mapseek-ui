@@ -1,4 +1,3 @@
-import { Button as ButtonPrimitive } from "@base-ui/react/button"
 import { cva, type VariantProps } from "class-variance-authority"
 import type * as React from "react"
 
@@ -25,8 +24,8 @@ const inputGroupAddonVariants = cva(
   {
     variants: {
       align: {
-        "inline-start": "order-first ps-2 has-[>button]:ms-[-0.3rem] has-[>kbd]:ms-[-0.15rem]",
-        "inline-end": "order-last pe-2 has-[>button]:me-[-0.3rem] has-[>kbd]:me-[-0.15rem]",
+        "inline-start": "order-first ps-2 has-[>button]:ps-1 has-[>kbd]:ps-1.5",
+        "inline-end": "order-last pe-2 has-[>button]:pe-1 has-[>kbd]:pe-1.5",
         "block-start":
           "order-first w-full justify-start px-2.5 pt-2 group-has-[>input]/input-group:pt-2 [.border-b]:pb-2",
         "block-end":
@@ -39,51 +38,39 @@ const inputGroupAddonVariants = cva(
   },
 )
 
-type InputGroupAddonProps = Omit<
-  React.ComponentProps<typeof ButtonPrimitive>,
-  "nativeButton" | "render"
-> &
-  VariantProps<typeof inputGroupAddonVariants>
+type InputGroupAddonProps = React.ComponentProps<"div"> &
+  VariantProps<typeof inputGroupAddonVariants> & {
+    disabled?: boolean
+  }
 
 function InputGroupAddon({
   className,
   align = "inline-start",
+  disabled,
   onClick,
-  onKeyDown,
   ...props
 }: InputGroupAddonProps) {
-  const focusControl = (element: HTMLElement) => {
-    element.parentElement?.querySelector<HTMLElement>("[data-slot=input-group-control]")?.focus()
-  }
-
-  const handleClick: NonNullable<React.ComponentProps<typeof ButtonPrimitive>["onClick"]> = (
-    event,
-  ) => {
+  const handleClick: React.MouseEventHandler<HTMLDivElement> = (event) => {
+    onClick?.(event)
+    if (event.defaultPrevented || disabled) return
     if (event.target instanceof Element && event.target.closest("button")) {
       return
     }
-    focusControl(event.currentTarget)
-  }
-
-  const handleKeyDown: NonNullable<React.ComponentProps<typeof ButtonPrimitive>["onKeyDown"]> = (
-    event,
-  ) => {
-    if (event.key !== "Enter" && event.key !== " ") {
-      return
-    }
-    event.preventDefault()
-    focusControl(event.currentTarget)
+    event.currentTarget.parentElement
+      ?.querySelector<HTMLElement>("[data-slot=input-group-control]")
+      ?.focus()
   }
 
   return (
-    <ButtonPrimitive
-      nativeButton={false}
-      render={<div />}
+    // biome-ignore lint/a11y/useKeyWithClickEvents: Pointer-only helper focuses the paired input; keyboard users tab directly to controls without nested interactive roles.
+    // biome-ignore lint/a11y/useSemanticElements: InputGroup itself is already a fieldset; keep addon as a flex div group matching shadcn/ui.
+    <div
+      role="group"
       data-slot="input-group-addon"
       data-align={align}
+      data-disabled={disabled || undefined}
       className={cn(inputGroupAddonVariants({ align }), className)}
-      onClick={onClick ?? handleClick}
-      onKeyDown={onKeyDown ?? handleKeyDown}
+      onClick={handleClick}
       {...props}
     />
   )

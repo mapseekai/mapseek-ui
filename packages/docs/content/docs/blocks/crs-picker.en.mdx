@@ -10,7 +10,7 @@ import { ShowcaseDemo } from "@/components/ShowcaseDemo"
 import { RegistryInstall } from "@/components/RegistryItem"
 
 
-CrsPicker is a coordinate reference system picker. It combines built-in EPSG entries, search, grouping, and controlled selection for map products; coordinate transforms, projection support checks, and map-engine reloads stay with the caller.
+CrsPicker provides two unified coordinate reference system selectors: `CrsPicker` (a command-list panel ideal for popovers and sidebars) and `CrsCombobox` (a form combobox with extended CGCS2000 3°/6° Gauss-Kruger zones). Both share the same EPSG dataset and grouping structure; coordinate transforms, projection support checks, and map-engine reloads stay with the caller.
 
 ## Installation
 
@@ -20,7 +20,9 @@ CrsPicker is a coordinate reference system picker. It combines built-in EPSG ent
 
 ```tsx
 import {
+  CrsCombobox,
   CrsPicker,
+  type CrsComboboxProps,
   type CrsItem,
   type CrsPickerLabels,
   type CrsPickerProps,
@@ -29,15 +31,15 @@ import {
 
 ## Controlled CRS Selection
 
-<ShowcaseDemo registryName="crs-picker" title="Controlled CRS selection" description="Shows the allowedEpsgs subset, custom extraItems, EPSG override, and controlled onChange log." minHeight={560} />
+<ShowcaseDemo registryName="crs-picker" title="Controlled CRS selection" description="Covers CrsPicker (allowedEpsgs subset, custom extraItems, controlled log) and CrsCombobox (form dropdown selector)." minHeight={560} />
 
 ## Usage
 
-When `allowedEpsgs` is omitted, all built-in entries are shown. Each entry always uses two lines: its EPSG code and CRS name. Pass `allowedEpsgs` to restrict the choices to what the map engine supports; pass `extraItems` to add project-specific CRS entries or override built-in names. Use `value` plus `onChange` for controlled mode, or `defaultValue` for uncontrolled mode.
+When `allowedEpsgs` is omitted, all built-in entries are shown. Each entry always uses two lines: its EPSG code and CRS name. Pass `allowedEpsgs` to restrict the choices to what the map engine supports; pass `extraItems` to add project-specific CRS entries or override built-in names. Use `CrsCombobox` inside forms and `CrsPicker` inside command popovers or persistent sidebars.
 
 ## Public Exports and Props
 
-Exports include `CrsPicker`, `buildCrsList`, `DEFAULT_CRS_ITEMS`, `DEFAULT_CRS_PICKER_LABELS`, `CrsItem`, `CrsKind`, `CrsPickerProps`, and `CrsPickerLabels`. Key props are `value`, `defaultValue`, `onChange`, `allowedEpsgs`, `extraItems`, `labels`, and `className`.
+Exports include `CrsPicker`, `CrsCombobox`, `buildCrsList`, `buildExtendedCrsList`, `DEFAULT_CRS_ITEMS`, `EXTENDED_CRS_ITEMS`, `DEFAULT_CRS_PICKER_LABELS`, `DEFAULT_CRS_COMBOBOX_LABELS`, `CrsItem`, `CrsKind`, `CrsPickerProps`, `CrsPickerLabels`, `CrsComboboxProps`, and `CrsComboboxLabels`.
 
 ## Controlled State
 

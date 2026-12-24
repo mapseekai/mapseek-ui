@@ -23,7 +23,7 @@ import { InputNumber } from "@/components/ui/input-number"
 
 ## Usage
 
-<ShowcaseDemo registryName="input-number" demo="overview" title="Units and step controls" description="Demonstrates units, focused controls, bounds, step size, controlled values, and disabled state." minHeight={430} />
+<ShowcaseDemo registryName="input-number" demo="overview" title="Units and step controls" description="Demonstrates units, focused controls, narrow width adaptation, bounds, step size, controlled values, and disabled state." minHeight={560} />
 
 ```tsx
 const [distance, setDistance] = useState<number | null>(12)
@@ -43,11 +43,17 @@ const [distance, setDistance] = useState<number | null>(12)
 
 `InputNumber` supports Base UI Number Field props including `value`, `defaultValue`, `onValueChange`, `onValueCommitted`, `min`, `max`, `step`, `disabled`, `readOnly`, `required`, `name`, and formatting options. `unit` accepts any React node; `step` defaults to `1`, and an empty value is `null`.
 
-Use `decrementLabel` and `incrementLabel` to customize the accessible names of the icon buttons.
+Use `controls` (`"auto" | "inline" | "compact" | "stacked" | "none"`, defaulting to `"auto"`) to control the plus/minus step buttons. Use `decrementLabel` and `incrementLabel` to customize the accessible names of the icon buttons.
 
 ## States
 
-The component displays `unit` while focus is outside. Focusing the input or either step control hides the unit and shows both buttons; leaving the entire component restores the unit. Buttons and keyboard arrow keys honor `min`, `max`, and `step`.
+The component displays `unit` while focus is outside (sized to its content on narrow widths). With the default `controls="auto"`, focusing the input or either step control adapts the `− / +` buttons to the field's own width:
+
+- `>= 140px`: standard horizontal buttons (`56px` total, `28px` each);
+- `84px–139px`: compact horizontal buttons (`40px` total, `20px` each);
+- `< 84px`: vertical stacked `+ / −` buttons (`20px` wide, increment on top, decrement on bottom).
+
+Leaving the entire component restores the unit. Buttons and keyboard arrow keys honor `min`, `max`, and `step`.
 
 ## Accessibility
 

@@ -44,8 +44,7 @@ async function buildExample(name: string) {
 it.each([
   ["add-field-form", "/react-day-picker/", ""],
   ["attr-inspector", "/react-day-picker/", ""],
-  ["layer-style-editor", "/@codemirror/view/", "@mapseek/json-editor"],
-  ["raster-style-panel", "/raster-style-panel/CustomColormapEditor", "@mapseek/custom-colormap"],
+  ["raster-style-panel", "/raster-style-panel/CustomColormapEditor", ""],
 ])(
   "defers unused controls in the copied %s demo",
   async (name, deferred, extra) => {

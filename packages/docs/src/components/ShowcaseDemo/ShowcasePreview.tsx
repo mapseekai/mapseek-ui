@@ -2,11 +2,7 @@
 
 import { useParams } from "next/navigation"
 import { lazy, Suspense, useMemo } from "react"
-import {
-  type DemoLocale,
-  showcaseEntries,
-  titleFromName,
-} from "../../../../../showcase/src/showcases/catalog"
+import { type DemoLocale, showcaseEntries, titleFromName } from "../../showcases/catalog"
 import { ComponentDemo } from "../ComponentDemo"
 
 export type ShowcaseDemoProps = {

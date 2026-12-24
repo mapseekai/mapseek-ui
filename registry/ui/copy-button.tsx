@@ -1,3 +1,5 @@
+"use client"
+
 import { IconCheck, IconClipboard } from "@tabler/icons-react"
 import { type ComponentProps, useEffect, useRef, useState } from "react"
 
@@ -20,8 +22,8 @@ type CopyButtonProps = Omit<ComponentProps<"button">, "children" | "onClick"> & 
 function CopyButton({
   content,
   variant = "icon",
-  label = "复制",
-  copiedLabel = "已复制",
+  label = "Copy",
+  copiedLabel = "Copied",
   duration = 2000,
   textSize = "sm",
   iconSize = "xs",

@@ -102,8 +102,8 @@ describe("JsonViewer", () => {
   it("keeps the default toolbar and count copy in one locale", () => {
     const html = renderToStaticMarkup(<JsonViewer data={data} />)
 
-    expect(html).toContain("2 项")
-    expect(html).not.toContain("2 items")
+    expect(html).toContain("2 items")
+    expect(html).not.toContain("2 项")
   })
 
   it("uses semantic tokens and reduced-motion-safe transitions", () => {

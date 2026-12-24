@@ -1,5 +1,7 @@
+"use client"
+
 import { IconArrowsMaximize, IconArrowsMinimize, IconX } from "@tabler/icons-react"
-import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react"
+import { useCallback, useEffect, useRef, useState } from "react"
 import { Button } from "@/components/ui/button"
 import { IconButton } from "@/components/ui/icon-button"
 import { cn } from "@/lib/utils"
@@ -62,7 +64,7 @@ export function AttrTableSheet({
   const stateRef = useRef(s)
   const dragCleanupRef = useRef<(() => void) | null>(null)
 
-  useLayoutEffect(() => {
+  useEffect(() => {
     stateRef.current = s
   }, [s])
 

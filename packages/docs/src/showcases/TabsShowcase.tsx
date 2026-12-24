@@ -39,7 +39,7 @@ export function TabsOverviewDemo({ locale = "zh-CN" }: LocalizedDemoProps) {
 
   return (
     <Tabs defaultValue="overview" className="w-full max-w-md">
-      <TabsList>
+      <TabsList className="max-w-full overflow-x-auto">
         <TabsTrigger value="overview">{demoLabels.overview}</TabsTrigger>
         <TabsTrigger value="analytics">{demoLabels.analytics}</TabsTrigger>
         <TabsTrigger value="reports">{demoLabels.reports}</TabsTrigger>

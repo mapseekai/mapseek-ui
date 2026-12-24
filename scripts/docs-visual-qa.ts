@@ -2431,9 +2431,8 @@ export async function assertBlockInteraction(
 
     await expect(panel).toBeVisible()
     await assertNoHorizontalOverflow(demo, `${path} raster style panel`)
-    const firstFieldColumnCount = await gridColumnCount(
-      panel.locator(':scope > [data-slot="field"]').first(),
-    )
+    const firstField = panel.locator(':scope > [data-slot="field"]').first()
+    const firstFieldColumnCount = await gridColumnCount(firstField.locator(":scope > div").first())
     expect(firstFieldColumnCount).toBe(viewportWidth < 640 ? 1 : 2)
     const picker = demo
       .getByRole("radiogroup", { name: localized(path, "配色", "Colormap"), exact: true })
@@ -2513,8 +2512,8 @@ export async function assertBlockInteraction(
     await expect(removeButtons).toHaveCount(3)
     await expect(removeButtons.first()).toBeEnabled()
     const removeBox = await removeButtons.first().boundingBox()
-    expect(Math.round(removeBox?.width ?? 0)).toBe(24)
-    expect(Math.round(removeBox?.height ?? 0)).toBe(24)
+    expect(Math.round(removeBox?.width ?? 0)).toBe(16)
+    expect(Math.round(removeBox?.height ?? 0)).toBe(16)
     await removeButtons.first().hover()
     const removeHoverBackground = await removeButtons
       .first()

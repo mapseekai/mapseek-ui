@@ -23,7 +23,7 @@ Highlight code in AI responses.
 
 Pass the source text as `code` and its language identifier as `language`.
 
-Plain text renders immediately. Other IDs first load the language catalog. A match loads Oniguruma, the requested grammar and the GitHub light and dark themes. Aliases such as `c++`, `elisp` and `ts` work. Unknown languages and loading failures leave the original text visible. If loading fails, select `Retry highlighting` after the connection recovers. When updating an existing project, keep `code-block-shiki.ts` next to the component.
+Plain text renders immediately. Other IDs first load the language catalog. A match loads Oniguruma, the requested grammar and the GitHub light and dark themes. Aliases such as `c++`, `elisp` and `ts` work. Unknown languages and loading failures leave the original text visible. If loading fails, select `Retry highlighting` after the connection recovers; localize the button with `retryLabel`. When updating an existing project, keep `code-block-shiki.ts` next to the component.
 
 ## Builds and upgrades
 

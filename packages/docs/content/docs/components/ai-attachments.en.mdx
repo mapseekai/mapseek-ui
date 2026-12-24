@@ -22,3 +22,5 @@ Display files and source documents in AI messages or prompts.
 ## Usage
 
 Choose the layout with `Attachments`. Pass a file or source document to `Attachment` as `data` and display it with `AttachmentPreview` and `AttachmentInfo`. For removable attachments, pass `onRemove` to `Attachment` and render an `AttachmentRemove` inside it.
+
+When a file has no filename, the component falls back to “Image” or “Attachment”, and to “Source” for source documents. Pass `labels={{ image, attachment, source }}` to `Attachments` or `Attachment` to localize these fallbacks.

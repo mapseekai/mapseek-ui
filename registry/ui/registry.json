@@ -116,7 +116,7 @@
       "name": "card-tabs",
       "type": "registry:ui",
       "title": "Card Tabs",
-      "description": "Bordered tab navigation with full-item selection states.",
+      "description": "Bordered tab navigation whose active state matches standard Tabs.",
       "categories": ["navigation"],
       "registryDependencies": ["@mapseek/theme", "@mapseek/utils"],
       "dependencies": ["@base-ui/react"],

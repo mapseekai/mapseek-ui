@@ -33,7 +33,7 @@ import {
 
 ## 用法
 
-传入受控 `items`、本地化 labels 和 `streamActive`。清空、单条清理和重试都通过回调交给调用方。
+传入受控 `items`、本地化 labels 和 `streamActive`。清空、单条清理和重试都通过回调交给调用方。按状态筛选后无结果时，可用 `labels.filterEmptyTitle` 和 `labels.filterEmptyDescription` 提供专门的空态文案；未设置时回退到 `emptyTitle` 和 `emptyDescription`。`labels.all` 用于“全部”筛选标签，`item.timestamp` 会显示在通知条目中。
 
 ## 公开导出与 Props
 

@@ -34,8 +34,8 @@ export const REGISTRY_DESCRIPTIONS: Readonly<Record<string, RegistryItemDescript
     en: "Date picker calendar built on react-day-picker.",
   },
   "card-tabs": {
-    zh: "带边框与整项选中底色的页签导航。",
-    en: "Bordered tab navigation with full-item selection states.",
+    zh: "带边框容器、选中态与标准 Tabs 一致的页签导航。",
+    en: "Bordered tab navigation whose active state matches standard Tabs.",
   },
   card: { zh: "分组内容容器卡片。", en: "Grouped content container." },
   chart: { zh: "可组合的图表基础组件。", en: "Composable chart primitives." },

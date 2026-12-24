@@ -45,7 +45,7 @@ export function Reply({ text, rich }: { text: string; rich: boolean }) {
 
 按需入口在服务端和首次水合时输出转义后的原文，水合后再加载解析器。需要首屏富文本 HTML 时，请从 `markdown` 同步导入 `MessageResponse`。
 
-Markdown 模块加载失败时，`LazyMessageResponse` 以纯文本显示当前内容和后续更新。网络恢复后点击 `Retry Markdown`，即可在当前页面重新请求模块。加载期间保留原文，不会触发外层 `Suspense` 的加载占位。同一模块的所有消息共享加载结果。任一回复重试成功后，其他回复也会用各自最新的内容重新渲染。
+Markdown 模块加载失败时，`LazyMessageResponse` 以纯文本显示当前内容和后续更新。网络恢复后点击 `Retry Markdown`（可通过 `retryLabel` 本地化），即可在当前页面重新请求模块。加载期间保留原文，不会触发外层 `Suspense` 的加载占位。同一模块的所有消息共享加载结果。任一回复重试成功后，其他回复也会用各自最新的内容重新渲染。
 
 原文转为富文本时，列表、表格和长行换行都可能改变高度。内容尺寸可预测时，可按页面需要传入 `className="min-h-48"`，在原文和富文本阶段都预留空间。内容超过最小高度时仍会撑开。首屏内容不固定且要求布局稳定时，请在服务端同步渲染 `MessageResponse`。
 

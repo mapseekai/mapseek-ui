@@ -23,7 +23,7 @@ import { RegistryInstall } from "@/components/RegistryItem"
 
 将源代码和对应的语言标识分别传给 `code` 和 `language`。
 
-纯文本直接显示。其他语言先查询语言目录，匹配后加载 Oniguruma、对应语法及 GitHub 明暗主题。可使用 `c++`、`elisp`、`ts` 等别名。未知语言或高亮加载失败时保留原文。若加载失败，可在网络恢复后点击 `Retry highlighting` 重试。更新旧项目时一并保留同目录的 `code-block-shiki.ts`。
+纯文本直接显示。其他语言先查询语言目录，匹配后加载 Oniguruma、对应语法及 GitHub 明暗主题。可使用 `c++`、`elisp`、`ts` 等别名。未知语言或高亮加载失败时保留原文。若加载失败，可在网络恢复后点击 `Retry highlighting` 重试，按钮文案可通过 `retryLabel` 本地化。更新旧项目时一并保留同目录的 `code-block-shiki.ts`。
 
 ## 构建与升级
 

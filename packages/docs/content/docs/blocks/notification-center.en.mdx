@@ -33,7 +33,7 @@ import {
 
 ## Usage
 
-Pass controlled `items`, localized labels, and `streamActive`. Clear all, clear one, and retry are delegated through callbacks.
+Pass controlled `items`, localized labels, and `streamActive`. Clear all, clear one, and retry are delegated through callbacks. When a status filter has no matches, `labels.filterEmptyTitle` and `labels.filterEmptyDescription` supply dedicated empty-state copy and fall back to `emptyTitle` and `emptyDescription`. `labels.all` names the “All” filter tab, and `item.timestamp` is shown on each notification.
 
 ## Public Exports and Props
 

@@ -45,7 +45,7 @@ export function Reply({ text, rich }: { text: string; rich: boolean }) {
 
 The lazy entry renders escaped text on the server and during initial hydration, then loads the parser on the client. For rich HTML on the server, import `MessageResponse` synchronously from `markdown`.
 
-If the Markdown module fails to load, `LazyMessageResponse` displays the current content and subsequent updates as plain text. Select `Retry Markdown` to request the module again on the same page. The original text stays visible while loading without activating an outer `Suspense` fallback. Replies using the same module share the load result. One successful retry updates all mounted replies using their own latest content.
+If the Markdown module fails to load, `LazyMessageResponse` displays the current content and subsequent updates as plain text. Select `Retry Markdown` (localizable with `retryLabel`) to request the module again on the same page. The original text stays visible while loading without activating an outer `Suspense` fallback. Replies using the same module share the load result. One successful retry updates all mounted replies using their own latest content.
 
 The lazy entry leaves sizing to the page. Lists, tables and wrapped text can change height as the original text becomes rich HTML. For a reply with a predictable size, use a class such as `className="min-h-48"` to reserve space during loading and after rendering. Larger replies can still grow. For variable content that needs stable layout on first paint, render `MessageResponse` synchronously on the server.
 

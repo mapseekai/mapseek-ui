@@ -22,3 +22,5 @@ import { RegistryInstall } from "@/components/RegistryItem"
 ## 用法
 
 `Attachments` 决定附件布局。将文件或来源文档传给 `Attachment` 的 `data`，用 `AttachmentPreview` 和 `AttachmentInfo` 展示内容。需要移除按钮时，向 `Attachment` 传入 `onRemove`，并在其中渲染 `AttachmentRemove`。
+
+文件没有文件名时，默认显示英文的 “Image” 或 “Attachment”，来源文档显示 “Source”。向 `Attachments` 或 `Attachment` 传入 `labels={{ image, attachment, source }}` 即可替换为本地化文案。

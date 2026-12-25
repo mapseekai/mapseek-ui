@@ -2054,12 +2054,14 @@ export async function assertBlockInteraction(
     await expect(demo.locator('[data-demo-status="schema-validity"]')).toContainText(
       localized(path, "invalid", "invalid"),
     )
-    const radius = demo.getByLabel(localized(path, "缓冲半径", "Buffer radius"))
+    const radius = demo.locator('[data-slot="input-number-input"]').first()
     const crs = demo.getByLabel(localized(path, "目标 CRS", "Target CRS"))
     const algorithm = demo.getByLabel(localized(path, "算法", "Algorithm"))
     const roads = demo.getByRole("checkbox", { name: "roads", exact: true })
     const rivers = demo.getByRole("checkbox", { name: "rivers", exact: true })
-    await radius.fill("25")
+    await radius.click()
+    await radius.pressSequentially("25")
+    await radius.blur()
     await crs.fill("EPSG:3857")
     await algorithm.click()
     const populatedSelectContent = page.locator('[data-slot="select-content"]:visible')
@@ -2392,18 +2394,24 @@ export async function assertBlockInteraction(
       await expect(button).toHaveCSS("height", "28px")
     }
 
-    const distance = toolbox.getByLabel(
-      localized(path, "缓冲距离（米）", "Buffer distance (meters)"),
-    )
-    await distance.fill("")
+    const distance = toolbox.locator('[data-slot="input-number-input"]').first()
+    await distance.click()
+    await distance.press("ControlOrMeta+A")
+    await distance.press("Backspace")
+    await distance.blur()
     await expect(toolbox.getByText(validLabel, { exact: true })).toHaveCount(0)
     await expect(toolbox.getByRole("button", { name: runLabel, exact: true })).toBeDisabled()
 
-    await distance.fill("100")
+    await distance.click()
+    await distance.pressSequentially("100")
+    await distance.blur()
     await expect(toolbox.getByText(validLabel, { exact: true })).toBeVisible()
     await toolbox.getByRole("button", { name: runLabel, exact: true }).click()
     await expect(toolbox.getByText(completedLabel, { exact: true })).toBeVisible()
-    await distance.fill("250")
+    await distance.click()
+    await distance.press("ControlOrMeta+A")
+    await distance.pressSequentially("250")
+    await distance.blur()
     await expect(toolbox.getByText(completedLabel, { exact: true })).toHaveCount(0)
     await assertNoHorizontalOverflow(demo, `${path} toolbox`)
   }

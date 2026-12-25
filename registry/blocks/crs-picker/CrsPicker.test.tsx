@@ -26,10 +26,11 @@ describe("CrsPicker", () => {
     expect(html).toContain('data-checked="true"')
   })
 
-  it("uses the semantic selection background for the selected CRS row", () => {
+  it("uses neutral hover highlight without persistent selection fill on checkmark CRS rows", () => {
     const html = renderToStaticMarkup(<CrsPicker value="EPSG:4326" />)
 
-    expect(html).toContain("bg-selection-bg")
+    expect(html).toContain("data-selected:bg-accent/50")
+    expect(html).not.toContain("bg-selection-bg")
     expect(html).not.toContain("bg-[oklch")
   })
 
@@ -87,7 +88,8 @@ describe("CrsPicker", () => {
   it("keeps the checked indicator primary while its row is active", () => {
     const html = renderToStaticMarkup(<CrsPicker value="EPSG:4326" />)
 
-    expect(html).toContain("data-[checked=true]:data-selected:*:[svg]:text-primary")
+    expect(html).toContain("text-primary opacity-0")
+    expect(html).not.toContain("data-selected:*:[svg]:text-foreground")
   })
 
   it("removes duplicate group heading padding from the shared Command surface", () => {

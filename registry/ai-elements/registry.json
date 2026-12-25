@@ -520,8 +520,8 @@
       "registryDependencies": [
         "@mapseek/theme",
         "@mapseek/utils",
-        "@mapseek/badge",
-        "@mapseek/collapsible"
+        "@mapseek/collapsible",
+        "@mapseek/trace"
       ],
       "dependencies": ["@tabler/icons-react"],
       "files": [
@@ -563,7 +563,8 @@
         "@mapseek/theme",
         "@mapseek/utils",
         "@mapseek/badge",
-        "@mapseek/collapsible"
+        "@mapseek/collapsible",
+        "@mapseek/trace"
       ],
       "dependencies": ["@tabler/icons-react"],
       "files": [

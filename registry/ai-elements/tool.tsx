@@ -102,7 +102,7 @@ export function ToolHeader({
           {getStatusBadge(state, statusLabel)}
           <IconChevronDown
             aria-hidden
-            className="motion-safe:transition-transform group-data-[panel-open]/tool-header:rotate-180"
+            className="transition-transform motion-reduce:transition-none group-data-[panel-open]/tool-header:rotate-180"
           />
         </>
       )}

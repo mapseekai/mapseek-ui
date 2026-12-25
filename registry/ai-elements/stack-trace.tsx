@@ -339,7 +339,10 @@ export const StackTraceExpandButton = memo(
       >
         <IconChevronDown
           aria-hidden
-          className={cn("size-4 motion-safe:transition-transform", isOpen && "rotate-180")}
+          className={cn(
+            "size-4 transition-transform motion-reduce:transition-none",
+            isOpen && "rotate-180",
+          )}
         />
       </div>
     )

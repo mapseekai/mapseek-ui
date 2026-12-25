@@ -1,17 +1,22 @@
 "use client"
 
-import {
-  IconChevronRight,
-  IconCircleCheck,
-  IconCircleDot,
-  IconCircleX,
-  IconMinus,
-} from "@tabler/icons-react"
+import { IconCircleCheck, IconCircleDot, IconCircleX, IconMinus } from "@tabler/icons-react"
 import { type ComponentProps, createContext, type HTMLAttributes, useContext, useMemo } from "react"
 
 import { cn } from "@/registry/lib/utils"
 import { Badge } from "@/registry/ui/badge"
-import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/registry/ui/collapsible"
+import {
+  Collapsible,
+  type CollapsibleContent,
+  type CollapsibleTrigger,
+} from "@/registry/ui/collapsible"
+import {
+  TraceCollapsibleContent,
+  TraceCollapsibleTrigger,
+  TraceIcon,
+  TraceLine,
+  TraceTitle,
+} from "@/registry/ui/trace"
 
 // Adapted by Mapseek from shadcn/ui & Vercel AI Elements (Apache-2.0 / MIT).
 
@@ -234,7 +239,7 @@ export const TestSuite = ({
         defaultOpen={defaultOpen}
         className={(state) =>
           cn(
-            "overflow-hidden rounded-md border border-border",
+            "flex w-full flex-col min-w-0",
             typeof className === "function" ? className(state) : className,
           )
         }
@@ -268,25 +273,22 @@ export type TestSuiteNameProps = ComponentProps<typeof CollapsibleTrigger>
 
 export const TestSuiteName = ({ className, children, ...props }: TestSuiteNameProps) => {
   const { name, status } = useContext(TestSuiteContext)
+  const traceStatus =
+    status === "running"
+      ? "running"
+      : status === "failed"
+        ? "error"
+        : status === "skipped"
+          ? "pending"
+          : undefined
 
   return (
-    <CollapsibleTrigger
-      data-slot="test-suite-name"
-      className={(state) =>
-        cn(
-          "group flex w-full cursor-pointer items-center gap-2 px-3 py-2 text-start text-body-md-medium outline-none transition-colors hover:bg-accent/50 focus-visible:ring-(length:--focus-ring-width) focus-visible:ring-ring/20",
-          typeof className === "function" ? className(state) : className,
-        )
-      }
-      {...props}
-    >
-      <IconChevronRight
-        aria-hidden
-        className="size-4 shrink-0 text-muted-foreground motion-safe:transition-transform group-data-[panel-open]:rotate-90"
-      />
-      {statusIcon(status)}
-      <span className="truncate">{children ?? name}</span>
-    </CollapsibleTrigger>
+    <TraceCollapsibleTrigger data-slot="test-suite-name" className={className} {...props}>
+      <TraceLine status={traceStatus}>
+        <TraceIcon>{statusIcon(status)}</TraceIcon>
+        <TraceTitle>{children ?? name}</TraceTitle>
+      </TraceLine>
+    </TraceCollapsibleTrigger>
   )
 }
 
@@ -322,18 +324,13 @@ export const TestSuiteStats = ({
 export type TestSuiteContentProps = ComponentProps<typeof CollapsibleContent>
 
 export const TestSuiteContent = ({ className, children, ...props }: TestSuiteContentProps) => (
-  <CollapsibleContent
+  <TraceCollapsibleContent
     data-slot="test-suite-content"
-    className={(state) =>
-      cn(
-        "divide-y divide-border border-t border-border",
-        typeof className === "function" ? className(state) : className,
-      )
-    }
+    className={typeof className === "string" ? className : undefined}
     {...props}
   >
-    {children}
-  </CollapsibleContent>
+    <div className="divide-y divide-border rounded-md border border-border bg-card">{children}</div>
+  </TraceCollapsibleContent>
 )
 
 interface TestContextType {

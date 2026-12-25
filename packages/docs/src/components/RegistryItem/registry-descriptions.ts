@@ -158,8 +158,8 @@ export const REGISTRY_DESCRIPTIONS: Readonly<Record<string, RegistryItemDescript
     en: "Role-aware message, actions, and alternative responses.",
   },
   "ai-model-selector": {
-    zh: "支持键盘搜索与选择的模型弹窗。",
-    en: "Search and select a model in a keyboard-accessible dialog.",
+    zh: "基于下拉菜单按提供商分组切换 AI 模型。",
+    en: "Select a model from a provider-grouped dropdown menu.",
   },
   "ai-plan": { zh: "展示流式生成的分步计划。", en: "Review a collapsible plan while it streams." },
   "ai-prompt-input": {

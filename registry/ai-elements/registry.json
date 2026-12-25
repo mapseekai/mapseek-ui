@@ -259,16 +259,15 @@
       "name": "ai-model-selector",
       "type": "registry:component",
       "title": "AI Model Selector",
-      "description": "Search and select a model using a keyboard-accessible dialog.",
+      "description": "Select a model from a provider-grouped dropdown menu.",
       "categories": ["ai"],
       "registryDependencies": [
         "@mapseek/theme",
         "@mapseek/utils",
         "@mapseek/button",
-        "@mapseek/command",
-        "@mapseek/dialog"
+        "@mapseek/dropdown-menu"
       ],
-      "dependencies": ["@tabler/icons-react", "cmdk"],
+      "dependencies": ["@tabler/icons-react"],
       "files": [
         {
           "path": "model-selector.tsx",

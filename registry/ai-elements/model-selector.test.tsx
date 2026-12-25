@@ -3,71 +3,91 @@ import { renderToStaticMarkup } from "react-dom/server"
 import { describe, expect, it, vi } from "vitest"
 import { ModelSelector, type ModelSelectorOption } from "./model-selector"
 
-const { captureOnSelect } = vi.hoisted(() => ({
-  captureOnSelect: vi.fn<(value: string, onSelect: (value: string) => void) => void>(),
+const { captureRadioChange } = vi.hoisted(() => ({
+  captureRadioChange: vi.fn<(onValueChange: (value: string) => void) => void>(),
 }))
 
-vi.mock(import("@/registry/ui/dialog"), async (importOriginal) => {
-  const dialog = await importOriginal()
+vi.mock(import("@/registry/ui/dropdown-menu"), async (importOriginal) => {
+  const menu = await importOriginal()
   return {
-    ...dialog,
-    DialogContent: ({ children }: ComponentProps<typeof dialog.DialogContent>) => (
+    ...menu,
+    DropdownMenuContent: ({ children }: ComponentProps<typeof menu.DropdownMenuContent>) => (
+      <div data-slot="model-selector-content">{children}</div>
+    ),
+    DropdownMenuRadioGroup: ({
+      children,
+      onValueChange,
+    }: ComponentProps<typeof menu.DropdownMenuRadioGroup>) => {
+      if (onValueChange) {
+        captureRadioChange((next) => onValueChange(next, {} as never))
+      }
+      return <div role="radiogroup">{children}</div>
+    },
+    DropdownMenuGroup: ({ children }: ComponentProps<typeof menu.DropdownMenuGroup>) => (
       <div>{children}</div>
     ),
-  }
-})
-
-vi.mock(import("@/registry/ui/command"), async (importOriginal) => {
-  const command = await importOriginal()
-  return {
-    ...command,
-    CommandItem: (props: ComponentProps<typeof command.CommandItem>) => {
-      if (props.value && props.onSelect) captureOnSelect(props.value, props.onSelect)
-      return <command.CommandItem {...props} />
-    },
+    DropdownMenuLabel: ({ children }: ComponentProps<typeof menu.DropdownMenuLabel>) => (
+      <div>{children}</div>
+    ),
+    DropdownMenuRadioItem: ({
+      children,
+      value,
+      disabled,
+    }: ComponentProps<typeof menu.DropdownMenuRadioItem>) => (
+      <div
+        role="menuitemradio"
+        tabIndex={-1}
+        aria-checked={false}
+        data-value={value}
+        aria-disabled={disabled ? "true" : undefined}
+      >
+        {children}
+      </div>
+    ),
+    DropdownMenuSeparator: () => <hr />,
   }
 })
 
 const MODELS: readonly ModelSelectorOption[] = [
-  { id: "fast", name: "Atlas Fast", provider: "Mapseek", logo: <span>Atlas icon</span> },
-  { id: "vision", name: "Raster Vision", description: "Raster image analysis" },
-  { id: "retired", name: "Retired model", disabled: true },
+  { id: "gpt-5", name: "GPT-5", provider: "OpenAI", logo: <span>OpenAI icon</span> },
+  { id: "claude-sonnet", name: "Claude Sonnet", provider: "Anthropic", description: "Balanced" },
+  { id: "retired", name: "Retired model", provider: "Anthropic", disabled: true },
 ]
 
 describe(ModelSelector, () => {
-  it("names the selected model and keeps the search and selection labels localizable", () => {
+  it("groups models by provider with separators and localizable trigger label", () => {
     const html = renderToStaticMarkup(
       <ModelSelector
-        labels={{ title: "选择模型", search: "搜索模型", selected: "已选中" }}
+        labels={{ title: "模型" }}
         models={MODELS}
         onValueChange={vi.fn()}
-        value="fast"
+        value="gpt-5"
       />,
     )
 
-    expect(html).toContain('aria-label="选择模型: Atlas Fast"')
-    expect(html).toContain('placeholder="搜索模型"')
-    expect(html).toContain('role="combobox"')
-    expect(html).toContain(">已选中</span>")
-    expect(html).toContain(">Atlas icon</span>")
+    expect(html).toContain('aria-label="模型: GPT-5"')
+    expect(html).toContain(">OpenAI</div>")
+    expect(html).toContain(">Anthropic</div>")
+    expect(html).toContain("<hr/>")
+    expect(html).toContain(">OpenAI icon</span>")
     expect(html).toContain('aria-disabled="true"')
   })
 
-  it("reports a model ID and leaves the selected value under caller control", () => {
-    captureOnSelect.mockClear()
+  it("reports the selected model ID and leaves the selected value under caller control", () => {
+    captureRadioChange.mockClear()
     const onValueChange = vi.fn<(id: string) => void>()
-    const selector = <ModelSelector models={MODELS} onValueChange={onValueChange} value="fast" />
+    const selector = <ModelSelector models={MODELS} onValueChange={onValueChange} value="gpt-5" />
     renderToStaticMarkup(selector)
 
-    const vision = captureOnSelect.mock.calls.find(([value]) => value === JSON.stringify("vision"))
-    expect(vision).toBeDefined()
-    vision?.[1](vision[0])
+    const changeHandler = captureRadioChange.mock.calls.at(-1)?.[0]
+    expect(changeHandler).toBeDefined()
+    changeHandler?.("claude-sonnet")
 
-    expect(onValueChange).toHaveBeenCalledExactlyOnceWith("vision")
-    expect(renderToStaticMarkup(selector)).toContain('aria-label="Choose a model: Atlas Fast"')
+    expect(onValueChange).toHaveBeenCalledExactlyOnceWith("claude-sonnet")
+    expect(renderToStaticMarkup(selector)).toContain('aria-label="Model: GPT-5"')
   })
 
-  it("shows the placeholder when a model disappears from the available choices", () => {
+  it("shows the placeholder when the current value is not in models", () => {
     const html = renderToStaticMarkup(
       <ModelSelector
         labels={{ placeholder: "Pick a replacement" }}
@@ -78,6 +98,5 @@ describe(ModelSelector, () => {
     )
 
     expect(html).toContain('aria-label="Pick a replacement"')
-    expect(html).not.toContain(">Selected</span>")
   })
 })

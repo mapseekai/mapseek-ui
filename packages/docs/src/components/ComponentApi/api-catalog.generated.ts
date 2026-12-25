@@ -3420,6 +3420,26 @@ export const componentApiCatalog: Readonly<Record<string, readonly ComponentApiE
           "descriptionEn": "Callback fired when the value changes"
         },
         {
+          "name": "align",
+          "type": "\"center\" | \"end\" | \"start\"",
+          "enumValues": [
+            "\"center\"",
+            "\"end\"",
+            "\"start\""
+          ],
+          "required": false,
+          "defaultValue": "\"start\"",
+          "descriptionZh": "浮层对齐方式",
+          "descriptionEn": "Alignment relative to anchor"
+        },
+        {
+          "name": "contentClassName",
+          "type": "string",
+          "required": false,
+          "descriptionZh": "内容区域附加类名",
+          "descriptionEn": "Additional class name for the content area"
+        },
+        {
           "name": "disabled",
           "type": "boolean",
           "enumValues": [
@@ -3432,7 +3452,7 @@ export const componentApiCatalog: Readonly<Record<string, readonly ComponentApiE
         },
         {
           "name": "labels",
-          "type": "{ title?: string; placeholder?: string; search?: string; empty?: string; selected?: string; c...",
+          "type": "{ title?: string; placeholder?: string; }",
           "required": false,
           "descriptionZh": "可注入的界面文案映射",
           "descriptionEn": "Injectable localized UI labels"

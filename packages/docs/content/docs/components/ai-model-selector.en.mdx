@@ -9,7 +9,7 @@ showcase: ai-model-selector
 import { ShowcaseDemo } from "@/components/ShowcaseDemo"
 import { RegistryInstall } from "@/components/RegistryItem"
 
-Choose a model for a chat or analysis task in a searchable dialog.
+A `DropdownMenu`-based model selector grouped by provider, designed to compose cleanly inside `InputGroup`.
 
 ## Installation
 
@@ -17,12 +17,12 @@ Choose a model for a chat or analysis task in a searchable dialog.
 
 ## Example
 
-<ShowcaseDemo registryName="ai-model-selector" demo="overview" title="AI Model Selector" description="Open the selector, search for a model, then choose it with the arrow keys and Enter." />
+<ShowcaseDemo registryName="ai-model-selector" demo="overview" title="AI Model Selector" description="Switch the model and reasoning effort from dropdown menus in the composer bar; selecting an option closes the menu." />
 
 ## Usage
 
-Pass the options in `models` and the selected model ID in `value`. Update your application state in `onValueChange`. With `value` omitted, the trigger shows `labels.placeholder` or the dialog title.
+Pass options in `models` and the selected model ID in `value`, updating application state in `onValueChange`. When `value` is omitted, the trigger displays `labels.placeholder` or the default title.
 
-Each model has a unique `id` and a visible `name`. Use `provider`, `description`, and `keywords` to add search terms. Pass your own icon in `logo`. Use `disabled` on a model or on the selector. Use `labels` to localize the title, placeholder, search field, empty state, selection indicator, and close button.
+Each model provides a unique `id` and visible `name`. Models with a `provider` are grouped automatically with `DropdownMenuLabel` headings and `DropdownMenuSeparator` dividers. Optional `description`, `logo`, and `disabled` props are also supported.
 
-Typing highlights the first enabled match. If `models` changes while the dialog is open, the highlight stays on the same model while it still matches and is enabled. Otherwise, the highlight moves to the first enabled match. Press Enter to choose the highlighted model.
+Inside a chat composer, place `ModelSelector` alongside a second `DropdownMenu` (such as an Effort menu) inside `InputGroupAddon align="block-end"` following the standard shadcn/ui AI Elements pattern.

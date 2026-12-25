@@ -669,28 +669,23 @@ it("stops a live drag when the sheet unmounts", async () => {
   await page.mouse.up()
 }, 30_000)
 
-it("keeps the highlighted model across metadata refresh and searches the new name", async () => {
+it("updates the dropdown model selector across metadata refresh and disables cleanly", async () => {
   await page.goto(`${baseUrl}interaction-test?component=choices`)
   const trigger = page.locator('[data-slot="model-selector-trigger"]')
   await trigger.click()
-  const input = page.getByRole("combobox")
-  await input.press("ArrowDown")
   await page.evaluate(() => window.dispatchEvent(new Event("refresh-choices")))
-  await browserExpect(page.getByRole("option", { selected: true })).toHaveText("Renamed")
-  await input.press("Enter")
+  await browserExpect(page.getByRole("menuitemradio", { name: "Renamed" })).toBeVisible()
+  await page.getByRole("menuitemradio", { name: "Renamed" }).click()
   await browserExpect(trigger).toHaveText("Renamed")
   await trigger.click()
-  await input.fill("Renamed")
   await page.evaluate(() => window.dispatchEvent(new Event("refresh-choices")))
-  await browserExpect(page.getByText("No models found")).toBeVisible()
-  await input.fill("Second")
-  await browserExpect(page.getByRole("option")).toHaveCount(1)
+  await browserExpect(page.getByRole("menuitemradio", { name: "Second" })).toBeVisible()
   await page.evaluate(() => window.dispatchEvent(new Event("toggle-availability")))
-  await browserExpect(page.getByRole("dialog")).toHaveCount(0)
+  await browserExpect(page.getByRole("menu")).toHaveCount(0)
   await browserExpect(trigger).toBeDisabled()
   await page.evaluate(() => window.dispatchEvent(new Event("toggle-availability")))
   await browserExpect(trigger).toBeEnabled()
-  await browserExpect(page.getByRole("dialog")).toHaveCount(0)
+  await browserExpect(page.getByRole("menu")).toHaveCount(0)
   await browserExpect(trigger).toHaveText("Second")
 })
 
@@ -715,12 +710,10 @@ it("keeps keyboard focus in the queue when the move action becomes disabled", as
   await browserExpect(page.getByRole("button", { name: /Pending/ })).toBeFocused()
 })
 
-it("keeps the active descendant on an enabled match as search results change", async () => {
+it("renders dynamically replaced models and honors disabled options in the menu", async () => {
   await page.goto(`${baseUrl}interaction-test?component=choices`)
-  await page.locator('[data-slot="model-selector-trigger"]').click()
-  const input = page.getByRole("combobox")
-  const list = page.getByRole("listbox")
-  const active = page.getByRole("option", { selected: true })
+  const trigger = page.locator('[data-slot="model-selector-trigger"]')
+  await trigger.click()
   const replace = (names: string[], disabled?: string) =>
     page.evaluate(
       ({ names, disabled }) => {
@@ -729,34 +722,13 @@ it("keeps the active descendant on an enabled match as search results change", a
       },
       { names, disabled },
     )
-  const expectActive = async (name: string) => {
-    await browserExpect(active).toHaveText(name)
-    await browserExpect(active).toBeEnabled()
-    const id = await active.getAttribute("id")
-    if (!id) throw new Error("Missing active option ID")
-    await browserExpect(input).toHaveAttribute("aria-activedescendant", id)
-    await browserExpect(list).toHaveAttribute("aria-activedescendant", id)
-  }
-  const names = ["Alpha", "Beta", "Gamma"]
-  await replace(names)
-  await expectActive("Alpha")
-  await input.press("ArrowDown")
-  await expectActive("Beta")
-  await replace(["Gamma", "Beta", "Alpha"])
-  await expectActive("Beta")
-  await replace(names, "Beta")
-  await expectActive("Alpha")
-  await replace(["Gamma"])
-  await expectActive("Gamma")
-  await replace(["Gamma"], "Gamma")
-  await browserExpect(active).toHaveCount(0)
-  await browserExpect(input).not.toHaveAttribute("aria-activedescendant", /.+/)
-  await input.press("Enter")
-  await browserExpect(input).toBeVisible()
-  await input.fill("Zulu")
-  await browserExpect(page.getByText("No models found")).toBeVisible()
+  await replace(["Alpha", "Beta", "Gamma"], "Beta")
+  await browserExpect(page.getByRole("menuitemradio", { name: "Alpha" })).toBeEnabled()
+  await browserExpect(page.getByRole("menuitemradio", { name: "Beta" })).toHaveAttribute(
+    "aria-disabled",
+    "true",
+  )
   await replace(["Zulu", "Alpha"])
-  await expectActive("Zulu")
-  await input.press("Enter")
-  await browserExpect(page.locator('[data-slot="model-selector-trigger"]')).toHaveText("Zulu")
+  await page.getByRole("menuitemradio", { name: "Zulu" }).click()
+  await browserExpect(trigger).toHaveText("Zulu")
 })

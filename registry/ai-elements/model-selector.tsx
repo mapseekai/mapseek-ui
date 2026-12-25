@@ -1,21 +1,22 @@
 "use client"
 
 import { IconChevronDown } from "@tabler/icons-react"
-import { defaultFilter } from "cmdk"
-import { type ComponentProps, type ReactNode, useEffect, useState } from "react"
+import { Fragment, type ReactNode, useMemo, useState } from "react"
 
 import { cn } from "@/registry/lib/utils"
 import { Button } from "@/registry/ui/button"
 import {
-  Command,
-  CommandEmpty,
-  CommandInput,
-  CommandItem,
-  CommandList,
-} from "@/registry/ui/command"
-import { Dialog, DialogContent, DialogTrigger } from "@/registry/ui/dialog"
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuGroup,
+  DropdownMenuLabel,
+  DropdownMenuRadioGroup,
+  DropdownMenuRadioItem,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+} from "@/registry/ui/dropdown-menu"
 
-// Adapted by Mapseek from Vercel AI Elements (Apache-2.0).
+// Adapted by Mapseek from shadcn/ui Base UI AI Elements (MIT).
 
 export interface ModelSelectorOption {
   /** A stable, unique value passed to onValueChange. */
@@ -24,7 +25,6 @@ export interface ModelSelectorOption {
   provider?: string
   description?: string
   logo?: ReactNode
-  keywords?: readonly string[]
   disabled?: boolean
 }
 
@@ -33,87 +33,66 @@ export interface ModelSelectorProps {
   value?: string
   onValueChange: (value: string) => void
   disabled?: boolean
+  align?: "start" | "center" | "end"
   className?: string
+  contentClassName?: string
   labels?: {
     title?: string
     placeholder?: string
-    search?: string
-    empty?: string
-    selected?: string
-    close?: string
   }
 }
 
-// A literal JSX asChild is rewritten to Base UI's render prop by the shadcn CLI.
-const cmdkSlot = { asChild: true }
-
-function ModelSelectorListbox(props: ComponentProps<"div">) {
-  return <div {...props} />
+interface ModelGroup {
+  provider?: string
+  items: ModelSelectorOption[]
 }
 
-/** Chooses one model with a searchable dialog while the caller owns the selected value. */
+function groupModelsByProvider(models: readonly ModelSelectorOption[]): ModelGroup[] {
+  const groups: ModelGroup[] = []
+  const byProvider = new Map<string, ModelGroup>()
+
+  for (const model of models) {
+    const key = model.provider ?? ""
+    let group = byProvider.get(key)
+    if (!group) {
+      group = { provider: model.provider, items: [] }
+      byProvider.set(key, group)
+      groups.push(group)
+    }
+    group.items.push(model)
+  }
+
+  return groups
+}
+
+/** Chooses one model from a provider-grouped dropdown menu while the caller owns the selected value. */
 export function ModelSelector({
   models,
   value,
   onValueChange,
   disabled,
+  align = "start",
   className,
+  contentClassName,
   labels,
 }: ModelSelectorProps) {
-  const [query, setQuery] = useState<string | null>(null)
-  const [highlightedValue, setHighlightedValue] = useState("")
-  const [activeItem, setActiveItem] = useState<HTMLDivElement | null>(null)
+  const [open, setOpen] = useState(false)
 
-  const open = query !== null
-  if (disabled && open) setQuery(null)
+  if (disabled && open) setOpen(false)
 
-  // Keep mounted rows stable when a provider refreshes names or keywords.
-  const matches = query
-    ? models
-        .map((model) => ({
-          model,
-          score: defaultFilter(model.id, query, [
-            model.name,
-            model.provider ?? "",
-            model.description ?? "",
-            ...(model.keywords ?? []),
-          ]),
-        }))
-        .filter(({ score }) => score > 0)
-        .sort((a, b) => b.score - a.score)
-        .map(({ model }) => model)
-    : models
-
-  let activeIndex = -1
-  if (open && !disabled) {
-    activeIndex = matches.findIndex(
-      (model) => !model.disabled && JSON.stringify(model.id) === highlightedValue,
-    )
-    if (activeIndex < 0) activeIndex = matches.findIndex((model) => !model.disabled)
-  }
-  const activeModel = matches[activeIndex]
-  useEffect(() => {
-    if (activeIndex >= 0) activeItem?.scrollIntoView({ block: "nearest" })
-  }, [activeItem, activeIndex])
-
-  const commandValue = activeModel ? JSON.stringify(activeModel.id) : ""
-  if (commandValue !== highlightedValue) setHighlightedValue(commandValue)
-
-  // cmdk can leave the active descendant stale when its controlled value changes.
-  const activeOptionId = activeModel ? activeItem?.id : undefined
+  const groups = useMemo(() => groupModelsByProvider(models), [models])
   const selectedModel = models.find((model) => model.id === value)
-  const title = labels?.title ?? "Choose a model"
-  const search = labels?.search ?? "Search models"
+  const title = labels?.title ?? "Model"
   const triggerLabel = selectedModel?.name ?? labels?.placeholder ?? title
 
   return (
-    <Dialog open={open} onOpenChange={(next) => setQuery(next ? "" : null)}>
-      <DialogTrigger
+    <DropdownMenu open={open} onOpenChange={(next) => setOpen(!disabled && next)}>
+      <DropdownMenuTrigger
         aria-label={selectedModel ? `${title}: ${triggerLabel}` : triggerLabel}
         className={cn("max-w-full min-w-0", className)}
         data-slot="model-selector-trigger"
         disabled={disabled}
-        render={<Button type="button" variant="outline" />}
+        render={<Button type="button" size="sm" variant="outline" />}
       >
         {selectedModel?.logo && (
           <span aria-hidden className="flex size-4 shrink-0 items-center justify-center">
@@ -122,76 +101,53 @@ export function ModelSelector({
         )}
         <span className="min-w-0 flex-1 truncate text-start">{triggerLabel}</span>
         <IconChevronDown aria-hidden className="size-3.5 text-muted-foreground" />
-      </DialogTrigger>
-      <DialogContent
-        className="sm:max-w-md"
-        closeLabel={labels?.close}
-        title={title}
-        variant="flush"
+      </DropdownMenuTrigger>
+      <DropdownMenuContent
+        align={align}
+        className={cn("w-56", contentClassName)}
+        data-slot="model-selector-content"
       >
-        <Command
-          data-slot="model-selector-command"
-          label={search}
-          onValueChange={setHighlightedValue}
-          shouldFilter={false}
-          value={commandValue}
+        <DropdownMenuRadioGroup
+          value={value ?? ""}
+          onValueChange={(next) => {
+            if (typeof next === "string") onValueChange(next)
+          }}
         >
-          <CommandInput
-            aria-label={search}
-            {...cmdkSlot}
-            onValueChange={(next) => {
-              setQuery(next)
-              setHighlightedValue("")
-            }}
-            placeholder={search}
-            value={query ?? ""}
-          >
-            <input aria-activedescendant={activeOptionId} />
-          </CommandInput>
-          <CommandList {...cmdkSlot} className="max-h-[min(18rem,50dvh)]" label={title}>
-            <ModelSelectorListbox aria-activedescendant={activeOptionId}>
-              <CommandEmpty>{labels?.empty ?? "No models found"}</CommandEmpty>
-              {matches.map((model) => {
-                const { id, name, provider, description, logo } = model
-                const selected = id === value
-
-                return (
-                  <CommandItem
-                    key={id}
-                    data-checked={selected || undefined}
+          {groups.map((group, index) => (
+            <Fragment key={group.provider ?? "__ungrouped"}>
+              {index > 0 && <DropdownMenuSeparator />}
+              <DropdownMenuGroup>
+                {group.provider && <DropdownMenuLabel>{group.provider}</DropdownMenuLabel>}
+                {group.items.map((model) => (
+                  <DropdownMenuRadioItem
+                    key={model.id}
+                    value={model.id}
                     disabled={disabled || model.disabled}
-                    onSelect={() => {
-                      onValueChange(id)
-                      setQuery(null)
-                    }}
-                    ref={id === activeModel?.id ? setActiveItem : undefined}
-                    // cmdk trims raw values, but IDs must round-trip exactly.
-                    value={JSON.stringify(id)}
+                    closeOnClick
                   >
-                    {logo && (
+                    {model.logo && (
                       <span
                         aria-hidden
                         className="flex size-4 shrink-0 items-center justify-center"
                       >
-                        {logo}
+                        {model.logo}
                       </span>
                     )}
                     <span className="flex min-w-0 flex-1 flex-col gap-0.5">
-                      <span className="truncate text-body-md-medium">{name}</span>
-                      {(provider || description) && (
+                      <span className="truncate text-body-md-medium">{model.name}</span>
+                      {model.description && (
                         <span className="truncate text-body-sm text-muted-foreground">
-                          {[provider, description].filter(Boolean).join(" · ")}
+                          {model.description}
                         </span>
                       )}
                     </span>
-                    {selected && <span className="sr-only">{labels?.selected ?? "Selected"}</span>}
-                  </CommandItem>
-                )
-              })}
-            </ModelSelectorListbox>
-          </CommandList>
-        </Command>
-      </DialogContent>
-    </Dialog>
+                  </DropdownMenuRadioItem>
+                ))}
+              </DropdownMenuGroup>
+            </Fragment>
+          ))}
+        </DropdownMenuRadioGroup>
+      </DropdownMenuContent>
+    </DropdownMenu>
   )
 }

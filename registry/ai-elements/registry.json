@@ -505,7 +505,8 @@
         "@mapseek/theme",
         "@mapseek/utils",
         "@mapseek/button",
-        "@mapseek/collapsible"
+        "@mapseek/collapsible",
+        "@mapseek/trace"
       ],
       "dependencies": ["@tabler/icons-react"],
       "files": [

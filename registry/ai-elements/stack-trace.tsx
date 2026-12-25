@@ -15,7 +15,8 @@ import {
 
 import { cn } from "@/registry/lib/utils"
 import { Button } from "@/registry/ui/button"
-import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/registry/ui/collapsible"
+import { Collapsible, type CollapsibleContent, CollapsibleTrigger } from "@/registry/ui/collapsible"
+import { TraceCollapsibleContent, TraceIcon, TraceLine } from "@/registry/ui/trace"
 
 // Adapted by Mapseek from shadcn/ui & Vercel AI Elements (Apache-2.0 / MIT).
 
@@ -159,10 +160,7 @@ export const StackTrace = memo(
       <StackTraceContext.Provider value={contextValue}>
         <div
           data-slot="stack-trace"
-          className={cn(
-            "not-prose w-full overflow-hidden rounded-lg border border-border bg-card font-mono text-body-sm",
-            className,
-          )}
+          className={cn("not-prose flex w-full min-w-0 flex-col font-mono text-body-sm", className)}
           {...props}
         >
           <Collapsible open={isOpen} onOpenChange={setIsOpen}>
@@ -179,10 +177,7 @@ export type StackTraceHeaderProps = ComponentProps<"div">
 export const StackTraceHeader = memo(({ className, children, ...props }: StackTraceHeaderProps) => (
   <div
     data-slot="stack-trace-header"
-    className={cn(
-      "relative flex w-full items-center justify-between gap-3 bg-muted/50 px-3 py-2 transition-colors hover:bg-accent/50",
-      className,
-    )}
+    className={cn("relative flex w-full items-center justify-between gap-2", className)}
     {...props}
   >
     {children}
@@ -196,14 +191,18 @@ export const StackTraceError = memo(({ className, children, ...props }: StackTra
     data-slot="stack-trace-error"
     className={(state) =>
       cn(
-        "flex min-w-0 flex-1 cursor-pointer items-center gap-2 overflow-hidden text-start outline-none after:absolute after:inset-0 after:content-[''] focus-visible:ring-(length:--focus-ring-width) focus-visible:ring-ring/20",
+        "flex min-w-0 flex-1 cursor-pointer items-center gap-2 overflow-hidden rounded-md text-start outline-none after:absolute after:inset-0 after:content-[''] focus-visible:ring-(length:--focus-ring-width) focus-visible:ring-ring/20",
         typeof className === "function" ? className(state) : className,
       )
     }
     {...props}
   >
-    <IconAlertTriangle aria-hidden className="size-4 shrink-0 text-destructive" />
-    {children}
+    <TraceLine status="error">
+      <TraceIcon>
+        <IconAlertTriangle />
+      </TraceIcon>
+      {children}
+    </TraceLine>
   </CollapsibleTrigger>
 ))
 
@@ -355,19 +354,15 @@ export type StackTraceContentProps = ComponentProps<typeof CollapsibleContent> &
 
 export const StackTraceContent = memo(
   ({ className, maxHeight = 400, children, ...props }: StackTraceContentProps) => (
-    <CollapsibleContent
+    <TraceCollapsibleContent
       data-slot="stack-trace-content"
-      className={(state) =>
-        cn(
-          "overflow-auto border-t border-border bg-muted/20",
-          typeof className === "function" ? className(state) : className,
-        )
-      }
-      style={{ maxHeight }}
+      className={typeof className === "string" ? className : undefined}
       {...props}
     >
-      {children}
-    </CollapsibleContent>
+      <div className="overflow-auto" style={{ maxHeight }}>
+        {children}
+      </div>
+    </TraceCollapsibleContent>
   ),
 )
 
@@ -398,7 +393,7 @@ export const StackTraceFrames = memo(
     return (
       <div
         data-slot="stack-trace-frames"
-        className={cn("flex flex-col gap-1 p-3", className)}
+        className={cn("flex flex-col gap-1", className)}
         {...props}
       >
         {keyedFrames.map(({ frame, key }) => (

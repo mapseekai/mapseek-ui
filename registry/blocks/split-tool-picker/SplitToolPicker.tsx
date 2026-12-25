@@ -125,7 +125,6 @@ function SplitToolPicker({
               const selected = item.id === selectedItem.id
               return (
                 <Button
-                  selected={selected}
                   variant="ghost"
                   size="menu"
                   key={item.id}

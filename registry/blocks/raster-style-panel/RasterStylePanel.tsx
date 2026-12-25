@@ -49,6 +49,8 @@ const RESAMPLINGS: Resampling[] = [
 ]
 const TILE_SIZES: TileSize[] = [64, 128, 256, 512, 1024]
 const FORMATS: RasterFormatValue[] = ["png", "webp", "jpeg"]
+const NODATA_MODES = ["none", "custom", "nan", "inf", "-inf"] as const
+type NoDataModeOption = (typeof NODATA_MODES)[number]
 const MOSAIC_SELECTIONS: MosaicPixelSelection[] = ["first", "highest", "lowest", "mean", "median"]
 const CHANNELS = ["red", "green", "blue"] as const
 const DEFAULT_CHANNEL_LABEL = { red: "R", green: "G", blue: "B" } as const
@@ -334,7 +336,6 @@ export function RasterStylePanel({
     onEditCustomColormap?.(next)
   }
   const customEntryIds = useStableIds(custom?.entries.length ?? 0, "custom-entry")
-  const numberValid = (raw: string) => raw.trim() !== "" && Number.isFinite(Number(raw))
   const updateEntry = (index: number, patch: Partial<{ value: number; color: string }>) =>
     custom &&
     setColormap({
@@ -626,35 +627,70 @@ export function RasterStylePanel({
         />
       </RasterField>
       <RasterField label={labels.nodata} controlId={nodataFieldId} disabled={disabled}>
-        <DraftInput
-          key={`nodata-${resetKey ?? "initial"}`}
-          id={nodataFieldId}
-          disabled={disabled}
-          label={resolvedLabels.customNoData}
-          errorMessage={resolvedLabels.invalidNumber(resolvedLabels.customNoData)}
-          value={
-            value.nodata?.kind === "custom"
-              ? String(value.nodata.custom)
-              : (value.nodata?.kind ?? "")
-          }
-          report={report}
-          validate={(raw) =>
-            (raw === "" && value.nodata === undefined) ||
-            ["nan", "inf", "-inf"].includes(raw) ||
-            numberValid(raw)
-          }
-          onValid={(raw) =>
-            onChange({
-              ...panelValue,
-              nodata:
-                raw === ""
-                  ? undefined
-                  : ["nan", "inf", "-inf"].includes(raw)
-                    ? { kind: raw as "nan" | "inf" | "-inf" }
-                    : { kind: "custom", custom: Number(raw) },
-            })
-          }
-        />
+        <div className="flex flex-col gap-1.5">
+          <Select
+            disabled={disabled}
+            value={(value.nodata?.kind ?? "none") as NoDataModeOption}
+            onValueChange={(nextMode) => {
+              const mode = nextMode as NoDataModeOption | null
+              if (!mode || mode === "none") {
+                onChange({ ...panelValue, nodata: undefined })
+                return
+              }
+              if (mode === "custom") {
+                onChange({
+                  ...panelValue,
+                  nodata: {
+                    kind: "custom",
+                    custom: value.nodata?.custom ?? labels.nodataRecommendations?.[0] ?? 0,
+                  },
+                })
+                return
+              }
+              onChange({ ...panelValue, nodata: { kind: mode } })
+            }}
+          >
+            <SelectTrigger id={nodataFieldId} aria-label={labels.nodata}>
+              <SelectValue>
+                {(mode: NoDataModeOption | null) =>
+                  mode
+                    ? (resolvedLabels.nodataModes?.[mode] ??
+                      DEFAULT_RASTER_STYLE_PANEL_LABELS.nodataModes[mode])
+                    : null
+                }
+              </SelectValue>
+            </SelectTrigger>
+            <SelectContent>
+              <SelectGroup>
+                {NODATA_MODES.map((mode) => (
+                  <SelectItem key={mode} value={mode}>
+                    {resolvedLabels.nodataModes?.[mode] ??
+                      DEFAULT_RASTER_STYLE_PANEL_LABELS.nodataModes[mode]}
+                  </SelectItem>
+                ))}
+              </SelectGroup>
+            </SelectContent>
+          </Select>
+          {value.nodata?.kind === "custom" ? (
+            <NumberDraftInput
+              key={`nodata-custom-${resetKey ?? "initial"}`}
+              id={`${nodataFieldId}-custom`}
+              disabled={disabled}
+              label={resolvedLabels.customNoData}
+              errorMessage={resolvedLabels.invalidNumber(resolvedLabels.customNoData)}
+              decrementLabel={resolvedLabels.decrementValue(resolvedLabels.customNoData)}
+              incrementLabel={resolvedLabels.incrementValue(resolvedLabels.customNoData)}
+              value={value.nodata.custom ?? 0}
+              report={report}
+              onValid={(custom) =>
+                onChange({
+                  ...panelValue,
+                  nodata: { kind: "custom", custom },
+                })
+              }
+            />
+          ) : null}
+        </div>
       </RasterField>
       <RasterField label={labels.resampling} controlId={resamplingFieldId} disabled={disabled}>
         <Select

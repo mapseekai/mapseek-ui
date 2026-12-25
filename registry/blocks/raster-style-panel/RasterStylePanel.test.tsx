@@ -108,7 +108,7 @@ describe("RasterStylePanel", () => {
 
     const selectTriggers = html.match(/<button[^>]*data-slot="select-trigger"[^>]*>/g) ?? []
 
-    expect(selectTriggers).toHaveLength(4)
+    expect(selectTriggers).toHaveLength(5)
     for (const trigger of selectTriggers) {
       expect(trigger).toContain('data-size="default"')
     }
@@ -205,7 +205,7 @@ describe("RasterStylePanel", () => {
     expect(html).toContain("#405060 33.33%")
   })
 
-  it("uses InputNumber for inline colormap stops while preserving NoData text", () => {
+  it("uses InputNumber for inline colormap stops and custom NoData values", () => {
     const html = renderToStaticMarkup(
       <RasterStylePanel
         value={{
@@ -231,6 +231,7 @@ describe("RasterStylePanel", () => {
     const noData = inputTag(html, "Custom NoData copy")
 
     expect(stopValue).toContain('data-slot="input-number-input"')
+    expect(noData).toContain('data-slot="input-number-input"')
     expect(html).toContain('data-slot="input-number"')
     expect(html).toContain('data-step="any"')
     expect(noData).not.toContain('type="number"')

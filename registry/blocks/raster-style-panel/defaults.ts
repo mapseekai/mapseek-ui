@@ -21,6 +21,13 @@ export const DEFAULT_RASTER_STYLE_PANEL_LABELS = {
   addColormapStop: "添加色带节点",
   removeColormapStop: (position) => `删除色带节点 ${position}`,
   colormapNoDataColor: "色带无数据颜色",
+  nodataModes: {
+    none: "无",
+    custom: "自定义数值",
+    nan: "NaN",
+    inf: "Inf",
+    "-inf": "-Inf",
+  },
   customNoData: "自定义无数据值",
   customStretchMinimum: (position) => `自定义拉伸 ${position} 最小值`,
   customStretchMaximum: (position) => `自定义拉伸 ${position} 最大值`,

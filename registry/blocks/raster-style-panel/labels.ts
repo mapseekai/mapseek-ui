@@ -16,6 +16,7 @@ export interface RasterStylePanelLabels {
   readonly addColormapStop: string
   readonly removeColormapStop: (position: number) => string
   readonly colormapNoDataColor: string
+  readonly nodataModes?: Readonly<Record<"none" | "custom" | "nan" | "inf" | "-inf", string>>
   readonly customNoData: string
   readonly customStretchMinimum: (position: number) => string
   readonly customStretchMaximum: (position: number) => string

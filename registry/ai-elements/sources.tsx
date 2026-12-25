@@ -1,20 +1,33 @@
 "use client"
 
-import { IconChevronDown, IconExternalLink } from "@tabler/icons-react"
+import { IconBook2, IconExternalLink } from "@tabler/icons-react"
 import type { ComponentProps } from "react"
 
 import { cn } from "@/registry/lib/utils"
-import { Button } from "@/registry/ui/button"
-import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/registry/ui/collapsible"
+import {
+  Collapsible,
+  type CollapsibleContent,
+  type CollapsibleTrigger,
+} from "@/registry/ui/collapsible"
+import {
+  TraceCollapsibleContent,
+  TraceCollapsibleTrigger,
+  TraceIcon,
+  TraceLine,
+  TraceTitle,
+} from "@/registry/ui/trace"
 
-// Adapted by Mapseek from Vercel AI Elements (Apache-2.0).
+// Adapted by Mapseek from shadcn/ui & Vercel AI Elements (Apache-2.0 / MIT).
 export type SourcesProps = ComponentProps<typeof Collapsible>
 
 export function Sources({ className, ...props }: SourcesProps) {
   return (
     <Collapsible
       className={(state) =>
-        cn("min-w-0", typeof className === "function" ? className(state) : className)
+        cn(
+          "flex w-full flex-col min-w-0",
+          typeof className === "function" ? className(state) : className,
+        )
       }
       data-slot="sources"
       {...props}
@@ -26,24 +39,24 @@ export type SourcesTriggerProps = ComponentProps<typeof CollapsibleTrigger> & { 
 
 export function SourcesTrigger({ className, children, count, ...props }: SourcesTriggerProps) {
   return (
-    <CollapsibleTrigger
+    <TraceCollapsibleTrigger
       className={(state) =>
         cn("group/sources-trigger", typeof className === "function" ? className(state) : className)
       }
       data-slot="sources-trigger"
-      render={<Button size="sm" variant="ghost" />}
       {...props}
     >
       {children ?? (
-        <>
-          {count} {count === 1 ? "source" : "sources"}
-          <IconChevronDown
-            aria-hidden
-            className="motion-safe:transition-transform group-data-[panel-open]/sources-trigger:rotate-180"
-          />
-        </>
+        <TraceLine>
+          <TraceIcon>
+            <IconBook2 />
+          </TraceIcon>
+          <TraceTitle>
+            {count} {count === 1 ? "source" : "sources"}
+          </TraceTitle>
+        </TraceLine>
       )}
-    </CollapsibleTrigger>
+    </TraceCollapsibleTrigger>
   )
 }
 
@@ -51,9 +64,9 @@ export type SourcesContentProps = ComponentProps<typeof CollapsibleContent>
 
 export function SourcesContent({ children, ...props }: SourcesContentProps) {
   return (
-    <CollapsibleContent data-slot="sources-content" {...props}>
-      <div className="flex flex-col items-start gap-1 border-s border-border ps-2">{children}</div>
-    </CollapsibleContent>
+    <TraceCollapsibleContent data-slot="sources-content" {...props}>
+      <div className="flex flex-col items-start gap-1">{children}</div>
+    </TraceCollapsibleContent>
   )
 }
 
@@ -82,7 +95,7 @@ export function Source({
     <a
       aria-disabled={!link || undefined}
       className={cn(
-        "inline-flex max-w-full items-center gap-1.5 px-1 py-0.5 text-body-sm text-foreground",
+        "inline-flex max-w-full items-center gap-1.5 rounded-sm px-1 py-0.5 text-body-sm text-foreground",
         "underline-offset-4 hover:underline outline-none focus-visible:ring-(length:--focus-ring-width) focus-visible:ring-ring/20 aria-disabled:text-muted-foreground",
         className,
       )}

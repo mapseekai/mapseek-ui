@@ -1,11 +1,6 @@
 "use client"
 
-import {
-  IconBrain,
-  IconChevronDown,
-  IconCircleDot,
-  type Icon as TablerIcon,
-} from "@tabler/icons-react"
+import { IconBrain, IconCircleDot, type Icon as TablerIcon } from "@tabler/icons-react"
 import {
   type ComponentProps,
   createContext,
@@ -19,7 +14,16 @@ import {
 
 import { cn } from "@/registry/lib/utils"
 import { Badge } from "@/registry/ui/badge"
-import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/registry/ui/collapsible"
+import type { CollapsibleContent, CollapsibleTrigger } from "@/registry/ui/collapsible"
+import {
+  Trace,
+  TraceCollapsible,
+  TraceCollapsibleContent,
+  TraceCollapsibleTrigger,
+  TraceIcon,
+  TraceLine,
+  TraceTitle,
+} from "@/registry/ui/trace"
 
 // Adapted by Mapseek from shadcn/ui & Vercel AI Elements (Apache-2.0 / MIT).
 
@@ -68,16 +72,11 @@ export const ChainOfThought = memo(
 
     return (
       <ChainOfThoughtContext.Provider value={contextValue}>
-        <Collapsible
-          data-slot="chain-of-thought"
-          open={isOpen}
-          onOpenChange={setIsOpen}
-          render={
-            <div className={cn("not-prose flex w-full flex-col gap-4", className)} {...props} />
-          }
-        >
-          {children}
-        </Collapsible>
+        <Trace className={className} {...props}>
+          <TraceCollapsible data-slot="chain-of-thought" open={isOpen} onOpenChange={setIsOpen}>
+            {children}
+          </TraceCollapsible>
+        </Trace>
       </ChainOfThoughtContext.Provider>
     )
   },
@@ -87,29 +86,17 @@ export type ChainOfThoughtHeaderProps = ComponentProps<typeof CollapsibleTrigger
 
 export const ChainOfThoughtHeader = memo(
   ({ className, children, ...props }: ChainOfThoughtHeaderProps) => {
-    const { isOpen } = useChainOfThought()
+    useChainOfThought()
 
     return (
-      <CollapsibleTrigger
-        data-slot="chain-of-thought-header"
-        className={(state) =>
-          cn(
-            "flex w-full cursor-pointer items-center gap-2 rounded-md text-body-md text-muted-foreground outline-none transition-colors hover:text-foreground focus-visible:ring-(length:--focus-ring-width) focus-visible:ring-ring/20",
-            typeof className === "function" ? className(state) : className,
-          )
-        }
-        {...props}
-      >
-        <IconBrain aria-hidden className="size-4 shrink-0" />
-        <span className="flex-1 text-start">{children ?? "Chain of Thought"}</span>
-        <IconChevronDown
-          aria-hidden
-          className={cn(
-            "size-4 shrink-0 motion-safe:transition-transform",
-            isOpen ? "rotate-180" : "rotate-0",
-          )}
-        />
-      </CollapsibleTrigger>
+      <TraceCollapsibleTrigger data-slot="chain-of-thought-header" className={className} {...props}>
+        <TraceLine>
+          <TraceIcon>
+            <IconBrain />
+          </TraceIcon>
+          <TraceTitle>{children ?? "Chain of Thought"}</TraceTitle>
+        </TraceLine>
+      </TraceCollapsibleTrigger>
     )
   },
 )
@@ -121,10 +108,13 @@ export type ChainOfThoughtStepProps = ComponentProps<"div"> & {
   status?: "complete" | "active" | "pending"
 }
 
-const stepStatusStyles: Record<NonNullable<ChainOfThoughtStepProps["status"]>, string> = {
-  complete: "text-muted-foreground",
-  active: "text-foreground",
-  pending: "text-muted-foreground/50",
+const stepTraceStatus: Record<
+  NonNullable<ChainOfThoughtStepProps["status"]>,
+  "running" | "pending" | undefined
+> = {
+  complete: undefined,
+  active: "running",
+  pending: "pending",
 }
 
 export const ChainOfThoughtStep = memo(
@@ -140,18 +130,21 @@ export const ChainOfThoughtStep = memo(
     <div
       data-slot="chain-of-thought-step"
       data-status={status}
-      className={cn("flex gap-2 text-body-md", stepStatusStyles[status], className)}
+      className={cn("flex min-w-0 flex-col gap-1.5", className)}
       {...props}
     >
-      <div className="relative mt-0.5 shrink-0">
-        <Icon aria-hidden className="size-4" />
-        <div className="absolute top-6 bottom-0 left-1/2 -mx-px w-px bg-border" />
-      </div>
-      <div className="flex min-w-0 flex-1 flex-col gap-2 overflow-hidden">
-        <div>{label}</div>
-        {description && <div className="text-body-sm text-muted-foreground">{description}</div>}
-        {children}
-      </div>
+      <TraceLine status={stepTraceStatus[status]}>
+        <TraceIcon>
+          <Icon />
+        </TraceIcon>
+        <TraceTitle>{label}</TraceTitle>
+      </TraceLine>
+      {(description || children) && (
+        <div className="ms-[calc(--spacing(2)-1px)] flex min-w-0 flex-col gap-2 border-s border-border ps-4 text-body-sm text-muted-foreground">
+          {description && <div>{description}</div>}
+          {children}
+        </div>
+      )}
     </div>
   ),
 )
@@ -190,18 +183,13 @@ export const ChainOfThoughtContent = memo(
     useChainOfThought()
 
     return (
-      <CollapsibleContent
+      <TraceCollapsibleContent
         data-slot="chain-of-thought-content"
-        className={(state) =>
-          cn(
-            "mt-2 flex flex-col gap-3 outline-none",
-            typeof className === "function" ? className(state) : className,
-          )
-        }
+        className={typeof className === "string" ? className : undefined}
         {...props}
       >
-        {children}
-      </CollapsibleContent>
+        <div className="flex flex-col gap-3">{children}</div>
+      </TraceCollapsibleContent>
     )
   },
 )

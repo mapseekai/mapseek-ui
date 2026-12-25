@@ -1,7 +1,6 @@
 "use client"
 
 import {
-  IconChevronDown,
   IconCircle,
   IconCircleCheck,
   IconCircleX,
@@ -11,19 +10,42 @@ import {
 import type { ComponentProps } from "react"
 
 import { cn } from "@/registry/lib/utils"
-import { Button } from "@/registry/ui/button"
-import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/registry/ui/collapsible"
+import { Collapsible, type CollapsibleContent, CollapsibleTrigger } from "@/registry/ui/collapsible"
+import {
+  TraceCollapsibleContent,
+  TraceCollapsibleTrigger,
+  TraceDescription,
+  TraceIcon,
+  TraceLine,
+  TraceTitle,
+} from "@/registry/ui/trace"
 
-// Adapted by Mapseek from Vercel AI Elements (Apache-2.0).
+// Adapted by Mapseek from shadcn/ui & Vercel AI Elements (Apache-2.0 / MIT).
 const taskStatusDetails = {
-  pending: { icon: IconCircle, label: "Pending", className: "text-muted-foreground" },
+  pending: {
+    icon: IconCircle,
+    label: "Pending",
+    className: "text-muted-foreground",
+    traceStatus: "pending" as const,
+  },
   running: {
     icon: IconLoader2,
     label: "Running",
     className: "text-info motion-safe:animate-spin",
+    traceStatus: "running" as const,
   },
-  completed: { icon: IconCircleCheck, label: "Completed", className: "text-primary" },
-  failed: { icon: IconCircleX, label: "Failed", className: "text-destructive" },
+  completed: {
+    icon: IconCircleCheck,
+    label: "Completed",
+    className: "text-primary",
+    traceStatus: undefined,
+  },
+  failed: {
+    icon: IconCircleX,
+    label: "Failed",
+    className: "text-destructive",
+    traceStatus: "error" as const,
+  },
 }
 
 export type TaskStatus = keyof typeof taskStatusDetails
@@ -34,7 +56,10 @@ export function Task({ className, defaultOpen = true, ...props }: TaskProps) {
   return (
     <Collapsible
       className={(state) =>
-        cn("min-w-0", typeof className === "function" ? className(state) : className)
+        cn(
+          "flex w-full min-w-0 flex-col",
+          typeof className === "function" ? className(state) : className,
+        )
       }
       data-slot="task"
       defaultOpen={defaultOpen}
@@ -55,43 +80,45 @@ export function TaskTrigger({
   title,
   status,
   statusLabel,
+  render,
   ...props
 }: TaskTriggerProps) {
+  if (render) {
+    return (
+      <CollapsibleTrigger
+        className={(state) =>
+          cn("group/task-trigger", typeof className === "function" ? className(state) : className)
+        }
+        data-slot="task-trigger"
+        data-status={status}
+        render={render}
+        {...props}
+      />
+    )
+  }
+
   const statusDetails = status ? taskStatusDetails[status] : undefined
   const StatusIcon = statusDetails?.icon ?? IconSearch
   const label = statusLabel ?? statusDetails?.label
   const triggerTitle = typeof children === "boolean" ? title : (children ?? title)
 
   return (
-    <CollapsibleTrigger
+    <TraceCollapsibleTrigger
       className={(state) =>
-        cn(
-          "group/task-trigger w-full justify-start",
-          typeof className === "function" ? className(state) : className,
-        )
+        cn("group/task-trigger", typeof className === "function" ? className(state) : className)
       }
       data-slot="task-trigger"
       data-status={status}
-      render={<Button size="menu" variant="ghost" />}
       {...props}
     >
-      <StatusIcon
-        aria-hidden
-        className={cn("size-4", statusDetails?.className ?? "text-muted-foreground")}
-      />
-      <span className="min-w-0 flex-1 text-start wrap-anywhere whitespace-normal">
-        {triggerTitle}
-      </span>
-      {label && (
-        <span className="max-w-[40%] shrink-0 text-end wrap-anywhere text-body-sm whitespace-normal text-muted-foreground">
-          {label}
-        </span>
-      )}
-      <IconChevronDown
-        aria-hidden
-        className="size-4 text-muted-foreground motion-safe:transition-transform group-data-[panel-open]/task-trigger:rotate-180"
-      />
-    </CollapsibleTrigger>
+      <TraceLine status={statusDetails?.traceStatus}>
+        <TraceIcon>
+          <StatusIcon className={statusDetails?.className} />
+        </TraceIcon>
+        <TraceTitle>{triggerTitle}</TraceTitle>
+        {label && <TraceDescription>{label}</TraceDescription>}
+      </TraceLine>
+    </TraceCollapsibleTrigger>
   )
 }
 
@@ -99,11 +126,9 @@ export type TaskContentProps = ComponentProps<typeof CollapsibleContent>
 
 export function TaskContent({ children, ...props }: TaskContentProps) {
   return (
-    <CollapsibleContent data-slot="task-content" {...props}>
-      <div className="ms-5 mb-3 flex min-w-0 flex-col gap-2 border-s border-border ps-3 pe-3">
-        {children}
-      </div>
-    </CollapsibleContent>
+    <TraceCollapsibleContent data-slot="task-content" {...props}>
+      <div className="flex min-w-0 flex-col gap-2">{children}</div>
+    </TraceCollapsibleContent>
   )
 }
 

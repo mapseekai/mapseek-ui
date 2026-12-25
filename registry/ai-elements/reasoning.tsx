@@ -1,6 +1,6 @@
 "use client"
 
-import { IconBrain, IconChevronDown } from "@tabler/icons-react"
+import { IconBrain } from "@tabler/icons-react"
 import {
   type ComponentProps,
   createContext,
@@ -13,12 +13,17 @@ import {
 } from "react"
 
 import { cn } from "@/registry/lib/utils"
-import { Button } from "@/registry/ui/button"
-import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/registry/ui/collapsible"
+import type { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/registry/ui/collapsible"
+import {
+  TraceCollapsible,
+  TraceCollapsibleContent,
+  TraceCollapsibleTrigger,
+  TraceIcon,
+  TraceLine,
+  TraceTitle,
+} from "@/registry/ui/trace"
 
-import { Shimmer } from "./shimmer"
-
-// Adapted by Mapseek from Vercel AI Elements (Apache-2.0).
+// Adapted by Mapseek from shadcn/ui & Vercel AI Elements (Apache-2.0 / MIT).
 interface ReasoningContextValue {
   duration?: number
   isOpen: boolean
@@ -98,7 +103,7 @@ export function Reasoning({
     <ReasoningContext.Provider
       value={{ duration: duration ?? completion?.duration, isOpen, isStreaming }}
     >
-      <Collapsible
+      <TraceCollapsible
         className={(state) =>
           cn("min-w-0", typeof className === "function" ? className(state) : className)
         }
@@ -111,7 +116,7 @@ export function Reasoning({
         open={isOpen}
       >
         {children}
-      </Collapsible>
+      </TraceCollapsible>
     </ReasoningContext.Provider>
   )
 }
@@ -121,7 +126,7 @@ export type ReasoningTriggerProps = ComponentProps<typeof CollapsibleTrigger> & 
 }
 
 function thinkingMessage(isStreaming: boolean, duration?: number) {
-  if (isStreaming) return <Shimmer>Thinking…</Shimmer>
+  if (isStreaming) return "Thinking…"
   if (duration === undefined) return "Reasoning"
   return `Thought for ${duration} ${duration === 1 ? "second" : "seconds"}`
 }
@@ -134,7 +139,7 @@ export function ReasoningTrigger({
 }: ReasoningTriggerProps) {
   const { isStreaming, duration } = useReasoning()
   return (
-    <CollapsibleTrigger
+    <TraceCollapsibleTrigger
       className={(state) =>
         cn(
           "group/reasoning-trigger",
@@ -142,20 +147,17 @@ export function ReasoningTrigger({
         )
       }
       data-slot="reasoning-trigger"
-      render={<Button size="sm" tone="muted" variant="ghost" />}
       {...props}
     >
       {children ?? (
-        <>
-          <IconBrain aria-hidden />
-          {getThinkingMessage(isStreaming, duration)}
-          <IconChevronDown
-            aria-hidden
-            className="motion-safe:transition-transform group-data-[panel-open]/reasoning-trigger:rotate-180"
-          />
-        </>
+        <TraceLine status={isStreaming ? "running" : undefined}>
+          <TraceIcon>
+            <IconBrain />
+          </TraceIcon>
+          <TraceTitle>{getThinkingMessage(isStreaming, duration)}</TraceTitle>
+        </TraceLine>
       )}
-    </CollapsibleTrigger>
+    </TraceCollapsibleTrigger>
   )
 }
 
@@ -173,10 +175,8 @@ export function ReasoningContent({ children, renderContent, ...props }: Reasonin
     )
   }
   return (
-    <CollapsibleContent data-slot="reasoning-content" {...props}>
-      <div className="border-s border-border py-1 ps-3 wrap-break-word text-body-md text-muted-foreground">
-        {content}
-      </div>
-    </CollapsibleContent>
+    <TraceCollapsibleContent data-slot="reasoning-content" {...props}>
+      {content}
+    </TraceCollapsibleContent>
   )
 }

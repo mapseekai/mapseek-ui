@@ -87,8 +87,8 @@
       "registryDependencies": [
         "@mapseek/theme",
         "@mapseek/utils",
-        "@mapseek/button",
-        "@mapseek/collapsible"
+        "@mapseek/collapsible",
+        "@mapseek/trace"
       ],
       "dependencies": ["@tabler/icons-react"],
       "files": [
@@ -108,9 +108,8 @@
       "registryDependencies": [
         "@mapseek/theme",
         "@mapseek/utils",
-        "@mapseek/button",
         "@mapseek/collapsible",
-        "@mapseek/ai-shimmer"
+        "@mapseek/trace"
       ],
       "dependencies": ["@tabler/icons-react"],
       "files": [
@@ -311,8 +310,8 @@
       "registryDependencies": [
         "@mapseek/theme",
         "@mapseek/utils",
-        "@mapseek/button",
-        "@mapseek/collapsible"
+        "@mapseek/collapsible",
+        "@mapseek/trace"
       ],
       "dependencies": ["@tabler/icons-react"],
       "files": [
@@ -334,7 +333,8 @@
         "@mapseek/utils",
         "@mapseek/button",
         "@mapseek/collapsible",
-        "@mapseek/scroll-area"
+        "@mapseek/scroll-area",
+        "@mapseek/trace"
       ],
       "dependencies": ["@tabler/icons-react"],
       "files": [
@@ -392,7 +392,8 @@
         "@mapseek/theme",
         "@mapseek/utils",
         "@mapseek/badge",
-        "@mapseek/collapsible"
+        "@mapseek/collapsible",
+        "@mapseek/trace"
       ],
       "dependencies": ["@tabler/icons-react"],
       "files": [

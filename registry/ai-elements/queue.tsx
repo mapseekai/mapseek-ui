@@ -1,21 +1,33 @@
 "use client"
 
-import { IconChevronDown, IconCircle, IconCircleCheck, IconPaperclip } from "@tabler/icons-react"
+import { IconCircle, IconCircleCheck, IconPaperclip } from "@tabler/icons-react"
 import type { ComponentProps, ReactNode } from "react"
 
 import { cn } from "@/registry/lib/utils"
 import { Button } from "@/registry/ui/button"
-import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/registry/ui/collapsible"
+import {
+  Collapsible,
+  type CollapsibleContent,
+  type CollapsibleTrigger,
+} from "@/registry/ui/collapsible"
 import { ScrollArea } from "@/registry/ui/scroll-area"
+import {
+  TraceCollapsibleContent,
+  TraceCollapsibleTrigger,
+  TraceDescription,
+  TraceIcon,
+  TraceLine,
+  TraceTitle,
+} from "@/registry/ui/trace"
 
-// Adapted by Mapseek from Vercel AI Elements (Apache-2.0).
+// Adapted by Mapseek from shadcn/ui & Vercel AI Elements (Apache-2.0 / MIT).
 export type QueueProps = ComponentProps<"div">
 
 export function Queue({ className, ...props }: QueueProps) {
   return (
     <div
       className={cn(
-        "flex min-w-0 flex-col gap-1 rounded-lg border border-border bg-card p-2 text-card-foreground",
+        "flex min-w-0 flex-col gap-2 rounded-lg border border-border bg-card p-3 text-card-foreground",
         className,
       )}
       data-slot="queue"
@@ -30,7 +42,10 @@ export function QueueSection({ className, defaultOpen = true, ...props }: QueueS
   return (
     <Collapsible
       className={(state) =>
-        cn("min-w-0", typeof className === "function" ? className(state) : className)
+        cn(
+          "flex w-full min-w-0 flex-col",
+          typeof className === "function" ? className(state) : className,
+        )
       }
       data-slot="queue-section"
       defaultOpen={defaultOpen}
@@ -43,23 +58,18 @@ export type QueueSectionTriggerProps = ComponentProps<typeof CollapsibleTrigger>
 
 export function QueueSectionTrigger({ className, children, ...props }: QueueSectionTriggerProps) {
   return (
-    <CollapsibleTrigger
+    <TraceCollapsibleTrigger
       className={(state) =>
         cn(
-          "group/queue-section-trigger w-full justify-between",
+          "group/queue-section-trigger",
           typeof className === "function" ? className(state) : className,
         )
       }
       data-slot="queue-section-trigger"
-      render={<Button size="sm" variant="ghost" />}
       {...props}
     >
       {children}
-      <IconChevronDown
-        aria-hidden
-        className="text-muted-foreground motion-safe:transition-transform group-data-[panel-open]/queue-section-trigger:rotate-180"
-      />
-    </CollapsibleTrigger>
+    </TraceCollapsibleTrigger>
   )
 }
 
@@ -80,28 +90,32 @@ export function QueueSectionLabel({
   const labelContent = typeof children === "boolean" ? undefined : children
 
   return (
-    <span
-      className={cn("flex min-w-0 items-center gap-2 whitespace-normal", className)}
+    <TraceLine
+      className={cn("whitespace-normal", className)}
       data-slot="queue-section-label"
       {...props}
     >
       {labelContent ?? (
         <>
-          {icon}
-          <span className="min-w-0 text-start wrap-anywhere">{label}</span>
-          {count !== undefined && (
-            <span className="text-body-sm text-muted-foreground tabular-nums">{count}</span>
-          )}
+          {icon && <TraceIcon>{icon}</TraceIcon>}
+          <TraceTitle>{label}</TraceTitle>
+          {count !== undefined && <TraceDescription>{count}</TraceDescription>}
         </>
       )}
-    </span>
+    </TraceLine>
   )
 }
 
 export type QueueSectionContentProps = ComponentProps<typeof CollapsibleContent>
 
-export function QueueSectionContent(props: QueueSectionContentProps) {
-  return <CollapsibleContent data-slot="queue-section-content" {...props} />
+export function QueueSectionContent({ className, ...props }: QueueSectionContentProps) {
+  return (
+    <TraceCollapsibleContent
+      className={typeof className === "string" ? className : undefined}
+      data-slot="queue-section-content"
+      {...props}
+    />
+  )
 }
 
 export type QueueListProps = ComponentProps<typeof ScrollArea>
@@ -147,7 +161,7 @@ export function QueueItem({
   return (
     <li
       className={cn(
-        "group/queue-item flex min-w-0 flex-col gap-1 px-2 py-1 text-body-md hover:bg-accent/50 focus-within:bg-accent/50",
+        "group/queue-item flex min-w-0 flex-col gap-1 rounded-sm px-2 py-1 text-body-md text-foreground hover:bg-accent/50 focus-within:bg-accent/50",
         className,
       )}
       data-completed={completed || undefined}

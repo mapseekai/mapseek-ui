@@ -319,8 +319,11 @@ async function setDocsTheme(page: Page, theme: DocsTheme): Promise<void> {
   }).toPass({ timeout: 5000 })
 }
 
-async function assertDialogPortalIsVisible(page: Page): Promise<void> {
-  const dialog = page.locator('[data-slot="dialog-content"]').last()
+async function assertDialogPortalIsVisible(
+  page: Page,
+  selector = '[data-slot="dialog-content"]',
+): Promise<void> {
+  const dialog = page.locator(selector).last()
   await expect(dialog).toBeVisible()
 
   const viewport = page.viewportSize()
@@ -1125,11 +1128,12 @@ export async function assertPrimitiveInteraction(
   }
 
   if (primitive === "confirm-dialog") {
+    const confirmSelector = '[data-slot="confirm-dialog-content"]'
     const saveTrigger = page.locator('[data-demo="confirm-dialog-save-trigger"]')
     await saveTrigger.click()
-    await assertDialogPortalIsVisible(page)
+    await assertDialogPortalIsVisible(page, confirmSelector)
     await page.keyboard.press("Escape")
-    await expect(page.locator('[data-slot="dialog-content"]')).toBeHidden()
+    await expect(page.locator(confirmSelector)).toBeHidden()
     await expect(saveTrigger).toBeFocused()
     await expect(page.locator('[data-demo="confirm-dialog-status"]')).toHaveText(
       localized(path, "已放弃更改", "Changes discarded"),
@@ -1137,7 +1141,7 @@ export async function assertPrimitiveInteraction(
 
     const deleteTrigger = page.locator('[data-demo="confirm-dialog-delete-trigger"]')
     await deleteTrigger.click()
-    await assertDialogPortalIsVisible(page)
+    await assertDialogPortalIsVisible(page, confirmSelector)
     await page.getByRole("button", { name: localized(path, "删除", "Delete"), exact: true }).click()
     await expect(deleteTrigger).toBeFocused()
     await expect(page.locator('[data-demo="confirm-dialog-status"]')).toHaveText(

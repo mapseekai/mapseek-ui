@@ -13,6 +13,7 @@ import {
 } from "react"
 
 import { cn } from "@/registry/lib/utils"
+import { Button } from "@/registry/ui/button"
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/registry/ui/collapsible"
 
 // Adapted by Mapseek from shadcn/ui & Vercel AI Elements (Apache-2.0 / MIT).
@@ -72,7 +73,7 @@ export const FileTree = ({
         role="tree"
         data-slot="file-tree"
         className={cn(
-          "rounded-lg border border-border bg-card p-2 font-mono text-body-md text-card-foreground",
+          "rounded-lg border border-border bg-card p-2 text-body-md text-card-foreground",
           className,
         )}
         {...props}
@@ -141,20 +142,19 @@ export const FileTreeFolder = ({
           aria-expanded={isExpanded}
           onClick={() => onSelect?.(path)}
           render={
-            <button
+            <Button
               type="button"
-              className={cn(
-                "flex w-full cursor-pointer items-center gap-1.5 rounded-sm px-2 py-1 text-start outline-none transition-colors hover:bg-accent/50 focus-visible:ring-(length:--focus-ring-width) focus-visible:ring-ring/20",
-                isSelected &&
-                  "bg-selection-bg text-primary hover:bg-selection-bg hover:text-primary",
-              )}
+              variant="ghost"
+              size="sm"
+              selected={isSelected}
+              className="w-full justify-start"
             />
           }
         >
           <IconChevronRight
             aria-hidden
             className={cn(
-              "size-3.5 shrink-0 text-muted-foreground motion-safe:transition-transform",
+              "size-3.5 shrink-0 text-muted-foreground transition-transform motion-reduce:transition-none rtl:rotate-180",
               isExpanded && "rotate-90",
             )}
           />
@@ -169,7 +169,7 @@ export const FileTreeFolder = ({
         </CollapsibleTrigger>
         <CollapsibleContent>
           {/* biome-ignore lint/a11y/useSemanticElements: WAI-ARIA treeitem children container requires role="group", not a form fieldset. */}
-          <div role="group" className="ms-3 border-s border-border ps-2">
+          <div role="group" className="ms-3.5 flex flex-col gap-0.5 border-s border-border ps-2">
             {children}
           </div>
         </CollapsibleContent>
@@ -178,7 +178,7 @@ export const FileTreeFolder = ({
   )
 }
 
-export type FileTreeFileProps = ComponentProps<"button"> & {
+export type FileTreeFileProps = ComponentProps<typeof Button> & {
   path: string
   name: string
   icon?: ReactNode
@@ -197,20 +197,19 @@ export const FileTreeFile = ({
   const isSelected = selectedPath === path
 
   return (
-    <button
+    <Button
       role="treeitem"
       aria-selected={isSelected}
       data-slot="file-tree-file"
       type="button"
+      variant="ghost"
+      size="sm"
+      selected={isSelected}
       onClick={(event) => {
         onSelect?.(path)
         onClick?.(event)
       }}
-      className={cn(
-        "flex w-full cursor-pointer items-center gap-1.5 rounded-sm px-2 py-1 ps-6 text-start outline-none transition-colors hover:bg-accent/50 focus-visible:ring-(length:--focus-ring-width) focus-visible:ring-ring/20",
-        isSelected && "bg-selection-bg text-primary hover:bg-selection-bg hover:text-primary",
-        className,
-      )}
+      className={cn("w-full justify-start", className)}
       {...props}
     >
       {children ?? (
@@ -221,6 +220,6 @@ export const FileTreeFile = ({
           <FileTreeName>{name}</FileTreeName>
         </>
       )}
-    </button>
+    </Button>
   )
 }

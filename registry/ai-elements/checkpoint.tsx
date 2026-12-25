@@ -1,43 +1,42 @@
 "use client"
 
 import { IconBookmark, type IconProps } from "@tabler/icons-react"
-import type { ComponentProps, HTMLAttributes } from "react"
+import type { ComponentProps } from "react"
 
 import { cn } from "@/registry/lib/utils"
 import { Button } from "@/registry/ui/button"
-import { Separator } from "@/registry/ui/separator"
+import { Marker, MarkerContent, MarkerIcon } from "@/registry/ui/marker"
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/registry/ui/tooltip"
 
 // Adapted by Mapseek from shadcn/ui & Vercel AI Elements (Apache-2.0 / MIT).
 
-export type CheckpointProps = HTMLAttributes<HTMLDivElement>
+export type CheckpointProps = ComponentProps<typeof Marker>
 
-export const Checkpoint = ({ className, children, ...props }: CheckpointProps) => (
-  <div
+export const Checkpoint = ({
+  className,
+  children,
+  variant = "separator",
+  ...props
+}: CheckpointProps) => (
+  <Marker
     data-slot="checkpoint"
-    className={cn("flex items-center gap-1 overflow-hidden text-muted-foreground", className)}
+    variant={variant}
+    className={cn("overflow-hidden", className)}
     {...props}
   >
-    {children}
-    <Separator className="flex-1" />
-  </div>
+    <MarkerContent>
+      <span className="inline-flex items-center gap-2">{children}</span>
+    </MarkerContent>
+  </Marker>
 )
 
 export type CheckpointIconProps = IconProps
 
-export const CheckpointIcon = ({ className, children, ...props }: CheckpointIconProps) =>
-  children ? (
-    <span data-slot="checkpoint-icon" className="inline-flex shrink-0">
-      {children}
-    </span>
-  ) : (
-    <IconBookmark
-      aria-hidden
-      data-slot="checkpoint-icon"
-      className={cn("size-4 shrink-0", className)}
-      {...props}
-    />
-  )
+export const CheckpointIcon = ({ className, children, ...props }: CheckpointIconProps) => (
+  <MarkerIcon data-slot="checkpoint-icon" className={cn("inline-flex items-center", className)}>
+    {children ?? <IconBookmark aria-hidden {...props} />}
+  </MarkerIcon>
+)
 
 export type CheckpointTriggerProps = ComponentProps<typeof Button> & {
   tooltip?: string
@@ -46,7 +45,7 @@ export type CheckpointTriggerProps = ComponentProps<typeof Button> & {
 export const CheckpointTrigger = ({
   children,
   className,
-  variant = "ghost",
+  variant = "outline",
   size = "xs",
   tooltip,
   ...props

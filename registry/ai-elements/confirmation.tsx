@@ -6,8 +6,9 @@ import { type ComponentProps, type ReactNode, useId, useRef, useState } from "re
 import { cn } from "@/registry/lib/utils"
 import { Badge } from "@/registry/ui/badge"
 import { Button } from "@/registry/ui/button"
+import { Item, ItemActions, ItemContent, ItemMedia, ItemTitle } from "@/registry/ui/item"
 
-// Adapted by Mapseek from Vercel AI Elements (Apache-2.0).
+// Adapted by Mapseek from shadcn/ui & Vercel AI Elements (Apache-2.0 / MIT).
 export type ConfirmationDecision = "approve" | "deny"
 
 export type ConfirmationState =
@@ -28,6 +29,7 @@ export interface ConfirmationLabels {
 export interface ConfirmationProps extends Omit<ComponentProps<"section">, "children" | "title"> {
   title: ReactNode
   description?: ReactNode
+  icon?: ReactNode
   state: ConfirmationState
   onDecision: (decision: ConfirmationDecision) => void | Promise<void>
   disabled?: boolean
@@ -56,6 +58,7 @@ export function Confirmation({
   className,
   title,
   description,
+  icon,
   state,
   onDecision,
   disabled = false,
@@ -95,40 +98,46 @@ export function Confirmation({
   }
 
   return (
-    <section
-      aria-labelledby={titleId}
-      className={cn(
-        "grid min-w-0 gap-3 rounded-lg border border-border bg-card p-3 text-card-foreground",
-        className,
-      )}
-      data-slot="confirmation"
-      data-status={status}
-      {...props}
+    <Item
+      variant="outline"
+      size="sm"
+      className={cn("items-start", className)}
+      render={
+        <section
+          aria-labelledby={titleId}
+          data-slot="confirmation"
+          data-status={status}
+          {...props}
+        />
+      }
     >
-      <div className="flex flex-wrap items-start justify-between gap-2">
-        <div className="min-w-0 wrap-break-word text-body-md-medium" id={titleId}>
-          {title}
+      <ItemMedia variant="icon">{icon ?? <Icon aria-hidden />}</ItemMedia>
+      <ItemContent>
+        <div className="flex flex-wrap items-center gap-2">
+          <ItemTitle className="whitespace-normal wrap-break-word" id={titleId}>
+            {title}
+          </ItemTitle>
+          <span className="shrink-0" role="status">
+            <Badge variant={variant}>
+              <Icon aria-hidden />
+              {label(status)}
+            </Badge>
+          </span>
         </div>
-        <div className="shrink-0" role="status">
-          <Badge variant={variant}>
-            <Icon aria-hidden />
-            {label(status)}
-          </Badge>
-        </div>
-      </div>
-      {description && (
-        <div className="wrap-break-word text-body-sm text-muted-foreground">{description}</div>
-      )}
-      {(state.status === "approved" || state.status === "denied") && state.reason && (
-        <div className="wrap-break-word text-body-sm text-muted-foreground">{state.reason}</div>
-      )}
-      {error && (
-        <div className="wrap-break-word text-body-sm text-destructive" role="alert">
-          {error}
-        </div>
-      )}
+        {description && (
+          <div className="wrap-break-word text-body-sm text-muted-foreground">{description}</div>
+        )}
+        {(state.status === "approved" || state.status === "denied") && state.reason && (
+          <div className="wrap-break-word text-body-sm text-muted-foreground">{state.reason}</div>
+        )}
+        {error && (
+          <div className="wrap-break-word text-body-sm text-destructive" role="alert">
+            {error}
+          </div>
+        )}
+      </ItemContent>
       {requested && (
-        <div className="flex flex-wrap justify-end gap-2">
+        <ItemActions className="flex-wrap">
           <Button
             disabled={disabled || submission === "pending"}
             size="sm"
@@ -150,8 +159,8 @@ export function Confirmation({
           >
             {label("approve")}
           </Button>
-        </div>
+        </ItemActions>
       )}
-    </section>
+    </Item>
   )
 }

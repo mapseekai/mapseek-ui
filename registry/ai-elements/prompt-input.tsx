@@ -17,11 +17,16 @@ import {
 
 import { cn } from "@/registry/lib/utils"
 import { Button } from "@/registry/ui/button"
-import { Textarea } from "@/registry/ui/textarea"
+import {
+  InputGroup,
+  InputGroupAddon,
+  InputGroupButton,
+  InputGroupTextarea,
+} from "@/registry/ui/input-group"
 
 import type { FileAttachmentData } from "./attachments"
 
-// Adapted by Mapseek from Vercel AI Elements (Apache-2.0).
+// Adapted by Mapseek from shadcn/ui & Vercel AI Elements (Apache-2.0 / MIT).
 export type PromptInputStatus = "ready" | "submitted" | "streaming" | "error"
 export type PromptInputMessage = { text: string; files: FileAttachmentData[] }
 export type PromptInputError = {
@@ -288,7 +293,9 @@ export function PromptInput({
     )
       return
 
-    const textarea = form.querySelector<HTMLTextAreaElement>('[data-slot="prompt-input-textarea"]')
+    const textarea = form.querySelector<HTMLTextAreaElement>(
+      'textarea[data-prompt-input-textarea="true"]',
+    )
     const text = textarea
       ? textarea.matches(":disabled")
         ? ""
@@ -351,10 +358,7 @@ export function PromptInput({
     >
       <form
         aria-busy={isSubmitting || undefined}
-        className={cn(
-          "flex min-w-0 flex-col rounded-lg border border-border bg-card p-2",
-          className,
-        )}
+        className={cn("min-w-0", className)}
         data-slot="prompt-input"
         {...props}
         onDragOver={(event) => {
@@ -384,21 +388,23 @@ export function PromptInput({
             event.currentTarget.value = ""
           }}
         />
-        {children}
-        {error && (
-          <p
-            className="border-t border-border px-2 py-1 text-body-sm text-destructive"
-            role="alert"
-          >
-            {error.message}
-          </p>
-        )}
+        <InputGroup className="h-auto flex-col">
+          {children}
+          {error && (
+            <p
+              className="w-full border-t border-border px-2.5 py-1.5 text-body-sm text-destructive"
+              role="alert"
+            >
+              {error.message}
+            </p>
+          )}
+        </InputGroup>
       </form>
     </PromptInputContext.Provider>
   )
 }
 
-export type PromptInputTextareaProps = ComponentProps<typeof Textarea>
+export type PromptInputTextareaProps = ComponentProps<typeof InputGroupTextarea>
 
 export function PromptInputTextarea({
   className,
@@ -417,11 +423,11 @@ export function PromptInputTextarea({
   const composing = useRef(false)
 
   return (
-    <Textarea
+    <InputGroupTextarea
       aria-label={context?.labels.message ?? defaultLabels.message}
-      className={cn("max-h-48 resize-none", className)}
+      className={cn("max-h-48", className)}
       data-controlled={value !== undefined || undefined}
-      data-slot="prompt-input-textarea"
+      data-prompt-input-textarea="true"
       defaultValue={value === undefined && !controller ? defaultValue : undefined}
       name={name}
       value={value ?? controller?.value}
@@ -479,26 +485,18 @@ export type PromptInputFooterProps = ComponentProps<"div">
 export type PromptInputToolsProps = ComponentProps<"div">
 
 export function PromptInputBody({ className, ...props }: PromptInputBodyProps) {
-  return <div className={cn("min-w-0", className)} data-slot="prompt-input-body" {...props} />
+  return (
+    <div className={cn("w-full min-w-0", className)} data-slot="prompt-input-body" {...props} />
+  )
 }
 
 export function PromptInputHeader({ className, ...props }: PromptInputHeaderProps) {
-  return (
-    <div
-      className={cn("mb-2 flex flex-wrap items-center gap-1.5", className)}
-      data-slot="prompt-input-header"
-      {...props}
-    />
-  )
+  return <InputGroupAddon align="block-start" className={cn("flex-wrap", className)} {...props} />
 }
 
 export function PromptInputFooter({ className, ...props }: PromptInputFooterProps) {
   return (
-    <div
-      className={cn("mt-2 flex items-center justify-between gap-2", className)}
-      data-slot="prompt-input-footer"
-      {...props}
-    />
+    <InputGroupAddon align="block-end" className={cn("justify-between", className)} {...props} />
   )
 }
 
@@ -512,10 +510,10 @@ export function PromptInputTools({ className, ...props }: PromptInputToolsProps)
   )
 }
 
-export type PromptInputButtonProps = ComponentProps<typeof Button>
+export type PromptInputButtonProps = ComponentProps<typeof InputGroupButton>
 
-export function PromptInputButton(props: PromptInputButtonProps) {
-  return <Button size="icon-sm" type="button" variant="ghost" {...props} />
+export function PromptInputButton({ size = "icon-sm", ...props }: PromptInputButtonProps) {
+  return <InputGroupButton size={size} type="button" variant="ghost" {...props} />
 }
 
 export type PromptInputAttachmentButtonProps = PromptInputButtonProps

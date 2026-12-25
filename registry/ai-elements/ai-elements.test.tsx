@@ -240,6 +240,8 @@ describe("AI Elements", () => {
       </Message>,
     )
 
-    expect(html).toContain("group-data-[role=user]/message:rounded-md")
+    expect(html).toContain('data-slot="bubble"')
+    expect(html).toContain('data-slot="bubble-content"')
+    expect(html).toContain("rounded-md")
   })
 })

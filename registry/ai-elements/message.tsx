@@ -13,54 +13,72 @@ import {
 } from "react"
 
 import { cn } from "@/registry/lib/utils"
+import { Bubble, BubbleContent } from "@/registry/ui/bubble"
 import { Button } from "@/registry/ui/button"
+import {
+  Message as UiMessage,
+  MessageContent as UiMessageContent,
+  MessageFooter as UiMessageFooter,
+} from "@/registry/ui/message"
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/registry/ui/tooltip"
 
-// Adapted by Mapseek from Vercel AI Elements (Apache-2.0).
+// Adapted by Mapseek from shadcn/ui & Vercel AI Elements (Apache-2.0 / MIT).
+type MessageRole = "user" | "assistant" | "system"
+
+const MessageRoleContext = createContext<MessageRole>("assistant")
+
 export type MessageProps = ComponentProps<"div"> & {
-  from: "user" | "assistant" | "system"
+  from: MessageRole
 }
 
-export function Message({ from, className, ...props }: MessageProps) {
+export function Message({ from, className, children, ...props }: MessageProps) {
   return (
-    <div
-      className={cn(
-        "group/message flex min-w-0 flex-col gap-1.5",
-        from === "user" ? "max-w-[85%] self-end" : "self-stretch",
-        className,
-      )}
-      data-role={from}
-      data-slot="message"
-      {...props}
-    />
+    <MessageRoleContext.Provider value={from}>
+      <UiMessage
+        align={from === "user" ? "end" : "start"}
+        className={cn("flex-col", className)}
+        data-role={from}
+        {...props}
+      >
+        <UiMessageContent>{children}</UiMessageContent>
+      </UiMessage>
+    </MessageRoleContext.Provider>
   )
 }
 
 export type MessageContentProps = ComponentProps<"div">
 
-export function MessageContent({ className, ...props }: MessageContentProps) {
+export function MessageContent({ className, children, ...props }: MessageContentProps) {
+  const role = useContext(MessageRoleContext)
+
+  if (role === "user") {
+    return (
+      <Bubble align="end" variant="muted">
+        <BubbleContent className={className} {...props}>
+          {children}
+        </BubbleContent>
+      </Bubble>
+    )
+  }
+
   return (
     <div
-      className={cn(
-        "min-w-0 wrap-break-word text-body-md",
-        "group-data-[role=user]/message:rounded-md group-data-[role=user]/message:border group-data-[role=user]/message:border-border group-data-[role=user]/message:bg-secondary group-data-[role=user]/message:px-3 group-data-[role=user]/message:py-2",
-        className,
-      )}
+      className={cn("min-w-0 wrap-break-word text-body-md", className)}
       data-slot="message-content"
       {...props}
-    />
+    >
+      {children}
+    </div>
   )
 }
 
 export type MessageActionsProps = ComponentProps<"div">
 
-export function MessageActions({ className, ...props }: MessageActionsProps) {
+export function MessageActions({ className, children, ...props }: MessageActionsProps) {
   return (
-    <div
-      className={cn("flex flex-wrap items-center gap-1", className)}
-      data-slot="message-actions"
-      {...props}
-    />
+    <UiMessageFooter className={cn("flex-wrap", className)} data-slot="message-actions" {...props}>
+      <div className="flex flex-wrap items-center gap-1">{children}</div>
+    </UiMessageFooter>
   )
 }
 

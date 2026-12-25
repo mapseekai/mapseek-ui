@@ -1248,7 +1248,28 @@ export const componentApiCatalog: Readonly<Record<string, readonly ComponentApiE
   "ai-checkpoint": [
     {
       "name": "Checkpoint",
-      "props": []
+      "props": [
+        {
+          "name": "variant",
+          "type": "\"default\" | \"separator\" | \"border\"",
+          "enumValues": [
+            "\"default\"",
+            "\"separator\"",
+            "\"border\""
+          ],
+          "required": false,
+          "defaultValue": "\"separator\"",
+          "descriptionZh": "视觉样式变体",
+          "descriptionEn": "Visual style variant"
+        },
+        {
+          "name": "render",
+          "type": "ReactElement | RenderFn",
+          "required": false,
+          "descriptionZh": "自定义渲染宿主元素或组件",
+          "descriptionEn": "Custom element or render function override"
+        }
+      ]
     },
     {
       "name": "CheckpointIcon",
@@ -1344,7 +1365,7 @@ export const componentApiCatalog: Readonly<Record<string, readonly ComponentApiE
             "\"nav-leaf\""
           ],
           "required": false,
-          "defaultValue": "\"ghost\"",
+          "defaultValue": "\"outline\"",
           "descriptionZh": "视觉样式变体",
           "descriptionEn": "Visual style variant"
         },
@@ -1715,6 +1736,13 @@ export const componentApiCatalog: Readonly<Record<string, readonly ComponentApiE
           "defaultValue": "false",
           "descriptionZh": "是否禁用交互",
           "descriptionEn": "Whether interaction is disabled"
+        },
+        {
+          "name": "icon",
+          "type": "ReactNode",
+          "required": false,
+          "descriptionZh": "图标节点",
+          "descriptionEn": "Icon element"
         },
         {
           "name": "labels",
@@ -2513,11 +2541,154 @@ export const componentApiCatalog: Readonly<Record<string, readonly ComponentApiE
           "descriptionEn": "Unique file path identifier"
         },
         {
+          "name": "size",
+          "type": "\"menu\" | \"content\" | \"default\" | \"sm\" | \"lg\" | \"resize\" | \"card\" | \"swatch\" | \"xs\" | \"icon\" |...",
+          "enumValues": [
+            "\"menu\"",
+            "\"content\"",
+            "\"default\"",
+            "\"sm\"",
+            "\"lg\"",
+            "\"resize\"",
+            "\"card\"",
+            "\"swatch\"",
+            "\"xs\"",
+            "\"icon\"",
+            "\"icon-2xs\"",
+            "\"icon-xs\"",
+            "\"icon-sm\"",
+            "\"icon-lg\"",
+            "\"tile\""
+          ],
+          "required": false,
+          "descriptionZh": "组件尺寸",
+          "descriptionEn": "Component size"
+        },
+        {
+          "name": "tone",
+          "type": "\"default\" | \"destructive\" | \"muted\" | \"primary\"",
+          "enumValues": [
+            "\"default\"",
+            "\"destructive\"",
+            "\"muted\"",
+            "\"primary\""
+          ],
+          "required": false,
+          "descriptionZh": "语义色调或语调",
+          "descriptionEn": "Semantic tone"
+        },
+        {
+          "name": "variant",
+          "type": "\"link\" | \"map\" | \"menu\" | \"nav\" | \"default\" | \"destructive\" | \"secondary\" | \"outline\" | \"ghos...",
+          "enumValues": [
+            "\"link\"",
+            "\"map\"",
+            "\"menu\"",
+            "\"nav\"",
+            "\"default\"",
+            "\"destructive\"",
+            "\"secondary\"",
+            "\"outline\"",
+            "\"ghost\"",
+            "\"resize\"",
+            "\"row\"",
+            "\"date\"",
+            "\"plain\"",
+            "\"field\"",
+            "\"card\"",
+            "\"dashed\"",
+            "\"segment-grid\"",
+            "\"swatch\"",
+            "\"category\"",
+            "\"dismiss\"",
+            "\"nav-leaf\""
+          ],
+          "required": false,
+          "descriptionZh": "视觉样式变体",
+          "descriptionEn": "Visual style variant"
+        },
+        {
+          "name": "focusableWhenDisabled",
+          "type": "boolean",
+          "enumValues": [
+            "false",
+            "true"
+          ],
+          "required": false,
+          "descriptionZh": "禁用态是否保留焦点能力",
+          "descriptionEn": "Keep focusable when disabled"
+        },
+        {
           "name": "icon",
           "type": "ReactNode",
           "required": false,
           "descriptionZh": "图标节点",
           "descriptionEn": "Icon element"
+        },
+        {
+          "name": "motion",
+          "type": "\"none\" | \"default\"",
+          "enumValues": [
+            "\"none\"",
+            "\"default\""
+          ],
+          "required": false,
+          "descriptionZh": "动效模式开关",
+          "descriptionEn": "Motion behavior mode"
+        },
+        {
+          "name": "nativeButton",
+          "type": "boolean",
+          "enumValues": [
+            "false",
+            "true"
+          ],
+          "required": false,
+          "descriptionZh": "是否渲染为原生 button 语义",
+          "descriptionEn": "Whether rendered as a native button"
+        },
+        {
+          "name": "reveal",
+          "type": "boolean",
+          "enumValues": [
+            "false",
+            "true"
+          ],
+          "required": false,
+          "descriptionZh": "仅在悬停或聚焦时显示",
+          "descriptionEn": "Reveal only on hover or focus"
+        },
+        {
+          "name": "selected",
+          "type": "boolean",
+          "enumValues": [
+            "false",
+            "true"
+          ],
+          "required": false,
+          "descriptionZh": "是否为选中态",
+          "descriptionEn": "Whether the element is selected"
+        },
+        {
+          "name": "className",
+          "type": "string | ((state) => string)",
+          "required": false,
+          "descriptionZh": "附加 CSS 类名",
+          "descriptionEn": "Additional CSS class name"
+        },
+        {
+          "name": "render",
+          "type": "ReactElement | RenderFn",
+          "required": false,
+          "descriptionZh": "自定义渲染宿主元素或组件",
+          "descriptionEn": "Custom element or render function override"
+        },
+        {
+          "name": "style",
+          "type": "CSSProperties | ((state) => CSSProperties)",
+          "required": false,
+          "descriptionZh": "内联样式对象",
+          "descriptionEn": "Inline style object"
         }
       ]
     }
@@ -2866,7 +3037,7 @@ export const componentApiCatalog: Readonly<Record<string, readonly ComponentApiE
       "props": [
         {
           "name": "from",
-          "type": "\"user\" | \"assistant\" | \"system\"",
+          "type": "MessageRole",
           "enumValues": [
             "\"user\"",
             "\"assistant\"",
@@ -3790,19 +3961,7 @@ export const componentApiCatalog: Readonly<Record<string, readonly ComponentApiE
     },
     {
       "name": "PromptInputTextarea",
-      "props": [
-        {
-          "name": "density",
-          "type": "\"default\" | \"compact\"",
-          "enumValues": [
-            "\"default\"",
-            "\"compact\""
-          ],
-          "required": false,
-          "descriptionZh": "内容密度",
-          "descriptionEn": "Content density"
-        }
-      ]
+      "props": []
     },
     {
       "name": "PromptInputBody",
@@ -3825,25 +3984,15 @@ export const componentApiCatalog: Readonly<Record<string, readonly ComponentApiE
       "props": [
         {
           "name": "size",
-          "type": "\"menu\" | \"content\" | \"default\" | \"sm\" | \"lg\" | \"resize\" | \"card\" | \"swatch\" | \"xs\" | \"icon\" |...",
+          "type": "\"sm\" | \"xs\" | \"icon-xs\" | \"icon-sm\"",
           "enumValues": [
-            "\"menu\"",
-            "\"content\"",
-            "\"default\"",
             "\"sm\"",
-            "\"lg\"",
-            "\"resize\"",
-            "\"card\"",
-            "\"swatch\"",
             "\"xs\"",
-            "\"icon\"",
-            "\"icon-2xs\"",
             "\"icon-xs\"",
-            "\"icon-sm\"",
-            "\"icon-lg\"",
-            "\"tile\""
+            "\"icon-sm\""
           ],
           "required": false,
+          "defaultValue": "\"icon-sm\"",
           "descriptionZh": "组件尺寸",
           "descriptionEn": "Component size"
         },
@@ -3944,6 +4093,18 @@ export const componentApiCatalog: Readonly<Record<string, readonly ComponentApiE
           "required": false,
           "descriptionZh": "是否为选中态",
           "descriptionEn": "Whether the element is selected"
+        },
+        {
+          "name": "type",
+          "type": "\"button\" | \"submit\" | \"reset\"",
+          "enumValues": [
+            "\"button\"",
+            "\"submit\"",
+            "\"reset\""
+          ],
+          "required": false,
+          "descriptionZh": "条目或组件类型",
+          "descriptionEn": "Item or component type"
         },
         {
           "name": "className",
@@ -3973,23 +4134,12 @@ export const componentApiCatalog: Readonly<Record<string, readonly ComponentApiE
       "props": [
         {
           "name": "size",
-          "type": "\"menu\" | \"content\" | \"default\" | \"sm\" | \"lg\" | \"resize\" | \"card\" | \"swatch\" | \"xs\" | \"icon\" |...",
+          "type": "\"sm\" | \"xs\" | \"icon-xs\" | \"icon-sm\"",
           "enumValues": [
-            "\"menu\"",
-            "\"content\"",
-            "\"default\"",
             "\"sm\"",
-            "\"lg\"",
-            "\"resize\"",
-            "\"card\"",
-            "\"swatch\"",
             "\"xs\"",
-            "\"icon\"",
-            "\"icon-2xs\"",
             "\"icon-xs\"",
-            "\"icon-sm\"",
-            "\"icon-lg\"",
-            "\"tile\""
+            "\"icon-sm\""
           ],
           "required": false,
           "descriptionZh": "组件尺寸",
@@ -4092,6 +4242,18 @@ export const componentApiCatalog: Readonly<Record<string, readonly ComponentApiE
           "required": false,
           "descriptionZh": "是否为选中态",
           "descriptionEn": "Whether the element is selected"
+        },
+        {
+          "name": "type",
+          "type": "\"button\" | \"submit\" | \"reset\"",
+          "enumValues": [
+            "\"button\"",
+            "\"submit\"",
+            "\"reset\""
+          ],
+          "required": false,
+          "descriptionZh": "条目或组件类型",
+          "descriptionEn": "Item or component type"
         },
         {
           "name": "className",

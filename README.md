@@ -1,6 +1,6 @@
 # Mapseek UI
 
-面向地图、空间数据和运维界面的 shadcn 源码组件与区块 registry。
+面向地图与空间数据界面的 shadcn 源码组件与区块 registry。
 
 ## 环境要求
 

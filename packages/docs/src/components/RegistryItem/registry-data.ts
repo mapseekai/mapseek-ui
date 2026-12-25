@@ -47,7 +47,7 @@ export const REGISTRY_GROUP_ORDER: Readonly<
     { id: "map-spatial", labelZh: "地图与空间", labelEn: "Map & Spatial" },
     { id: "layers-style", labelZh: "图层与样式", labelEn: "Layers & Style" },
     { id: "data-forms", labelZh: "属性与数据", labelEn: "Attributes & Data" },
-    { id: "resources-ops", labelZh: "资源与运维", labelEn: "Resources & Ops" },
+    { id: "resources-ops", labelZh: "资源与状态", labelEn: "Resources & Status" },
   ],
 }
 
@@ -60,7 +60,7 @@ export const REGISTRY_GROUP_META: Readonly<Record<RegistryGroupId, RegistryGroup
   "map-spatial": { id: "map-spatial", labelZh: "地图与空间", labelEn: "Map & Spatial" },
   "layers-style": { id: "layers-style", labelZh: "图层与样式", labelEn: "Layers & Style" },
   "data-forms": { id: "data-forms", labelZh: "属性与数据", labelEn: "Attributes & Data" },
-  "resources-ops": { id: "resources-ops", labelZh: "资源与运维", labelEn: "Resources & Ops" },
+  "resources-ops": { id: "resources-ops", labelZh: "资源与状态", labelEn: "Resources & Status" },
 }
 
 const BLOCK_GROUP_BY_NAME: Readonly<Record<string, RegistryGroupId>> = {

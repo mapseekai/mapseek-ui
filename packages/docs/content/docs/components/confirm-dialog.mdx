@@ -36,4 +36,4 @@ import { ConfirmProvider, useConfirm } from "@/components/ui/confirm-dialog"
 
 ## 无障碍
 
-在应用根部放置 `ConfirmProvider`。触发按钮必须说明操作对象；确认弹窗需要清晰标题、结果型按钮文案、Escape 关闭和触发器焦点返回。
+在应用根部放置 `ConfirmProvider`。底层基于 `AlertDialog`（`role="alertdialog"`）实现。触发按钮必须说明操作对象；确认弹窗需要清晰标题、结果型按钮文案、Escape 关闭和触发器焦点返回。

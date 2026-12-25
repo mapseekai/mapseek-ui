@@ -6023,10 +6023,10 @@ export const componentApiCatalog: Readonly<Record<string, readonly ComponentApiE
         },
         {
           "name": "status",
-          "type": "\"pending\" | \"running\" | \"completed\" | \"failed\"",
+          "type": "\"running\" | \"pending\" | \"completed\" | \"failed\"",
           "enumValues": [
-            "\"pending\"",
             "\"running\"",
+            "\"pending\"",
             "\"completed\"",
             "\"failed\""
           ],
@@ -26693,6 +26693,192 @@ export const componentApiCatalog: Readonly<Record<string, readonly ComponentApiE
           "descriptionEn": "Inline style object"
         }
       ]
+    }
+  ],
+  "trace": [
+    {
+      "name": "Trace",
+      "props": []
+    },
+    {
+      "name": "TraceCollapsible",
+      "props": [
+        {
+          "name": "defaultOpen",
+          "type": "boolean",
+          "enumValues": [
+            "false",
+            "true"
+          ],
+          "required": false,
+          "descriptionZh": "默认展开或打开状态（非受控）",
+          "descriptionEn": "Default open state (uncontrolled)"
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "enumValues": [
+            "false",
+            "true"
+          ],
+          "required": false,
+          "descriptionZh": "是否禁用交互",
+          "descriptionEn": "Whether interaction is disabled"
+        },
+        {
+          "name": "open",
+          "type": "boolean",
+          "enumValues": [
+            "false",
+            "true"
+          ],
+          "required": false,
+          "descriptionZh": "受控展开或打开状态",
+          "descriptionEn": "Controlled open state"
+        },
+        {
+          "name": "onOpenChange",
+          "type": "((open: boolean, eventDetails: CollapsibleRootChangeEventDetails) => void)",
+          "required": false,
+          "descriptionZh": "展开或打开状态变化时回调",
+          "descriptionEn": "Callback fired when open state changes"
+        },
+        {
+          "name": "className",
+          "type": "string | ((state) => string)",
+          "required": false,
+          "descriptionZh": "附加 CSS 类名",
+          "descriptionEn": "Additional CSS class name"
+        },
+        {
+          "name": "render",
+          "type": "ReactElement | RenderFn",
+          "required": false,
+          "descriptionZh": "自定义渲染宿主元素或组件",
+          "descriptionEn": "Custom element or render function override"
+        },
+        {
+          "name": "style",
+          "type": "CSSProperties | ((state) => CSSProperties)",
+          "required": false,
+          "descriptionZh": "内联样式对象",
+          "descriptionEn": "Inline style object"
+        }
+      ]
+    },
+    {
+      "name": "TraceCollapsibleContent",
+      "props": [
+        {
+          "name": "hiddenUntilFound",
+          "type": "boolean",
+          "enumValues": [
+            "false",
+            "true"
+          ],
+          "required": false,
+          "descriptionZh": "允许浏览器页内查找并自动展开折叠内容",
+          "descriptionEn": "Allow browser find-in-page to expand hidden content"
+        },
+        {
+          "name": "keepMounted",
+          "type": "boolean",
+          "enumValues": [
+            "false",
+            "true"
+          ],
+          "required": false,
+          "descriptionZh": "隐藏时保持 DOM 挂载",
+          "descriptionEn": "Keep DOM mounted while hidden"
+        },
+        {
+          "name": "className",
+          "type": "string | ((state) => string)",
+          "required": false,
+          "descriptionZh": "附加 CSS 类名",
+          "descriptionEn": "Additional CSS class name"
+        },
+        {
+          "name": "render",
+          "type": "ReactElement | RenderFn",
+          "required": false,
+          "descriptionZh": "自定义渲染宿主元素或组件",
+          "descriptionEn": "Custom element or render function override"
+        },
+        {
+          "name": "style",
+          "type": "CSSProperties | ((state) => CSSProperties)",
+          "required": false,
+          "descriptionZh": "内联样式对象",
+          "descriptionEn": "Inline style object"
+        }
+      ]
+    },
+    {
+      "name": "TraceCollapsibleTrigger",
+      "props": [
+        {
+          "name": "nativeButton",
+          "type": "boolean",
+          "enumValues": [
+            "false",
+            "true"
+          ],
+          "required": false,
+          "descriptionZh": "是否渲染为原生 button 语义",
+          "descriptionEn": "Whether rendered as a native button"
+        },
+        {
+          "name": "className",
+          "type": "string | ((state) => string)",
+          "required": false,
+          "descriptionZh": "附加 CSS 类名",
+          "descriptionEn": "Additional CSS class name"
+        },
+        {
+          "name": "render",
+          "type": "ReactElement | RenderFn",
+          "required": false,
+          "descriptionZh": "自定义渲染宿主元素或组件",
+          "descriptionEn": "Custom element or render function override"
+        },
+        {
+          "name": "style",
+          "type": "CSSProperties | ((state) => CSSProperties)",
+          "required": false,
+          "descriptionZh": "内联样式对象",
+          "descriptionEn": "Inline style object"
+        }
+      ]
+    },
+    {
+      "name": "TraceDescription",
+      "props": []
+    },
+    {
+      "name": "TraceIcon",
+      "props": []
+    },
+    {
+      "name": "TraceLine",
+      "props": [
+        {
+          "name": "status",
+          "type": "\"error\" | \"running\" | \"pending\"",
+          "enumValues": [
+            "\"error\"",
+            "\"running\"",
+            "\"pending\""
+          ],
+          "required": false,
+          "descriptionZh": "当前任务、请求或生成状态",
+          "descriptionEn": "Current status"
+        }
+      ]
+    },
+    {
+      "name": "TraceTitle",
+      "props": []
     }
   ]
 }

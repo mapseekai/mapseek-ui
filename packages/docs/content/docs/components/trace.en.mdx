@@ -1,0 +1,24 @@
+---
+title: "Trace"
+registryName: trace
+category: primitive
+stability: stable
+showcase: trace
+---
+
+import { ShowcaseDemo } from "@/components/ShowcaseDemo"
+import { RegistryInstall } from "@/components/RegistryItem"
+
+Activity trace lines for AI reasoning, tool calls, and execution steps with running, error, pending states, and collapsible details.
+
+## Installation
+
+<RegistryInstall registryName="trace" />
+
+## Example
+
+<ShowcaseDemo registryName="trace" demo="overview" title="Trace" description="Display collapsible details alongside running shimmer, pending, and error trace lines." />
+
+## Usage
+
+Stack activity rows inside `Trace`. Compose `TraceIcon`, `TraceTitle`, and `TraceDescription` inside `TraceLine`, and pass `status="running" | "error" | "pending"` to indicate progress. Wrap expandable steps in `TraceCollapsible`, `TraceCollapsibleTrigger`, and `TraceCollapsibleContent`.

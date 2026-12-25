@@ -949,6 +949,16 @@
       ]
     },
     {
+      "name": "trace",
+      "type": "registry:ui",
+      "title": "Trace",
+      "description": "Collapsible activity trace lines for AI reasoning, tool calls, and step progress.",
+      "categories": ["chat"],
+      "registryDependencies": ["@mapseek/theme", "@mapseek/utils", "@mapseek/collapsible"],
+      "dependencies": ["@tabler/icons-react"],
+      "files": [{ "path": "trace.tsx", "type": "registry:ui", "target": "@ui/trace.tsx" }]
+    },
+    {
       "name": "toast",
       "type": "registry:ui",
       "title": "Toast",

@@ -36,6 +36,7 @@
     "marker",
     "message",
     "message-scroller",
+    "trace",
     "---基础组件---",
     "accordion",
     "alert",

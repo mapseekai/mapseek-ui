@@ -1,0 +1,24 @@
+---
+title: "Trace"
+registryName: trace
+category: primitive
+stability: stable
+showcase: trace
+---
+
+import { ShowcaseDemo } from "@/components/ShowcaseDemo"
+import { RegistryInstall } from "@/components/RegistryItem"
+
+用于展示 AI 推理、工具调用或执行步骤的活动轨迹行，支持运行中、错误、等待状态与可折叠详情。
+
+## 安装
+
+<RegistryInstall registryName="trace" />
+
+## 示例
+
+<ShowcaseDemo registryName="trace" demo="overview" title="Trace" description="展示带可折叠详情、运行中扫光、等待态和错误态的活动轨迹列表。" />
+
+## 用法
+
+用 `Trace` 垂直排列步骤行；在 `TraceLine` 中组合 `TraceIcon`、`TraceTitle` 与 `TraceDescription`，并通过 `status="running" | "error" | "pending"` 表达执行状态。需要展开中间过程时，用 `TraceCollapsible`、`TraceCollapsibleTrigger` 和 `TraceCollapsibleContent` 包裹即可。

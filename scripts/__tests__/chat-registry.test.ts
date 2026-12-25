@@ -4,7 +4,7 @@ import { AI_ELEMENTS, loadCatalog } from "../registry-model"
 
 it("keeps chat and AI targets distinct and declares every local import", async () => {
   const items = await loadCatalog(process.cwd())
-  const chat = ["message", "message-scroller", "attachment", "marker", "bubble"]
+  const chat = ["message", "message-scroller", "attachment", "marker", "bubble", "trace"]
   for (const name of [...chat, ...AI_ELEMENTS]) {
     const item = items.find((candidate) => candidate.name === name)
     if (!item) throw new Error(`Missing ${name}`)

@@ -36,6 +36,7 @@
     "marker",
     "message",
     "message-scroller",
+    "trace",
     "---Components---",
     "accordion",
     "alert",

@@ -157,6 +157,7 @@ const basePrimitives = [
   "attachment",
   "marker",
   "message-scroller",
+  "trace",
   ...appendedOverlayPrimitives,
 ] as const
 

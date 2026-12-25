@@ -77,6 +77,7 @@ export const primitiveShowcases = [
     "Message Scroller 消息滚动",
     () => import("./MessageScrollerShowcase"),
   ),
+  primitive("trace", "Trace 活动轨迹", () => import("./TraceShowcase")),
   primitive("ai-attachments", "AI Attachments AI 附件", () => import("./AiAttachmentsShowcase")),
   primitive("ai-code-block", "AI Code Block AI 代码块", () => import("./AiCodeBlockShowcase")),
   primitive("ai-conversation", "AI Conversation AI 对话", () => import("./AiConversationShowcase")),

@@ -37,6 +37,12 @@ export const requiredRegistryDocs: ReadonlyMap<string, RequiredRegistryDoc> = ne
     },
   ],
   [
+    "trace",
+    {
+      category: "primitive",
+    },
+  ],
+  [
     "accordion",
     {
       category: "primitive",

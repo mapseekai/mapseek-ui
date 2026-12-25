@@ -83,6 +83,10 @@ export const REGISTRY_DESCRIPTIONS: Readonly<Record<string, RegistryItemDescript
     zh: "适配流式消息的锚定滚动容器。",
     en: "Anchored scrolling for streaming messages.",
   },
+  trace: {
+    zh: "用于 AI 推理、工具调用与步骤进度的可折叠活动轨迹。",
+    en: "Collapsible activity trace lines for AI reasoning, tool calls, and step progress.",
+  },
   message: {
     zh: "含头像、正文与操作的对话消息。",
     en: "Chat message with author, content, and actions.",

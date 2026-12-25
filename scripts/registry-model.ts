@@ -82,6 +82,7 @@ export const BASE_COMPONENTS = [
   "attachment",
   "marker",
   "message-scroller",
+  "trace",
   "toast",
   "form",
   "input-otp",

@@ -2,6 +2,31 @@
 
 本项目通过 GitHub Pages 与 shadcn Registry 分发，版本号与 Git Tag 对应。
 
+## [0.1.1] - 2026-12-25
+
+本次版本围绕全量 118 个组件进行了系统性设计规范审查与一致性收敛，对齐了 shadcn/ui Base UI 规范、WCAG 2.1 AA / WAI-ARIA 标准与 `DESIGN.md` 设计契约。
+
+### 视觉与设计规范统一
+
+- **浮层与容器边框统一**：将 `Dialog`、`AlertDialog`、`Popover`、`DropdownMenu`、`ContextMenu`、`Select`、`Command`、`Card` 的外边框统一为 `border border-border`（消除 `DialogContent variant="panel"` 双边框），并与 `HoverCard`/`Sheet`/`Toast`/`Table` 保持内外线条同色一致。
+- **圆角与卡片标签页对齐**：`CardTabs` 选中态对齐标准 `Tabs`；`Card`/`Dialog`/`AlertDialog`/`Command`/`Table` 统一 `rounded-lg` 微圆角；`Badge` 对齐 `rounded-sm`；`Button`/`IconButton`/`Input`/`Select` 的 `xs` 档位统一 `rounded-sm`。
+- **展开态与选中态语义分离**：`Button`、`Menubar`、`Accordion`、`TableRow`、`Sidebar`、`SplitToolPicker`、`ToggleConfigPopover` 的 `aria-expanded`/普通 hover 态统一回归中性 `bg-accent/50`，持久选中态保留 `bg-selection-bg` + `text-primary`。
+- **焦点环与非法态全站统一**：清零全库硬编码 `ring-3`/`ring-[3px]`，统一改用 `ring-(length:--focus-ring-width)`；补齐 `NativeSelect`、`Select`、`RadioGroup`、`ButtonRadioGroup`、`Toggle`、`IconButton`、`InputOTP` 亮/暗 `aria-invalid` 对称样式；补全全站浮层、`Skeleton`、`Switch` 的 `motion-reduce` 减弱动效支持。
+
+### 修复与无障碍增强
+
+- **基础原语修复**：
+  - 修复 `FormItem`/`FormLabel`/`FormControl` 覆写子元素 `data-slot` 导致 `Field`/`InputGroup` 组合契约断裂的问题；
+  - 修复 `Alert` 带图标时的网格列错位并补齐 `info`/`success`/`warning` 变体；
+  - 修复 `NavigationMenuTrigger` 展开箭头旋转选择器失效、`TabsTrigger variant="line"` 亮色边框阴影泄漏、`ComboboxContent` `z-3000` 层级越界、`InputGroupButton size="sm"` 高度溢出与 `NativeSelect` 宽度拉伸问题；
+  - 重构 `ConfirmDialog` 底层为 `AlertDialog`（`role="alertdialog"`）；
+  - 修复 `BreadcrumbEllipsis` / `PaginationEllipsis` 的 `aria-hidden` 嵌套 `sr-only` 语义矛盾、`ColorPicker` Hue/Opacity 滑块键盘焦点环与标签、`CopyButton` 图标模式 `aria-live` 反馈，以及 `TableHeader` 行 hover 串扰。
+- **AI Elements 与业务 Blocks 修复**：
+  - 合并 `ChainOfThought` 为单一 `<Collapsible>` 修复 ARIA 关联，并补齐 `FileTree`、`LazyMarkdown`、`Subagent`、`TestResults`、`StackTrace` 键盘焦点环及 `Subagent` 图标区分、`TestResults` `role="progressbar"`、`Terminal` `aria-busy`；
+  - 重构 `MapControls` 改用 Portal `Tooltip` 修复提示被父容器裁切问题；
+  - 为 `FilterPanel` SQL 输入框补齐可注入 `sqlLabel`/`sqlPlaceholder`，补齐 `ProcessingTimeline`/`FilterPanel`/`LayerGroup`/`CustomColormapEditor` 的 `tabular-nums` 与 `text-label-md`，移除 `AttrInspector`/`ServiceEndpointRow` 重复原生 `title`，并补齐多处 RTL 逻辑方向与 `data-slot`。
+- **文档同步**：同步修正 `DESIGN.md` / `DESIGN.zh-CN.md` 过时字阶与圆角描述，补充新增 i18n 与变体参数说明，更新组件 API 目录与主题产物。
+
 ## [0.1.0] - 2026-12-24
 
 本次版本对业务组件进行了收敛合并，对齐了最新 shadcn/ui Base UI 与 AI Elements 组件体系，并修复了多项无障碍、控制台报错与交互细节问题。

@@ -13,7 +13,7 @@ import {
 
 it("parses ANSI color codes into semantic classes without raw colors", () => {
   const html = renderToStaticMarkup(
-    <Terminal isStreaming onClear={() => {}} output="\u001B[32m✓\u001B[0m Compiled successfully">
+    <Terminal isStreaming onClear={() => {}} output={"\u001B[32m✓\u001B[0m Compiled successfully"}>
       <TerminalHeader>
         <TerminalTitle>pnpm build</TerminalTitle>
         <TerminalActions>

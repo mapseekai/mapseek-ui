@@ -77,7 +77,7 @@ const overlayDataAndFeedbackPrimitives = [
 
 const overlayDataAndFeedbackDependencies = {
   chart: ["@mapseek/utils"],
-  "confirm-dialog": ["@mapseek/button", "@mapseek/dialog", "@mapseek/utils"],
+  "confirm-dialog": ["@mapseek/alert-dialog"],
   "context-menu": ["@mapseek/utils"],
   "dropdown-menu": ["@mapseek/utils"],
   "json-viewer": [

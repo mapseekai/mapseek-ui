@@ -19,7 +19,6 @@ import { DemoErrorBoundary } from "./DemoErrorBoundary"
 import styles from "./styles.module.css"
 
 type ViewportMode = "full" | "tablet" | "mobile"
-type StageRadius = "4" | "3" | "0"
 
 export type ComponentDemoProps = {
   readonly title: string
@@ -34,12 +33,6 @@ const VIEWPORT_OPTIONS: readonly { readonly id: ViewportMode; readonly widthLabe
   { id: "full", widthLabel: "100%" },
   { id: "tablet", widthLabel: "768px" },
   { id: "mobile", widthLabel: "390px" },
-]
-
-const RADIUS_OPTIONS: readonly { readonly id: StageRadius; readonly label: string }[] = [
-  { id: "4", label: "4px" },
-  { id: "3", label: "3px" },
-  { id: "0", label: "0px" },
 ]
 
 export function ComponentDemo({
@@ -58,7 +51,6 @@ export function ComponentDemo({
   const [sourceVisible, setSourceVisible] = useState(false)
   const [copyStatus, setCopyStatus] = useState<"copied" | "failed" | "idle">("idle")
   const [viewport, setViewport] = useState<ViewportMode>("full")
-  const [stageRadius, setStageRadius] = useState<StageRadius>("4")
   const [fullscreen, setFullscreen] = useState(false)
 
   useEffect(() => {
@@ -92,7 +84,6 @@ export function ComponentDemo({
           fullscreen: "全屏预览",
           hideSource: "隐藏源码",
           loading: "正在加载示例…",
-          radiusLabel: "预览圆角",
           reset: "重置示例",
           resetCount: (count: number) => `重置次数：${count}`,
           showSource: "查看源码",
@@ -111,7 +102,6 @@ export function ComponentDemo({
           fullscreen: "Fullscreen preview",
           hideSource: "Hide source",
           loading: "Loading example…",
-          radiusLabel: "Preview radius",
           reset: "Reset example",
           resetCount: (count: number) => `Reset count: ${count}`,
           showSource: "Show source",
@@ -153,25 +143,6 @@ export function ComponentDemo({
           >
             {viewportIcon(option.id)}
             <span className={styles.segmentText}>{option.widthLabel}</span>
-          </Button>
-        ))}
-      </fieldset>
-
-      <fieldset className={styles.segmentGroup} aria-label={labels.radiusLabel}>
-        {RADIUS_OPTIONS.map((option) => (
-          <Button
-            key={option.id}
-            type="button"
-            variant="plain"
-            size="content"
-            className={styles.segmentButton}
-            data-active={stageRadius === option.id}
-            aria-label={`${labels.radiusLabel} ${option.label}`}
-            aria-pressed={stageRadius === option.id}
-            title={`${labels.radiusLabel} ${option.label}`}
-            onClick={() => setStageRadius(option.id)}
-          >
-            <span className={styles.monoLabel}>{option.label}</span>
           </Button>
         ))}
       </fieldset>
@@ -281,8 +252,6 @@ export function ComponentDemo({
         <div className={styles.toolbarMeta}>
           <span className={styles.statusDot} aria-hidden="true" />
           <span>{viewportLabel(viewport)}</span>
-          <span aria-hidden="true">·</span>
-          <span>R:{stageRadius}px</span>
         </div>
         {renderStageControls(false)}
       </div>
@@ -296,7 +265,6 @@ export function ComponentDemo({
           className={styles.preview}
           data-showcase-root=""
           data-viewport={viewport}
-          data-stage-radius={stageRadius}
           style={{ minHeight }}
         >
           {renderPreviewContent()}
@@ -364,7 +332,6 @@ export function ComponentDemo({
               className={`${styles.preview} ${styles.fullscreenPreview}`}
               data-showcase-root=""
               data-viewport={viewport}
-              data-stage-radius={stageRadius}
             >
               {renderPreviewContent()}
             </div>

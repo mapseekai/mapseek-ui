@@ -27,7 +27,7 @@ function ContextMenuContent({
   const classes = (extra?: string) =>
     cn(
       "shadow-(--elevation-popup,0_0_transparent)",
-      "z-50 max-h-(--available-height) w-max min-w-32 origin-(--transform-origin) overflow-x-hidden overflow-y-auto rounded-lg border border-border bg-popover p-1 text-popover-foreground duration-100 outline-none data-[side=bottom]:slide-in-from-top-2 data-[side=inline-end]:slide-in-from-start-2 data-[side=inline-start]:slide-in-from-end-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 data-open:animate-in data-open:fade-in-0 data-open:zoom-in-95 data-closed:animate-out data-closed:overflow-hidden data-closed:fade-out-0 data-closed:zoom-out-95 motion-reduce:data-open:animate-none motion-reduce:data-closed:animate-none motion-reduce:transition-none",
+      "z-50 flex max-h-(--available-height) w-max min-w-32 origin-(--transform-origin) flex-col gap-0.5 overflow-x-hidden overflow-y-auto rounded-lg border border-border bg-popover p-1 text-popover-foreground duration-100 outline-none data-[side=bottom]:slide-in-from-top-2 data-[side=inline-end]:slide-in-from-start-2 data-[side=inline-start]:slide-in-from-end-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 data-open:animate-in data-open:fade-in-0 data-open:zoom-in-95 data-closed:animate-out data-closed:overflow-hidden data-closed:fade-out-0 data-closed:zoom-out-95 motion-reduce:data-open:animate-none motion-reduce:data-closed:animate-none motion-reduce:transition-none",
       extra,
     )
   return (
@@ -53,8 +53,18 @@ function ContextMenuContent({
   )
 }
 
-function ContextMenuGroup({ ...props }: ContextMenuPrimitive.Group.Props) {
-  return <ContextMenuPrimitive.Group data-slot="context-menu-group" {...props} />
+function ContextMenuGroup({ className, ...props }: ContextMenuPrimitive.Group.Props) {
+  return (
+    <ContextMenuPrimitive.Group
+      data-slot="context-menu-group"
+      className={
+        typeof className === "function"
+          ? (state) => cn("flex flex-col gap-0.5", className(state))
+          : cn("flex flex-col gap-0.5", className)
+      }
+      {...props}
+    />
+  )
 }
 
 function ContextMenuLabel({
@@ -155,14 +165,14 @@ function ContextMenuCheckboxItem({
       data-slot="context-menu-checkbox-item"
       data-inset={inset}
       className={cn(
-        "relative flex cursor-default items-center gap-2 rounded-sm py-2 pe-8 ps-2 text-body-md outline-hidden select-none focus:bg-accent/50 focus:text-accent-foreground focus:**:text-accent-foreground data-inset:ps-7 data-disabled:pointer-events-none data-disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
+        "relative flex cursor-default items-center gap-2 rounded-sm py-2 pe-8 ps-2 text-body-md outline-hidden select-none focus:bg-accent/50 focus:text-accent-foreground focus:**:text-accent-foreground data-checked:bg-selection-bg data-checked:text-primary data-checked:focus:bg-selection-bg data-checked:focus:text-primary data-checked:focus:**:text-primary data-inset:ps-7 data-disabled:pointer-events-none data-disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
         className,
       )}
       checked={checked}
       {...props}
     >
       <span
-        className="pointer-events-none absolute inset-e-2 flex items-center justify-center"
+        className="pointer-events-none absolute inset-e-2 flex items-center justify-center text-primary"
         data-slot="context-menu-checkbox-item-indicator"
       >
         <ContextMenuPrimitive.CheckboxItemIndicator>
@@ -174,8 +184,18 @@ function ContextMenuCheckboxItem({
   )
 }
 
-function ContextMenuRadioGroup({ ...props }: ContextMenuPrimitive.RadioGroup.Props) {
-  return <ContextMenuPrimitive.RadioGroup data-slot="context-menu-radio-group" {...props} />
+function ContextMenuRadioGroup({ className, ...props }: ContextMenuPrimitive.RadioGroup.Props) {
+  return (
+    <ContextMenuPrimitive.RadioGroup
+      data-slot="context-menu-radio-group"
+      className={
+        typeof className === "function"
+          ? (state) => cn("flex flex-col gap-0.5", className(state))
+          : cn("flex flex-col gap-0.5", className)
+      }
+      {...props}
+    />
+  )
 }
 
 function ContextMenuRadioItem({
@@ -189,13 +209,13 @@ function ContextMenuRadioItem({
       data-slot="context-menu-radio-item"
       data-inset={inset}
       className={cn(
-        "relative flex cursor-default items-center gap-2 rounded-sm py-2 pe-8 ps-2 text-body-md outline-hidden select-none focus:bg-accent/50 focus:text-accent-foreground focus:**:text-accent-foreground data-inset:ps-7 data-disabled:pointer-events-none data-disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
+        "relative flex cursor-default items-center gap-2 rounded-sm py-2 pe-8 ps-2 text-body-md outline-hidden select-none focus:bg-accent/50 focus:text-accent-foreground focus:**:text-accent-foreground data-checked:bg-selection-bg data-checked:text-primary data-checked:focus:bg-selection-bg data-checked:focus:text-primary data-checked:focus:**:text-primary data-inset:ps-7 data-disabled:pointer-events-none data-disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
         className,
       )}
       {...props}
     >
       <span
-        className="pointer-events-none absolute inset-e-2 flex items-center justify-center"
+        className="pointer-events-none absolute inset-e-2 flex items-center justify-center text-primary"
         data-slot="context-menu-radio-item-indicator"
       >
         <ContextMenuPrimitive.RadioItemIndicator>

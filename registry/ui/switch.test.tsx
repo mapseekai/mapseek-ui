@@ -26,7 +26,7 @@ function classList(element: ReactElement<{ className: string }>) {
 }
 
 describe("Switch", () => {
-  it("uses the upstream 32px-by-18.4px default visual track and 16px thumb", () => {
+  it("uses the 32px-by-18px default visual track and 16px thumb without subpixel offset", () => {
     const root = renderSwitch()
     const rootClasses = classList(root)
     const thumbClasses = classList(root.props.children)
@@ -37,7 +37,7 @@ describe("Switch", () => {
         "after:-inset-y-2",
         "border",
         "border-transparent",
-        "data-[size=default]:h-[18.4px]",
+        "data-[size=default]:h-[18px]",
         "data-[size=default]:w-[32px]",
       ]),
     )

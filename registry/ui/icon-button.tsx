@@ -15,7 +15,7 @@ type IconButtonProps = Omit<ButtonPrimitive.Props, "aria-label"> & {
 }
 
 const sizeClasses: Record<IconButtonSize, string> = {
-  xs: "size-6 rounded-sm [&_svg:not([class*='size-'])]:size-3.5",
+  xs: "size-6 [&_svg:not([class*='size-'])]:size-3.5",
   sm: "size-7 [&_svg:not([class*='size-'])]:size-4",
   md: "size-8 [&_svg:not([class*='size-'])]:size-4",
   lg: "size-9 [&_svg:not([class*='size-'])]:size-4",

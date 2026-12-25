@@ -170,7 +170,7 @@ components:
     padding: 0px 10px
   button-xs:
     typography: "{typography.body-md}"
-    rounded: "{rounded.sm}"
+    rounded: "{rounded.md}"
     height: 24px
     padding: 0px 8px
   button-sm:
@@ -460,7 +460,7 @@ Mapseek 使用**由 Token 驱动的微圆角体系**，基于 `--radius`（默�
 - **`button-radio-group`** 是相连的单选选择控件。`default` 的选中态为实心 `{colors.primary}` 与 `{colors.primary-foreground}` 文字；`soft` 的选中态使用 `{colors.selection-bg}` 与 `{colors.primary}` 文字，并在 hover 时保持选中态。它支持 24/28/32/36px 的 `xs`/`sm`/`default`/`lg` 高度。
 - **checkbox、switch、slider、select、combobox、toggle、tabs** 保持既有 Base UI 键盘语义；勾选和选中状态必须有 hover 之外的持续性标识。
 - **紧凑选择控件区分可见尺寸与指针命中区。** Checkbox 和 Radio 的可见标记均为 16×16px，Slider thumb 为 12×12px；其伪元素分别将指针命中区扩展至 40×32px、32×32px 和 28×28px。因此，这些可见标记不属于 24/28/32/36px 的单行与图标控件尺寸体系。`textarea` 是多行输入，最小高度为 64px（两个默认输入行），并随内容增长；其最小高度同样不属于该尺寸体系。
-- **`switch`** 保留紧凑的视觉轨道：`default` 为 32×18.4px、拇指为 16px，`sm` 为 24×14px、拇指为 12px。其 `after` 指针目标在视觉轨道上下各扩展 8px；这些轨道是通用控件高度刻度的明确例外。
+- **`switch`** 保留紧凑的视觉轨道：`default` 为 32×18px、拇指为 16px，`sm` 为 24×14px、拇指为 12px。其 `after` 指针目标在视觉轨道上下各扩展 8px；这些轨道是通用控件高度刻度的明确例外。
 
 ### Containers and Overlays
 

@@ -170,7 +170,7 @@ components:
     padding: 0px 10px
   button-xs:
     typography: "{typography.body-md}"
-    rounded: "{rounded.sm}"
+    rounded: "{rounded.md}"
     height: 24px
     padding: 0px 8px
   button-sm:
@@ -461,7 +461,7 @@ primitives. Do not disable lint or move arbitrary styles into alternate props to
 - **`button-radio-group`** is a connected radio selection control. Its default selected state is solid `{colors.primary}` with `{colors.primary-foreground}` text; its `soft` selected state uses `{colors.selection-bg}` with `{colors.primary}` text and remains selected on hover. It supports 24/28/32/36px (`xs`/`sm`/`default`/`lg`) heights.
 - **Checkbox, switch, slider, select, combobox, toggle, and tabs** keep their existing Base UI keyboard semantics. Checked and selected states require a persistent indicator beyond hover.
 - **Compact selection controls separate visible size from pointer target size.** Checkbox and radio indicators are 16×16px, while the slider thumb is 12×12px. Their pseudo-elements expand the pointer targets to 40×32px, 32×32px, and 28×28px respectively, so the visible indicators do not belong to the 24/28/32/36px single-line and icon-control scale. `textarea` is a multi-line input with a 64px minimum height (two default input rows) and grows with its content; its minimum height is likewise outside that scale.
-- **`switch`** retains compact visual tracks: `default` is 32×18.4px with a 16px thumb, and `sm` is 24×14px with a 12px thumb. Its `after` pointer target extends 8px above and below the visual track; these tracks are an explicit exception to the general control-height scale.
+- **`switch`** retains compact visual tracks: `default` is 32×18px with a 16px thumb, and `sm` is 24×14px with a 12px thumb. Its `after` pointer target extends 8px above and below the visual track; these tracks are an explicit exception to the general control-height scale.
 
 ### Containers and Overlays
 

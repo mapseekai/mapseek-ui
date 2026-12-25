@@ -489,17 +489,17 @@ type PercentageInputProps = ComponentProps<typeof Input>
 
 const PercentageInput = ({ className, ...props }: PercentageInputProps) => {
   return (
-    <div className="relative">
+    <div className="relative shrink-0">
       <Input
         readOnly
         type="text"
         {...props}
         className={cn(
-          "h-8 w-13 rounded-l-none bg-secondary px-2 text-body-md shadow-none",
+          "h-8 w-16 rounded-s-none bg-secondary pe-5 ps-2 font-mono text-body-md tabular-nums shadow-none focus-visible:z-10",
           className,
         )}
       />
-      <span className="absolute top-1/2 right-2 -translate-y-1/2 text-body-md text-muted-foreground">
+      <span className="pointer-events-none absolute top-1/2 end-2 -translate-y-1/2 font-mono text-body-md text-muted-foreground">
         %
       </span>
     </div>
@@ -516,9 +516,15 @@ export const ColorPickerFormat = ({ className, ...props }: ColorPickerFormatProp
     const hex = color.hex()
 
     return (
-      <div className={cn("relative flex w-full items-center -space-x-px", className)} {...props}>
+      <div
+        className={cn(
+          "relative flex w-full items-center [&>*:not(:first-child)]:-ms-px",
+          className,
+        )}
+        {...props}
+      >
         <Input
-          className="h-8 rounded-r-none bg-secondary px-2 text-body-md shadow-none"
+          className="h-8 min-w-0 flex-1 rounded-e-none bg-secondary px-2 font-mono text-body-md tabular-nums shadow-none focus-visible:z-10"
           readOnly
           type="text"
           value={hex}
@@ -535,13 +541,15 @@ export const ColorPickerFormat = ({ className, ...props }: ColorPickerFormatProp
       .map((value) => Math.round(value))
 
     return (
-      <div className={cn("flex items-center -space-x-px", className)} {...props}>
+      <div
+        className={cn("flex w-full items-center [&>*:not(:first-child)]:-ms-px", className)}
+        {...props}
+      >
         {RGB_OUTPUT_CHANNELS.map((channel, index) => (
           <Input
             className={cn(
-              "h-8 rounded-r-none bg-secondary px-2 text-body-md shadow-none",
-              index && "rounded-l-none",
-              className,
+              "h-8 min-w-0 flex-1 rounded-e-none bg-secondary px-2 font-mono text-body-md tabular-nums shadow-none focus-visible:z-10",
+              index && "rounded-s-none",
             )}
             key={channel}
             readOnly
@@ -563,11 +571,10 @@ export const ColorPickerFormat = ({ className, ...props }: ColorPickerFormatProp
     return (
       <div className={cn("w-full", className)} {...props}>
         <Input
-          className="h-8 w-full bg-secondary px-2 text-body-md shadow-none"
+          className="h-8 w-full bg-secondary px-2 font-mono text-body-md tabular-nums shadow-none"
           readOnly
           type="text"
           value={`rgba(${rgb.join(", ")}, ${alpha}%)`}
-          {...props}
         />
       </div>
     )
@@ -580,13 +587,15 @@ export const ColorPickerFormat = ({ className, ...props }: ColorPickerFormatProp
       .map((value) => Math.round(value))
 
     return (
-      <div className={cn("flex items-center -space-x-px", className)} {...props}>
+      <div
+        className={cn("flex w-full items-center [&>*:not(:first-child)]:-ms-px", className)}
+        {...props}
+      >
         {HSL_OUTPUT_CHANNELS.map((channel, index) => (
           <Input
             className={cn(
-              "h-8 rounded-r-none bg-secondary px-2 text-body-md shadow-none",
-              index && "rounded-l-none",
-              className,
+              "h-8 min-w-0 flex-1 rounded-e-none bg-secondary px-2 font-mono text-body-md tabular-nums shadow-none focus-visible:z-10",
+              index && "rounded-s-none",
             )}
             key={channel}
             readOnly

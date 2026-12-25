@@ -174,7 +174,7 @@ function ComboboxList({ className, ...props }: ComboboxPrimitive.List.Props) {
     <ComboboxPrimitive.List
       data-slot="combobox-list"
       className={cn(
-        "scroll-py-1 overflow-y-auto overscroll-contain p-1",
+        "flex scroll-py-1 flex-col gap-0.5 overflow-y-auto overscroll-contain p-1",
         "max-h-[min(calc(--spacing(72)-(--spacing(9))),calc(var(--available-height)-(--spacing(9))))]",
         className,
       )}
@@ -216,7 +216,17 @@ function ComboboxItem({
 }
 
 function ComboboxGroup({ className, ...props }: ComboboxPrimitive.Group.Props) {
-  return <ComboboxPrimitive.Group data-slot="combobox-group" className={className} {...props} />
+  return (
+    <ComboboxPrimitive.Group
+      data-slot="combobox-group"
+      className={
+        typeof className === "function"
+          ? (state) => cn("flex flex-col gap-0.5", className(state))
+          : cn("flex flex-col gap-0.5", className)
+      }
+      {...props}
+    />
+  )
 }
 
 function ComboboxLabel({ className, ...props }: ComboboxPrimitive.GroupLabel.Props) {

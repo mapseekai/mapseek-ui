@@ -31,7 +31,7 @@ function DropdownMenuContent({
   const classes = (extra?: string) =>
     cn(
       "shadow-(--elevation-popup,0_0_transparent)",
-      "z-50 max-h-(--available-height) w-max max-w-(--available-width) min-w-[max(var(--anchor-width),11rem)] origin-(--transform-origin) overflow-x-hidden overflow-y-auto rounded-lg border border-border bg-popover p-1 text-popover-foreground whitespace-nowrap duration-100 outline-none data-[side=bottom]:slide-in-from-top-2 data-[side=inline-end]:slide-in-from-start-2 data-[side=inline-start]:slide-in-from-end-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 data-open:animate-in data-open:fade-in-0 data-open:zoom-in-95 data-closed:animate-out data-closed:overflow-hidden data-closed:fade-out-0 data-closed:zoom-out-95 motion-reduce:data-open:animate-none motion-reduce:data-closed:animate-none motion-reduce:transition-none",
+      "z-50 flex max-h-(--available-height) w-max max-w-(--available-width) min-w-[max(var(--anchor-width),11rem)] origin-(--transform-origin) flex-col gap-0.5 overflow-x-hidden overflow-y-auto rounded-lg border border-border bg-popover p-1 text-popover-foreground whitespace-nowrap duration-100 outline-none data-[side=bottom]:slide-in-from-top-2 data-[side=inline-end]:slide-in-from-start-2 data-[side=inline-start]:slide-in-from-end-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 data-open:animate-in data-open:fade-in-0 data-open:zoom-in-95 data-closed:animate-out data-closed:overflow-hidden data-closed:fade-out-0 data-closed:zoom-out-95 motion-reduce:data-open:animate-none motion-reduce:data-closed:animate-none motion-reduce:transition-none",
       extra,
     )
   return (
@@ -57,8 +57,18 @@ function DropdownMenuContent({
   )
 }
 
-function DropdownMenuGroup({ ...props }: MenuPrimitive.Group.Props) {
-  return <MenuPrimitive.Group data-slot="dropdown-menu-group" {...props} />
+function DropdownMenuGroup({ className, ...props }: MenuPrimitive.Group.Props) {
+  return (
+    <MenuPrimitive.Group
+      data-slot="dropdown-menu-group"
+      className={
+        typeof className === "function"
+          ? (state) => cn("flex flex-col gap-0.5", className(state))
+          : cn("flex flex-col gap-0.5", className)
+      }
+      {...props}
+    />
+  )
 }
 
 function DropdownMenuLabel({
@@ -171,14 +181,14 @@ function DropdownMenuCheckboxItem({
       data-slot="dropdown-menu-checkbox-item"
       data-inset={inset}
       className={cn(
-        "relative flex cursor-default items-center gap-2 rounded-sm py-2 pe-8 ps-2 text-body-md outline-hidden select-none focus:bg-accent/50 focus:text-accent-foreground focus:**:text-accent-foreground data-inset:ps-7 data-disabled:pointer-events-none data-disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
+        "relative flex cursor-default items-center gap-2 rounded-sm py-2 pe-8 ps-2 text-body-md outline-hidden select-none focus:bg-accent/50 focus:text-accent-foreground focus:**:text-accent-foreground data-checked:bg-selection-bg data-checked:text-primary data-checked:focus:bg-selection-bg data-checked:focus:text-primary data-checked:focus:**:text-primary data-inset:ps-7 data-disabled:pointer-events-none data-disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
         className,
       )}
       checked={checked}
       {...props}
     >
       <span
-        className="pointer-events-none absolute inset-e-2 flex items-center justify-center"
+        className="pointer-events-none absolute inset-e-2 flex items-center justify-center text-primary"
         data-slot="dropdown-menu-checkbox-item-indicator"
       >
         <MenuPrimitive.CheckboxItemIndicator>
@@ -190,8 +200,18 @@ function DropdownMenuCheckboxItem({
   )
 }
 
-function DropdownMenuRadioGroup({ ...props }: MenuPrimitive.RadioGroup.Props) {
-  return <MenuPrimitive.RadioGroup data-slot="dropdown-menu-radio-group" {...props} />
+function DropdownMenuRadioGroup({ className, ...props }: MenuPrimitive.RadioGroup.Props) {
+  return (
+    <MenuPrimitive.RadioGroup
+      data-slot="dropdown-menu-radio-group"
+      className={
+        typeof className === "function"
+          ? (state) => cn("flex flex-col gap-0.5", className(state))
+          : cn("flex flex-col gap-0.5", className)
+      }
+      {...props}
+    />
+  )
 }
 
 function DropdownMenuRadioItem({
@@ -209,6 +229,8 @@ function DropdownMenuRadioItem({
       data-inset={inset}
       className={cn(
         "relative flex cursor-default items-center gap-2 rounded-sm py-2 pe-8 ps-2 text-body-md outline-hidden select-none focus:bg-accent/50 focus:text-accent-foreground focus:**:text-accent-foreground data-inset:ps-7 data-disabled:pointer-events-none data-disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
+        variant === "default" &&
+          "data-checked:bg-selection-bg data-checked:text-primary data-checked:focus:bg-selection-bg data-checked:focus:text-primary data-checked:focus:**:text-primary",
         variant === "tile" &&
           "flex-col gap-1 p-1.5 ring-inset transition-colors hover:bg-primary/5 hover:ring-1 hover:ring-primary focus:bg-primary/5 focus:text-foreground focus:ring-1 focus:ring-primary data-checked:bg-primary/5 data-checked:ring-1 data-checked:ring-primary [&_[data-slot=dropdown-menu-radio-item-indicator]]:hidden",
         className,
@@ -216,7 +238,7 @@ function DropdownMenuRadioItem({
       {...props}
     >
       <span
-        className="pointer-events-none absolute inset-e-2 flex items-center justify-center"
+        className="pointer-events-none absolute inset-e-2 flex items-center justify-center text-primary"
         data-slot="dropdown-menu-radio-item-indicator"
       >
         <MenuPrimitive.RadioItemIndicator>

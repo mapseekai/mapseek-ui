@@ -19,7 +19,7 @@ function Switch({
       className={cn(
         "peer group/switch relative inline-flex shrink-0 items-center rounded-full border border-transparent transition-[background-color,border-color,box-shadow] outline-none motion-reduce:transition-none after:absolute after:-inset-x-3 after:-inset-y-2 focus-visible:border-ring focus-visible:ring-(length:--focus-ring-width) focus-visible:ring-ring/20 aria-invalid:border-destructive aria-invalid:ring-1 aria-invalid:ring-destructive/20 dark:aria-invalid:border-destructive/50 dark:aria-invalid:ring-destructive/40 data-disabled:cursor-not-allowed data-disabled:opacity-50",
         variant === "default" &&
-          "data-[size=default]:h-[18.4px] data-[size=default]:w-[32px] data-[size=sm]:h-[14px] data-[size=sm]:w-[24px] data-checked:bg-primary data-unchecked:bg-input dark:data-unchecked:bg-input",
+          "data-[size=default]:h-[18px] data-[size=default]:w-[32px] data-[size=sm]:h-[14px] data-[size=sm]:w-[24px] data-checked:bg-primary data-unchecked:bg-input dark:data-unchecked:bg-input",
         variant === "square" &&
           "data-[variant=square]:h-4 data-[variant=square]:w-6 data-[variant=square]:rounded-none data-[variant=square]:data-checked:border-transparent data-[variant=square]:data-checked:bg-primary data-[variant=square]:data-unchecked:border-border data-[variant=square]:data-unchecked:bg-muted dark:data-[variant=square]:data-unchecked:bg-muted",
         className,

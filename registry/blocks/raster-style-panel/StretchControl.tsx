@@ -236,6 +236,7 @@ function PercentDraft({
           aria-invalid={invalid || undefined}
           aria-describedby={invalid ? errorId : undefined}
           reserveControls
+          unit="%"
           decrementLabel={labels.decrementValue(labels.percentileLow)}
           incrementLabel={labels.incrementValue(labels.percentileLow)}
           value={raw[0]}
@@ -251,6 +252,7 @@ function PercentDraft({
           aria-invalid={invalid || undefined}
           aria-describedby={invalid ? errorId : undefined}
           reserveControls
+          unit="%"
           decrementLabel={labels.decrementValue(labels.percentileHigh)}
           incrementLabel={labels.incrementValue(labels.percentileHigh)}
           value={raw[1]}

@@ -70,6 +70,7 @@ describe("StretchControl", () => {
     expect(high).toContain('data-slot="input-number-input"')
     expect(html.match(/data-slot="input-number"/g) ?? []).toHaveLength(2)
     expect(html.match(/data-step="any"/g) ?? []).toHaveLength(2)
+    expect(html.match(/data-slot="input-number-unit"[^>]*>%</g) ?? []).toHaveLength(2)
   })
 
   it("applies dataRange to custom stretch endpoints", () => {

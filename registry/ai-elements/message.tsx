@@ -14,7 +14,7 @@ import {
 
 import { cn } from "@/registry/lib/utils"
 import { Button } from "@/registry/ui/button"
-import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/registry/ui/tooltip"
+import { Tooltip, TooltipContent, TooltipTrigger } from "@/registry/ui/tooltip"
 
 // Adapted by Mapseek from Vercel AI Elements (Apache-2.0).
 export type MessageProps = ComponentProps<"div"> & {
@@ -86,12 +86,10 @@ export function MessageAction({ label, tooltip, ...props }: MessageActionProps) 
     <Button aria-label={label ?? tooltip} size="icon-xs" type="button" variant="ghost" {...props} />
   )
   return tooltip ? (
-    <TooltipProvider>
-      <Tooltip>
-        <TooltipTrigger render={button} />
-        <TooltipContent>{tooltip}</TooltipContent>
-      </Tooltip>
-    </TooltipProvider>
+    <Tooltip>
+      <TooltipTrigger render={button} />
+      <TooltipContent>{tooltip}</TooltipContent>
+    </Tooltip>
   ) : (
     button
   )

@@ -43,7 +43,7 @@ function AccordionTrigger({
         className={cn(
           "group/accordion-trigger relative flex flex-1 items-start justify-between rounded-md border border-transparent py-2.5 text-start text-body-md-medium transition-[background-color,border-color,color] outline-none motion-reduce:transition-none hover:underline focus-visible:border-ring focus-visible:ring-(length:--focus-ring-width) focus-visible:ring-ring/20 focus-visible:after:border-ring aria-disabled:pointer-events-none aria-disabled:opacity-50 **:data-[slot=accordion-trigger-icon]:ms-auto **:data-[slot=accordion-trigger-icon]:size-3.5 **:data-[slot=accordion-trigger-icon]:text-muted-foreground",
           variant === "panel" &&
-            "items-center border-0 px-3 py-0 text-headline-sm hover:bg-accent/50 hover:text-foreground hover:no-underline aria-expanded:bg-selection-bg aria-expanded:text-primary",
+            "items-center border-0 px-3 py-0 text-headline-sm hover:bg-accent/50 hover:text-foreground hover:no-underline aria-expanded:bg-accent/50 aria-expanded:text-foreground",
           className,
         )}
         {...props}

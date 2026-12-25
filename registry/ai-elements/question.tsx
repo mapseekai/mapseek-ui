@@ -136,7 +136,7 @@ export function Question({
             <div className="grid gap-1.5">
               {options.map((option) => (
                 <label
-                  className="flex min-w-0 cursor-pointer items-start gap-2 rounded-md border border-border px-2.5 py-1.5 text-body-md hover:bg-accent/50 has-checked:border-primary has-checked:bg-selection-bg has-checked:text-primary has-disabled:cursor-default has-disabled:opacity-60"
+                  className="flex min-w-0 cursor-pointer items-start gap-2 rounded-md border border-border px-2.5 py-1.5 text-body-md hover:bg-accent/50 has-checked:border-primary has-checked:bg-selection-bg has-checked:text-primary has-checked:hover:bg-selection-bg has-checked:hover:text-primary has-disabled:cursor-default has-disabled:opacity-60"
                   key={option.value}
                 >
                   <input

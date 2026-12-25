@@ -10,17 +10,17 @@ const buttonVariants = cva(
       variant: {
         default: "bg-primary text-primary-foreground hover:bg-primary/80",
         outline:
-          "border-border bg-card hover:border-border-strong hover:bg-accent/50 hover:text-foreground aria-expanded:border-primary/55 aria-expanded:bg-selection-bg aria-expanded:text-primary dark:border-input dark:bg-input/30 dark:hover:border-border-strong dark:hover:bg-accent/50 dark:aria-expanded:border-primary/60 dark:aria-expanded:bg-selection-bg dark:aria-expanded:text-primary",
+          "border-border bg-card hover:border-border-strong hover:bg-accent/50 hover:text-foreground aria-expanded:border-border-strong aria-expanded:bg-accent/50 aria-expanded:text-foreground dark:border-input dark:bg-input/30 dark:hover:border-border-strong dark:hover:bg-accent/50 dark:aria-expanded:border-border-strong dark:aria-expanded:bg-accent/50 dark:aria-expanded:text-foreground",
         secondary:
-          "bg-secondary text-secondary-foreground hover:bg-accent/50 aria-expanded:border-primary/45 aria-expanded:bg-selection-bg aria-expanded:text-primary",
+          "bg-secondary text-secondary-foreground hover:bg-accent/50 aria-expanded:bg-accent/50 aria-expanded:text-secondary-foreground",
         ghost:
-          "hover:bg-accent/50 hover:text-foreground aria-expanded:bg-selection-bg aria-expanded:text-primary",
+          "hover:bg-accent/50 hover:text-foreground aria-expanded:bg-accent/50 aria-expanded:text-foreground",
         destructive:
           "border-destructive/10 bg-destructive/10 text-destructive hover:border-destructive/20 hover:bg-destructive/20 focus-visible:border-destructive/40 focus-visible:ring-destructive/20 dark:border-destructive/20 dark:bg-destructive/20 dark:hover:border-destructive/30 dark:hover:bg-destructive/30 dark:focus-visible:ring-destructive/40",
         link: "text-primary underline-offset-4 hover:underline",
         plain: "bg-transparent text-foreground hover:bg-transparent aria-expanded:bg-transparent",
         field:
-          "border-input bg-input-surface text-foreground font-normal hover:border-border-strong hover:bg-accent/50 aria-expanded:border-primary/55 aria-expanded:bg-selection-bg",
+          "border-input bg-input-surface text-foreground font-normal hover:border-border-strong hover:bg-accent/50 aria-expanded:border-border-strong aria-expanded:bg-accent/50",
         card: "border-border bg-background text-foreground transition-[background-color,border-color,color] motion-reduce:transition-none hover:border-primary hover:bg-primary/5",
         dashed:
           "border-dashed border-border-strong bg-transparent text-muted-foreground hover:border-primary hover:text-primary hover:bg-accent/50",
@@ -36,21 +36,21 @@ const buttonVariants = cva(
           "border-0 bg-border/40 hover:bg-primary/40 focus-visible:ring-1 disabled:cursor-default data-[hidden=true]:opacity-0",
         dismiss:
           "rounded-full border-border bg-background text-muted-foreground hover:bg-(--background) hover:border-destructive hover:text-destructive",
-        date: "border-border bg-card hover:border-border-strong hover:bg-accent/50 aria-expanded:border-primary/55 aria-expanded:bg-selection-bg aria-expanded:text-primary",
+        date: "border-border bg-card hover:border-border-strong hover:bg-accent/50 aria-expanded:border-border-strong aria-expanded:bg-accent/50",
         menu: "border-y-0 border-e-0 border-s-2 border-s-transparent text-foreground hover:bg-accent/50 data-[selected=true]:border-s-primary",
-        nav: "relative justify-start gap-2 border-0 bg-transparent px-2.5 text-start text-body-md-strong text-foreground hover:bg-accent/50 before:absolute before:inset-y-0 before:left-0 before:w-0.5 before:bg-primary before:opacity-0",
+        nav: "relative justify-start gap-2 border-0 bg-transparent px-2.5 text-start text-body-md-strong text-foreground hover:bg-accent/50 before:absolute before:inset-y-0 before:start-0 before:w-0.5 before:bg-primary before:opacity-0",
         "nav-leaf":
-          "relative justify-start gap-2 border-0 bg-transparent ps-7 pe-2.5 text-start text-body-md text-foreground hover:bg-accent/50 before:absolute before:inset-y-0 before:left-0 before:w-0.5 before:bg-primary before:opacity-0",
+          "relative justify-start gap-2 border-0 bg-transparent ps-7 pe-2.5 text-start text-body-md text-foreground hover:bg-accent/50 before:absolute before:inset-y-0 before:start-0 before:w-0.5 before:bg-primary before:opacity-0",
       },
       size: {
         default:
           "h-8 gap-1.5 px-2.5 has-data-[icon=inline-end]:pe-2 has-data-[icon=inline-start]:ps-2",
-        xs: "h-6 gap-1 px-2 text-body-md has-data-[icon=inline-end]:pe-1.5 has-data-[icon=inline-start]:ps-1.5 [&_svg:not([class*='size-'])]:size-3",
+        xs: "h-6 gap-1 rounded-sm px-2 text-body-md has-data-[icon=inline-end]:pe-1.5 has-data-[icon=inline-start]:ps-1.5 [&_svg:not([class*='size-'])]:size-3",
         sm: "h-7 gap-1 px-2.5 has-data-[icon=inline-end]:pe-1.5 has-data-[icon=inline-start]:ps-1.5 [&_svg:not([class*='size-'])]:size-3.5",
         lg: "h-9 gap-1.5 px-2.5 has-data-[icon=inline-end]:pe-2 has-data-[icon=inline-start]:ps-2",
         icon: "size-8",
-        "icon-2xs": "size-4 p-0 [&_svg:not([class*='size-'])]:size-2.5",
-        "icon-xs": "size-6 [&_svg:not([class*='size-'])]:size-3",
+        "icon-2xs": "size-4 rounded-sm p-0 [&_svg:not([class*='size-'])]:size-2.5",
+        "icon-xs": "size-6 rounded-sm [&_svg:not([class*='size-'])]:size-3",
         "icon-sm": "size-7",
         "icon-lg": "size-9",
         content: "h-auto gap-2 p-0",

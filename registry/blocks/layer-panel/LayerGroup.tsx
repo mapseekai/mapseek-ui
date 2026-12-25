@@ -77,11 +77,12 @@ export function LayerGroup({
           <span className="truncate text-body-md-strong" title={group}>
             {group}
           </span>
-          <span className="text-body-sm text-muted-foreground">{members.length}</span>
+          <span className="text-body-sm tabular-nums text-muted-foreground">{members.length}</span>
         </Button>
         <span className="flex-1" />
         <IconButton
           size="xs"
+          aria-pressed={allVisible}
           label={groupVisibilityLabel}
           tooltip={allVisible ? labels.actions.hideGroup : labels.actions.showGroup}
           onClick={() => {

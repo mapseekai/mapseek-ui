@@ -1,6 +1,7 @@
 import { IconCurrentLocation, IconHome, IconMinus, IconPlus } from "@tabler/icons-react"
 import type { ReactNode } from "react"
 import { Button } from "@/components/ui/button"
+import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip"
 import { cn } from "@/lib/utils"
 import type { MapControlsProps } from "./types"
 
@@ -18,25 +19,26 @@ function MapControlButton({
   return (
     <span
       data-slot="map-control-item"
-      className={cn("group relative inline-flex", divider && "border-t border-border")}
+      className={cn("relative inline-flex", divider && "border-t border-border")}
     >
-      <Button
-        tone="muted"
-        type="button"
-        variant="ghost"
-        size="icon"
-        aria-label={label}
-        onClick={onClick}
-        className="size-8"
-      >
-        {children}
-      </Button>
-      <span
-        role="tooltip"
-        className="pointer-events-none absolute top-1/2 right-[calc(100%+6px)] z-50 -translate-y-1/2 whitespace-nowrap bg-foreground px-2 py-1 text-body-md text-background opacity-0 transition-opacity after:absolute after:top-1/2 after:right-[-4px] after:size-2 after:-translate-y-1/2 after:rotate-45 after:bg-foreground group-hover:opacity-100 group-focus-within:opacity-100"
-      >
-        {label}
-      </span>
+      <Tooltip>
+        <TooltipTrigger
+          render={
+            <Button
+              tone="muted"
+              type="button"
+              variant="ghost"
+              size="icon"
+              aria-label={label}
+              onClick={onClick}
+              className="size-8"
+            >
+              {children}
+            </Button>
+          }
+        />
+        <TooltipContent side="left">{label}</TooltipContent>
+      </Tooltip>
     </span>
   )
 }
@@ -52,8 +54,9 @@ export function MapControls({
 }: MapControlsProps) {
   return (
     <div
+      data-slot="map-controls"
       className={cn(
-        "flex flex-col overflow-hidden rounded-md border border-border bg-card",
+        "flex flex-col overflow-hidden rounded-md border border-border bg-card shadow-xs",
         className,
       )}
     >

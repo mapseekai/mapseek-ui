@@ -38,7 +38,9 @@ function SectionHead({
       <Icon aria-hidden="true" size={11} stroke={1.75} />
       <span>{title}</span>
       {trailing != null && (
-        <span className="ml-auto text-[10px] tracking-normal normal-case">{trailing}</span>
+        <span className="ml-auto text-label-md tabular-nums tracking-normal normal-case">
+          {trailing}
+        </span>
       )}
     </div>
   )

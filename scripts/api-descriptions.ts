@@ -587,6 +587,7 @@ export const COMMON_PROP_DESCRIPTIONS: Readonly<Record<string, BilingualDescript
   showClear: ["是否显示清空按钮", "Whether to show the clear button"],
   showTrigger: ["是否显示展开触发器", "Whether to show the trigger button"],
   showRemove: ["是否显示移除按钮", "Whether to show the remove button"],
+  removeLabel: ["移除按钮的可访问名称", "Accessible label for the remove button"],
   showFullscreen: ["是否显示内置全屏切换按钮", "Whether to show the fullscreen toggle button"],
   showIcon: ["是否显示图标占位", "Whether to display the icon placeholder"],
   showMediaType: ["是否显示附件媒体类型", "Whether to display the attachment media type"],

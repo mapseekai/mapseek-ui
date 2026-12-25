@@ -68,13 +68,16 @@ export const ChainOfThought = memo(
 
     return (
       <ChainOfThoughtContext.Provider value={contextValue}>
-        <div
+        <Collapsible
           data-slot="chain-of-thought"
-          className={cn("not-prose flex w-full flex-col gap-4", className)}
-          {...props}
+          open={isOpen}
+          onOpenChange={setIsOpen}
+          render={
+            <div className={cn("not-prose flex w-full flex-col gap-4", className)} {...props} />
+          }
         >
           {children}
-        </div>
+        </Collapsible>
       </ChainOfThoughtContext.Provider>
     )
   },
@@ -84,31 +87,29 @@ export type ChainOfThoughtHeaderProps = ComponentProps<typeof CollapsibleTrigger
 
 export const ChainOfThoughtHeader = memo(
   ({ className, children, ...props }: ChainOfThoughtHeaderProps) => {
-    const { isOpen, setIsOpen } = useChainOfThought()
+    const { isOpen } = useChainOfThought()
 
     return (
-      <Collapsible onOpenChange={setIsOpen} open={isOpen}>
-        <CollapsibleTrigger
-          data-slot="chain-of-thought-header"
-          className={(state) =>
-            cn(
-              "flex w-full items-center gap-2 text-body-md text-muted-foreground transition-colors hover:text-foreground cursor-pointer",
-              typeof className === "function" ? className(state) : className,
-            )
-          }
-          {...props}
-        >
-          <IconBrain aria-hidden className="size-4 shrink-0" />
-          <span className="flex-1 text-start">{children ?? "Chain of Thought"}</span>
-          <IconChevronDown
-            aria-hidden
-            className={cn(
-              "size-4 shrink-0 motion-safe:transition-transform",
-              isOpen ? "rotate-180" : "rotate-0",
-            )}
-          />
-        </CollapsibleTrigger>
-      </Collapsible>
+      <CollapsibleTrigger
+        data-slot="chain-of-thought-header"
+        className={(state) =>
+          cn(
+            "flex w-full cursor-pointer items-center gap-2 rounded-md text-body-md text-muted-foreground outline-none transition-colors hover:text-foreground focus-visible:ring-(length:--focus-ring-width) focus-visible:ring-ring/20",
+            typeof className === "function" ? className(state) : className,
+          )
+        }
+        {...props}
+      >
+        <IconBrain aria-hidden className="size-4 shrink-0" />
+        <span className="flex-1 text-start">{children ?? "Chain of Thought"}</span>
+        <IconChevronDown
+          aria-hidden
+          className={cn(
+            "size-4 shrink-0 motion-safe:transition-transform",
+            isOpen ? "rotate-180" : "rotate-0",
+          )}
+        />
+      </CollapsibleTrigger>
     )
   },
 )
@@ -186,23 +187,21 @@ export type ChainOfThoughtContentProps = ComponentProps<typeof CollapsibleConten
 
 export const ChainOfThoughtContent = memo(
   ({ className, children, ...props }: ChainOfThoughtContentProps) => {
-    const { isOpen } = useChainOfThought()
+    useChainOfThought()
 
     return (
-      <Collapsible open={isOpen}>
-        <CollapsibleContent
-          data-slot="chain-of-thought-content"
-          className={(state) =>
-            cn(
-              "mt-2 flex flex-col gap-3 outline-none",
-              typeof className === "function" ? className(state) : className,
-            )
-          }
-          {...props}
-        >
-          {children}
-        </CollapsibleContent>
-      </Collapsible>
+      <CollapsibleContent
+        data-slot="chain-of-thought-content"
+        className={(state) =>
+          cn(
+            "mt-2 flex flex-col gap-3 outline-none",
+            typeof className === "function" ? className(state) : className,
+          )
+        }
+        {...props}
+      >
+        {children}
+      </CollapsibleContent>
     )
   },
 )

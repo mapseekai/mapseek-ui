@@ -68,7 +68,12 @@ function FormItem({ className, ...props }: React.ComponentProps<typeof Field>) {
 
   return (
     <FormItemContext.Provider value={{ id }}>
-      <Field {...props} data-slot="form-item" data-invalid={!!error} className={cn(className)} />
+      <Field
+        {...props}
+        data-form-slot="form-item"
+        data-invalid={!!error}
+        className={cn(className)}
+      />
     </FormItemContext.Provider>
   )
 }
@@ -79,7 +84,7 @@ function FormLabel({ className, ...props }: React.ComponentProps<typeof FieldLab
   return (
     <FieldLabel
       {...props}
-      data-slot="form-label"
+      data-form-slot="form-label"
       data-invalid={!!error}
       className={cn(className)}
       htmlFor={formItemId}
@@ -100,11 +105,13 @@ function FormControl({ children }: FormControlProps) {
     .filter(Boolean)
     .join(" ")
   const id = typeof childProps.id === "string" ? childProps.id : formItemId
+  const existingSlot =
+    typeof childProps["data-slot"] === "string" ? childProps["data-slot"] : undefined
 
   return React.cloneElement(children, {
     "aria-describedby": describedBy,
     "aria-invalid": childProps["aria-invalid"] ?? !!error,
-    "data-slot": "form-control",
+    "data-slot": existingSlot ?? "form-control",
     id,
   })
 }

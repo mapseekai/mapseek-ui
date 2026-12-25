@@ -3,6 +3,7 @@
 import {
   IconAlertCircle,
   IconChevronRight,
+  IconCircle,
   IconCircleCheck,
   IconLoader2,
 } from "@tabler/icons-react"
@@ -54,7 +55,7 @@ function SubagentStatusIcon({ status }: { status: SubagentStatus }) {
   if (status === "error") {
     return <IconAlertCircle aria-hidden className="size-4 shrink-0 text-destructive" />
   }
-  return <IconCircleCheck aria-hidden className="size-4 shrink-0 text-muted-foreground" />
+  return <IconCircle aria-hidden className="size-4 shrink-0 text-muted-foreground" />
 }
 
 export type SubagentHeaderProps = ComponentProps<typeof CollapsibleTrigger> & {
@@ -76,7 +77,7 @@ export function SubagentHeader({
       data-slot="subagent-header"
       className={(state) =>
         cn(
-          "group flex w-full cursor-pointer items-center gap-2 px-3 py-2.5 text-start text-body-md-medium transition-colors hover:bg-accent/50",
+          "group flex w-full cursor-pointer items-center gap-2 px-3 py-2.5 text-start text-body-md-medium outline-none transition-colors hover:bg-accent/50 focus-visible:ring-(length:--focus-ring-width) focus-visible:ring-ring/20",
           typeof className === "function" ? className(state) : className,
         )
       }
@@ -160,7 +161,7 @@ export function SubagentRow({
         render={
           <button
             type="button"
-            className="group flex w-full cursor-pointer items-center gap-2 rounded-sm px-2 py-1 text-start text-body-sm transition-colors hover:bg-accent/50"
+            className="group flex w-full cursor-pointer items-center gap-2 rounded-sm px-2 py-1 text-start text-body-sm outline-none transition-colors hover:bg-accent/50 focus-visible:ring-(length:--focus-ring-width) focus-visible:ring-ring/20"
           />
         }
       >

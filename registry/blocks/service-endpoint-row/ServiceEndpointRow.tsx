@@ -94,7 +94,6 @@ export function ServiceEndpointRow({
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={openLabel}
-                  title={openLabel}
                   className={iconButtonVariants({ size: "md" })}
                   onClick={onOpen}
                 >

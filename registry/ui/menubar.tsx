@@ -50,7 +50,7 @@ function MenubarPortal({ ...props }: React.ComponentProps<typeof DropdownMenuPor
 function MenubarTrigger({ className, ...props }: React.ComponentProps<typeof DropdownMenuTrigger>) {
   const classes = (extra?: string) =>
     cn(
-      "flex h-full cursor-pointer items-center rounded-sm px-2 text-body-md-medium text-foreground transition-colors outline-none select-none hover:bg-accent/50 focus-visible:bg-accent/50 focus-visible:ring-(length:--focus-ring-width) focus-visible:ring-ring/20 aria-expanded:bg-selection-bg aria-expanded:text-primary data-popup-open:bg-selection-bg data-popup-open:text-primary",
+      "flex h-full cursor-pointer items-center rounded-sm px-2 text-body-md-medium text-foreground transition-colors outline-none select-none hover:bg-accent/50 focus-visible:bg-accent/50 focus-visible:ring-(length:--focus-ring-width) focus-visible:ring-ring/20 aria-expanded:bg-accent/50 aria-expanded:text-foreground data-popup-open:bg-accent/50 data-popup-open:text-foreground",
       extra,
     )
 

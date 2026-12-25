@@ -43,7 +43,7 @@ function Toast({ className, ...props }: ToastPrimitive.Root.Props) {
       className={cn(
         "group/toast pointer-events-auto absolute right-0 bottom-0 z-[calc(1000-var(--toast-index))] w-full origin-bottom rounded-md border border-border bg-popover text-popover-foreground shadow-(--elevation-popup,0_0_transparent) outline-none select-none will-change-transform focus-visible:border-ring focus-visible:ring-(length:--focus-ring-width) focus-visible:ring-ring/20 data-[type=success]:border-primary data-[type=success]:bg-[color-mix(in_oklch_shorter_hue,var(--primary)_5%,var(--popover))] data-[type=error]:border-destructive data-[type=error]:bg-[color-mix(in_oklch_shorter_hue,var(--destructive)_10%,var(--popover))] data-[type=warning]:border-warning data-[type=warning]:bg-[color-mix(in_oklch_shorter_hue,var(--warning)_10%,var(--popover))] data-[type=info]:border-info data-[type=info]:bg-[color-mix(in_oklch_shorter_hue,var(--info)_10%,var(--popover))]",
         "[--gap:0.75rem] [--height:var(--toast-frontmost-height,var(--toast-height))] [--offset-y:calc(var(--toast-offset-y)*-1+calc(var(--toast-index)*var(--gap)*-1)+var(--toast-swipe-movement-y))] [--peek:0.75rem] [--scale:calc(max(0,1-(var(--toast-index)*0.1)))] [--shrink:calc(1-var(--scale))]",
-        "h-(--height) [transform:translateX(var(--toast-swipe-movement-x))_translateY(calc(var(--toast-swipe-movement-y)-(var(--toast-index)*var(--peek))-(var(--shrink)*var(--height))))_scale(var(--scale))] [transition:transform_500ms_cubic-bezier(0.22,1,0.36,1),opacity_500ms,height_150ms]",
+        "h-(--height) [transform:translateX(var(--toast-swipe-movement-x))_translateY(calc(var(--toast-swipe-movement-y)-(var(--toast-index)*var(--peek))-(var(--shrink)*var(--height))))_scale(var(--scale))] [transition:transform_500ms_cubic-bezier(0.22,1,0.36,1),opacity_500ms,height_150ms] motion-reduce:transition-none",
         "after:absolute after:top-full after:left-0 after:h-[calc(var(--gap)+1px)] after:w-full after:content-[''] data-expanded:h-(--toast-height) data-expanded:[transform:translateX(var(--toast-swipe-movement-x))_translateY(var(--offset-y))] data-limited:opacity-0 data-starting-style:[transform:translateY(150%)] [&[data-ending-style]:not([data-limited]):not([data-swipe-direction])]:[transform:translateY(150%)] data-ending-style:data-[swipe-direction=down]:[transform:translateY(calc(var(--toast-swipe-movement-y)+150%))] data-ending-style:data-[swipe-direction=left]:[transform:translateX(calc(var(--toast-swipe-movement-x)-150%))_translateY(var(--offset-y))] data-ending-style:data-[swipe-direction=right]:[transform:translateX(calc(var(--toast-swipe-movement-x)+150%))_translateY(var(--offset-y))] data-ending-style:data-[swipe-direction=up]:[transform:translateY(calc(var(--toast-swipe-movement-y)-150%))] data-expanded:data-ending-style:data-[swipe-direction=down]:[transform:translateY(calc(var(--toast-swipe-movement-y)+150%))] data-expanded:data-ending-style:data-[swipe-direction=left]:[transform:translateX(calc(var(--toast-swipe-movement-x)-150%))_translateY(var(--offset-y))] data-expanded:data-ending-style:data-[swipe-direction=right]:[transform:translateX(calc(var(--toast-swipe-movement-x)+150%))_translateY(var(--offset-y))] data-expanded:data-ending-style:data-[swipe-direction=up]:[transform:translateY(calc(var(--toast-swipe-movement-y)-150%))]",
         className,
       )}
@@ -57,7 +57,7 @@ function ToastContent({ className, ...props }: ToastPrimitive.Content.Props) {
     <ToastPrimitive.Content
       data-slot="toast-content"
       className={cn(
-        "flex h-full items-center gap-3 overflow-hidden px-3 py-2.5 transition-opacity duration-250 ease-[cubic-bezier(0.22,1,0.36,1)] data-behind:opacity-0 data-expanded:opacity-100",
+        "flex h-full items-center gap-3 overflow-hidden px-3 py-2.5 transition-opacity duration-250 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none data-behind:opacity-0 data-expanded:opacity-100",
         className,
       )}
       {...props}
@@ -96,7 +96,7 @@ function ToastAction({ className, ...props }: ToastPrimitive.Action.Props) {
     <ToastPrimitive.Action
       data-slot="toast-action"
       className={cn(
-        "h-7 shrink-0 rounded-sm border border-border bg-background px-2 text-body-sm-medium text-foreground hover:bg-accent/50 focus-visible:border-ring focus-visible:ring-(length:--focus-ring-width) focus-visible:ring-ring/20",
+        "h-7 shrink-0 rounded-sm border border-border bg-background px-2 text-body-sm-medium text-foreground outline-none hover:bg-accent/50 focus-visible:border-ring focus-visible:ring-(length:--focus-ring-width) focus-visible:ring-ring/20",
         "group-data-[type=success]/toast:border-primary/50 group-data-[type=success]/toast:text-primary group-data-[type=success]/toast:hover:bg-primary/10",
         "group-data-[type=error]/toast:border-destructive/50 group-data-[type=error]/toast:text-destructive group-data-[type=error]/toast:hover:bg-destructive/10",
         "group-data-[type=warning]/toast:border-warning/50 group-data-[type=warning]/toast:text-warning group-data-[type=warning]/toast:hover:bg-warning/10",
@@ -108,13 +108,18 @@ function ToastAction({ className, ...props }: ToastPrimitive.Action.Props) {
   )
 }
 
-function ToastClose({ className, children, ...props }: ToastPrimitive.Close.Props) {
+function ToastClose({
+  className,
+  children,
+  "aria-label": ariaLabel = "Close toast",
+  ...props
+}: ToastPrimitive.Close.Props) {
   return (
     <ToastPrimitive.Close
       data-slot="toast-close"
-      aria-label="Close toast"
+      aria-label={ariaLabel}
       className={cn(
-        "relative flex size-5 shrink-0 items-center justify-center self-start rounded-sm text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-(length:--focus-ring-width) focus-visible:ring-ring/50 after:absolute after:-inset-2 after:content-['']",
+        "relative flex size-5 shrink-0 items-center justify-center self-start rounded-sm text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-(length:--focus-ring-width) focus-visible:ring-ring/20 after:absolute after:-inset-2 after:content-['']",
         className,
       )}
       {...props}

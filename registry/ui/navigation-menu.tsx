@@ -71,7 +71,7 @@ function NavigationMenuTrigger({
     >
       {children}
       <IconChevronDown
-        className="size-3.5 transition-transform duration-150 data-popup-open:rotate-180"
+        className="size-3.5 transition-transform duration-150 in-data-popup-open:rotate-180 motion-reduce:transition-none"
         aria-hidden="true"
       />
     </NavigationMenuPrimitive.Trigger>
@@ -83,7 +83,7 @@ function NavigationMenuContent({ className, ...props }: NavigationMenuPrimitive.
     <NavigationMenuPrimitive.Content
       data-slot="navigation-menu-content"
       className={cn(
-        "h-full w-auto transition-[opacity,transform] duration-150 data-ending-style:opacity-0 data-starting-style:opacity-0",
+        "h-full w-auto transition-[opacity,transform] duration-150 data-ending-style:opacity-0 data-starting-style:opacity-0 motion-reduce:transition-none",
         className,
       )}
       {...props}
@@ -114,7 +114,7 @@ function NavigationMenuPositioner({
       >
         <NavigationMenuPrimitive.Popup
           data-slot="navigation-menu-popup"
-          className="relative shadow-(--elevation-popup,0_0_transparent) h-(--popup-height) w-(--popup-width) origin-(--transform-origin) rounded-lg border border-border bg-popover text-popover-foreground transition-[opacity,transform,width,height] duration-150 data-ending-style:opacity-0 data-starting-style:opacity-0"
+          className="relative shadow-(--elevation-popup,0_0_transparent) h-(--popup-height) w-(--popup-width) origin-(--transform-origin) rounded-lg border border-border bg-popover text-popover-foreground transition-[opacity,transform,width,height] duration-150 data-ending-style:opacity-0 data-starting-style:opacity-0 motion-reduce:transition-none"
         >
           <NavigationMenuPrimitive.Viewport className="relative size-full overflow-hidden" />
         </NavigationMenuPrimitive.Popup>
@@ -128,7 +128,7 @@ function NavigationMenuLink({ className, ...props }: NavigationMenuPrimitive.Lin
     <NavigationMenuPrimitive.Link
       data-slot="navigation-menu-link"
       className={cn(
-        "block rounded-sm px-3 py-2 text-body-md outline-none hover:bg-accent/50 focus:bg-accent/50",
+        "block rounded-sm border border-transparent px-3 py-2 text-body-md outline-none hover:bg-accent/50 focus:bg-accent/50 focus-visible:border-ring focus-visible:ring-(length:--focus-ring-width) focus-visible:ring-ring/20",
         className,
       )}
       {...props}

@@ -108,7 +108,7 @@ export function ProcessingTimeline({ steps, labels, onLogClick }: ProcessingTime
                   </Tag>
                 )}
                 {(step.time || step.duration) && (
-                  <span className="mono flex w-full min-w-0 flex-wrap items-center gap-x-3 gap-y-0.5 text-body-md text-muted-foreground sm:ml-auto sm:w-auto sm:justify-end">
+                  <span className="mono flex w-full min-w-0 flex-wrap items-center gap-x-3 gap-y-0.5 text-body-md tabular-nums text-muted-foreground sm:ml-auto sm:w-auto sm:justify-end">
                     {step.time && (
                       <span className="truncate" title={step.time}>
                         {step.time}
@@ -186,7 +186,7 @@ function ProgressDetail({ step }: { step: TimelineStep }) {
               style={{ width: `${percent}%` }}
             />
           </div>
-          <span className="mono w-16 shrink-0 text-right text-body-md text-muted-foreground">
+          <span className="mono w-16 shrink-0 text-right text-body-md tabular-nums text-muted-foreground">
             {percent.toFixed(2)}%
           </span>
         </div>
@@ -236,7 +236,7 @@ function EventCard({
         <div className="flex min-w-0 flex-wrap items-center justify-between gap-2 sm:ml-auto sm:w-auto sm:shrink-0 sm:flex-col sm:items-end">
           {event.time && (
             <span
-              className="mono min-w-0 break-words text-body-sm text-muted-foreground wrap-anywhere"
+              className="mono min-w-0 break-words text-body-sm tabular-nums text-muted-foreground wrap-anywhere"
               title={event.time}
             >
               {event.time}

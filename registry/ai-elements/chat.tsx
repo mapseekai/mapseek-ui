@@ -104,7 +104,7 @@ export function ChatScrollButton({ className, ...props }: ChatScrollButtonProps)
   return (
     <MessageScrollerButton
       data-slot="chat-scroll-button"
-      className={cn("absolute bottom-3 left-1/2 -translate-x-1/2", className)}
+      className={cn("bottom-3", className)}
       {...props}
     />
   )

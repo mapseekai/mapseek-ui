@@ -17,16 +17,17 @@ it("preserves static overrides of the menu width", () => {
   expect(MenubarContent({ className: "min-w-52" }).props.className).toBe("min-w-52")
 })
 
-it("uses a clean card surface on the menubar and highlights the active trigger", () => {
+it("uses a clean card surface on the menubar and neutral hover highlight on expanded triggers", () => {
   const bar = Menubar({})
   expect(bar.props.className).toContain("bg-card")
   expect(bar.props.className).toContain("gap-0.5")
 
   const trigger = MenubarTrigger({})
-  expect(trigger.props.className).toContain("aria-expanded:bg-selection-bg")
-  expect(trigger.props.className).toContain("aria-expanded:text-primary")
-  expect(trigger.props.className).toContain("data-popup-open:bg-selection-bg")
-  expect(trigger.props.className).toContain("data-popup-open:text-primary")
+  expect(trigger.props.className).toContain("aria-expanded:bg-accent/50")
+  expect(trigger.props.className).toContain("aria-expanded:text-foreground")
+  expect(trigger.props.className).toContain("data-popup-open:bg-accent/50")
+  expect(trigger.props.className).toContain("data-popup-open:text-foreground")
+  expect(trigger.props.className).not.toContain("aria-expanded:bg-selection-bg")
 
   const statefulTrigger = MenubarTrigger({
     className: (state) => (state.open ? "tracking-wide" : "tracking-normal"),
@@ -34,6 +35,6 @@ it("uses a clean card surface on the menubar and highlights the active trigger",
   const resolved = (statefulTrigger.props.className as (state: { open: boolean }) => string)({
     open: true,
   })
-  expect(resolved).toContain("aria-expanded:bg-selection-bg")
+  expect(resolved).toContain("aria-expanded:bg-accent/50")
   expect(resolved).toContain("tracking-wide")
 })

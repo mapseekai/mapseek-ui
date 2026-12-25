@@ -2,9 +2,16 @@
 
 import { IconAlertTriangle, IconTrash } from "@tabler/icons-react"
 import * as React from "react"
-import { cn } from "@/registry/lib/utils"
-import { Button } from "@/registry/ui/button"
-import { Dialog, DialogBody, DialogContent, DialogFooter } from "@/registry/ui/dialog"
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+} from "@/registry/ui/alert-dialog"
 
 export interface ConfirmOptions {
   title: React.ReactNode
@@ -70,45 +77,53 @@ function ConfirmProvider({ children }: { children: React.ReactNode }) {
   return (
     <ConfirmContext.Provider value={confirm}>
       {children}
-      <Dialog
+      <AlertDialog
         open={pending !== null}
         onOpenChange={(open) => {
           if (!open) close(false)
         }}
       >
         {options && (
-          <DialogContent
-            width={420}
-            title={
-              <span className="flex min-h-5 items-center gap-2 leading-none">
+          <AlertDialogContent data-slot="confirm-dialog-content">
+            <AlertDialogHeader>
+              <AlertDialogTitle className="flex items-center gap-2">
                 {isDestructive && (
-                  <IconAlertTriangle size={16} stroke={1.8} className="shrink-0 text-destructive" />
+                  <IconAlertTriangle
+                    aria-hidden="true"
+                    size={16}
+                    stroke={1.8}
+                    className="shrink-0 text-destructive"
+                  />
                 )}
-                <span className="leading-none">{options.title}</span>
-              </span>
-            }
-          >
-            {options.description && (
-              <DialogBody className={cn("text-body-md text-muted-foreground")}>
-                {options.description}
-              </DialogBody>
-            )}
-            <DialogFooter>
-              <Button variant="outline" size="sm" onClick={() => close(false)}>
+                <span>{options.title}</span>
+              </AlertDialogTitle>
+              {options.description && (
+                <AlertDialogDescription>{options.description}</AlertDialogDescription>
+              )}
+            </AlertDialogHeader>
+            <AlertDialogFooter>
+              <AlertDialogCancel size="sm" onClick={() => close(false)}>
                 {options.cancelText ?? "Cancel"}
-              </Button>
-              <Button
+              </AlertDialogCancel>
+              <AlertDialogAction
                 variant={isDestructive ? "destructive" : "default"}
                 size="sm"
                 onClick={() => close(true)}
               >
-                {isDestructive && <IconTrash size={14} stroke={1.8} className="-ml-0.5 shrink-0" />}
+                {isDestructive && (
+                  <IconTrash
+                    aria-hidden="true"
+                    size={14}
+                    stroke={1.8}
+                    className="-ms-0.5 shrink-0"
+                  />
+                )}
                 {options.confirmText ?? (isDestructive ? "Delete" : "Confirm")}
-              </Button>
-            </DialogFooter>
-          </DialogContent>
+              </AlertDialogAction>
+            </AlertDialogFooter>
+          </AlertDialogContent>
         )}
-      </Dialog>
+      </AlertDialog>
     </ConfirmContext.Provider>
   )
 }

@@ -17,12 +17,12 @@ describe("ToggleConfigPopover", () => {
     expect(header).not.toContain("h-4 w-7")
   })
 
-  it("lets the trigger chevron inherit the button state color instead of hardcoding muted gray", async () => {
+  it("lets the trigger chevron inherit the button state color without persistent selected styling", async () => {
     const source = await readFile(resolve(import.meta.dirname, "ToggleConfigPopover.tsx"), "utf8")
     const triggerStart = source.indexOf("<PopoverTrigger")
     const trigger = source.slice(triggerStart, source.indexOf("</Button>", triggerStart))
 
-    expect(trigger).toContain("selected={actualOpen}")
+    expect(trigger).not.toContain("selected={actualOpen}")
     expect(trigger).toContain("<IconChevronDown stroke={2.25} />")
     expect(trigger).not.toContain("text-muted-foreground")
   })

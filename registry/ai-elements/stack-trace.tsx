@@ -412,8 +412,10 @@ export const StackTraceFrames = memo(
               <button
                 type="button"
                 className={cn(
-                  "cursor-pointer text-start underline-offset-2",
-                  onFilePathClick ? "text-info hover:underline" : "text-muted-foreground",
+                  "rounded-sm text-start underline-offset-2 outline-none focus-visible:ring-(length:--focus-ring-width) focus-visible:ring-ring/20 disabled:cursor-default",
+                  onFilePathClick
+                    ? "cursor-pointer text-info hover:underline"
+                    : "text-muted-foreground",
                 )}
                 disabled={!onFilePathClick}
                 onClick={() =>

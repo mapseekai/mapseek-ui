@@ -408,7 +408,7 @@
       "type": "registry:block",
       "title": "MapControls",
       "description": "MapControls block component.",
-      "registryDependencies": ["@mapseek/button", "@mapseek/utils"],
+      "registryDependencies": ["@mapseek/button", "@mapseek/tooltip", "@mapseek/utils"],
       "files": [
         {
           "path": "map-controls/MapControls.tsx",

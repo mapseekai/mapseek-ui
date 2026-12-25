@@ -58,16 +58,17 @@ function PaginationLink({ className, isActive, size = "icon", ...props }: Pagina
 function PaginationPrevious({
   className,
   text = "Previous",
+  "aria-label": ariaLabel,
   ...props
 }: React.ComponentProps<typeof PaginationLink> & { text?: string }) {
   return (
     <PaginationLink
-      aria-label="Go to previous page"
+      aria-label={ariaLabel ?? (text === "Previous" ? "Go to previous page" : text)}
       size="default"
       className={cn("ps-1.5!", className)}
       {...props}
     >
-      <IconChevronLeft data-icon="inline-start" className="rtl:rotate-180" />
+      <IconChevronLeft data-icon="inline-start" className="rtl:rotate-180" aria-hidden="true" />
       <span className="hidden sm:block">{text}</span>
     </PaginationLink>
   )
@@ -76,25 +77,29 @@ function PaginationPrevious({
 function PaginationNext({
   className,
   text = "Next",
+  "aria-label": ariaLabel,
   ...props
 }: React.ComponentProps<typeof PaginationLink> & { text?: string }) {
   return (
     <PaginationLink
-      aria-label="Go to next page"
+      aria-label={ariaLabel ?? (text === "Next" ? "Go to next page" : text)}
       size="default"
       className={cn("pe-1.5!", className)}
       {...props}
     >
       <span className="hidden sm:block">{text}</span>
-      <IconChevronRight data-icon="inline-end" className="rtl:rotate-180" />
+      <IconChevronRight data-icon="inline-end" className="rtl:rotate-180" aria-hidden="true" />
     </PaginationLink>
   )
 }
 
-function PaginationEllipsis({ className, ...props }: React.ComponentProps<"span">) {
+function PaginationEllipsis({
+  className,
+  label = "More pages",
+  ...props
+}: React.ComponentProps<"span"> & { label?: string }) {
   return (
     <span
-      aria-hidden
       data-slot="pagination-ellipsis"
       className={cn(
         "flex size-8 items-center justify-center [&_svg:not([class*='size-'])]:size-4",
@@ -102,8 +107,8 @@ function PaginationEllipsis({ className, ...props }: React.ComponentProps<"span"
       )}
       {...props}
     >
-      <IconDots />
-      <span className="sr-only">More pages</span>
+      <IconDots aria-hidden="true" />
+      <span className="sr-only">{label}</span>
     </span>
   )
 }

@@ -191,6 +191,7 @@ const JsonViewer: React.FC<JsonViewerProps> = ({
 
   return (
     <div
+      data-slot="json-viewer"
       className={cn(
         "relative flex w-full flex-col overflow-hidden rounded-lg border border-border bg-card font-mono text-body-lg leading-6 text-foreground",
         className,

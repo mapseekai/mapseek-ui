@@ -12,4 +12,6 @@ export interface FilterPanelLabels {
   readonly rows: string
   readonly clear: string
   readonly apply: string
+  readonly sqlLabel?: string
+  readonly sqlPlaceholder?: string
 }

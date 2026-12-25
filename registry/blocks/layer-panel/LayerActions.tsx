@@ -52,6 +52,7 @@ export function LayerActions({
       )}
       <IconButton
         size="xs"
+        aria-pressed={layer.visible}
         label={layer.visible ? labels.hideLayer(layer.name) : labels.showLayer(layer.name)}
         tooltip={layer.visible ? labels.actions.hideLayer : labels.actions.showLayer}
         onClick={() => onVisibilityChange(layer.id, !layer.visible)}

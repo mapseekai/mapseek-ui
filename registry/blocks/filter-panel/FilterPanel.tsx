@@ -233,14 +233,15 @@ function FilterPanelBuilder({ ops, className }: { ops: string[]; className?: str
 }
 
 function FilterPanelSql({ keywords, className }: { keywords: string[]; className?: string }) {
-  const { value, onChange } = useFilterPanelContext()
+  const { value, onChange, labels } = useFilterPanelContext()
   return (
     <TabsContent value="sql" className={cn("flex flex-col", className)}>
       <Textarea
         value={value.sql}
         spellCheck={false}
+        aria-label={labels.sqlLabel ?? "SQL"}
         onChange={(e) => patch(value, onChange, { sql: e.target.value })}
-        placeholder='code = "R2" AND area_m2 > 30000'
+        placeholder={labels.sqlPlaceholder ?? 'code = "R2" AND area_m2 > 30000'}
       />
       <div className="mt-1 flex flex-wrap gap-[3px]">
         {keywords.map((kw) => (
@@ -288,7 +289,9 @@ function FilterPanelEstimate({
 }) {
   const { labels } = useFilterPanelContext()
   return (
-    <span className={cn("flex-1 font-mono text-body-sm text-muted-foreground", className)}>
+    <span
+      className={cn("flex-1 font-mono text-body-sm tabular-nums text-muted-foreground", className)}
+    >
       <IconEye size={11} className="mr-1 align-[-1px]" />
       {labels.estimate} <span className="text-primary">{count}</span> / {total} {labels.rows}
     </span>

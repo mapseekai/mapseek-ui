@@ -4,11 +4,14 @@ import type * as React from "react"
 import { cn } from "@/registry/lib/utils"
 
 const alertVariants = cva(
-  "relative grid w-full grid-cols-[auto_1fr] items-start gap-x-2 gap-y-0.5 rounded-lg border px-3 py-2 text-body-md [&>svg]:mt-0.5 [&>svg]:size-4 [&>svg]:shrink-0",
+  "relative grid w-full grid-cols-[0_1fr] items-start gap-y-0.5 rounded-lg border px-3 py-2 text-body-md has-[>svg]:grid-cols-[calc(var(--spacing)*4)_1fr] has-[>svg]:gap-x-2 [&>svg]:mt-0.5 [&>svg]:size-4 [&>svg]:shrink-0",
   {
     variants: {
       variant: {
         default: "border-info/30 bg-info/10 text-info",
+        info: "border-info/30 bg-info/10 text-info",
+        success: "border-primary/30 bg-primary/10 text-primary",
+        warning: "border-warning/30 bg-warning/10 text-warning",
         destructive: "border-destructive/30 bg-destructive/10 text-destructive",
       },
     },
@@ -36,7 +39,11 @@ function Alert({
 
 function AlertTitle({ className, ...props }: React.ComponentProps<"div">) {
   return (
-    <div data-slot="alert-title" className={cn("font-medium leading-none", className)} {...props} />
+    <div
+      data-slot="alert-title"
+      className={cn("col-start-2 font-medium leading-none", className)}
+      {...props}
+    />
   )
 }
 
@@ -44,7 +51,7 @@ function AlertDescription({ className, ...props }: React.ComponentProps<"div">) 
   return (
     <div
       data-slot="alert-description"
-      className={cn("text-body-sm leading-normal", className)}
+      className={cn("col-start-2 text-body-sm leading-normal", className)}
       {...props}
     />
   )

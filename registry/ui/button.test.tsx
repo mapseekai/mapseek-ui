@@ -9,16 +9,12 @@ import { Button, buttonVariants } from "./button"
 
 const expandedVariantClasses = {
   outline: [
-    "aria-expanded:border-primary/55",
-    "aria-expanded:bg-selection-bg",
-    "aria-expanded:text-primary",
+    "aria-expanded:border-border-strong",
+    "aria-expanded:bg-accent/50",
+    "aria-expanded:text-foreground",
   ],
-  secondary: [
-    "aria-expanded:border-primary/45",
-    "aria-expanded:bg-selection-bg",
-    "aria-expanded:text-primary",
-  ],
-  ghost: ["aria-expanded:bg-selection-bg", "aria-expanded:text-primary"],
+  secondary: ["aria-expanded:bg-accent/50", "aria-expanded:text-secondary-foreground"],
+  ghost: ["aria-expanded:bg-accent/50", "aria-expanded:text-foreground"],
 } as const
 
 function expandedClasses(variant: keyof typeof expandedVariantClasses) {
@@ -35,14 +31,15 @@ function expandedClasses(variant: keyof typeof expandedVariantClasses) {
 
 describe("Button expanded state", () => {
   it.each(Object.entries(expandedVariantClasses))(
-    "uses crisp selection emphasis when %s is expanded",
+    "uses neutral hover surface when %s is expanded",
     (variant, expectedClasses) => {
       const classes = expandedClasses(variant as keyof typeof expandedVariantClasses)
 
       for (const expectedClass of expectedClasses) {
         expect(classes).toContain(expectedClass)
       }
-      expect(classes).not.toContain("aria-expanded:bg-accent/50")
+      expect(classes).not.toContain("aria-expanded:bg-selection-bg")
+      expect(classes).not.toContain("aria-expanded:text-primary")
     },
   )
 })

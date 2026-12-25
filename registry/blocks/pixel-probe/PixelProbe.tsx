@@ -136,7 +136,7 @@ export function PixelProbe({
               disabled={isPrevDisabled}
               onClick={onPrev}
             >
-              <IconChevronLeft aria-hidden="true" stroke={1.75} />
+              <IconChevronLeft aria-hidden="true" stroke={1.75} className="rtl:rotate-180" />
             </IconButton>
           )}
           {index != null && (
@@ -152,7 +152,7 @@ export function PixelProbe({
               disabled={isNextDisabled}
               onClick={onNext}
             >
-              <IconChevronRight aria-hidden="true" stroke={1.75} />
+              <IconChevronRight aria-hidden="true" stroke={1.75} className="rtl:rotate-180" />
             </IconButton>
           )}
         </div>

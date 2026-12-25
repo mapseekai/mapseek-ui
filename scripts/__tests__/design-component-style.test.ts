@@ -75,11 +75,11 @@ it("keeps dialog titles on the headline-md typography token", async () => {
   expect(dialog).toContain("font-heading text-headline-md")
 })
 
-it("vertically centers confirm dialog title content in the legacy title row", async () => {
+it("composes confirm dialog on AlertDialog with centered title alignment", async () => {
   const confirmDialog = await readComponent("confirm-dialog")
 
-  expect(confirmDialog).toContain('className="flex min-h-5 items-center gap-2 leading-none"')
-  expect(confirmDialog).not.toContain('className="inline-flex items-center gap-2 leading-none"')
+  expect(confirmDialog).toContain("<AlertDialog")
+  expect(confirmDialog).toContain('<AlertDialogTitle className="flex items-center gap-2">')
 })
 
 it("maps button radio group sizes to the Button height scale", async () => {

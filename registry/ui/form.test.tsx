@@ -39,8 +39,10 @@ describe("Form", () => {
       />,
     )
 
-    expect(html).toContain('data-slot="form-item"')
-    expect(html).toContain('data-slot="form-label"')
+    expect(html).toContain('data-slot="field"')
+    expect(html).toContain('data-form-slot="form-item"')
+    expect(html).toContain('data-slot="field-label"')
+    expect(html).toContain('data-form-slot="form-label"')
     expect(html).toContain('data-slot="form-control"')
     expect(html).toContain('aria-invalid="true"')
     expect(html).toContain('role="alert"')
@@ -61,7 +63,8 @@ describe("Form", () => {
       />,
     )
 
-    expect(html).toContain('data-slot="form-item"')
+    expect(html).toContain('data-slot="field"')
+    expect(html).toContain('data-form-slot="form-item"')
     expect(html).not.toContain('data-slot="form-message"')
   })
 })

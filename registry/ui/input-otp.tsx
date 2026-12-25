@@ -76,7 +76,7 @@ function InputOTPSlot({
       data-slot="input-otp-slot"
       data-active={isActive}
       className={cn(
-        "relative flex size-8 items-center justify-center border-y border-r border-input font-mono text-body-lg tabular-nums transition-colors outline-none first:rounded-s-md first:border-l last:rounded-e-md aria-invalid:border-destructive data-[active=true]:z-10 data-[active=true]:border-ring data-[active=true]:ring-(length:--focus-ring-width) data-[active=true]:ring-ring/20 data-[active=true]:aria-invalid:border-destructive data-[active=true]:aria-invalid:ring-destructive/20 focus-visible:border-ring focus-visible:ring-(length:--focus-ring-width) focus-visible:ring-ring/20",
+        "relative flex size-8 items-center justify-center border-y border-e border-input bg-input-surface font-mono text-body-lg tabular-nums transition-colors outline-none first:rounded-s-md first:border-s last:rounded-e-md aria-invalid:border-destructive dark:aria-invalid:border-destructive/50 data-[active=true]:z-10 data-[active=true]:border-ring data-[active=true]:ring-(length:--focus-ring-width) data-[active=true]:ring-ring/20 data-[active=true]:aria-invalid:border-destructive data-[active=true]:aria-invalid:ring-destructive/20 dark:data-[active=true]:aria-invalid:ring-destructive/40 focus-visible:border-ring focus-visible:ring-(length:--focus-ring-width) focus-visible:ring-ring/20",
         className,
       )}
       {...props}

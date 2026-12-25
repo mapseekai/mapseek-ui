@@ -152,7 +152,7 @@ function ComboboxContent({
         align={align}
         alignOffset={alignOffset}
         anchor={anchor}
-        className="isolate z-3000 outline-none"
+        className="isolate z-50 outline-none"
       >
         <ComboboxPrimitive.Popup
           data-slot="combobox-content"
@@ -265,8 +265,8 @@ function ComboboxChips({
       data-slot="combobox-chips"
       className={cn(
         "flex min-h-8 flex-wrap items-center gap-1 rounded-md border border-input bg-input-surface px-2 py-1 text-body-md transition-colors",
-        "focus-within:border-ring focus-within:ring-3 focus-within:ring-ring/20",
-        "has-aria-invalid:border-destructive has-aria-invalid:ring-3 has-aria-invalid:ring-destructive/20",
+        "focus-within:border-ring focus-within:ring-(length:--focus-ring-width) focus-within:ring-ring/20",
+        "has-aria-invalid:border-destructive has-aria-invalid:ring-(length:--focus-ring-width) has-aria-invalid:ring-destructive/20",
         "dark:has-aria-invalid:border-destructive/50 dark:has-aria-invalid:ring-destructive/40",
         "has-data-[slot=combobox-chip]:px-1",
         className,
@@ -278,15 +278,22 @@ function ComboboxChips({
 
 type ComboboxChipProps = ComboboxPrimitive.Chip.Props & {
   showRemove?: boolean
+  removeLabel?: string
 }
 
-function ComboboxChip({ className, children, showRemove = true, ...props }: ComboboxChipProps) {
+function ComboboxChip({
+  className,
+  children,
+  showRemove = true,
+  removeLabel = "Remove",
+  ...props
+}: ComboboxChipProps) {
   return (
     <ComboboxPrimitive.Chip
       data-slot="combobox-chip"
       className={cn(
         "flex h-5 w-fit items-center justify-center gap-1 whitespace-nowrap rounded-sm bg-muted px-1.5 text-body-sm-medium text-foreground",
-        "has-data-[slot=combobox-chip-remove]:pr-0",
+        "has-data-[slot=combobox-chip-remove]:pe-0",
         "has-disabled:pointer-events-none has-disabled:cursor-not-allowed has-disabled:opacity-50",
         className,
       )}
@@ -295,11 +302,12 @@ function ComboboxChip({ className, children, showRemove = true, ...props }: Comb
       {children}
       {showRemove && (
         <ComboboxPrimitive.ChipRemove
-          className="-ml-1 opacity-50 hover:opacity-100"
+          className="-ms-1 opacity-50 hover:opacity-100"
           data-slot="combobox-chip-remove"
+          aria-label={removeLabel}
           render={
-            <InputGroupButton variant="ghost" size="icon-xs">
-              <IconX className="pointer-events-none" />
+            <InputGroupButton variant="ghost" size="icon-xs" className="size-5">
+              <IconX className="pointer-events-none" aria-hidden="true" />
             </InputGroupButton>
           }
         />

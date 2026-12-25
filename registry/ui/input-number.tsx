@@ -81,7 +81,7 @@ function InputNumber({
       <NumberField.Group
         data-slot="input-number-group"
         className={cn(
-          "relative flex h-8 w-full min-w-0 items-center rounded-md border border-input bg-input-surface transition-colors outline-none has-[[data-slot=input-number-input]:focus-visible]:border-ring has-[[data-slot=input-number-input]:focus-visible]:ring-(length:--focus-ring-width) has-[[data-slot=input-number-input]:focus-visible]:ring-ring/20 has-[[aria-invalid=true]]:border-destructive has-[[aria-invalid=true]]:ring-3 has-[[aria-invalid=true]]:ring-destructive/20 data-disabled:bg-input/50 data-disabled:opacity-50 dark:data-disabled:bg-input/80 dark:has-[[aria-invalid=true]]:ring-destructive/40",
+          "relative flex h-8 w-full min-w-0 items-center rounded-md border border-input bg-input-surface transition-colors outline-none has-[[data-slot=input-number-input]:focus-visible]:border-ring has-[[data-slot=input-number-input]:focus-visible]:ring-(length:--focus-ring-width) has-[[data-slot=input-number-input]:focus-visible]:ring-ring/20 has-[[aria-invalid=true]]:border-destructive has-[[aria-invalid=true]]:ring-(length:--focus-ring-width) has-[[aria-invalid=true]]:ring-destructive/20 data-disabled:bg-input/50 data-disabled:opacity-50 dark:data-disabled:bg-input/80 dark:has-[[aria-invalid=true]]:ring-destructive/40",
           reserveControls && !hasUnit && controls === "inline" && "pe-14",
           reserveControls && !hasUnit && controls === "compact" && "pe-10",
           reserveControls && !hasUnit && controls === "stacked" && "pe-5",

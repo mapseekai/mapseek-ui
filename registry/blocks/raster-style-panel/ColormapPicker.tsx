@@ -60,7 +60,7 @@ export function ColormapPicker({
             value={c}
             disabled={disabled}
             data-selected={active}
-            className="group flex h-auto min-w-0 cursor-pointer flex-col gap-1 rounded-sm border border-transparent p-1 text-foreground outline-none transition-colors focus-visible:ring-3 focus-visible:ring-ring/20 data-checked:bg-selection-bg data-checked:text-primary data-checked:hover:bg-selection-bg data-checked:hover:text-primary disabled:pointer-events-none disabled:opacity-50"
+            className="group flex h-auto min-w-0 cursor-pointer flex-col gap-1 rounded-sm border border-transparent p-1 text-foreground outline-none transition-colors focus-visible:ring-(length:--focus-ring-width) focus-visible:ring-ring/20 data-checked:bg-selection-bg data-checked:text-primary data-checked:hover:bg-selection-bg data-checked:hover:text-primary disabled:pointer-events-none disabled:opacity-50"
           >
             <span
               aria-hidden="true"

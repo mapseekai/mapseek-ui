@@ -46,7 +46,10 @@ function BreadcrumbLink({ className, render, ...props }: useRender.ComponentProp
     defaultTagName: "a",
     props: mergeProps<"a">(
       {
-        className: cn("transition-colors hover:text-foreground", className),
+        className: cn(
+          "rounded-sm outline-none transition-colors hover:text-foreground focus-visible:ring-(length:--focus-ring-width) focus-visible:ring-ring/20",
+          className,
+        ),
       },
       props,
     ),
@@ -80,17 +83,19 @@ function BreadcrumbSeparator({ children, className, ...props }: React.ComponentP
   )
 }
 
-function BreadcrumbEllipsis({ className, ...props }: React.ComponentProps<"span">) {
+function BreadcrumbEllipsis({
+  className,
+  label = "More",
+  ...props
+}: React.ComponentProps<"span"> & { label?: string }) {
   return (
     <span
       data-slot="breadcrumb-ellipsis"
-      role="presentation"
-      aria-hidden="true"
       className={cn("flex size-5 items-center justify-center", className)}
       {...props}
     >
-      <IconDots className="size-4" />
-      <span className="sr-only">More</span>
+      <IconDots className="size-4" aria-hidden="true" />
+      <span className="sr-only">{label}</span>
     </span>
   )
 }

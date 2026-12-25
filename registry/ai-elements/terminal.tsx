@@ -326,6 +326,7 @@ export const TerminalContent = ({ className, children, ...props }: TerminalConte
   return (
     <div
       data-slot="terminal-content"
+      aria-busy={isStreaming || undefined}
       className={cn(
         "max-h-96 overflow-auto bg-muted/20 p-3 font-mono text-body-sm leading-relaxed",
         className,

@@ -12,7 +12,7 @@ function Command({ className, ...props }: React.ComponentProps<typeof CommandPri
     <CommandPrimitive
       data-slot="command"
       className={cn(
-        "flex size-full flex-col overflow-hidden rounded-xl bg-popover p-1 text-popover-foreground ring-1 ring-foreground/10 in-data-[slot=dialog-content]:rounded-none in-data-[slot=dialog-content]:ring-0",
+        "flex size-full flex-col overflow-hidden rounded-lg border border-border bg-popover p-1 text-popover-foreground in-data-[slot=dialog-content]:rounded-none in-data-[slot=dialog-content]:border-0",
         className,
       )}
       {...props}
@@ -54,7 +54,7 @@ function CommandInput({
 }: React.ComponentProps<typeof CommandPrimitive.Input>) {
   return (
     <div data-slot="command-input-wrapper" className="p-1 pb-0">
-      <InputGroup className="h-8 rounded-md border border-border/60 bg-muted/50 shadow-none! *:data-[slot=input-group-addon]:ps-2!">
+      <InputGroup className="h-8 rounded-md border border-border/60 shadow-none! *:data-[slot=input-group-addon]:ps-2!">
         <CommandPrimitive.Input
           data-slot="command-input"
           className={cn(

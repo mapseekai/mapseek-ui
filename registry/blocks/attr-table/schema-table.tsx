@@ -85,8 +85,8 @@ export function SchemaTable({
           getRowKey={(row, i) => row?.name ?? i}
           renderCell={(row, c) =>
             c.name === "name" ? (
-              <span className="flex w-full items-center justify-between gap-2">
-                <span className="font-medium">{row.name}</span>
+              <span className="flex w-full min-w-0 items-center justify-between gap-2">
+                <span className="min-w-0 truncate font-medium">{row.name}</span>
                 <CopyButton
                   content={row.name}
                   aria-label={copyActionLabel}

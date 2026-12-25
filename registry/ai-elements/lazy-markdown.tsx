@@ -64,7 +64,7 @@ export function LazyMessageResponse({
         <button
           type="button"
           data-slot="markdown-retry"
-          className="text-body-sm text-muted-foreground underline underline-offset-4 hover:text-foreground"
+          className="rounded-sm text-body-sm text-muted-foreground underline underline-offset-4 outline-none hover:text-foreground focus-visible:ring-(length:--focus-ring-width) focus-visible:ring-ring/20 disabled:pointer-events-none disabled:opacity-50"
           disabled={response === "retrying"}
           onClick={loadParser}
         >

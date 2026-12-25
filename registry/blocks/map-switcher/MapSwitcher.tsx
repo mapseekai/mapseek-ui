@@ -125,7 +125,7 @@ function MapSwitcherItem({ id, label, image, color }: MapSwitcherItemData) {
         {/* Thumbnail: 76×52px */}
         <span className="flex h-[52px] w-[76px] items-center justify-center overflow-hidden">
           {image ? (
-            <img src={image} alt={label} className="h-full w-full object-cover" />
+            <img src={image} alt="" className="size-full object-cover" />
           ) : (
             <span
               className="flex h-full w-full items-center justify-center font-mono text-label-md text-foreground"

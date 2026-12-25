@@ -168,7 +168,13 @@ export const TestResultsProgress = ({
     >
       {children ?? (
         <>
-          <div className="flex h-2 w-full overflow-hidden rounded-sm bg-muted">
+          <div
+            role="progressbar"
+            aria-valuenow={passedPercent}
+            aria-valuemin={0}
+            aria-valuemax={100}
+            className="flex h-2 w-full overflow-hidden rounded-sm bg-muted"
+          >
             <div className="bg-primary" style={{ width: `${passedPercent}%` }} />
             <div className="bg-destructive" style={{ width: `${failedPercent}%` }} />
           </div>
@@ -268,7 +274,7 @@ export const TestSuiteName = ({ className, children, ...props }: TestSuiteNamePr
       data-slot="test-suite-name"
       className={(state) =>
         cn(
-          "group flex w-full cursor-pointer items-center gap-2 px-3 py-2 text-start text-body-md-medium transition-colors hover:bg-accent/50",
+          "group flex w-full cursor-pointer items-center gap-2 px-3 py-2 text-start text-body-md-medium outline-none transition-colors hover:bg-accent/50 focus-visible:ring-(length:--focus-ring-width) focus-visible:ring-ring/20",
           typeof className === "function" ? className(state) : className,
         )
       }

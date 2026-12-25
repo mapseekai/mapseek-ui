@@ -83,6 +83,9 @@ function CopyButton({
         {...props}
       >
         {icon}
+        <span className="sr-only" aria-live="polite">
+          {copied ? copiedLabel : ""}
+        </span>
       </IconButton>
     )
   }

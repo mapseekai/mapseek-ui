@@ -110,7 +110,6 @@ function ToggleConfigPopover({
             <PopoverTrigger
               render={
                 <Button
-                  selected={actualOpen}
                   tone="muted"
                   type="button"
                   variant="ghost"
@@ -134,8 +133,12 @@ function ToggleConfigPopover({
           className={cn("w-[280px]", contentClassName)}
         >
           <header className="flex h-9 items-center gap-2 border-b border-border px-3">
-            <Icon size={14} className={checked ? "text-primary" : "text-muted-foreground"} />
-            <span className="text-body-md-strong leading-none">{label}</span>
+            <Icon
+              size={14}
+              aria-hidden="true"
+              className={cn("shrink-0", checked ? "text-primary" : "text-muted-foreground")}
+            />
+            <span className="min-w-0 truncate text-body-md-strong leading-none">{label}</span>
             <span className="flex-1" />
             <Switch
               checked={checked}
@@ -144,7 +147,12 @@ function ToggleConfigPopover({
               onCheckedChange={onCheckedChange}
             />
           </header>
-          <div className={cn("transition-opacity duration-150", !checked && "opacity-50")}>
+          <div
+            className={cn(
+              "transition-opacity duration-150 motion-reduce:transition-none",
+              !checked && "opacity-50",
+            )}
+          >
             {children}
           </div>
         </PopoverContent>

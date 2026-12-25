@@ -920,18 +920,18 @@ export const componentApiCatalog: Readonly<Record<string, readonly ComponentApiE
       "props": [
         {
           "name": "variant",
-          "type": "\"link\" | \"default\" | \"destructive\" | \"secondary\" | \"outline\" | \"ghost\" | \"blue\" | \"purple\" | ...",
+          "type": "\"link\" | \"default\" | \"success\" | \"warning\" | \"destructive\" | \"secondary\" | \"outline\" | \"ghost...",
           "enumValues": [
             "\"link\"",
             "\"default\"",
+            "\"success\"",
+            "\"warning\"",
             "\"destructive\"",
             "\"secondary\"",
             "\"outline\"",
             "\"ghost\"",
             "\"blue\"",
-            "\"purple\"",
-            "\"success\"",
-            "\"warning\""
+            "\"purple\""
           ],
           "required": false,
           "descriptionZh": "视觉样式变体",
@@ -7035,9 +7035,12 @@ export const componentApiCatalog: Readonly<Record<string, readonly ComponentApiE
       "props": [
         {
           "name": "variant",
-          "type": "\"default\" | \"destructive\"",
+          "type": "\"default\" | \"info\" | \"success\" | \"warning\" | \"destructive\"",
           "enumValues": [
             "\"default\"",
+            "\"info\"",
+            "\"success\"",
+            "\"warning\"",
             "\"destructive\""
           ],
           "required": false,
@@ -8376,18 +8379,18 @@ export const componentApiCatalog: Readonly<Record<string, readonly ComponentApiE
       "props": [
         {
           "name": "variant",
-          "type": "\"link\" | \"default\" | \"destructive\" | \"secondary\" | \"outline\" | \"ghost\" | \"blue\" | \"purple\" | ...",
+          "type": "\"link\" | \"default\" | \"success\" | \"warning\" | \"destructive\" | \"secondary\" | \"outline\" | \"ghost...",
           "enumValues": [
             "\"link\"",
             "\"default\"",
+            "\"success\"",
+            "\"warning\"",
             "\"destructive\"",
             "\"secondary\"",
             "\"outline\"",
             "\"ghost\"",
             "\"blue\"",
-            "\"purple\"",
-            "\"success\"",
-            "\"warning\""
+            "\"purple\""
           ],
           "required": false,
           "defaultValue": "\"default\"",
@@ -8432,7 +8435,16 @@ export const componentApiCatalog: Readonly<Record<string, readonly ComponentApiE
     },
     {
       "name": "BreadcrumbEllipsis",
-      "props": []
+      "props": [
+        {
+          "name": "label",
+          "type": "string",
+          "required": false,
+          "defaultValue": "\"More\"",
+          "descriptionZh": "可访问名称或标签文本",
+          "descriptionEn": "Accessible label text"
+        }
+      ]
     },
     {
       "name": "BreadcrumbItem",
@@ -12067,6 +12079,14 @@ export const componentApiCatalog: Readonly<Record<string, readonly ComponentApiE
     {
       "name": "ComboboxChip",
       "props": [
+        {
+          "name": "removeLabel",
+          "type": "string",
+          "required": false,
+          "defaultValue": "\"Remove\"",
+          "descriptionZh": "移除按钮的可访问名称",
+          "descriptionEn": "Accessible label for the remove button"
+        },
         {
           "name": "showRemove",
           "type": "boolean",
@@ -20734,7 +20754,16 @@ export const componentApiCatalog: Readonly<Record<string, readonly ComponentApiE
     },
     {
       "name": "PaginationEllipsis",
-      "props": []
+      "props": [
+        {
+          "name": "label",
+          "type": "string",
+          "required": false,
+          "defaultValue": "\"More pages\"",
+          "descriptionZh": "可访问名称或标签文本",
+          "descriptionEn": "Accessible label text"
+        }
+      ]
     },
     {
       "name": "PaginationItem",
@@ -21367,11 +21396,11 @@ export const componentApiCatalog: Readonly<Record<string, readonly ComponentApiE
         },
         {
           "name": "tone",
-          "type": "\"default\" | \"destructive\" | \"warning\"",
+          "type": "\"default\" | \"warning\" | \"destructive\"",
           "enumValues": [
             "\"default\"",
-            "\"destructive\"",
-            "\"warning\""
+            "\"warning\"",
+            "\"destructive\""
           ],
           "required": false,
           "defaultValue": "\"default\"",
@@ -21462,11 +21491,11 @@ export const componentApiCatalog: Readonly<Record<string, readonly ComponentApiE
       "props": [
         {
           "name": "tone",
-          "type": "\"default\" | \"destructive\" | \"warning\"",
+          "type": "\"default\" | \"warning\" | \"destructive\"",
           "enumValues": [
             "\"default\"",
-            "\"destructive\"",
-            "\"warning\""
+            "\"warning\"",
+            "\"destructive\""
           ],
           "required": false,
           "defaultValue": "\"default\"",

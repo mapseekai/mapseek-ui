@@ -177,8 +177,9 @@ function ChartTooltipContent({
 
   return (
     <div
+      data-slot="chart-tooltip"
       className={cn(
-        "grid min-w-32 items-start gap-1.5 rounded-lg border border-border/50 bg-background px-2.5 py-1.5 text-body-md",
+        "grid min-w-32 items-start gap-1.5 rounded-lg border border-border bg-popover px-2.5 py-1.5 text-body-md text-popover-foreground shadow-xs",
         className,
       )}
     >
@@ -196,7 +197,7 @@ function ChartTooltipContent({
               <div
                 key={itemKey}
                 className={cn(
-                  "flex w-full flex-wrap items-stretch gap-2 [&>svg]:h-2.5 [&>svg]:w-2.5 [&>svg]:text-muted-foreground",
+                  "flex w-full flex-wrap items-stretch gap-2 [&>svg]:size-2.5 [&>svg]:text-muted-foreground",
                   indicator === "dot" && "items-center",
                 )}
               >
@@ -278,6 +279,7 @@ function ChartLegendContent({
 
   return (
     <div
+      data-slot="chart-legend"
       className={cn(
         "flex items-center justify-center gap-4",
         verticalAlign === "top" ? "pb-3" : "pt-3",
@@ -294,9 +296,7 @@ function ChartLegendContent({
           return (
             <div
               key={itemKey}
-              className={
-                "flex items-center gap-1.5 [&>svg]:h-3 [&>svg]:w-3 [&>svg]:text-muted-foreground"
-              }
+              className={"flex items-center gap-1.5 [&>svg]:size-3 [&>svg]:text-muted-foreground"}
             >
               {itemConfig?.icon && !hideIcon ? (
                 <itemConfig.icon />

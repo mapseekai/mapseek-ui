@@ -58,9 +58,9 @@ export function AttrInspector({
     >
       {/* Header */}
       <div className="flex shrink-0 items-center border-b border-border">
-        <div className="flex flex-1 items-center gap-1.5 px-3 py-2.5">
-          <IconInfoSquareRounded size={13} className="text-primary" />
-          <span className="text-body-md-medium">{labels.title}</span>
+        <div className="flex min-w-0 flex-1 items-center gap-1.5 px-3 py-2.5">
+          <IconInfoSquareRounded size={13} className="shrink-0 text-primary" aria-hidden="true" />
+          <span className="truncate text-body-md-medium">{labels.title}</span>
         </div>
         {onClose && (
           <Tooltip>
@@ -72,7 +72,6 @@ export function AttrInspector({
                   size="icon"
                   onClick={onClose}
                   aria-label={labels.close}
-                  title={labels.close}
                   className="mr-1 size-8"
                 >
                   <IconX />

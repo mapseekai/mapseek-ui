@@ -189,7 +189,7 @@ function CustomColormapPreview({
         className="h-3.5 w-full rounded-sm border border-primary ring-1 ring-primary"
         style={{ background: gradient }}
       />
-      <span className="font-mono text-[10px] tracking-[0.04em] text-primary">{label}</span>
+      <span className="font-mono text-label-md text-primary">{label}</span>
     </>
   )
 

@@ -144,7 +144,7 @@ export const FileTreeFolder = ({
             <button
               type="button"
               className={cn(
-                "flex w-full cursor-pointer items-center gap-1.5 rounded-sm px-2 py-1 text-start transition-colors hover:bg-accent/50",
+                "flex w-full cursor-pointer items-center gap-1.5 rounded-sm px-2 py-1 text-start outline-none transition-colors hover:bg-accent/50 focus-visible:ring-(length:--focus-ring-width) focus-visible:ring-ring/20",
                 isSelected &&
                   "bg-selection-bg text-primary hover:bg-selection-bg hover:text-primary",
               )}
@@ -168,7 +168,10 @@ export const FileTreeFolder = ({
           <FileTreeName>{name}</FileTreeName>
         </CollapsibleTrigger>
         <CollapsibleContent>
-          <div className="ms-3 border-s border-border ps-2">{children}</div>
+          {/* biome-ignore lint/a11y/useSemanticElements: WAI-ARIA treeitem children container requires role="group", not a form fieldset. */}
+          <div role="group" className="ms-3 border-s border-border ps-2">
+            {children}
+          </div>
         </CollapsibleContent>
       </Collapsible>
     </div>
@@ -204,7 +207,7 @@ export const FileTreeFile = ({
         onClick?.(event)
       }}
       className={cn(
-        "flex w-full cursor-pointer items-center gap-1.5 rounded-sm px-2 py-1 ps-6 text-start transition-colors hover:bg-accent/50",
+        "flex w-full cursor-pointer items-center gap-1.5 rounded-sm px-2 py-1 ps-6 text-start outline-none transition-colors hover:bg-accent/50 focus-visible:ring-(length:--focus-ring-width) focus-visible:ring-ring/20",
         isSelected && "bg-selection-bg text-primary hover:bg-selection-bg hover:text-primary",
         className,
       )}

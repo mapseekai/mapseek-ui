@@ -14,4 +14,6 @@ export const DEFAULT_FILTER_PANEL_LABELS = {
   rows: "行",
   clear: "清空",
   apply: "应用",
+  sqlLabel: "SQL 表达式",
+  sqlPlaceholder: 'code = "R2" AND area_m2 > 30000',
 } satisfies FilterPanelLabels

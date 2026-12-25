@@ -318,13 +318,13 @@ Mapseek uses **Geist Variable** (with system CJK sans-serif fallbacks) for inter
 | `{typography.headline-md}` | 15px | 600 | 1.25 | -0.02em | Dialog and section titles |
 | `{typography.headline-sm}` | 14px | 500 | 1.3 | -0.01em | Card titles and grouped controls |
 | `{typography.body-base}` | 16px | 400 | 1.5 | 0 | Root document scale and prose-oriented surfaces |
-| `{typography.body-lg}` | 13px | 400 | 1.5 | 0 | Prominent interface copy and resource names |
-| `{typography.body-lg-medium}` | 13px | 500 | 1.5 | 0 | Emphasized resource names and identifiers |
-| `{typography.body-md}` | 13px | 400 | 1.3333 | 0 | Content text in tables, fields, and panels; compact (`xs`) button labels |
-| `{typography.body-md-medium}` | 13px | 500 | 1.3333 | 0 | Interactive controls, tabs, badges, and table headers |
-| `{typography.body-md-strong}` | 13px | 600 | 1.3333 | 0 | Panel and section titles within dense surfaces |
-| `{typography.body-sm}` | 11px | 400 | 1.5 | 0 | Metadata, counts, and compact status text |
-| `{typography.body-sm-medium}` | 11px | 500 | 1.5 | 0 | Emphasized metadata and compact table headers |
+| `{typography.body-lg}` | 14px | 400 | 1.5 | 0 | Prominent interface copy and resource names |
+| `{typography.body-lg-medium}` | 14px | 500 | 1.5 | 0 | Emphasized resource names and identifiers |
+| `{typography.body-md}` | 14px | 400 | 1.3333 | 0 | Content text in tables, fields, and panels; compact (`xs`) button labels |
+| `{typography.body-md-medium}` | 14px | 500 | 1.3333 | 0 | Interactive controls, tabs, badges, and table headers |
+| `{typography.body-md-strong}` | 14px | 600 | 1.3333 | 0 | Panel and section titles within dense surfaces |
+| `{typography.body-sm}` | 12px | 400 | 1.5 | 0 | Metadata, counts, and compact status text |
+| `{typography.body-sm-medium}` | 12px | 500 | 1.5 | 0 | Emphasized metadata and compact table headers |
 | `{typography.label-sm}` | 11px | 500 | 1.2 | 0.04em | Compact taxonomy and eyebrow labels |
 | `{typography.label-md}` | 10px | 500 | 1.2 | 0.04em | Short taxonomy and section labels |
 | `{typography.data-display}` | 42px | 600 | 1 | -0.02em | Exceptional data or specimen previews |
@@ -332,7 +332,7 @@ Mapseek uses **Geist Variable** (with system CJK sans-serif fallbacks) for inter
 ### Type Rules
 
 - Use weights 400, 500, and 600. The data-display token is an exception, not a general page-heading style.
-- **Legacy scale naming:** `label-sm` (11px) is intentionally larger than `label-md` (10px) for backward compatibility. Do not swap them by name. `body-lg` and `body-md` share the 13px size and differ only in line height (1.5 vs 1.3333); pick by content density.
+- **Legacy scale naming:** `label-sm` (11px) is intentionally larger than `label-md` (10px) for backward compatibility. Do not swap them by name. `body-lg` and `body-md` share the 14px size and differ only in line height (1.5 vs 1.3333); pick by content density.
 - Apply uppercase tracking only to brief taxonomy or eyebrow labels, never to sentences or buttons.
 - Use tabular numerals for coordinates, statistics, storage, timestamps, and counts.
 - Long identifiers and data values must truncate with a discoverable full value or scroll horizontally; never shrink them into unreadability.
@@ -399,10 +399,10 @@ Mapseek uses a **token-driven micro-radius scale** derived from `--radius` (defa
 
 | Token | Formula | Default | Use |
 |---|---|---:|---|
-| `{rounded.none}` | `0px` | 0px | Edge-flush panels, drawers (`Sheet`), scrollbars, tables, row/grid buttons |
+| `{rounded.none}` | `0px` | 0px | Edge-flush panels, drawers (`Sheet`), scrollbars, row/grid buttons |
 | `{rounded.sm}` | `calc(var(--radius) * 0.5)` | 2px | Checkboxes, badges, tags, kbd, sliders, progress, skeletons, `xs` buttons, menu items |
 | `{rounded.md}` | `var(--radius)` | 4px | Standard buttons, inputs, selects, toggles, tooltips, bubbles, toasts |
-| `{rounded.lg}` | `calc(var(--radius) * 1.5)` | 6px | Cards, popovers, dropdown/context menus, command panels, alerts, artifacts |
+| `{rounded.lg}` | `calc(var(--radius) * 1.5)` | 6px | Cards, tables, popovers, dropdown/context menus, command panels, alerts, artifacts |
 | `{rounded.xl}` | `calc(var(--radius) * 2)` | 8px | Dialogs and alert dialogs |
 | `{rounded.full}` | `9999px` | 9999px | Circular status dots, avatars, radio controls, pill switches, dismiss buttons |
 
@@ -447,7 +447,7 @@ primitives. Do not disable lint or move arbitrary styles into alternate props to
 
 ### Buttons and Actions
 
-- **`button-primary`** is a 32px green action with 13px medium type and 10px horizontal padding. Use one dominant primary action per local task. Hover lowers primary intensity; press can translate by 1px; focus adds a visible ring. The compact 24px `button-xs` is the explicit exception: it uses 13px regular type.
+- **`button-primary`** is a 32px green action with 14px medium type and 10px horizontal padding. Use one dominant primary action per local task. Hover lowers primary intensity; press can translate by 1px; focus adds a visible ring. The compact 24px `button-xs` is the explicit exception: it uses 14px regular type.
 - **Outline, secondary, ghost, and link variants** preserve hierarchy without creating a new action color. `link` is for genuine inline navigation or low-chrome actions.
 - **`button-destructive`** uses a tinted destructive surface, `border-destructive/10` border, and destructive text. Hover raises both surface and border to `hover:bg-destructive/20` and `hover:border-destructive/20`; ask for confirmation when an action is irreversible or difficult to recover.
 - **`button-group`** connects related Button controls on one shared edge. It may be horizontal or vertical, collapses adjacent interior borders, and raises a focused child above its neighbours.
@@ -455,7 +455,7 @@ primitives. Do not disable lint or move arbitrary styles into alternate props to
 
 ### Forms and Selection
 
-- **`input`** is 32px high, square, uses 13px regular type, a 1px input border, 10px horizontal padding, and a transparent light-theme fill. Placeholder text supports, but never replaces, a label.
+- **`input`** is 32px high, uses micro-radius (`{rounded.md}`), 14px regular type, a 1px input border, 10px horizontal padding, and a transparent light-theme fill. Placeholder text supports, but never replaces, a label.
 - **Transparent input contrast contract.** `input`, `textarea`, `input-group` (including the combobox input), `select-trigger`, `native-select`, and `combobox-chips` use `{colors.input-surface}`, so evaluate their text contrast after compositing with the host surface. They may appear only on `background`, `card`, or `popover`, and each supported theme must meet a 4.5:1 text contrast ratio. Do not place them on primary, destructive, imagery, maps, data visualizations, or any unlisted colored surface. `muted` is not an approved host until it is explicitly added to the contrast matrix. Select and combobox popups remain opaque `{colors.popover}` surfaces; individual chips retain their own state fill.
 - **`field`** composes label, description, control, and error. Invalid controls expose `aria-invalid` and visible error copy; `FieldError` announces with `role="alert"`.
 - **`button-radio-group`** is a connected radio selection control. Its default selected state is solid `{colors.primary}` with `{colors.primary-foreground}` text; its `soft` selected state uses `{colors.selection-bg}` with `{colors.primary}` text and remains selected on hover. It supports 24/28/32/36px (`xs`/`sm`/`default`/`lg`) heights.
@@ -465,13 +465,13 @@ primitives. Do not disable lint or move arbitrary styles into alternate props to
 
 ### Containers and Overlays
 
-- **`card`** groups related content with a square 1px ring, 16px default spacing, and a 12px compact variant.
+- **`card`** groups related content with a 1px `{colors.border}` boundary and `{rounded.lg}` radius, 16px default spacing, and a 12px compact variant.
 - **`dialog`** uses `DialogContent → DialogHeader / DialogBody / DialogFooter`, 16px padding, a readable title, and end-aligned footer actions that stack on narrow screens.
 - **`sheet`** serves long editing or detail workflows; **popover**, **dropdown**, **context menu**, **command**, and **tooltip** offer local floating choices without obscuring the active task.
 
 ### Data and Domain Blocks
 
-- **`table`** is bordered and horizontally scrollable. Its header is 40px high; compact cells preserve readable 13px regular data type, while headers use 13px medium type.
+- **`table`** is bordered and horizontally scrollable. Its header is 40px high; compact cells preserve readable 14px regular data type, while headers use 14px medium type.
 - **`badge`** is 20px high with 8px horizontal padding and holds short, high-emphasis states or counts. The default surface is primary green with primary-foreground text; `secondary`, tinted `destructive`, `outline` (primary border and text), `ghost`, and `link` variants cover the remaining hierarchy.
 - **`tag`** is a Badge-derived, static short-text label for low-noise categories, brief metadata, and lightweight state. Its `xs`/`sm`/`default`/`lg`/`xl` heights are 12px, 16px, 20px, 24px, and 28px. It uses soft tinted outlines supporting category colors (`green`/`blue`/`yellow`/`orange`/`purple`/`cyan`/`gray`) plus semantic `info` and `destructive` tones. This is a label exception to the 24–40px control-height scale; every tier retains zero radius and scales padding, gap, and direct SVG dimensions together. Do not put long values in a Tag, and do not use it as a link or button.
 - **Choosing `Badge` vs `Tag`.** Pick `Badge` when a short status or counter needs high emphasis; pick `Tag` for static taxonomy, metadata, and soft semantic status labels that should stay quiet alongside dense content.
@@ -481,7 +481,7 @@ primitives. Do not disable lint or move arbitrary styles into alternate props to
 
 ### Chat and AI Elements
 
-- **Chat primitives** (`MessageScroller`, `Message`, `Bubble`, `Attachment`, `Marker`) and **`registry/ai-elements/*`** (`Conversation`, `PromptInput`, `Reasoning`, `Plan`, `Tool`, `Task`, `Queue`, `Sources`, `InlineCitation`, `Confirmation`, `CodeBlock`, `Shimmer`) inherit the zero-radius, 1px-border, monospaced contract. Apply `wrap-anywhere` or `wrap-break-word` on message and tool bodies so long coordinates, file paths, and JSON never overflow.
+- **Chat primitives** (`MessageScroller`, `Message`, `Bubble`, `Attachment`, `Marker`) and **`registry/ai-elements/*`** (`Conversation`, `PromptInput`, `Reasoning`, `Plan`, `Tool`, `Task`, `Queue`, `Sources`, `InlineCitation`, `Confirmation`, `CodeBlock`, `Shimmer`) inherit the micro-radius, 1px-border, monospaced contract. Apply `wrap-anywhere` or `wrap-break-word` on message and tool bodies so long coordinates, file paths, and JSON never overflow.
 - **Conversation structure.** Compose threads with `MessageScroller` + `Message` + `Bubble` (using `align` and `variant` for speaker and semantic tone), files with `Attachment`, and system notes or dividers with `Marker`.
 - **Collapsible process blocks.** Keep `Reasoning`, `Tool`, `Task`, `Plan`, `Queue`, and `Sources` compact with clear status semantics and persistent expand/collapse affordances.
 - **Streaming shimmer.** `Shimmer` reuses `@keyframes mapseek-ai-shimmer` from `registry/theme/registry.json` and must preserve `motion-safe` and `forced-colors` fallbacks.

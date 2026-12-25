@@ -18,15 +18,16 @@ vi.mock("@/registry/ui/input-group", () => ({
 import { Command, CommandInput } from "./command"
 
 describe("Command", () => {
-  it("owns a visible boundary when used standalone", () => {
+  it("owns a visible border boundary when used standalone", () => {
     const command = Command({}) as ReactElement<{ className: string }>
     const classes = command.props.className.split(/\s+/)
 
-    expect(classes).toContain("ring-1")
-    expect(classes).toContain("ring-foreground/10")
+    expect(classes).toContain("border")
+    expect(classes).toContain("border-border")
+    expect(classes).not.toContain("ring-1")
   })
 
-  it("uses the inset muted search box treatment from base-nova", () => {
+  it("uses the transparent search input treatment without muted fill", () => {
     const wrapper = CommandInput({}) as ReactElement<{
       children: ReactElement<{ className: string }>
     }>
@@ -34,7 +35,7 @@ describe("Command", () => {
     const classes = inputGroup.props.className.split(/\s+/)
 
     expect(classes).toContain("rounded-md")
-    expect(classes).toContain("bg-muted/50")
+    expect(classes).not.toContain("bg-muted/50")
     expect(classes).toContain("border-border/60")
   })
 })

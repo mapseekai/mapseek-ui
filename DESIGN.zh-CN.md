@@ -318,13 +318,13 @@ Mapseek 将 **Geist Variable**（搭配中文系统黑体回退）作为 UI 正�
 | `{typography.headline-md}` | 15px | 600 | 1.25 | -0.02em | 弹窗和章节标题 |
 | `{typography.headline-sm}` | 14px | 500 | 1.3 | -0.01em | 卡片标题和成组控件 |
 | `{typography.body-base}` | 16px | 400 | 1.5 | 0 | 根文档尺度和偏正文表面 |
-| `{typography.body-lg}` | 13px | 400 | 1.5 | 0 | 显著界面文案和资源名称 |
-| `{typography.body-lg-medium}` | 13px | 500 | 1.5 | 0 | 强调的资源名称和标识符 |
-| `{typography.body-md}` | 13px | 400 | 1.3333 | 0 | 表格、字段和面板中的内容文字；紧凑的 `button-xs` 标签 |
-| `{typography.body-md-medium}` | 13px | 500 | 1.3333 | 0 | 交互控件、标签页、徽章和表头 |
-| `{typography.body-md-strong}` | 13px | 600 | 1.3333 | 0 | 密集面板中的面板和区块标题 |
-| `{typography.body-sm}` | 11px | 400 | 1.5 | 0 | 元数据、计数和紧凑状态文本 |
-| `{typography.body-sm-medium}` | 11px | 500 | 1.5 | 0 | 强调的元数据和紧凑表头 |
+| `{typography.body-lg}` | 14px | 400 | 1.5 | 0 | 显著界面文案和资源名称 |
+| `{typography.body-lg-medium}` | 14px | 500 | 1.5 | 0 | 强调的资源名称和标识符 |
+| `{typography.body-md}` | 14px | 400 | 1.3333 | 0 | 表格、字段和面板中的内容文字；紧凑的 `button-xs` 标签 |
+| `{typography.body-md-medium}` | 14px | 500 | 1.3333 | 0 | 交互控件、标签页、徽章和表头 |
+| `{typography.body-md-strong}` | 14px | 600 | 1.3333 | 0 | 密集面板中的面板和区块标题 |
+| `{typography.body-sm}` | 12px | 400 | 1.5 | 0 | 元数据、计数和紧凑状态文本 |
+| `{typography.body-sm-medium}` | 12px | 500 | 1.5 | 0 | 强调的元数据和紧凑表头 |
 | `{typography.label-sm}` | 11px | 500 | 1.2 | 0.04em | 紧凑分类和眉线标签 |
 | `{typography.label-md}` | 10px | 500 | 1.2 | 0.04em | 简短分类和章节标签 |
 | `{typography.data-display}` | 42px | 600 | 1 | -0.02em | 特殊数据或样张预览 |
@@ -332,7 +332,7 @@ Mapseek 将 **Geist Variable**（搭配中文系统黑体回退）作为 UI 正�
 ### Type Rules
 
 - 使用 400、500、600 字重。data-display 是例外，不是通用页面标题样式。
-- **既有字阶命名说明：** `label-sm`（11px）大于 `label-md`（10px）属于既有兼容性命名，请勿按字面大小反选；`body-lg` 与 `body-md` 同为 13px，仅行高不同（1.5 vs 1.3333），按内容密度选用。
+- **既有字阶命名说明：** `label-sm`（11px）大于 `label-md`（10px）属于既有兼容性命名，请勿按字面大小反选；`body-lg` 与 `body-md` 同为 14px，仅行高不同（1.5 vs 1.3333），按内容密度选用。
 - 大写字距仅用于简短分类或眉题，不能用于句子或按钮。
 - 坐标、统计、存储量、时间戳和计数使用等宽数字。
 - 长标识符和数据值必须以可发现的完整值截断，或允许横向滚动；不得缩小到不可读。
@@ -399,10 +399,10 @@ Mapseek 使用**由 Token 驱动的微圆角体系**，基于 `--radius`（默�
 
 | 令牌 | 公式 | 默认值 | 用途 |
 |---|---|---:|---|
-| `{rounded.none}` | `0px` | 0px | 贴边面板、抽屉（`Sheet`）、滚动条、表格、数据行/网格按钮 |
+| `{rounded.none}` | `0px` | 0px | 贴边面板、抽屉（`Sheet`）、滚动条、数据行/网格按钮 |
 | `{rounded.sm}` | `calc(var(--radius) * 0.5)` | 2px | 复选框、Badge、Tag、Kbd、滑块、进度条、骨架屏、`xs` 按钮、菜单项 |
 | `{rounded.md}` | `var(--radius)` | 4px | 标准按钮、输入框、选择框、Toggle、Tooltip、消息气泡、Toast |
-| `{rounded.lg}` | `calc(var(--radius) * 1.5)` | 6px | 卡片、Popover、下拉/右键菜单、Command 面板、Alert、Artifact |
+| `{rounded.lg}` | `calc(var(--radius) * 1.5)` | 6px | 卡片、表格、Popover、下拉/右键菜单、Command 面板、Alert、Artifact |
 | `{rounded.xl}` | `calc(var(--radius) * 2)` | 8px | Dialog 与 AlertDialog |
 | `{rounded.full}` | `9999px` | 9999px | 圆形状态点、头像、Radio、胶囊 Switch、关闭圆标 |
 
@@ -446,7 +446,7 @@ Mapseek 使用**由 Token 驱动的微圆角体系**，基于 `--radius`（默�
 
 ### Buttons and Actions
 
-- **`button-primary`** 是高 32px、13px/500 字重、10px 水平内边距的绿色动作；每个局部任务仅有一个主导动作。Hover 降低主色强度，按下可下移 1px，焦点应有可见 ring。紧凑的 24px `button-xs` 是明确例外，使用 13px/400 字重。
+- **`button-primary`** 是高 32px、14px/500 字重、10px 水平内边距的绿色动作；每个局部任务仅有一个主导动作。Hover 降低主色强度，按下可下移 1px，焦点应有可见 ring。紧凑的 24px `button-xs` 是明确例外，使用 14px/400 字重。
 - **outline、secondary、ghost、link 变体**在不创建新动作色的前提下保持层级；`link` 仅用于真实行内导航或低框架动作。
 - **`button-destructive`** 使用浅色危险表面、`border-destructive/10` 边框与危险文字；hover 时表面与边框同时提升为 `hover:bg-destructive/20` 和 `hover:border-destructive/20`。结果不可逆或难以恢复时要求确认。
 - **`button-group`** 以共用边缘连接相关 Button 控件；可横向或纵向排列，折叠相邻内部边框，并将获得焦点的子项提升至相邻项之上。
@@ -454,7 +454,7 @@ Mapseek 使用**由 Token 驱动的微圆角体系**，基于 `--radius`（默�
 
 ### Forms and Selection
 
-- **`input`** 高 32px、方形、13px/400 字重、1px 输入边界、10px 水平内边距，并使用透明的亮色主题填充；placeholder 提供辅助，不能取代标签。
+- **`input`** 高 32px、微圆角（`{rounded.md}`）、14px/400 字重、1px 输入边界、10px 水平内边距，并使用透明的亮色主题填充；placeholder 提供辅助，不能取代标签。
 - **透明输入框对比度契约。** `input`、`textarea`、`input-group`（包括 combobox 输入框）、`select-trigger`、`native-select` 和 `combobox-chips` 使用 `{colors.input-surface}`，因此文字对比度必须在与承载表面合成后评估。它们只能置于 `background`、`card` 或 `popover`；每个支持主题中，文字对比度矩阵必须达到 4.5:1。不得置于 primary、destructive、影像、地图、数据可视化或其他未列出的彩色表面。`muted` 在显式加入对比度矩阵前不属于允许承载表面。Select 与 Combobox 的弹层继续使用不透明的 `{colors.popover}` 表面；单个 chip 保留自身的状态填充。
 - **`field`** 组合标签、说明、控件和错误信息；无效控件应暴露 `aria-invalid` 和可见错误文案；`FieldError` 通过 `role="alert"` 宣告。
 - **`button-radio-group`** 是相连的单选选择控件。`default` 的选中态为实心 `{colors.primary}` 与 `{colors.primary-foreground}` 文字；`soft` 的选中态使用 `{colors.selection-bg}` 与 `{colors.primary}` 文字，并在 hover 时保持选中态。它支持 24/28/32/36px 的 `xs`/`sm`/`default`/`lg` 高度。
@@ -464,13 +464,13 @@ Mapseek 使用**由 Token 驱动的微圆角体系**，基于 `--radius`（默�
 
 ### Containers and Overlays
 
-- **`card`** 使用方形 1px ring 组织相关内容，默认间距 16px，紧凑变体 12px。
+- **`card`** 使用 `{rounded.lg}` 微圆角与 1px `{colors.border}` 边框组织相关内容，默认间距 16px，紧凑变体 12px。
 - **`dialog`** 使用 `DialogContent → DialogHeader / DialogBody / DialogFooter`，16px 内边距、易读标题和末端对齐 footer 动作；窄屏时动作纵向堆叠。
 - **`sheet`** 承载长编辑或详情工作流；**popover、dropdown、context menu、command、tooltip** 提供局部浮动选择且不遮蔽当前任务。
 
 ### Data and Domain Blocks
 
-- **`table`** 有边界并可横向滚动；表头高 40px，紧凑单元格使用可读的 13px/400 数据字体，表头使用 13px/500 字重。
+- **`table`** 有边界并可横向滚动；表头高 40px，紧凑单元格使用可读的 14px/400 数据字体，表头使用 14px/500 字重。
 - **`badge`** 高 20px、水平内边距 8px，仅承载短促的高强调状态或计数。默认表面为品牌绿底配反白文字；`secondary`、着色 `destructive`、`outline`（primary 描边与文字）、`ghost`、`link` 变体覆盖其余层级。
 - **`tag`** 基于 Badge 改造，是用于低干扰分类、简短元数据和轻量状态的静态短文本标签。`xs`/`sm`/`default`/`lg`/`xl` 高度依次为 12px、16px、20px、24px、28px。默认使用柔和浅底描边，支持分类色（`green`/`blue`/`yellow`/`orange`/`purple`/`cyan`/`gray`）以及语义色 `info`、`destructive`。这是 24–40px 控件高度体系之外的标签例外；每档保持零圆角，并同步调整内边距、间距和直接 SVG 尺寸。不得在 Tag 中放置长值，也不得将其用作链接或按钮。
 - **`Badge` 与 `Tag` 的选用边界。** 短状态或计数需要高强调时选 `Badge`；在密集内容旁承载静态分类、元数据或柔和语义状态标签时选 `Tag`。
@@ -480,7 +480,7 @@ Mapseek 使用**由 Token 驱动的微圆角体系**，基于 `--radius`（默�
 
 ### 对话与 AI 组件
 
-- **Chat 原语**（`MessageScroller`、`Message`、`Bubble`、`Attachment`、`Marker`）与 **`registry/ai-elements/*`**（`Conversation`、`PromptInput`、`Reasoning`、`Plan`、`Tool`、`Task`、`Queue`、`Sources`、`InlineCitation`、`Confirmation`、`CodeBlock`、`Shimmer`）沿用零圆角、1px 边界、等宽字体的全站契约。消息与工具正文启用 `wrap-anywhere` 或 `wrap-break-word`，防止长坐标、路径与 JSON 溢出。
+- **Chat 原语**（`MessageScroller`、`Message`、`Bubble`、`Attachment`、`Marker`）与 **`registry/ai-elements/*`**（`Conversation`、`PromptInput`、`Reasoning`、`Plan`、`Tool`、`Task`、`Queue`、`Sources`、`InlineCitation`、`Confirmation`、`CodeBlock`、`Shimmer`）沿用微圆角、1px 边界、等宽字体的全站契约。消息与工具正文启用 `wrap-anywhere` 或 `wrap-break-word`，防止长坐标、路径与 JSON 溢出。
 - **对话结构。** 会话使用 `MessageScroller` + `Message` + `Bubble`（通过 `align` 与 `variant` 表达角色和语义），文件使用 `Attachment`，系统分隔或注记使用 `Marker`。
 - **折叠式过程块。** `Reasoning`、`Tool`、`Task`、`Plan`、`Queue`、`Sources` 保持紧凑信息密度、明确状态语义与持久的展开/收起交互。
 - **流式扫光。** `Shimmer` 复用 `registry/theme/registry.json` 中的 `@keyframes mapseek-ai-shimmer`，并强制保留 `motion-safe` 与 `forced-colors` 降级。

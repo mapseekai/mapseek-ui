@@ -648,12 +648,7 @@
       "title": "Confirm Dialog",
       "description": "Promise-based confirmation dialog.",
       "categories": ["overlay"],
-      "registryDependencies": [
-        "@mapseek/theme",
-        "@mapseek/button",
-        "@mapseek/dialog",
-        "@mapseek/utils"
-      ],
+      "registryDependencies": ["@mapseek/theme", "@mapseek/alert-dialog"],
       "dependencies": ["@tabler/icons-react"],
       "files": [
         {

@@ -60,11 +60,11 @@ function DialogContent({
   const classes = (extra?: string) =>
     cn(
       "shadow-(--elevation-modal,0_0_transparent)",
-      "fixed top-1/2 inset-s-1/2 z-50 grid w-full max-w-[calc(100%-2rem)] -translate-x-1/2 rtl:translate-x-1/2 -translate-y-1/2 rounded-xl bg-popover text-body-md/relaxed text-popover-foreground ring-1 ring-foreground/10 duration-100 outline-none sm:max-w-sm data-open:animate-in data-open:fade-in-0 data-open:zoom-in-95 data-closed:animate-out data-closed:fade-out-0 data-closed:zoom-out-95 motion-reduce:data-open:animate-none motion-reduce:data-closed:animate-none motion-reduce:transition-none",
+      "fixed top-1/2 inset-s-1/2 z-50 grid w-full max-w-[calc(100%-2rem)] -translate-x-1/2 rtl:translate-x-1/2 -translate-y-1/2 rounded-lg border border-border bg-popover text-body-md/relaxed text-popover-foreground duration-100 outline-none sm:max-w-sm data-open:animate-in data-open:fade-in-0 data-open:zoom-in-95 data-closed:animate-out data-closed:fade-out-0 data-closed:zoom-out-95 motion-reduce:data-open:animate-none motion-reduce:data-closed:animate-none motion-reduce:transition-none",
       title ? "gap-0 p-0" : "gap-4 p-4",
       width && "sm:max-w-none",
       variant === "flush" && "gap-0 p-0",
-      variant === "panel" && "gap-0 border bg-background p-0",
+      variant === "panel" && "gap-0 bg-background p-0",
       extra,
     )
   return (
@@ -111,7 +111,13 @@ function DialogContent({
 }
 
 function DialogBody({ className, ...props }: React.ComponentProps<"div">) {
-  return <div className={cn("in-data-[layout=legacy]:p-4", className)} {...props} />
+  return (
+    <div
+      data-slot="dialog-body"
+      className={cn("in-data-[layout=legacy]:p-4", className)}
+      {...props}
+    />
+  )
 }
 
 /**

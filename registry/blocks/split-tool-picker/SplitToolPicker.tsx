@@ -97,7 +97,6 @@ function SplitToolPicker({
         <PopoverTrigger
           render={
             <Button
-              selected={open}
               tone="muted"
               type="button"
               variant="ghost"
@@ -150,7 +149,9 @@ function SplitToolPicker({
                     )}
                   />
                   <span className="min-w-0 flex-1">
-                    <span className="block text-body-md-medium leading-none">{item.label}</span>
+                    <span className="block truncate text-body-md-medium leading-none">
+                      {item.label}
+                    </span>
                     {item.description ? (
                       <span className="mt-1 block truncate text-body-sm leading-none text-muted-foreground">
                         {item.description}
@@ -159,7 +160,7 @@ function SplitToolPicker({
                   </span>
                   <span className="mt-0.5 flex shrink-0 items-center gap-1.5">
                     {item.hint ? (
-                      <span className="font-mono text-[10px] font-medium text-muted-foreground">
+                      <span className="font-mono text-label-md text-muted-foreground">
                         {item.hint}
                       </span>
                     ) : null}
@@ -168,7 +169,7 @@ function SplitToolPicker({
                       size={14}
                       stroke={2}
                       className={cn(
-                        "shrink-0 text-primary transition-opacity",
+                        "shrink-0 text-primary transition-opacity motion-reduce:transition-none",
                         selected ? "opacity-100" : "opacity-0",
                       )}
                     />

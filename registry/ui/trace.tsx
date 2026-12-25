@@ -10,7 +10,7 @@ function Trace({ className, ...props }: React.ComponentProps<"div">) {
     <div
       data-slot="trace"
       className={cn(
-        "flex w-full min-w-0 flex-col gap-2 *:has-[>[data-slot=trace-line]]:flex *:has-[>[data-slot=trace-line]]:w-fit *:has-[>[data-slot=trace-line]]:max-w-full *:has-[>[data-slot=trace-line]]:min-w-0 *:has-[>[data-slot=trace-line]]:rounded-md *:has-[>[data-slot=trace-line]]:text-start *:has-[>[data-slot=trace-line]]:outline-none *:has-[>[data-slot=trace-line]]:focus-visible:ring-(length:--focus-ring-width) *:has-[>[data-slot=trace-line]]:focus-visible:ring-ring/20",
+        "flex w-full min-w-0 flex-col gap-2 text-body-md *:has-[>[data-slot=trace-line]]:flex *:has-[>[data-slot=trace-line]]:w-fit *:has-[>[data-slot=trace-line]]:max-w-full *:has-[>[data-slot=trace-line]]:min-w-0 *:has-[>[data-slot=trace-line]]:rounded-md *:has-[>[data-slot=trace-line]]:text-start *:has-[>[data-slot=trace-line]]:outline-none *:has-[>[data-slot=trace-line]]:focus-visible:ring-(length:--focus-ring-width) *:has-[>[data-slot=trace-line]]:focus-visible:ring-ring/20",
         className,
       )}
       {...props}
@@ -91,7 +91,7 @@ function TraceCollapsible({
       data-slot="trace-collapsible"
       className={(state) =>
         cn(
-          "flex w-full flex-col min-w-0",
+          "flex w-full flex-col text-body-md min-w-0",
           typeof className === "function" ? className(state) : className,
         )
       }
@@ -138,7 +138,7 @@ function TraceCollapsibleContent({
       <div
         data-slot="trace-collapsible-content-inner"
         className={cn(
-          "mt-2 mb-1 ms-[calc(--spacing(2)-1px)] min-w-0 border-s pe-1 ps-4 leading-relaxed wrap-break-word text-muted-foreground",
+          "mt-2 mb-1 ms-[calc(--spacing(2)-1px)] min-w-0 border-s pe-1 ps-4 text-body-md leading-relaxed wrap-break-word text-muted-foreground",
           className,
         )}
       >

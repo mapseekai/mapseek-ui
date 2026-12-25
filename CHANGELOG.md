@@ -2,6 +2,19 @@
 
 本项目通过 GitHub Pages 与 shadcn Registry 分发，版本号与 Git Tag 对应。
 
+## [0.1.2] - 2026-12-25
+
+本次版本针对组件预览验收发现的视觉与交互细节进行了统一打磨。
+
+### 优化与修复
+
+- **菜单与选择项选中态与间距统一**：
+  - `DropdownMenuCheckboxItem`、`DropdownMenuRadioItem`（默认变体）、`ContextMenuCheckboxItem`、`ContextMenuRadioItem` 与 `SelectItem` 统一对齐 `ComboboxItem` 的选中态（`bg-selection-bg` + `text-primary`，右侧对勾为 `text-primary`）；
+  - `DropdownMenu`、`ContextMenu`、`Select`、`Combobox` 列表与分组统一添加 `flex flex-col gap-0.5`（2px 微间隙），消除悬停项与相邻选中项的底色粘连。
+- **小尺寸控件圆角统一**：将 `Button`、`IconButton`、`Input`、`Select` 的 `xs` 档位统一回 `rounded-md`（4px），并同步更新 `DESIGN.md` / `DESIGN.zh-CN.md`，与同面板其他控件保持一致。
+- **`ColorPicker` 百分比输入防遮挡**：加宽 `PercentageInput` 至 `w-16` 并为 `%` 预留 `pe-5`，统一 `font-mono tabular-nums` 与 `focus-visible:z-10`，修复三位数 `100%` 被左侧输入框及焦点环遮挡的问题。
+- **`Switch` 垂直居中对齐**：将 `default` 轨道高度由 `18.4px` 调整为精确整数 `18px`，消除 `0.4px` 亚像素舍入导致的圆球偏下问题。
+
 ## [0.1.1] - 2026-12-25
 
 本次版本围绕全量 118 个组件进行了系统性设计规范审查与一致性收敛，对齐了 shadcn/ui Base UI 规范、WCAG 2.1 AA / WAI-ARIA 标准与 `DESIGN.md` 设计契约。

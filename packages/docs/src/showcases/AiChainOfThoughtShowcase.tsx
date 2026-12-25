@@ -28,7 +28,7 @@ export function AiChainOfThoughtOverviewDemo({ locale = "zh-CN" }: LocalizedDemo
         }
 
   return (
-    <div className="mx-auto w-full max-w-xl rounded-lg border border-border bg-card p-4">
+    <div className="mx-auto w-full max-w-xl">
       <ChainOfThought defaultOpen>
         <ChainOfThoughtHeader>{copy.header}</ChainOfThoughtHeader>
         <ChainOfThoughtContent>

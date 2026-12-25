@@ -46,16 +46,12 @@ export function SourcesTrigger({ className, children, count, ...props }: Sources
       data-slot="sources-trigger"
       {...props}
     >
-      {children ?? (
-        <TraceLine>
-          <TraceIcon>
-            <IconBook2 />
-          </TraceIcon>
-          <TraceTitle>
-            {count} {count === 1 ? "source" : "sources"}
-          </TraceTitle>
-        </TraceLine>
-      )}
+      <TraceLine>
+        <TraceIcon>
+          <IconBook2 />
+        </TraceIcon>
+        <TraceTitle>{children ?? `${count} ${count === 1 ? "source" : "sources"}`}</TraceTitle>
+      </TraceLine>
     </TraceCollapsibleTrigger>
   )
 }

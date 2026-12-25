@@ -1,4 +1,3 @@
-import { IconChevronDown } from "@tabler/icons-react"
 import { Source, Sources, SourcesContent, SourcesTrigger } from "@/registry/ai-elements/sources"
 import type { LocalizedDemoProps } from "./types"
 
@@ -7,13 +6,7 @@ export function AiSourcesOverviewDemo({ locale = "zh-CN" }: LocalizedDemoProps) 
 
   return (
     <Sources className="mx-auto w-full max-w-md flex-col items-start">
-      <SourcesTrigger count={2}>
-        {isChinese ? "2 个来源" : "2 sources"}
-        <IconChevronDown
-          aria-hidden
-          className="motion-safe:transition-transform group-data-[panel-open]/sources-trigger:rotate-180"
-        />
-      </SourcesTrigger>
+      <SourcesTrigger count={2}>{isChinese ? "2 个来源" : "2 sources"}</SourcesTrigger>
       <SourcesContent>
         <Source
           href="https://www.rfc-editor.org/rfc/rfc7946"

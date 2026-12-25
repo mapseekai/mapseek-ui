@@ -33,7 +33,7 @@ export function AiTaskOverviewDemo({ locale = "zh-CN" }: LocalizedDemoProps) {
         }
 
   return (
-    <div className="mx-auto w-full max-w-md divide-y divide-border overflow-hidden rounded-lg border border-border bg-card">
+    <div className="mx-auto flex w-full max-w-md flex-col gap-3">
       <Task defaultOpen={false}>
         <TaskTrigger status="completed" statusLabel={copy.completed} title={copy.source} />
         <TaskContent>

@@ -198,7 +198,6 @@ function ComboboxItem({
         "data-disabled:pointer-events-none data-disabled:opacity-50",
         "[&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-3.5",
         density === "compact" && "h-7 px-3 py-1",
-        "aria-selected:bg-selection-bg aria-selected:text-primary aria-selected:hover:bg-selection-bg aria-selected:hover:text-primary aria-selected:data-highlighted:bg-selection-bg",
         className,
       )}
       {...props}

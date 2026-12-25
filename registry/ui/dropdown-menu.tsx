@@ -181,7 +181,7 @@ function DropdownMenuCheckboxItem({
       data-slot="dropdown-menu-checkbox-item"
       data-inset={inset}
       className={cn(
-        "relative flex cursor-default items-center gap-2 rounded-sm py-2 pe-8 ps-2 text-body-md outline-hidden select-none focus:bg-accent/50 focus:text-accent-foreground focus:**:text-accent-foreground data-checked:bg-selection-bg data-checked:text-primary data-checked:focus:bg-selection-bg data-checked:focus:text-primary data-checked:focus:**:text-primary data-inset:ps-7 data-disabled:pointer-events-none data-disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
+        "relative flex cursor-default items-center gap-2 rounded-sm py-2 pe-8 ps-2 text-body-md outline-hidden select-none focus:bg-accent/50 focus:text-accent-foreground data-inset:ps-7 data-disabled:pointer-events-none data-disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
         className,
       )}
       checked={checked}
@@ -228,9 +228,7 @@ function DropdownMenuRadioItem({
       data-slot="dropdown-menu-radio-item"
       data-inset={inset}
       className={cn(
-        "relative flex cursor-default items-center gap-2 rounded-sm py-2 pe-8 ps-2 text-body-md outline-hidden select-none focus:bg-accent/50 focus:text-accent-foreground focus:**:text-accent-foreground data-inset:ps-7 data-disabled:pointer-events-none data-disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
-        variant === "default" &&
-          "data-checked:bg-selection-bg data-checked:text-primary data-checked:focus:bg-selection-bg data-checked:focus:text-primary data-checked:focus:**:text-primary",
+        "relative flex cursor-default items-center gap-2 rounded-sm py-2 pe-8 ps-2 text-body-md outline-hidden select-none focus:bg-accent/50 focus:text-accent-foreground data-inset:ps-7 data-disabled:pointer-events-none data-disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
         variant === "tile" &&
           "flex-col gap-1 p-1.5 ring-inset transition-colors hover:bg-primary/5 hover:ring-1 hover:ring-primary focus:bg-primary/5 focus:text-foreground focus:ring-1 focus:ring-primary data-checked:bg-primary/5 data-checked:ring-1 data-checked:ring-primary [&_[data-slot=dropdown-menu-radio-item-indicator]]:hidden",
         className,

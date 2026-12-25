@@ -139,8 +139,10 @@ describe("upstream shadcn component APIs", () => {
     expect(html.match(/role="listitem"/g)).toHaveLength(4)
   })
 
-  it("styles Base UI options using their boolean aria-selected state", () => {
-    expect(ComboboxItem({ value: "a" }).props.className).toContain("aria-selected:bg-selection-bg")
+  it("keeps ComboboxItem highlighted with neutral accent and check indicator without persistent selection fill", () => {
+    const className = ComboboxItem({ value: "a" }).props.className
+    expect(className).toContain("data-highlighted:bg-accent/50")
+    expect(className).not.toContain("aria-selected:bg-selection-bg")
   })
 
   it("forwards inset styling through menubar item wrappers", () => {

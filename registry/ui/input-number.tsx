@@ -12,6 +12,7 @@ type InputNumberInputProps = Pick<
   | "aria-labelledby"
   | "aria-describedby"
   | "aria-invalid"
+  | "autoComplete"
   | "autoFocus"
   | "placeholder"
 >
@@ -38,6 +39,7 @@ function InputNumber({
   "aria-labelledby": ariaLabelledby,
   "aria-describedby": ariaDescribedby,
   "aria-invalid": ariaInvalid,
+  autoComplete,
   autoFocus,
   placeholder,
   ...props
@@ -97,6 +99,7 @@ function InputNumber({
           aria-labelledby={ariaLabelledby}
           aria-describedby={ariaDescribedby}
           aria-invalid={ariaInvalid}
+          autoComplete={autoComplete}
           autoFocus={autoFocus}
           placeholder={placeholder}
           className={cn(

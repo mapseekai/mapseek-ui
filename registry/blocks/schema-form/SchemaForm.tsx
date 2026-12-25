@@ -11,6 +11,7 @@ import {
   FieldSet,
 } from "@/components/ui/field"
 import { Input } from "@/components/ui/input"
+import { InputNumber } from "@/components/ui/input-number"
 import {
   Select,
   SelectContent,
@@ -123,10 +124,9 @@ export function SchemaForm({
               {f.label}
             </FieldLabel>
             {f.type === "number" && (
-              <Input
+              <InputNumber
                 id={id}
                 name={name}
-                type="number"
                 aria-label={f.label}
                 aria-invalid={invalid || undefined}
                 aria-describedby={describedBy}
@@ -137,11 +137,9 @@ export function SchemaForm({
                 value={
                   typeof currentValue === "number" && Number.isFinite(currentValue)
                     ? currentValue
-                    : ""
+                    : null
                 }
-                onChange={(e) =>
-                  onChange(f.key, e.target.value === "" ? undefined : Number(e.target.value))
-                }
+                onValueChange={(next) => onChange(f.key, next ?? undefined)}
               />
             )}
 

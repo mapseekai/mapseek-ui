@@ -5,6 +5,7 @@ vi.mock("@/components/ui/checkbox", async () => await import("../../ui/checkbox"
 vi.mock("@/components/ui/empty", async () => await import("../../ui/empty"))
 vi.mock("@/components/ui/field", async () => await import("../../ui/field"))
 vi.mock("@/components/ui/input", async () => await import("../../ui/input"))
+vi.mock("@/components/ui/input-number", async () => await import("../../ui/input-number"))
 vi.mock("@/components/ui/select", async () => await import("../../ui/select"))
 vi.mock("@/lib/utils", async () => await import("../../lib/utils"))
 vi.mock("@/registry/lib/utils", async () => await import("../../lib/utils"))

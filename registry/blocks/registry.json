@@ -746,6 +746,7 @@
         "@mapseek/empty",
         "@mapseek/field",
         "@mapseek/input",
+        "@mapseek/input-number",
         "@mapseek/select"
       ],
       "files": [

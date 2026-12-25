@@ -282,7 +282,11 @@ it("keeps edited NoData and the original colormap when cancelling after retry", 
     "raster-style-panel",
     "registry/blocks/raster-style-panel/CustomColormapDialog.tsx",
   )
-  await page.locator('input[value="-9999"]').fill("-7777")
+  const noDataInput = page.getByRole("textbox", { name: "自定义无数据值" })
+  await noDataInput.click()
+  await noDataInput.selectText()
+  await noDataInput.pressSequentially("-7777")
+  await noDataInput.blur()
   await page.getByText("自定义配色", { exact: true }).click()
   await page.getByRole("button", { name: "重试" }).click()
   await browserExpect(page.getByRole("dialog")).toBeVisible()

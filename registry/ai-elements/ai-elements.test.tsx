@@ -175,7 +175,7 @@ describe("AI Elements", () => {
     expect(html).toContain("absolute end-1 top-1 remove-disabled")
   })
 
-  it("places tool layout classes and the card border on the disclosure root", () => {
+  it("places tool layout classes on the disclosure root", () => {
     const html = renderToStaticMarkup(
       <Tool className={({ open }) => (open ? "max-w-md" : "max-w-sm")} defaultOpen>
         <ToolHeader state="input-available" statusLabel="正在运行" type="tool-map" />
@@ -183,7 +183,7 @@ describe("AI Elements", () => {
       </Tool>,
     )
 
-    expect(html).toMatch(/<div[^>]+data-slot="tool"[^>]+class="[^"]+border[^"]+max-w-md"/)
+    expect(html).toMatch(/<div[^>]+data-slot="tool"[^>]+class="[^"]+max-w-md"/)
     expect(html).toContain("正在运行")
     expect(html).toContain(">参数</p>")
   })
@@ -208,9 +208,7 @@ describe("AI Elements", () => {
             state="input-available"
             type="tool-map"
           />
-          <ToolContent className={({ open }) => (open ? "tool-content-open" : undefined)}>
-            Tool result
-          </ToolContent>
+          <ToolContent>Tool result</ToolContent>
         </Tool>
       </>,
     )
@@ -220,7 +218,7 @@ describe("AI Elements", () => {
     expect(html).toContain("min-w-0 reasoning-open")
     expect(html).toContain("group/reasoning-trigger reasoning-trigger-open")
     expect(html).toContain("tool-header-open")
-    expect(html).toContain('class="tool-content-open"')
+    expect(html).toContain('data-slot="tool-content"')
   })
 
   it("renders a falsy tool result and escapes code before the highlighter loads", () => {

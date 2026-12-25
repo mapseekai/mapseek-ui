@@ -1,31 +1,70 @@
 "use client"
 
-import {
-  IconCheck,
-  IconChevronDown,
-  IconCircle,
-  IconClock,
-  IconTool,
-  IconX,
-} from "@tabler/icons-react"
+import { IconCheck, IconCircle, IconClock, IconTool, IconX } from "@tabler/icons-react"
 import { type ComponentProps, isValidElement, type ReactNode } from "react"
 
 import { cn } from "@/registry/lib/utils"
 import { Badge } from "@/registry/ui/badge"
-import { Button } from "@/registry/ui/button"
-import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/registry/ui/collapsible"
+import {
+  Collapsible,
+  type CollapsibleContent,
+  type CollapsibleTrigger,
+} from "@/registry/ui/collapsible"
+import {
+  TraceCollapsibleContent,
+  TraceCollapsibleTrigger,
+  TraceDescription,
+  TraceIcon,
+  TraceLine,
+  TraceTitle,
+} from "@/registry/ui/trace"
 
 import { CodeBlock } from "./code-block"
 
-// Adapted by Mapseek from Vercel AI Elements (Apache-2.0).
+// Adapted by Mapseek from shadcn/ui & Vercel AI Elements (Apache-2.0 / MIT).
 const states = {
-  "approval-requested": { label: "Awaiting approval", icon: IconClock, variant: "warning" },
-  "approval-responded": { label: "Responded", icon: IconCheck, variant: "secondary" },
-  "input-available": { label: "Running", icon: IconClock, variant: "secondary" },
-  "input-streaming": { label: "Pending", icon: IconCircle, variant: "secondary" },
-  "output-available": { label: "Completed", icon: IconCheck, variant: "success" },
-  "output-denied": { label: "Denied", icon: IconX, variant: "warning" },
-  "output-error": { label: "Error", icon: IconX, variant: "destructive" },
+  "approval-requested": {
+    label: "Awaiting approval",
+    icon: IconClock,
+    variant: "warning",
+    traceStatus: "pending" as const,
+  },
+  "approval-responded": {
+    label: "Responded",
+    icon: IconCheck,
+    variant: "secondary",
+    traceStatus: undefined,
+  },
+  "input-available": {
+    label: "Running",
+    icon: IconClock,
+    variant: "secondary",
+    traceStatus: "running" as const,
+  },
+  "input-streaming": {
+    label: "Pending",
+    icon: IconCircle,
+    variant: "secondary",
+    traceStatus: "running" as const,
+  },
+  "output-available": {
+    label: "Completed",
+    icon: IconCheck,
+    variant: "success",
+    traceStatus: undefined,
+  },
+  "output-denied": {
+    label: "Denied",
+    icon: IconX,
+    variant: "warning",
+    traceStatus: "error" as const,
+  },
+  "output-error": {
+    label: "Error",
+    icon: IconX,
+    variant: "destructive",
+    traceStatus: "error" as const,
+  },
 } as const
 
 export type ToolState = keyof typeof states
@@ -43,7 +82,7 @@ export function Tool({ className, ...props }: ToolProps) {
     <Collapsible
       className={(state) =>
         cn(
-          "min-w-0 overflow-hidden rounded-lg border border-border",
+          "flex w-full flex-col min-w-0",
           typeof className === "function" ? className(state) : className,
         )
       }
@@ -81,42 +120,43 @@ export function ToolHeader({
   ...props
 }: ToolHeaderProps) {
   const name = type === "dynamic-tool" ? toolName : type.slice("tool-".length)
+  const meta = states[state]
   return (
-    <CollapsibleTrigger
-      className={(state) =>
+    <TraceCollapsibleTrigger
+      className={(triggerState) =>
         cn(
-          "group/tool-header w-full justify-start text-start whitespace-normal",
-          typeof className === "function" ? className(state) : className,
+          "group/tool-header",
+          typeof className === "function" ? className(triggerState) : className,
         )
       }
       data-slot="tool-header"
-      render={<Button size="menu" tone="muted" variant="ghost" />}
+      data-state={state}
       {...props}
     >
       {children ?? (
-        <>
-          <IconTool aria-hidden />
-          <span className="min-w-0 flex-1 wrap-break-word text-foreground">
-            {title ?? name ?? "Tool"}
-          </span>
-          {getStatusBadge(state, statusLabel)}
-          <IconChevronDown
-            aria-hidden
-            className="transition-transform motion-reduce:transition-none group-data-[panel-open]/tool-header:rotate-180"
-          />
-        </>
+        <TraceLine status={meta.traceStatus}>
+          <TraceIcon>
+            <IconTool />
+          </TraceIcon>
+          <TraceTitle>{title ?? name ?? "Tool"}</TraceTitle>
+          <TraceDescription>{statusLabel ?? meta.label}</TraceDescription>
+        </TraceLine>
       )}
-    </CollapsibleTrigger>
+    </TraceCollapsibleTrigger>
   )
 }
 
 export type ToolContentProps = ComponentProps<typeof CollapsibleContent>
 
-export function ToolContent({ children, ...props }: ToolContentProps) {
+export function ToolContent({ className, children, ...props }: ToolContentProps) {
   return (
-    <CollapsibleContent data-slot="tool-content" {...props}>
-      <div className="flex flex-col gap-3 border-t border-border p-3 text-body-md">{children}</div>
-    </CollapsibleContent>
+    <TraceCollapsibleContent
+      className={typeof className === "string" ? className : undefined}
+      data-slot="tool-content"
+      {...props}
+    >
+      <div className="flex flex-col gap-3 text-body-md">{children}</div>
+    </TraceCollapsibleContent>
   )
 }
 

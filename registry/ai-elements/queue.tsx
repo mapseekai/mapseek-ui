@@ -12,6 +12,7 @@ import {
 } from "@/registry/ui/collapsible"
 import { ScrollArea } from "@/registry/ui/scroll-area"
 import {
+  Trace,
   TraceCollapsibleContent,
   TraceCollapsibleTrigger,
   TraceDescription,
@@ -24,16 +25,7 @@ import {
 export type QueueProps = ComponentProps<"div">
 
 export function Queue({ className, ...props }: QueueProps) {
-  return (
-    <div
-      className={cn(
-        "flex min-w-0 flex-col gap-2 rounded-lg border border-border bg-card p-3 text-card-foreground",
-        className,
-      )}
-      data-slot="queue"
-      {...props}
-    />
-  )
+  return <Trace className={className} data-slot="queue" {...props} />
 }
 
 export type QueueSectionProps = ComponentProps<typeof Collapsible>

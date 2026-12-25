@@ -68,7 +68,12 @@
       "title": "AI Attachments",
       "description": "Preview and remove files and source documents.",
       "categories": ["ai"],
-      "registryDependencies": ["@mapseek/theme", "@mapseek/utils", "@mapseek/button"],
+      "registryDependencies": [
+        "@mapseek/theme",
+        "@mapseek/utils",
+        "@mapseek/attachment",
+        "@mapseek/button"
+      ],
       "dependencies": ["@tabler/icons-react"],
       "files": [
         {
@@ -130,8 +135,8 @@
         "@mapseek/theme",
         "@mapseek/utils",
         "@mapseek/badge",
-        "@mapseek/button",
         "@mapseek/collapsible",
+        "@mapseek/trace",
         "@mapseek/ai-code-block"
       ],
       "dependencies": ["@tabler/icons-react"],
@@ -288,8 +293,8 @@
         "@mapseek/theme",
         "@mapseek/utils",
         "@mapseek/button",
-        "@mapseek/card",
         "@mapseek/collapsible",
+        "@mapseek/trace",
         "@mapseek/ai-shimmer"
       ],
       "dependencies": ["@tabler/icons-react"],

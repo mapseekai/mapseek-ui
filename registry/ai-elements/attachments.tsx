@@ -12,9 +12,17 @@ import {
 import { type ComponentProps, createContext, type HTMLAttributes, useContext } from "react"
 
 import { cn } from "@/registry/lib/utils"
-import { Button } from "@/registry/ui/button"
+import {
+  AttachmentAction,
+  AttachmentContent,
+  AttachmentDescription,
+  AttachmentMedia,
+  AttachmentTitle,
+  Attachment as UiAttachment,
+} from "@/registry/ui/attachment"
+import type { Button } from "@/registry/ui/button"
 
-// Adapted by Mapseek from Vercel AI Elements (Apache-2.0).
+// Adapted by Mapseek from shadcn/ui & Vercel AI Elements (Apache-2.0 / MIT).
 export type FileAttachmentData = {
   type: "file"
   id?: string
@@ -133,7 +141,7 @@ export function Attachments({
   )
 }
 
-export type AttachmentProps = HTMLAttributes<HTMLElement> & {
+export type AttachmentProps = HTMLAttributes<HTMLDivElement> & {
   data: AttachmentData
   labels?: AttachmentLabels
   onRemove?: () => void
@@ -152,24 +160,28 @@ export function Attachment({
   const variant = listVariant ?? "inline"
   const labels = labelsProp ?? listLabels
   const mediaCategory = getMediaCategory(data)
-  const Element = listVariant ? "li" : "div"
+  const uiSize = variant === "inline" ? "xs" : "sm"
+  const uiOrientation = variant === "grid" ? "vertical" : "horizontal"
+
+  const attachment = (
+    <UiAttachment
+      orientation={uiOrientation}
+      size={uiSize}
+      className={cn(variant === "list" && "w-full", className)}
+      data-variant={variant}
+      {...props}
+    >
+      {children}
+    </UiAttachment>
+  )
 
   return (
     <AttachmentContext.Provider value={{ data, mediaCategory, variant, labels, onRemove }}>
-      <Element
-        className={cn(
-          "relative flex min-w-0 max-w-full gap-1.5 rounded-md border border-border bg-card text-body-sm",
-          variant === "grid" && "w-24 flex-col items-stretch p-1",
-          variant === "inline" && "min-h-7 items-center px-1.5 py-0.5",
-          variant === "list" && "w-full items-center p-2",
-          className,
-        )}
-        data-slot="attachment"
-        data-variant={variant}
-        {...props}
-      >
-        {children}
-      </Element>
+      {listVariant ? (
+        <li className="flex min-w-0 max-w-full list-none">{attachment}</li>
+      ) : (
+        attachment
+      )}
     </AttachmentContext.Provider>
   )
 }
@@ -180,32 +192,22 @@ export function AttachmentPreview({ className, children, ...props }: AttachmentP
   const { data, mediaCategory, variant, labels } = useAttachmentContext()
   const Icon = mediaIcons[mediaCategory]
   const image = data.type === "file" && mediaCategory === "image" && data.url
-  const size = variant === "grid" ? 88 : variant === "list" ? 28 : 20
+  const size = variant === "grid" ? 88 : variant === "list" ? 32 : 28
+
   return (
-    <div
-      className={cn(
-        "grid shrink-0 place-items-center overflow-hidden rounded-sm bg-muted text-muted-foreground",
-        variant === "grid" && "aspect-square",
-        variant === "list" && "size-7",
-        variant === "inline" && "size-5",
-        className,
-      )}
+    <AttachmentMedia
+      variant={image ? "image" : "icon"}
+      className={className}
       data-slot="attachment-preview"
       {...props}
     >
       {children ??
         (image ? (
-          <img
-            alt={getAttachmentLabel(data, labels)}
-            className="size-full object-cover"
-            height={size}
-            src={image}
-            width={size}
-          />
+          <img alt={getAttachmentLabel(data, labels)} height={size} src={image} width={size} />
         ) : (
-          <Icon aria-hidden className="size-3.5" />
+          <Icon aria-hidden />
         ))}
-    </div>
+    </AttachmentMedia>
   )
 }
 
@@ -221,18 +223,16 @@ export function AttachmentInfo({
   const label = getAttachmentLabel(data, labels)
 
   return (
-    <div className={cn("min-w-0 flex-1", className)} data-slot="attachment-info" {...props}>
+    <AttachmentContent className={className} data-slot="attachment-info" {...props}>
       {children ?? (
         <>
-          <div className="truncate" title={label}>
-            {label}
-          </div>
+          <AttachmentTitle title={label}>{label}</AttachmentTitle>
           {showMediaType && data.mediaType && (
-            <div className="truncate text-muted-foreground">{data.mediaType}</div>
+            <AttachmentDescription>{data.mediaType}</AttachmentDescription>
           )}
         </>
       )}
-    </div>
+    </AttachmentContent>
   )
 }
 
@@ -249,7 +249,7 @@ export function AttachmentRemove({
   if (!onRemove && !onClick) return null
 
   return (
-    <Button
+    <AttachmentAction
       aria-label={label ?? `Remove ${getAttachmentLabel(data)}`}
       className={(state) =>
         cn(
@@ -271,6 +271,6 @@ export function AttachmentRemove({
       }}
     >
       {children ?? <IconX aria-hidden />}
-    </Button>
+    </AttachmentAction>
   )
 }

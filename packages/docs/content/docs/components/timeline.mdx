@@ -1,0 +1,49 @@
+---
+title: "Timeline"
+registryName: timeline
+category: primitive
+stability: stable
+showcase: timeline
+---
+
+import { ShowcaseDemo } from "@/components/ShowcaseDemo"
+import { RegistryInstall } from "@/components/RegistryItem"
+
+按时间顺序展示事件、里程碑与有序阶段进度的基础时间轴组件，支持垂直与水平方向以及多种节点指示器样式。
+
+## 安装
+
+<RegistryInstall registryName="timeline" />
+
+## 导入
+
+```tsx
+import {
+  Timeline,
+  TimelineContent,
+  TimelineDate,
+  TimelineHeader,
+  TimelineIndicator,
+  TimelineItem,
+  TimelineSeparator,
+  TimelineTitle,
+} from "@/components/ui/timeline"
+```
+
+## 默认示例
+
+<ShowcaseDemo registryName="timeline" demo="overview" title="默认时间轴" description="通过 defaultValue 或 value 控制已完成步骤，已完成的节点与连接线自动高亮为主色。" />
+
+## 指示器样式
+
+<ShowcaseDemo registryName="timeline" demo="indicators" title="图标与实心圆点指示器" description="TimelineIndicator 支持 default、icon 与 dot 三种内置样式变体。" />
+
+## 水平方向
+
+<ShowcaseDemo registryName="timeline" demo="horizontal" title="水平时间轴" description="设置 orientation='horizontal' 即可横向排布阶段进度。" />
+
+## 使用说明
+
+- 每个 `TimelineItem` 必须是 `Timeline` 的直接子元素，否则最后一项的 `TimelineSeparator` 隐藏逻辑会失效。
+- `defaultValue` 默认为 `1`（即 `step={1}` 默认处于完成态）；若尚未有任何步骤完成，请传入 `defaultValue={0}`。
+- 所有子组件均支持 Base UI 的 `render` 属性，可在保持语义和样式的同时替换底层渲染元素。

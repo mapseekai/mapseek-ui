@@ -37,6 +37,7 @@ export const primitiveShowcases = [
   primitive("tag", "Tag 标签", () => import("./TagShowcase")),
   primitive("tabs", "Tabs 标签页", () => import("./TabsShowcase")),
   primitive("textarea", "Textarea 多行输入", () => import("./TextareaShowcase")),
+  primitive("timeline", "Timeline 时间轴", () => import("./TimelineShowcase")),
   primitive("toggle", "Toggle 切换", () => import("./ToggleShowcase")),
   primitive("toggle-group", "Toggle Group 切换组", () => import("./ToggleGroupShowcase")),
   primitive("tooltip", "Tooltip 文字提示", () => import("./TooltipShowcase")),

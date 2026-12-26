@@ -1017,6 +1017,16 @@
       ],
       "dependencies": ["@base-ui/react", "@tabler/icons-react", "class-variance-authority"],
       "files": [{ "path": "sidebar.tsx", "type": "registry:ui", "target": "@ui/sidebar.tsx" }]
+    },
+    {
+      "name": "timeline",
+      "type": "registry:ui",
+      "title": "Timeline",
+      "description": "A visual representation of events in chronological order.",
+      "categories": ["display"],
+      "registryDependencies": ["@mapseek/theme", "@mapseek/utils"],
+      "dependencies": ["@base-ui/react", "class-variance-authority"],
+      "files": [{ "path": "timeline.tsx", "type": "registry:ui", "target": "@ui/timeline.tsx" }]
     }
   ]
 }

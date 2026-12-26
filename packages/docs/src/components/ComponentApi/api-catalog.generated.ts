@@ -25545,6 +25545,158 @@ export const componentApiCatalog: Readonly<Record<string, readonly ComponentApiE
       ]
     }
   ],
+  "timeline": [
+    {
+      "name": "Timeline",
+      "props": [
+        {
+          "name": "defaultValue",
+          "type": "number",
+          "required": false,
+          "defaultValue": "1",
+          "descriptionZh": "默认值（非受控）",
+          "descriptionEn": "Default value (uncontrolled)"
+        },
+        {
+          "name": "orientation",
+          "type": "\"horizontal\" | \"vertical\"",
+          "enumValues": [
+            "\"horizontal\"",
+            "\"vertical\""
+          ],
+          "required": false,
+          "defaultValue": "\"vertical\"",
+          "descriptionZh": "排列方向（水平或垂直）",
+          "descriptionEn": "Layout orientation"
+        },
+        {
+          "name": "value",
+          "type": "number",
+          "required": false,
+          "descriptionZh": "受控当前值",
+          "descriptionEn": "Controlled value"
+        },
+        {
+          "name": "onValueChange",
+          "type": "((value: number) => void)",
+          "required": false,
+          "descriptionZh": "值变化时回调",
+          "descriptionEn": "Callback fired when the value changes"
+        },
+        {
+          "name": "render",
+          "type": "ReactElement | RenderFn",
+          "required": false,
+          "descriptionZh": "自定义渲染宿主元素或组件",
+          "descriptionEn": "Custom element or render function override"
+        }
+      ]
+    },
+    {
+      "name": "TimelineContent",
+      "props": [
+        {
+          "name": "render",
+          "type": "ReactElement | RenderFn",
+          "required": false,
+          "descriptionZh": "自定义渲染宿主元素或组件",
+          "descriptionEn": "Custom element or render function override"
+        }
+      ]
+    },
+    {
+      "name": "TimelineDate",
+      "props": [
+        {
+          "name": "render",
+          "type": "ReactElement | RenderFn",
+          "required": false,
+          "descriptionZh": "自定义渲染宿主元素或组件",
+          "descriptionEn": "Custom element or render function override"
+        }
+      ]
+    },
+    {
+      "name": "TimelineHeader",
+      "props": [
+        {
+          "name": "render",
+          "type": "ReactElement | RenderFn",
+          "required": false,
+          "descriptionZh": "自定义渲染宿主元素或组件",
+          "descriptionEn": "Custom element or render function override"
+        }
+      ]
+    },
+    {
+      "name": "TimelineIndicator",
+      "props": [
+        {
+          "name": "variant",
+          "type": "\"default\" | \"icon\" | \"dot\"",
+          "enumValues": [
+            "\"default\"",
+            "\"icon\"",
+            "\"dot\""
+          ],
+          "required": false,
+          "defaultValue": "\"default\"",
+          "descriptionZh": "视觉样式变体",
+          "descriptionEn": "Visual style variant"
+        },
+        {
+          "name": "render",
+          "type": "ReactElement | RenderFn",
+          "required": false,
+          "descriptionZh": "自定义渲染宿主元素或组件",
+          "descriptionEn": "Custom element or render function override"
+        }
+      ]
+    },
+    {
+      "name": "TimelineItem",
+      "props": [
+        {
+          "name": "step",
+          "type": "number",
+          "required": true,
+          "descriptionZh": "步进值",
+          "descriptionEn": "Increment step"
+        },
+        {
+          "name": "render",
+          "type": "ReactElement | RenderFn",
+          "required": false,
+          "descriptionZh": "自定义渲染宿主元素或组件",
+          "descriptionEn": "Custom element or render function override"
+        }
+      ]
+    },
+    {
+      "name": "TimelineSeparator",
+      "props": [
+        {
+          "name": "render",
+          "type": "ReactElement | RenderFn",
+          "required": false,
+          "descriptionZh": "自定义渲染宿主元素或组件",
+          "descriptionEn": "Custom element or render function override"
+        }
+      ]
+    },
+    {
+      "name": "TimelineTitle",
+      "props": [
+        {
+          "name": "render",
+          "type": "ReactElement | RenderFn",
+          "required": false,
+          "descriptionZh": "自定义渲染宿主元素或组件",
+          "descriptionEn": "Custom element or render function override"
+        }
+      ]
+    }
+  ],
   "toast": [
     {
       "name": "Toast",

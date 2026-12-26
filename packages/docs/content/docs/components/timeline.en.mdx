@@ -1,0 +1,49 @@
+---
+title: "Timeline"
+registryName: timeline
+category: primitive
+stability: stable
+showcase: timeline
+---
+
+import { ShowcaseDemo } from "@/components/ShowcaseDemo"
+import { RegistryInstall } from "@/components/RegistryItem"
+
+A chronological timeline primitive for displaying events, milestones, and ordered stage progress in vertical or horizontal layouts.
+
+## Installation
+
+<RegistryInstall registryName="timeline" />
+
+## Import
+
+```tsx
+import {
+  Timeline,
+  TimelineContent,
+  TimelineDate,
+  TimelineHeader,
+  TimelineIndicator,
+  TimelineItem,
+  TimelineSeparator,
+  TimelineTitle,
+} from "@/components/ui/timeline"
+```
+
+## Overview
+
+<ShowcaseDemo registryName="timeline" demo="overview" title="Default timeline" description="Control completed progress via defaultValue or value. Completed indicators and separators highlight with the primary color." />
+
+## Indicator variants
+
+<ShowcaseDemo registryName="timeline" demo="indicators" title="Icon and dot indicators" description="TimelineIndicator provides default, icon, and dot variants aligned with the design system." />
+
+## Horizontal orientation
+
+<ShowcaseDemo registryName="timeline" demo="horizontal" title="Horizontal timeline" description="Set orientation='horizontal' to lay out ordered stages in a row." />
+
+## Usage notes
+
+- Keep each `TimelineItem` a direct child of `Timeline` so the trailing `TimelineSeparator` hides on the final item.
+- `defaultValue` defaults to `1`, marking `step={1}` as completed; pass `defaultValue={0}` when no steps are completed yet.
+- Every subcomponent supports Base UI's `render` prop to swap the underlying element while preserving styles and attributes.

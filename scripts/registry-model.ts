@@ -88,6 +88,7 @@ export const BASE_COMPONENTS = [
   "input-otp",
   "resizable",
   "sidebar",
+  "timeline",
 ] as const
 export const AI_ELEMENTS = [
   "ai-conversation",

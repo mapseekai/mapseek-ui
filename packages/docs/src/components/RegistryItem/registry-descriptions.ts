@@ -120,6 +120,10 @@ export const REGISTRY_DESCRIPTIONS: Readonly<Record<string, RegistryItemDescript
   tabs: { zh: "同对象多视图页签切换。", en: "Tabbed content navigation." },
   tag: { zh: "用于分类和简短元数据的彩色标签。", en: "Compact colored category label." },
   textarea: { zh: "多行文本输入框。", en: "Multi-line text input." },
+  timeline: {
+    zh: "按时间顺序展示事件与阶段进度的垂直或水平时间轴。",
+    en: "A visual representation of events in chronological order.",
+  },
   toast: {
     zh: "基于 Base UI 的短暂通知提示。",
     en: "Base UI transient notifications with types, descriptions, and actions.",

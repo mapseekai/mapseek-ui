@@ -73,6 +73,7 @@ const overlayDataAndFeedbackPrimitives = [
   "input-otp",
   "resizable",
   "sidebar",
+  "timeline",
 ] as const
 
 const overlayDataAndFeedbackDependencies = {
@@ -115,6 +116,7 @@ const overlayDataAndFeedbackDependencies = {
     "@mapseek/use-mobile",
     "@mapseek/utils",
   ],
+  timeline: ["@mapseek/utils"],
 } as const
 
 const overlayDataAndFeedbackNpmDependencies = {
@@ -143,9 +145,17 @@ const overlayDataAndFeedbackNpmDependencies = {
   "input-otp": ["@tabler/icons-react", "input-otp"],
   resizable: ["react-resizable-panels"],
   sidebar: ["@base-ui/react", "@tabler/icons-react", "class-variance-authority"],
+  timeline: ["@base-ui/react", "class-variance-authority"],
 } as const
 
-const appendedOverlayPrimitives = ["toast", "form", "input-otp", "resizable", "sidebar"] as const
+const appendedOverlayPrimitives = [
+  "toast",
+  "form",
+  "input-otp",
+  "resizable",
+  "sidebar",
+  "timeline",
+] as const
 const appendedOverlayPrimitiveSet = new Set<string>(appendedOverlayPrimitives)
 
 const basePrimitives = [
@@ -288,7 +298,7 @@ describe("input and selection primitive inventory", () => {
 })
 
 describe("orientation-dependent primitive styles", () => {
-  it.each(["separator", "slider", "tabs", "card-tabs", "toggle-group", "field"])(
+  it.each(["separator", "slider", "tabs", "card-tabs", "toggle-group", "field", "timeline"])(
     "compiles %s orientation styles without global variant aliases",
     async (file) => {
       const source = await readFile(`${repoRoot}/registry/ui/${file}.tsx`, "utf8")

@@ -14,6 +14,7 @@ import { type ComponentProps, createContext, type HTMLAttributes, useContext } f
 import { cn } from "@/registry/lib/utils"
 import {
   AttachmentAction,
+  AttachmentActions,
   AttachmentContent,
   AttachmentDescription,
   AttachmentMedia,
@@ -126,7 +127,7 @@ export function Attachments({
         <ul
           aria-label="Attachments"
           className={cn(
-            "flex gap-1.5",
+            "m-0 flex list-none gap-1.5 p-0",
             variant === "list" ? "flex-col" : "flex-wrap items-start",
             className,
           )}
@@ -160,7 +161,7 @@ export function Attachment({
   const variant = listVariant ?? "inline"
   const labels = labelsProp ?? listLabels
   const mediaCategory = getMediaCategory(data)
-  const uiSize = variant === "inline" ? "xs" : "sm"
+  const uiSize = variant === "list" ? "default" : variant === "grid" ? "sm" : "xs"
   const uiOrientation = variant === "grid" ? "vertical" : "horizontal"
 
   const attachment = (
@@ -178,7 +179,7 @@ export function Attachment({
   return (
     <AttachmentContext.Provider value={{ data, mediaCategory, variant, labels, onRemove }}>
       {listVariant ? (
-        <li className="flex min-w-0 max-w-full list-none">{attachment}</li>
+        <li className="m-0 flex min-w-0 max-w-full list-none">{attachment}</li>
       ) : (
         attachment
       )}
@@ -192,15 +193,10 @@ export function AttachmentPreview({ className, children, ...props }: AttachmentP
   const { data, mediaCategory, variant, labels } = useAttachmentContext()
   const Icon = mediaIcons[mediaCategory]
   const image = data.type === "file" && mediaCategory === "image" && data.url
-  const size = variant === "grid" ? 88 : variant === "list" ? 32 : 28
+  const size = variant === "grid" ? 88 : variant === "list" ? 40 : 28
 
   return (
-    <AttachmentMedia
-      variant={image ? "image" : "icon"}
-      className={className}
-      data-slot="attachment-preview"
-      {...props}
-    >
+    <AttachmentMedia variant={image ? "image" : "icon"} className={className} {...props}>
       {children ??
         (image ? (
           <img alt={getAttachmentLabel(data, labels)} height={size} src={image} width={size} />
@@ -223,7 +219,7 @@ export function AttachmentInfo({
   const label = getAttachmentLabel(data, labels)
 
   return (
-    <AttachmentContent className={className} data-slot="attachment-info" {...props}>
+    <AttachmentContent className={className} {...props}>
       {children ?? (
         <>
           <AttachmentTitle title={label}>{label}</AttachmentTitle>
@@ -248,7 +244,7 @@ export function AttachmentRemove({
   const { data, onRemove, variant } = useAttachmentContext()
   if (!onRemove && !onClick) return null
 
-  return (
+  const action = (
     <AttachmentAction
       aria-label={label ?? `Remove ${getAttachmentLabel(data)}`}
       className={(state) =>
@@ -257,7 +253,6 @@ export function AttachmentRemove({
           typeof className === "function" ? className(state) : className,
         )
       }
-      data-slot="attachment-remove"
       size="icon-xs"
       type="button"
       variant={variant === "grid" ? "outline" : "ghost"}
@@ -273,4 +268,6 @@ export function AttachmentRemove({
       {children ?? <IconX aria-hidden />}
     </AttachmentAction>
   )
+
+  return variant === "grid" ? action : <AttachmentActions>{action}</AttachmentActions>
 }

@@ -2,7 +2,13 @@ import type { ComponentProps } from "react"
 import { renderToStaticMarkup } from "react-dom/server"
 import { describe, expect, it, vi } from "vitest"
 
-import { Attachment, AttachmentInfo, AttachmentRemove, Attachments } from "./attachments"
+import {
+  Attachment,
+  AttachmentInfo,
+  AttachmentPreview,
+  AttachmentRemove,
+  Attachments,
+} from "./attachments"
 import { CodeBlock } from "./code-block"
 import {
   Message,
@@ -160,6 +166,7 @@ describe("AI Elements", () => {
           }}
           onRemove={vi.fn()}
         >
+          <AttachmentPreview />
           <AttachmentInfo />
           <AttachmentRemove
             className={({ disabled }) => (disabled ? "remove-disabled" : undefined)}
@@ -171,8 +178,38 @@ describe("AI Elements", () => {
 
     expect(html).toContain("<ul")
     expect(html).toContain("<li")
+    expect(html).toContain('data-slot="attachment-media"')
+    expect(html).toContain('data-slot="attachment-content"')
+    expect(html).toContain('data-slot="attachment-action"')
     expect(html).toContain('aria-label="Remove parks.geojson"')
     expect(html).toContain("absolute end-1 top-1 remove-disabled")
+  })
+
+  it("renders list attachments with default sizing and grouped actions", () => {
+    const html = renderToStaticMarkup(
+      <Attachments variant="list">
+        <Attachment
+          data={{
+            type: "file",
+            url: "data:text/plain,notes",
+            mediaType: "text/plain",
+            filename: "survey-notes.txt",
+          }}
+          onRemove={vi.fn()}
+        >
+          <AttachmentPreview />
+          <AttachmentInfo showMediaType />
+          <AttachmentRemove />
+        </Attachment>
+      </Attachments>,
+    )
+
+    expect(html).toContain('data-slot="attachment"')
+    expect(html).toContain('data-size="default"')
+    expect(html).toContain('data-slot="attachment-media"')
+    expect(html).toContain('data-slot="attachment-content"')
+    expect(html).toContain('data-slot="attachment-actions"')
+    expect(html).toContain('data-slot="attachment-action"')
   })
 
   it("places tool layout classes on the disclosure root", () => {

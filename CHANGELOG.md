@@ -2,6 +2,12 @@
 
 本项目通过 GitHub Pages 与 shadcn Registry 分发，版本号与 Git Tag 对应。
 
+## [0.1.5] - 2026-12-26
+
+### 新增
+
+- **Timeline** 新增基础时间轴组件（`Timeline`、`TimelineItem`、`TimelineHeader`、`TimelineDate`、`TimelineTitle`、`TimelineIndicator`、`TimelineSeparator`、`TimelineContent`），支持垂直/水平方向、`default`/`icon`/`dot` 指示器变体、Base UI `render` 组合与 RTL 布局，并同步补齐双语文档、Showcase 示例与单元测试。
+
 ## [0.1.4] - 2026-12-26
 
 ### 修复

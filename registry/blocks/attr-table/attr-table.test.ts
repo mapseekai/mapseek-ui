@@ -5,6 +5,7 @@ import { expect, it, vi } from "vitest"
 import { rawTypeTagColor } from "./columns"
 import { SchemaTable } from "./schema-table"
 import type { ColumnDef, RowSource } from "./types"
+import { useTableSheetState } from "./use-table-sheet-state"
 import { VirtualTable } from "./virtual-table"
 
 vi.mock("@tanstack/react-virtual", () => ({
@@ -77,6 +78,15 @@ function renderTable(source: RowSource<TestRow>, className?: string) {
     }),
   )
 }
+
+it("renders the sheet height and its fullscreen restore value without a window", () => {
+  function SheetHeights() {
+    const { height, prevHeight } = useTableSheetState()
+    return `${height}/${prevHeight}`
+  }
+
+  expect(renderToStaticMarkup(createElement(SheetHeights))).toBe("320/320")
+})
 
 it.each([
   ["varchar(64)", "green"],

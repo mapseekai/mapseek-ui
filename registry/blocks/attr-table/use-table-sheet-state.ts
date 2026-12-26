@@ -1,6 +1,7 @@
-import { useCallback, useEffect, useRef, useState } from "react"
+import { useCallback, useLayoutEffect, useRef, useState } from "react"
 
 const MIN_HEIGHT = 120
+const SSR_VIEWPORT_HEIGHT = 800
 const FULLSCREEN_BAND_DENOMINATOR = 4 // top 1/4 triggers auto-fullscreen
 
 function maxHeightFor(viewportHeight: number) {
@@ -42,26 +43,28 @@ export type TableSheetState = {
  * pre-promotion height in `prevHeight`. Exiting fullscreen restores it.
  */
 export function useTableSheetState(): TableSheetState {
-  const [viewportHeight, setViewportHeight] = useState(800)
-  const [height, setHeightState] = useState(() => defaultHeight(800))
-  const [prevHeight, setPrevHeight] = useState(() => defaultHeight(800))
+  const [viewportHeight, setViewportHeight] = useState(SSR_VIEWPORT_HEIGHT)
+  const [height, setHeightState] = useState(() => defaultHeight(viewportHeight))
+  const [prevHeight, setPrevHeight] = useState(height)
   const [fullscreen, setFullscreen] = useState(false)
   const draggingRef = useRef(false)
 
-  useEffect(() => {
-    if (typeof window === "undefined") return
-    const syncViewport = () => setViewportHeight(window.innerHeight)
-    syncViewport()
-    window.addEventListener("resize", syncViewport)
-    return () => window.removeEventListener("resize", syncViewport)
-  }, [])
+  useLayoutEffect(() => {
+    // Match the server during hydration, then measure before the first client paint.
+    const initialViewport = window.innerHeight
+    const initialHeight = defaultHeight(initialViewport)
+    setViewportHeight(initialViewport)
+    setHeightState(initialHeight)
+    setPrevHeight(initialHeight)
 
-  // Clamp height when viewport shrinks below current height.
-  useEffect(() => {
-    if (fullscreen) return
-    const max = maxHeightFor(viewportHeight)
-    setHeightState((h) => Math.min(h, max))
-  }, [viewportHeight, fullscreen])
+    const onResize = () => {
+      const nextViewport = window.innerHeight
+      setViewportHeight(nextViewport)
+      setHeightState((current) => Math.min(current, maxHeightFor(nextViewport)))
+    }
+    window.addEventListener("resize", onResize)
+    return () => window.removeEventListener("resize", onResize)
+  }, [])
 
   const enterFullscreen = useCallback(() => {
     if (fullscreen) return

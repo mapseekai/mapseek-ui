@@ -53,6 +53,7 @@ beforeAll(async () => {
                 `<style>
                   section[aria-label="Attribute table"] { position: fixed; bottom: 0; left: 0; right: 0; }
                   button[aria-label="Resize attribute table"] { width: 100%; height: 8px; display: block; }
+                  [data-slot="chart"] { width: 810px; height: 250px; }
                 </style><div id="root">${markup}</div>
                 <script type="module" src="/scripts/__tests__/interaction-regressions.fixture.tsx"></script>`,
               ),
@@ -614,6 +615,44 @@ it("keeps an external JSON replacement coherent across undo and redo", async () 
   await browserExpect(editor).toHaveText('{"review":123}')
   await page.keyboard.press(redoShortcut)
   await browserExpect(editor).toHaveText('{"external": true}')
+}, 30_000)
+
+it("shows fractional bin ranges and counts during keyboard navigation", async () => {
+  await page.goto(`${baseUrl}interaction-test?component=band-stat`)
+  const chart = page.getByRole("application")
+  const tooltip = page.locator('[data-slot="chart-tooltip"]')
+  await browserExpect(chart).toContainText("0.010625")
+  await page.keyboard.press("Tab")
+  await browserExpect(chart).toBeFocused()
+  await browserExpect(tooltip).toContainText("0.01 - 0.01125")
+  await browserExpect(tooltip).toContainText("Pixel count")
+  await browserExpect(tooltip.getByText("13", { exact: true })).toBeVisible()
+  await page.keyboard.press("ArrowRight")
+  await browserExpect(tooltip).toContainText("0.01125 - 0.0125")
+  await browserExpect(tooltip.getByText("14", { exact: true })).toBeVisible()
+}, 30_000)
+
+it("sizes the sheet on mount and preserves the dragged height within viewport limits", async () => {
+  await page.setViewportSize({ width: 1280, height: 1000 })
+  await page.goto(`${baseUrl}interaction-test?component=sheet`)
+  const sheet = page.getByRole("region", { name: "Attribute table" })
+  const toggle = page.getByRole("button", { name: "Toggle fullscreen" })
+  await browserExpect(sheet).toHaveCSS("height", "400px")
+  await page.getByRole("button", { name: "Resize attribute table" }).hover()
+  await page.mouse.down()
+  await page.mouse.move(640, 500)
+  await page.mouse.up()
+  await browserExpect(sheet).toHaveCSS("height", "500px")
+  await page.setViewportSize({ width: 1280, height: 1200 })
+  await browserExpect(sheet).toHaveCSS("height", "500px")
+  await toggle.click()
+  await browserExpect(sheet).toHaveCSS("height", "1200px")
+  await page.setViewportSize({ width: 1280, height: 550 })
+  await browserExpect(sheet).toHaveCSS("height", "550px")
+  await toggle.click()
+  await browserExpect(sheet).toHaveCSS("height", "450px")
+  await page.setViewportSize({ width: 1280, height: 500 })
+  await browserExpect(sheet).toHaveCSS("height", "400px")
 }, 30_000)
 
 it("enters and leaves fullscreen within one continuous sheet drag", async () => {

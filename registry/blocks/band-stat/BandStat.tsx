@@ -22,21 +22,33 @@ export function BandStat({ data, labels }: BandStatProps) {
       color: "var(--primary)",
     },
   } satisfies ChartConfig
+  const binCount = data.histogram.length
+  const span = data.max - data.min
+  const bins = Math.max(1, binCount)
+  const width = Number.isFinite(span) ? span / bins : data.max / bins - data.min / bins
+  const formatPixel = pixelFormatter(Math.max(Math.abs(data.min), Math.abs(data.max)), width)
+  const valueAt = (position: number) => {
+    const ratio = position / bins
+    if (ratio === 0) return data.min
+    if (ratio === 1) return data.max
+    // Opposite finite endpoints can have an infinite difference.
+    return Number.isFinite(span)
+      ? data.min + span * ratio
+      : data.min * (1 - ratio) + data.max * ratio
+  }
   const histogramData = data.histogram.map((count, index) => ({
     bin: index,
     count,
-    range: binRangeLabel(index, data.histogram.length, data.min, data.max),
+    range: `${formatPixel(valueAt(index))} - ${formatPixel(valueAt(index + 1))}`,
   }))
   const xTickIndexes =
-    data.histogram.length === 0
-      ? []
-      : [0, 0.25, 0.5, 0.75, 1].map((ratio) => Math.round((data.histogram.length - 1) * ratio))
+    binCount <= 5
+      ? histogramData.map((bin) => bin.bin)
+      : [0, 0.25, 0.5, 0.75, 1].map((ratio) => Math.round((binCount - 1) * ratio))
   const yTicks =
     maxBin === 0
       ? [0]
       : [maxBin, maxBin * 0.75, maxBin * 0.5, maxBin * 0.25, 0].map((value) => Math.round(value))
-  const valueAtTick = (index: number) =>
-    data.min + ((data.max - data.min) * index) / Math.max(data.histogram.length - 1, 1)
 
   const formatTooltipLabel = (_value: unknown, payload: unknown) => {
     const first = Array.isArray(payload) ? payload[0] : undefined
@@ -53,15 +65,6 @@ export function BandStat({ data, labels }: BandStatProps) {
 
     return labels.histogram
   }
-
-  const formatTooltipValue = (value: unknown) => (
-    <>
-      <span className="text-muted-foreground">{labels.histogramCount}</span>
-      <span className="ml-auto font-mono font-medium text-foreground tabular-nums">
-        {typeof value === "number" ? value.toLocaleString() : String(value)}
-      </span>
-    </>
-  )
 
   return (
     <div className="overflow-hidden rounded-lg border border-border bg-card">
@@ -105,7 +108,7 @@ export function BandStat({ data, labels }: BandStatProps) {
             <span className="mono text-body-sm text-muted-foreground">{labels.histogramMeta}</span>
           </div>
           <span className="mono tnum text-body-sm text-muted-foreground">
-            {data.min.toLocaleString()} – {data.max.toLocaleString()}
+            {formatMetric(data.min)} – {formatMetric(data.max)}
           </span>
         </div>
         <div className="mt-2 grid grid-cols-[20px_minmax(0,1fr)] gap-2">
@@ -129,7 +132,7 @@ export function BandStat({ data, labels }: BandStatProps) {
               <XAxis
                 dataKey="bin"
                 ticks={xTickIndexes}
-                tickFormatter={(value) => compactNumber(valueAtTick(Number(value)))}
+                tickFormatter={(value) => formatPixel(valueAt(Number(value) + 0.5))}
                 tickLine={false}
                 axisLine={false}
                 tickMargin={8}
@@ -151,11 +154,7 @@ export function BandStat({ data, labels }: BandStatProps) {
                 isAnimationActive={false}
                 useTranslate3d
                 content={
-                  <ChartTooltipContent
-                    indicator="line"
-                    labelFormatter={formatTooltipLabel}
-                    formatter={formatTooltipValue}
-                  />
+                  <ChartTooltipContent indicator="line" labelFormatter={formatTooltipLabel} />
                 }
               />
               <Bar dataKey="count" fill="var(--color-count)" radius={0} />
@@ -175,12 +174,26 @@ function compactNumber(v: number): string {
   return rounded >= 1000 ? `${Math.round(rounded / 1000)}k` : `${rounded}`
 }
 
-function binRangeLabel(index: number, count: number, min: number, max: number): string {
-  const safeCount = Math.max(count, 1)
-  const start = min + ((max - min) * index) / safeCount
-  const end = min + ((max - min) * (index + 1)) / safeCount
+function pixelFormatter(magnitude: number, width: number) {
+  // Preserve narrow bins even when the values share many leading digits.
+  const digits = width > 0 ? Math.ceil(Math.log10(magnitude) - Math.log10(width)) + 4 : 17
+  const formatter = new Intl.NumberFormat(undefined, {
+    maximumSignificantDigits: Math.min(17, Math.max(6, digits)),
+    notation: pixelNotation(magnitude),
+    useGrouping: false,
+  })
+  return (value: number) => (value === 0 ? "0" : formatter.format(value))
+}
 
-  return `${compactNumber(start)} - ${compactNumber(end)}`
+function pixelNotation(magnitude: number) {
+  return magnitude >= 1e6 || (magnitude > 0 && magnitude < 1e-4) ? "scientific" : "standard"
+}
+
+function formatMetric(value: number): string {
+  return value.toLocaleString(undefined, {
+    maximumSignificantDigits: 17,
+    notation: pixelNotation(Math.abs(value)),
+  })
 }
 
 function Metric({
@@ -196,7 +209,7 @@ function Metric({
     <div className={cn("flex min-w-0 flex-col gap-0.5 px-2 py-3 sm:px-4", className)}>
       <span className="text-body-sm text-muted-foreground">{label}</span>
       <span className="mono tnum whitespace-nowrap text-lg font-medium text-foreground sm:text-2xl">
-        {value.toLocaleString()}
+        {formatMetric(value)}
       </span>
     </div>
   )

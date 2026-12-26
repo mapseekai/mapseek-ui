@@ -16,6 +16,7 @@ import {
 } from "../../registry/ai-elements/prompt-input"
 import { AttrTableSheet } from "../../registry/blocks/attr-table/attr-table-sheet"
 import { useTableSheetState } from "../../registry/blocks/attr-table/use-table-sheet-state"
+import { BandStat } from "../../registry/blocks/band-stat/BandStat"
 import { JsonEditor } from "../../registry/blocks/json-editor/JsonEditor"
 import { ColorInput } from "../../registry/ui/color-input/ColorInput"
 
@@ -195,6 +196,34 @@ function Fixture() {
         </button>
         <output>{JSON.stringify(json)}</output>
       </>
+    )
+  }
+
+  if (component === "band-stat") {
+    return (
+      <BandStat
+        data={{
+          band: "B1",
+          name: "Reflectance",
+          type: "FLOAT64",
+          min: 0.01,
+          max: 0.09,
+          mean: 0.05,
+          stddev: 0.02,
+          histogram: Array.from({ length: 64 }, (_, index) => index + 13),
+        }}
+        labels={{
+          min: "Minimum",
+          max: "Maximum",
+          mean: "Mean",
+          stddev: "Standard deviation",
+          histogram: "Histogram",
+          histogramMeta: "64 bins",
+          histogramXAxis: "Value",
+          histogramYAxis: "Count",
+          histogramCount: "Pixel count",
+        }}
+      />
     )
   }
 

@@ -36,11 +36,12 @@ GitHub Pages hosts the public registry. Open the [Button registry JSON](https://
 
 ## Install items
 
-Add primitives or GIS blocks by name:
+Add primitives, GIS blocks, or AI elements by name:
 
 ```bash
 pnpm dlx shadcn@latest add @mapseek/button
 pnpm dlx shadcn@latest add @mapseek/layer-panel
+pnpm dlx shadcn@latest add @mapseek/ai-conversation @mapseek/ai-markdown
 ```
 
 Install the theme tokens and shared utilities the same way:
@@ -52,26 +53,21 @@ pnpm dlx shadcn@latest add @mapseek/utils
 
 ## Target paths
 
-Primitives install into your shadcn UI folder, such as `@ui/button.tsx`. Multi-file blocks install into your components folder, such as `@components/blocks/layer-panel/LayerPanel.tsx`, `@components/blocks/layer-panel/types.ts`, and `index.ts`.
+Registry paths resolve through the aliases in `components.json`. With the default shadcn aliases, primitives install to `@/components/ui`, GIS blocks to `@/components/blocks/<name>/`, and AI elements to `@/components/ai-elements`.
 
 Typical imports after installation:
 
 ```tsx
 import { Button } from "@/components/ui/button"
 import { LayerPanel, type LayerData } from "@/components/blocks/layer-panel"
+import { LazyMessageResponse } from "@/components/ai-elements/lazy-markdown"
 ```
 
 If your project uses custom path aliases, keep the target directories and adjust only the import paths.
 
-## Code ownership and upgrades
+## Code ownership
 
-shadcn copies source files into your repository rather than linking a package, so your team reviews, commits, modifies, and upgrades them directly. To upgrade an item later, rerun `pnpm dlx shadcn@latest add @mapseek/<name>` and diff the update against your local edits.
-
-### Upgrading projects with existing primitives
-
-When adding or upgrading a block, check the primitives it depends on. For example, `AddFieldForm` uses `Button variant="field"`. Keeping an older `button.tsx` can let installation succeed while failing TypeScript checks.
-
-To merge safely, install the same item in a temporary project and compare the generated primitives against your local files. Port the missing props and styles while keeping local changes, then run typechecking, production builds, and page checks on screens that share those primitives. Current components match `data-orientation` directly, so your stylesheet can keep Tailwind's default orientation variants.
+shadcn copies source files directly into your repository rather than linking a package, so your team reviews, commits, and customizes them like any other app code.
 
 ## Next
 

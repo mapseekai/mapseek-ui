@@ -31,10 +31,8 @@ import { Combobox, ComboboxContent, ComboboxInput, ComboboxItem, ComboboxList } 
 
 ## States
 
-Use `value/onValueChange` to control the input and selected value. Render `ComboboxEmpty` when filtering returns no options. `showTrigger` renders the dropdown button, `showClear` renders the clear button, and `disabled` passes to the input and buttons.
+Use `value` and `onValueChange` to control the input and selected value. Render `ComboboxEmpty` when filtering returns no options, and use `ComboboxSeparator` between option groups. `showTrigger` renders the dropdown button, `showClear` renders the clear button (or render `ComboboxClear` directly), and `disabled` passes to the input and buttons.
 
 ## Accessibility
 
 Give the input a clear `aria-label` or visible label. Items need stable `value` props. Keyboard users should be able to use typing, arrow keys, Enter, and Escape.
-
-Use `ComboboxSeparator` between option groups. You can still render `ComboboxClear` separately.

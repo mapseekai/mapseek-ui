@@ -8,17 +8,13 @@ showcase: none
 
 <DocsHome locale="en" />
 
-## Source-owned installation
+## Quick install
 
-Install components into your repository with shadcn instead of adding Mapseek UI as a runtime package. Source files, theme tokens, and dependency lists come from this repository's registry build.
+After registering `@mapseek` in `components.json` (see [Installation](/getting-started/installation)), install components as source with the shadcn CLI:
 
 ```bash
-pnpm run registry:build
+pnpm dlx shadcn@latest add @mapseek/theme @mapseek/button @mapseek/layer-panel
 ```
-
-## Languages
-
-English is the default site at `/`. Chinese is served at `/zh-CN` with matching page structure and metadata.
 
 ## Where to start
 

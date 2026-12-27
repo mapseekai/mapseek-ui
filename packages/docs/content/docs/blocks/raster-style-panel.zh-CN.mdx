@@ -27,7 +27,7 @@ import {
 
 ## 栅格样式编辑
 
-<ShowcaseDemo registryName="raster-style-panel" title="栅格样式编辑" description="示例使用真实受控 value，并展示保存、重置、校验和源码同步。" minHeight={680} />
+<ShowcaseDemo registryName="raster-style-panel" title="栅格样式编辑" description="展示受控栅格样式表单的保存、重置、字段校验以及当前样式值预览。" minHeight={680} />
 
 ## 用法
 
@@ -41,8 +41,8 @@ import {
 
 ## 加载、空态、错误与状态
 
-组件自身不拉取栅格元数据。外层负责加载和错误状态。无效草稿会在对应字段旁渲染 `FieldError`，并通过 `aria-invalid` 与 `aria-describedby` 关联错误。`onValidityChange` 仍可用于禁用保存按钮。`resetKey` 用于 authoritative 数据替换后重置草稿输入。
+组件自身不拉取栅格元数据。外层负责加载和错误状态。无效草稿会在对应字段旁渲染 `FieldError`，并通过 `aria-invalid` 与 `aria-describedby` 关联错误。草稿无效时可通过 `onValidityChange` 禁用保存按钮。`resetKey` 用于外部基准数据替换后重置草稿输入。
 
 ## 无障碍
 
-字段使用 `FieldGroup`、`FieldLabel` 或 `FieldLegend` 建立可点击、可朗读的标签关系。渲染方式、拼接像素选择和配色选择使用单选组语义，当前状态与键盘焦点不依赖颜色表达。内置文案可全部注入本地化版本。外层若展示保存或重置结果，应使用单一的礼貌 live region 播报状态。
+字段使用 `FieldGroup`、`FieldLabel` 或 `FieldLegend` 建立可点击、可朗读的标签关系。渲染方式、拼接像素选择和配色选择使用单选组语义，当前状态与键盘焦点不依赖颜色表达。内置文案可全部注入本地化版本。外层若展示保存或重置结果，应通过单一的 `aria-live="polite"` 区域播报状态。

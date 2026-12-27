@@ -35,7 +35,7 @@ import {
 
 ## Usage
 
-Initialize from `EMPTY_ADD_FIELD`, pass the allowed `fieldTypes`, and store the complete draft in `onChange`. Supported types are `text`, `integer`, `float`, `boolean`, and `date`. Their defaults use text, number (with a `0.1` float step), a Yes/No select, or the Calendar date picker initialized to the current date. Submit actions usually live in an outer Dialog or Drawer and check `value.name` and duplicate keys.
+Initialize from `EMPTY_ADD_FIELD`, pass the allowed `fieldTypes`, and store the complete draft in `onChange`. Supported types are `text`, `integer`, `float`, `boolean`, and `date`. Their defaults use a text input, a numeric input (step `1` for `integer` and `0.1` for `float`), a boolean select using `labels.booleanTrueLabel` and `labels.booleanFalseLabel`, or a Calendar date picker initialized to the current date. Submit actions usually live in an outer Dialog or Drawer and check `value.name` and duplicate keys.
 
 ## Public exports and props
 
@@ -43,7 +43,7 @@ Exports include `AddFieldForm`, `EMPTY_ADD_FIELD`, `AddFieldDefaultValue`, `AddF
 
 ## States and validation
 
-The block does not submit, show errors, or deduplicate names by itself. It keeps every field editable and reports changes to the caller. The demo status shows how an outer shell can turn a draft into submit availability.
+The block does not submit, show errors, or deduplicate names by itself. It keeps every field editable and reports changes to the caller. Compute submit availability in the outer dialog or drawer from the current `AddFieldValue` draft (for example, requiring a non-empty, unique `value.name`).
 
 ## Accessibility
 

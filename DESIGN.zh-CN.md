@@ -155,7 +155,7 @@ components:
     height: 32px
     padding: 0px 10px
   button-outline:
-    backgroundColor: "{colors.background}"
+    backgroundColor: "{colors.card}"
     textColor: "{colors.foreground}"
     typography: "{typography.body-md-medium}"
     rounded: "{rounded.md}"
@@ -233,11 +233,11 @@ components:
     textColor: "{colors.popover-foreground}"
     typography: "{typography.body-md}"
     rounded: "{rounded.lg}"
-    padding: 10px
+    padding: 12px
   badge:
     backgroundColor: "{colors.primary}"
     textColor: "{colors.primary-foreground}"
-    typography: "{typography.body-md-medium}"
+    typography: "{typography.body-sm-medium}"
     rounded: "{rounded.sm}"
     height: 20px
     padding: 0px 8px
@@ -275,6 +275,7 @@ Mapseek UI 是面向 GIS 分析、地图样式配置、数据检查与资源管�
 
 - `registry/theme/registry.json` 维护运行时主题变量，包括深色值、阴影、层级、动效、图表、分类和侧栏 token。
 - `registry/ui/` 维护基础组件的变体、尺寸、键盘交互与无障碍行为。
+- `registry/ai-elements/` 维护基于 Base UI 原语与 Mapseek token 的 AI 对话与智能体流程组件。
 - `registry/blocks/` 将基础组件组合为 GIS 和资源管理业务面板。
 - `packages/docs/` 是视觉验收站点，示例源码位于 `packages/docs/src/showcases/`。
 - 上方 front matter 镜像组件使用的主要亮色变量。未在此列出的运行时扩展直接写在 `registry/theme/registry.json`，不要新增冲突 token。
@@ -299,7 +300,7 @@ Mapseek 使用绿色轴 OKLCH 调色板搭配低彩度中性色。主绿色只�
 - **Border** 是默认 1px 线条，**border-strong** 用于强调边界和活动拖放目标。
 - 输入框与选择控件使用 `{colors.input}` 边框和 `{colors.input-surface}` 填充，亮色模式保持填充透明。
 - 深色模式复用同一套语义名称并读取 `registry/theme/registry.json` 中的 `.dark` 值，而非机械反相。深色面板略亮于底面，可编辑输入框使用低对比半透明填充。
-- **强调色底色反白文字改为深色文字。** 深色模式下，`{colors.primary}`、`{colors.destructive}` 和 sidebar-primary 保持略微提亮的品牌色相，前景改为深色文字（`oklch(0.1500 0.0100 149)` 或 `oklch(0.1000 0 0)`）。白字在提亮底色上对比度低于 3:1，深字接近 7:1。不要在未加深底色的前提下把文字改回白色。
+- **强调色底色反白文字改为深色文字。** 深色模式下，`{colors.primary}`、`{colors.destructive}` 和 sidebar-primary 保持略微提亮的品牌色相，前景改为深色文字（`oklch(0.1400 0.0120 149)` 或 `oklch(0.1000 0 0)`）。白字在提亮底色上对比度低于 3:1，深字接近 7:1。不要在未加深底色的前提下把文字改回白色。
 - **亮色语义对比度。** 亮色模式下，`{colors.primary}`（`oklch(0.5350 0.1680 149)`）配 `{colors.primary-foreground}` 以及在 `{colors.card}` 上的对比度为 4.72:1，达到 WCAG AA（4.5:1）。`{colors.warning}`、`{colors.info}` 与 `{colors.destructive}` 在亮色表面上同样满足 WCAG AA。
 
 ### 数据调色板
@@ -332,7 +333,7 @@ Mapseek 使用 **Geist Variable**（搭配系统中文黑体回退）呈现界�
 ### 排版规则
 
 - 使用 400、500、600 字重。`data-display` 仅用于大号数值预览，不作通用页面标题。
-- **既有字阶命名。** 为兼容旧代码，`label-sm`（11px）大于 `label-md`（10px），不要按字面互换。`body-lg` 和 `body-md` 均为 14px，仅行高不同（1.5 与 1.3333），按内容密度选用。
+- **字阶命名。** `label-sm` 为 11px，`label-md` 为 10px，不要按字面互换。`body-lg` 和 `body-md` 均为 14px，仅行高不同（1.5 与 1.3333），按内容密度选用。
 - 大写字距仅用于简短分类或眉题标签，不用于句子或按钮。
 - 坐标、统计、存储量、时间戳和计数使用等宽数字。
 - 长标识符和数据值需截断并提供可查看的完整值，或允许横向滚动，不要缩小到不可读。
@@ -380,7 +381,7 @@ Mapseek 以 1px 边框和表面对比度建立结构，在需要区分浮层时�
 | Map floating | 带边框且对比清晰的表面，搭配 `--shadow-map-float` | 直接叠加在地图上的控件 |
 
 - Tooltip 是例外：使用反色表面（`{colors.foreground}` 填充配 `{colors.background}` 文字，无边框），与可交互的 popover 和菜单区分。
-- **装饰阴影。** 卡片、强调容器、地图控件与浮层允许使用单层柔和阴影（`--shadow-2xs`–`--shadow-md`、`--shadow-map-float`、`--elevation-popup`、`--elevation-modal`）。深色模式下 `--shadow-color` 会同步加深。不使用大范围重模糊阴影、彩色光晕或在嵌套容器上叠加多层阴影。
+- **装饰阴影。** 卡片、强调容器、地图控件与浮层允许使用单层柔和阴影（`--shadow-2xs`–`--shadow-md`、`--shadow-map-float`、`--elevation-popup`、`--elevation-modal`）。深色模式下 `--shadow-color`、`--elevation-popup` 和 `--elevation-modal` 会同步加深。不使用大范围重模糊阴影、彩色光晕或在嵌套容器上叠加多层阴影。
 - Dialog 遮罩保持轻量（`black/10`），可加轻微 blur 保留空间上下文。
 - 基础组件只使用短促的透明度、颜色和小位移过渡，尊重 reduced motion，不为常规 UI 增加长动画。
 - 按以下 `z-index` 分层，不随意累加数值：
@@ -390,8 +391,7 @@ Mapseek 以 1px 边框和表面对比度建立结构，在需要区分浮层时�
 | `z-[1]` / `z-10` | 局部叠放（粘性表头、分组头、聚焦态按钮组/标签页） |
 | `z-20` | 应用顶栏、面板顶栏与局部操作浮标 |
 | `z-30` | 工作区内嵌工作表（如 `AttrTableSheet`） |
-| `z-50` | 独立浮层与模态（Popover、Dropdown、ContextMenu、Select、Dialog、AlertDialog、Tooltip） |
-| `z-[1060]` | 全局侧边抽屉（`Sheet`） |
+| `z-50` | 独立浮层、模态与抽屉（Popover、Dropdown、ContextMenu、Select、Dialog、AlertDialog、Sheet、Tooltip） |
 
 ## 形状
 
@@ -400,17 +400,17 @@ Mapseek 使用由 `--radius`（默认 `0.25rem` = 4px）派生的**微圆角体�
 | 令牌 | 公式 | 默认值 | 用途 |
 |---|---|---:|---|
 | `{rounded.none}` | `0px` | 0px | 贴边面板、抽屉（`Sheet`）、滚动条、数据行/网格按钮 |
-| `{rounded.sm}` | `calc(var(--radius) * 0.5)` | 2px | 复选框、Badge、Tag、Kbd、滑块、进度条、骨架屏、`xs` 按钮、菜单项 |
-| `{rounded.md}` | `var(--radius)` | 4px | 标准按钮、输入框、选择框、Toggle、Tooltip、消息气泡、Toast |
-| `{rounded.lg}` | `calc(var(--radius) * 1.5)` | 6px | 卡片、表格、Popover、下拉/右键菜单、Command 面板、Alert、Artifact |
-| `{rounded.xl}` | `calc(var(--radius) * 2)` | 8px | Dialog 与 AlertDialog |
+| `{rounded.sm}` | `calc(var(--radius) * 0.5)` | 2px | 复选框、Badge、Tag、Kbd、滑块、进度条、骨架屏、菜单项 |
+| `{rounded.md}` | `var(--radius)` | 4px | 标准与 `xs` 按钮、输入框、选择框、Toggle、Tooltip、消息气泡、Toast |
+| `{rounded.lg}` | `calc(var(--radius) * 1.5)` | 6px | 卡片、表格、Popover、下拉/右键菜单、Command 面板、Alert、Dialog、AlertDialog、Artifact |
+| `{rounded.xl}` | `calc(var(--radius) * 2)` | 8px | 预留的内联圆角上限 |
 | `{rounded.full}` | `9999px` | 9999px | 圆形状态点、头像、Radio、胶囊 Switch、关闭圆标 |
 
 - 默认比例下内联圆角不超过 `8px`，不引入大胶囊按钮或 `>= 12px` 大圆角卡片。
 - 纯图标控件为正方形，遵循 24px、28px、32px、36px、40px（`xl`）尺寸体系。`xl` 使用 20px 图标，仅用于内部行高至少 40px 的工具栏。
 - 默认图标集为 Tabler Icons。同一工具栏或行内保持图标尺寸和线宽一致。
 - 分隔线统一为 1px，不叠加描边、不使用粗线或装饰边框。
-- `public/img/mapseek.png` 保持完整透明且不作修改。
+- `packages/docs/public/img/mapseek.png` 保持完整透明且不作修改。
 - 棋盘格、色带、字形样张和地图缩略图仅放在边界明确的数据预览区内。
 
 ## 组件
@@ -457,15 +457,15 @@ Mapseek 使用由 `--radius`（默认 `0.25rem` = 4px）派生的**微圆角体�
 
 - **`table`** 带边框且可横向滚动。表头高 40px，紧凑单元格用 14px/400 字重，表头用 14px/500 字重。
 - **`badge`** 高 20px、水平内边距 8px，用于简短的高强调状态或计数。默认底色为主绿色配反白文字，`secondary`、浅色 `destructive`、`outline`（主色边框与文字）、`ghost` 和 `link` 覆盖其余层级。
-- **`tag`** 基于 `Badge` 派生，用于静态分类、简短元数据和低干扰状态。`xs`/`sm`/`default`/`lg`/`xl` 高度为 12px、16px、20px、24px、28px，默认使用浅色描边，支持分类色（`green`、`blue`、`yellow`、`orange`、`purple`、`cyan`、`gray`）与语义色 `info`、`destructive`。它不在 24–40px 控件高度刻度内，各档保持零圆角，内边距、间距和直接 SVG 尺寸同步缩放。不在 `Tag` 里放长文本，也不把它当链接或按钮。
+- **`tag`** 基于 `Badge` 派生，用于静态分类、简短元数据和低干扰状态。`xs`/`sm`/`default`/`lg`/`xl` 高度为 12px、16px、20px、24px、28px，默认使用浅色描边，支持分类色（`green`、`blue`、`yellow`、`orange`、`purple`、`cyan`、`gray`）与语义色 `info`、`destructive`。它不在 24–40px 控件高度刻度内，各档使用 `{rounded.sm}` 圆角，内边距、间距和直接 SVG 尺寸同步缩放。不在 `Tag` 里放长文本，也不把它当链接或按钮。
 - **`Badge` 与 `Tag` 的选用。** 短状态或计数需要强调时用 `Badge`，在密集内容旁展示静态分类、元数据或低干扰状态时用 `Tag`。
 - **Progress、Skeleton、Empty、Toast 与 NotificationCenter** 按反馈范围选用，持久状态不能只靠短暂 toast 提示。
 - **MapControls、MapCoordinateStatus 与 MapSwitcher** 使用地图浮层阴影，并保留无障碍标签或 tooltip。
-- **LayerPanel、AttrTable、AttrInspector 与 JSONEditor** 与基础组件保持一致的数据密度、可注入文案、溢出处理和状态可见性。
+- **LayerPanel、AttrTable、AttrInspector 与 JsonEditor** 与基础组件保持一致的数据密度、可注入文案、溢出处理和状态可见性。
 
 ### 对话与 AI 组件
 
-- **聊天原语**（`MessageScroller`、`Message`、`Bubble`、`Attachment`、`Marker`）与 **`registry/ai-elements/*`**（`Conversation`、`PromptInput`、`Reasoning`、`Plan`、`Tool`、`Task`、`Queue`、`Sources`、`InlineCitation`、`Confirmation`、`CodeBlock`、`Shimmer`）沿用微圆角、1px 边框与等宽字体 token。消息与工具正文启用 `wrap-anywhere` 或 `wrap-break-word`，避免长坐标、文件路径和 JSON 溢出。
+- **聊天原语**（`MessageScroller`、`Message`、`Bubble`、`Attachment`、`Marker`、`Trace`）与 **`registry/ai-elements/*`**（`Conversation`、`PromptInput`、`Reasoning`、`Plan`、`Tool`、`Task`、`Queue`、`Sources`、`InlineCitation`、`Confirmation`、`CodeBlock`、`Shimmer`）沿用微圆角、1px 边框与等宽字体 token。消息与工具正文启用 `wrap-anywhere` 或 `wrap-break-word`，避免长坐标、文件路径和 JSON 溢出。
 - **对话结构。** 使用 `MessageScroller`、`Message` 和 `Bubble` 组合会话（用 `align` 和 `variant` 表达发言方与语气），用 `Attachment` 展示文件，用 `Marker` 展示分隔线或系统注记。
 - **折叠式过程块。** `Reasoning`、`Tool`、`Task`、`Plan`、`Queue` 和 `Sources` 保持紧凑布局、明确状态标识与持久展开/收起触发器。
 - **流式扫光。** `Shimmer` 复用 `registry/theme/registry.json` 中的 `@keyframes mapseek-ai-shimmer`，并保留 `motion-safe` 与 `forced-colors` 降级。

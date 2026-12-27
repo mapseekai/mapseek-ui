@@ -9,7 +9,7 @@ showcase: toggle
 import { ShowcaseDemo } from "@/components/ShowcaseDemo"
 import { RegistryInstall } from "@/components/RegistryItem"
 
-Toggle is a single pressable on/off button for formatting, snapping, display modes, and local switches. It keeps Base UI Toggle `aria-pressed` semantics.
+Toggle is a single pressable on or off button for formatting, snapping, display modes, and local switches. It keeps Base UI Toggle `aria-pressed` semantics.
 
 ## Installation
 
@@ -23,15 +23,15 @@ import { Toggle } from "@/components/ui/toggle"
 
 ## Usage
 
-<ShowcaseDemo registryName="toggle" demo="overview" title="Toggle button states" description="Covers normal, default pressed, disabled, invalid, and controlled pressed states and shows text toggle." minHeight={280} />
+<ShowcaseDemo registryName="toggle" demo="overview" title="Toggle button states" description="Shows default, pre-pressed, disabled, invalid, controlled, and text toggle buttons." minHeight={280} />
 
 ## Exports
 
-`toggle.tsx` exports `Toggle` and `toggleVariants`. The component supports `pressed/onPressedChange`, `defaultPressed`, `disabled`, `aria-invalid`, `variant`, and `size`.
+`toggle.tsx` exports `Toggle` and `toggleVariants`. The component supports `pressed`, `onPressedChange`, `defaultPressed`, `disabled`, `aria-invalid`, `variant`, and `size`.
 
 ## States
 
-Controlled state uses `pressed/onPressedChange`. Static initial state uses `defaultPressed`. Pressed state is expressed with `aria-pressed` and `data-state=on`.
+Controlled state uses `pressed` and `onPressedChange`. Static initial state uses `defaultPressed`. Pressed state sets `aria-pressed="true"` and `data-pressed`, applying the selected border and background styles.
 
 ## Accessibility
 

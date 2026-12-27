@@ -16,7 +16,7 @@ pnpm dlx shadcn@latest add @mapseek/theme
 
 `@mapseek/theme` defines semantic color, typography, radius, shadow, and interaction tokens for light and dark modes. Because the rules live in your stylesheet rather than a remote bundle, override any CSS variable locally to change brand colors, corner radii, or shadows.
 
-## Configure src/app.css
+## Configure your CSS entry
 
 Start with Tailwind in the CSS entry file listed in `components.json`. The CLI merges Mapseek tokens into that file without removing existing imports, token overrides, or `@source` directives.
 
@@ -24,11 +24,9 @@ Start with Tailwind in the CSS entry file listed in `components.json`. The CLI m
 @import "tailwindcss";
 ```
 
-Mapseek components use standard Tailwind selectors such as `data-[orientation=horizontal]:flex-col`, leaving any existing `data-horizontal` or `data-vertical` variants intact. If older components in your app rely on orientation aliases, update those components before deleting the aliases.
-
 ## Ownership
 
-Your application owns `src/app.css` and all installed theme variables. Mapseek UI supplies the baseline tokens, while brand colors, dark mode adjustments, font stacks, density, and domain status colors belong to your repository.
+Your application owns the Tailwind CSS entry file configured in `components.json` and all installed theme variables. Mapseek UI supplies the baseline tokens, while brand colors, dark mode adjustments, font stacks, density, and domain status colors belong to your repository.
 
 ## Next
 

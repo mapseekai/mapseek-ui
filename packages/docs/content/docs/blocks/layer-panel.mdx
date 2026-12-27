@@ -27,4 +27,4 @@ import { LayerPanel, type LayerData } from "@/components/blocks/layer-panel"
 
 ## Controlled state
 
-Connect project state through `layers`, `selectedId`, `query`, `visibleOnly`, `collapsedGroups`, and the matching handlers. Each `LayerData` item supplies its group, geometry, feature count, and visibility. All visible copy is injectable through `labels`.
+Connect project state through `layers`, `selectedId`, `query`, `visibleOnly`, `collapsed`, `collapsedGroups`, and the matching handlers. Each `LayerData` item supplies its group, geometry, feature count, and visibility. `layer-panel` exports `LayerPanel`, `LayerPanelProps`, `LayerData`, `LayerGeometry`, `LayerPanelLabels`, `LayerPanelActionLabels`, `LAYER_PANEL_LABELS_EN`, and `LAYER_PANEL_LABELS_ZH_CN`. Pass `LAYER_PANEL_LABELS_EN` or custom `labels` for English apps (the default is `LAYER_PANEL_LABELS_ZH_CN`).

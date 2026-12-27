@@ -107,7 +107,7 @@ Mapseek UI 通过 GitHub Pages 和 shadcn registry 分发，版本号与 Git tag
 - **Bug 与无障碍修复。** 修复 `StackTrace` 中 `<button>` 嵌套 `<button>` 导致的水合错误并共用单个 `<Collapsible>` 关联 `aria-controls`。修复 `InputOTP` 传入 `defaultValue` 时的受控/非受控警告。将 `InputGroupAddon` 改为 `<div role="group">`，避免按钮嵌套在 `role="button"` 内。修复 `AddFieldForm` 和 `AttrInspector` 首次打开日期选择器闪白、`MapSwitcherShowcase` 和 `CrsPickerShowcase` 重复 key 警告，以及 `Tabs` 示例在英文移动端窄屏下的横向溢出。
 - **文档与工程。** 加入自动 API 目录生成和双语文档校验，通过 Biome、Oxlint、类型检查与测试套件。
 
-## [0.0.2] - 2026-08-05
+## [0.0.2] - 2026-08-09
 
 - 发布初始稳定 registry 与 GitHub Pages 文档站点。
 

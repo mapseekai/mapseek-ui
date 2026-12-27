@@ -29,7 +29,7 @@ import {
 
 ## 属性检查器
 
-<ShowcaseDemo registryName="attr-inspector" title="属性检查器" description="示例保留 read/edit 切换、主键只读、枚举字段、受控 draft、确认/取消和工具按钮回调。" minHeight={680} />
+<ShowcaseDemo registryName="attr-inspector" title="属性检查器" description="展示只读与编辑模式切换、只读主键、枚举字段、受控草稿、确认与取消以及工具按钮回调。" minHeight={680} />
 
 ## 用法
 
@@ -37,11 +37,11 @@ import {
 
 ## 公开导出与 Props
 
-导出 `AttrInspector`、`inferAttrFieldKind`、`AttrFieldMeta`、`AttrInspectorFeature`、`AttrInspectorLabels`、`AttrInspectorMode` 和 `AttrInspectorProps`。主要 props 包括 `feature`、`mode`、`fields`、`draft`、`onFieldChange`、`labels`、`onConfirm`、`onCancel`、`onDelete`、`onViewGeoJSON`、`onAddField`、`onClose` 和 `className`。
+导出 `AttrInspector`、`inferAttrFieldKind`、`AttrFieldKind`、`AttrFieldMeta`、`AttrInspectorFeature`、`AttrInspectorLabels`、`AttrInspectorMode` 和 `AttrInspectorProps`。主要 props 包括 `feature`、`mode`、`fields`、`draft`、`onFieldChange`、`error`、`labels`、`onConfirm`、`onCancel`、`onDelete`、`onViewGeoJSON`、`onAddField`、`onClose` 和 `className`。
 
 ## 状态与校验
 
-组件不持久化属性数据。`draft` 中的值覆盖 `feature.properties` 的展示，确认和取消由调用方清空或提交 draft。主键字段会按字段名推断为只读。枚举字段通过 `AttrFieldMeta.enumOptions` 渲染为选择输入。
+组件不持久化属性数据。`draft` 中的值覆盖 `feature.properties` 的展示，确认和取消由调用方清空或提交 draft。字段名为 `fid`、`id`、`_id` 或 `uuid` 时默认推断为只读（可通过 `AttrFieldMeta.readOnly` 覆盖）。提供 `AttrFieldMeta.enumOptions` 的字段渲染为下拉选择框。
 
 ## 无障碍
 

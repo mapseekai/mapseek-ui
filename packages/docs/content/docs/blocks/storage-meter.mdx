@@ -9,7 +9,7 @@ showcase: storage-meter
 import { ShowcaseDemo } from "@/components/ShowcaseDemo"
 import { RegistryInstall } from "@/components/RegistryItem"
 
-StorageMeter is a local storage usage chip with an expanded breakdown for OPFS, IndexedDB, Caches, and related buckets.
+StorageMeter is a local storage usage chip with an expanded breakdown for OPFS, IndexedDB, and Caches.
 
 ## Installation
 
@@ -29,7 +29,7 @@ import {
 
 ## Storage usage and detail popover
 
-<ShowcaseDemo registryName="storage-meter" title="Storage usage and detail popover" description="Shows normal, warning, full, loading, and retryable error quota states with a breakdown popover." minHeight={460} />
+<ShowcaseDemo registryName="storage-meter" title="Storage usage and detail popover" description="Shows normal, warning, critical, loading, and error quota states with a breakdown popover." minHeight={460} />
 
 ## Usage
 
@@ -37,11 +37,11 @@ Shape `navigator.storage.estimate()` or backend quota results as `StorageMeterDa
 
 ## Public exports and props
 
-Exports include `StorageMeter`, `formatBytes`, `StorageMeterData`, `StorageMeterLabels`, and props. Key props are `data`, `loading`, `error`, `errorLabel`, `onRefresh`, and `footer`.
+Exports include `StorageMeter`, `formatBytes`, `StorageMeterData`, `StorageMeterLabels`, and `StorageMeterProps`. Key props are `data`, `labels`, `loading`, `error`, `errorLabel`, `onRefresh`, `footer`, and `className`.
 
 ## Loading, empty, error, and status
 
-Supports normal, near-limit, unsupported, loading refresh, and error messaging. The demo covers normal, high-watermark, and unsupported data.
+The block handles normal, warning (80% and above), critical (95% and above), unsupported, refreshing (`loading`), and error states.
 
 ## Accessibility
 

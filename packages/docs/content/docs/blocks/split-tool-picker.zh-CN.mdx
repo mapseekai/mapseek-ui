@@ -29,7 +29,7 @@ import {
 
 ## 拆分工具按钮
 
-<ShowcaseDemo registryName="split-tool-picker" title="拆分工具按钮" description="示例展示选择工具组、绘制工具组、主按钮动作、菜单动作、当前状态和禁用态。" minHeight={420} />
+<ShowcaseDemo registryName="split-tool-picker" title="拆分工具按钮" description="展示选择工具组、绘制工具组、主按钮动作、菜单动作、当前状态与禁用态。" minHeight={420} />
 
 ## 用法
 
@@ -41,8 +41,8 @@ import {
 
 ## 受控状态
 
-组件可用 `defaultValue` 自持当前工具，也可用 `value` 完全受控。示例中选择工具和绘制工具分别保存当前值，`onAction` 把工具组、工具名和触发来源写入外层日志。
+组件可用 `defaultValue` 自持当前工具，也可用 `value` 完全受控。借助 `onAction(value, source)` 可区分主按钮立即执行（`primary`）与下拉菜单选择（`menu`）。
 
 ## 无障碍
 
-主按钮使用当前工具 label 作为 `aria-label`，并通过 `aria-pressed` 表示 active。菜单 trigger 使用工具组 label 和菜单文案组合成可访问名称。菜单项使用 `role="option"` 和 `aria-selected`，工具 hint 不应作为唯一标签。
+主按钮使用当前工具名称作为 `aria-label`，并通过 `aria-pressed` 表达激活状态。菜单触发器组合工具组名称与菜单文案作为可访问名称。菜单项使用 `role="option"` 和 `aria-selected`，快捷键提示（`hint`）不应作为唯一标签。

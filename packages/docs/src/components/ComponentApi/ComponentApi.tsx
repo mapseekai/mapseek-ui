@@ -20,7 +20,7 @@ export function ComponentApi({ registryName, locale }: ComponentApiProps) {
   const copy =
     locale === "en"
       ? {
-          heading: "API Reference",
+          heading: "API reference",
           subtitle:
             "Props extracted from component TypeScript definitions. Standard HTML and Base UI attributes are also passed through.",
           prop: "Property",
@@ -67,7 +67,9 @@ export function ComponentApi({ registryName, locale }: ComponentApiProps) {
             <div className={styles.blockHeader}>
               <h3 className={styles.blockTitle}>{entry.name}</h3>
               <span className={styles.propCount}>
-                {locale === "en" ? `${entry.props.length} props` : `${entry.props.length} 个参数`}
+                {locale === "en"
+                  ? `${entry.props.length} ${entry.props.length === 1 ? "prop" : "props"}`
+                  : `${entry.props.length} 个参数`}
               </span>
             </div>
 

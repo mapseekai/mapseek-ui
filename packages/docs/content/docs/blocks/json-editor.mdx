@@ -25,13 +25,13 @@ import {
 } from "@/components/blocks/json-editor"
 ```
 
-## JSON Editor
+## JSON editor
 
 <ShowcaseDemo registryName="json-editor" title="JSON editor" description="Shows app, light, dark, and none themes, untitled and titled variants, focus callback status, and parsed controlled value output." minHeight={760} />
 
 ## Usage
 
-Pass any JSON value plus `onChange`. `theme` defaults to `"app"`, which uses Mapseek semantic tokens and follows the host light/dark mode. `"light"` and `"dark"` are complete standalone themes that do not depend on the host theme. `"none"` injects no component color palette, so the caller owns appearance through inherited styles, class overrides, CSS, or extensions. Specialist embeds can also provide a complete CodeMirror `Extension`. A string `title` renders a header, while `null` hides it.
+Pass any JSON value plus `onChange`. `theme` defaults to `"app"`, which uses Mapseek semantic tokens and follows the host light and dark mode. `"light"` and `"dark"` are complete standalone themes that do not depend on the host theme. `"none"` injects no component color palette, so the caller owns appearance through inherited styles, class overrides, CSS, or extensions. Specialist embeds can also provide a complete CodeMirror `Extension`. A string `title` renders a header, while `null` hides it.
 
 ## Public exports and props
 
@@ -51,7 +51,7 @@ Each editor remembers the eight most recent distinct edits for matching new copi
 
 If the parent retains original objects or recognized copies, their snapshots can survive eviction. Limit the parent's undo or request history and release unused references. A new copy outside the window may replace the draft. An ambiguous return spanning two revisions cannot cancel a pending replacement. Filter stale responses in the parent because `value` carries no revision.
 
-To discard an unfinished draft even when the saved value is unchanged, change the React `key`. This remounts the editor, clears undo history and loses focus. Passing the same content again can look like an acknowledgement.
+To discard an unfinished draft even when the saved value is unchanged, change the React `key`. Changing the key remounts the editor, clears undo history, and moves focus away. Passing the same content again can look like an acknowledgement.
 
 ```tsx
 import { useState } from "react"

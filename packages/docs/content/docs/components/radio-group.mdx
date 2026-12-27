@@ -27,10 +27,8 @@ import { Radio, RadioGroup } from "@/components/ui/radio-group"
 
 ## Exports
 
-`radio-group.tsx` exports `RadioGroup` and `Radio`. Control the group with `value/onValueChange` and give every `Radio` a unique `value`.
+`radio-group.tsx` exports `RadioGroup`, `Radio`, and its alias `RadioGroupItem`. Control the group with `value` and `onValueChange`, and give every `Radio` a unique `value`.
 
 ## Accessibility
 
 Give `RadioGroup` an accessible group label and label each option with a native `label` or another accessible name. Mutually exclusive options should support arrow-key navigation.
-
-`RadioGroupItem` and `Radio` reference the same component. Existing forms can keep using `Radio`.

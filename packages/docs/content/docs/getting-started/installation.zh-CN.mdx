@@ -36,11 +36,12 @@ pnpm dlx shadcn@latest registry add '@mapseek=https://mapseekai.github.io/mapsee
 
 ## 安装条目
 
-按名称安装基础组件或业务组件：
+按名称安装基础组件、GIS 业务组件或 AI 对话组件：
 
 ```bash
 pnpm dlx shadcn@latest add @mapseek/button
 pnpm dlx shadcn@latest add @mapseek/layer-panel
+pnpm dlx shadcn@latest add @mapseek/ai-conversation @mapseek/ai-markdown
 ```
 
 安装主题和公共工具：
@@ -52,26 +53,21 @@ pnpm dlx shadcn@latest add @mapseek/utils
 
 ## 目标路径
 
-基础组件安装到 shadcn UI 目录，例如 `@ui/button.tsx`。多文件业务组件安装到应用组件目录，例如 `@components/blocks/layer-panel/LayerPanel.tsx`、`@components/blocks/layer-panel/types.ts` 和同目录 `index.ts`。
+安装路径按 `components.json` 中的别名解析。使用默认 shadcn 别名时，基础组件写入 `@/components/ui`，GIS 业务组件写入 `@/components/blocks/<name>/`，AI 组件写入 `@/components/ai-elements`。
 
 安装后的常见导入：
 
 ```tsx
 import { Button } from "@/components/ui/button"
 import { LayerPanel, type LayerData } from "@/components/blocks/layer-panel"
+import { LazyMessageResponse } from "@/components/ai-elements/lazy-markdown"
 ```
 
 如果项目使用不同的路径别名，保持目标文件位置不变，只调整导入路径。
 
-## 源码归属与升级
+## 源码归属
 
-shadcn 复制源码而非引入运行时包，因此应用团队直接负责审查、提交、修改和升级这些文件。需要升级时，重新运行 `pnpm dlx shadcn@latest add @mapseek/<name>` 并与本地修改比对差异。
-
-### 已有基础组件的项目
-
-新增或升级业务组件时，一并核对它依赖的基础组件。例如当前 `AddFieldForm` 使用 `Button variant="field"`，保留旧版 `button.tsx` 时安装可能通过，但类型检查会失败。
-
-可以在临时项目中安装同一条目，对照生成的基础组件文件，把缺少的属性和样式合并到本地版本，同时保留应用定制。合并后运行类型检查、生产构建，并复测共用这些基础组件的页面。当前组件直接匹配 `data-orientation`，无需在应用主题中重定义 Tailwind 的方向变体。
+shadcn 直接将源码复制到项目仓库中，而非引入运行时包，应用团队可像维护自有代码一样审查、提交和定制这些文件。
 
 ## 下一步
 

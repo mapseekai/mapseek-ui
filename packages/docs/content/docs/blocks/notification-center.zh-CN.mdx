@@ -9,7 +9,7 @@ showcase: notification-center
 import { ShowcaseDemo } from "@/components/ShowcaseDemo"
 import { RegistryInstall } from "@/components/RegistryItem"
 
-NotificationCenter 是 header 中的通知 Popover，展示处理任务、来源、流状态、状态筛选和清理动作，并支持可选时间戳显示。
+NotificationCenter 是 顶栏中的通知 Popover，展示处理任务、来源、流状态、状态筛选和清理动作，并支持可选时间戳显示。
 
 ## 安装
 
@@ -36,12 +36,12 @@ import {
 
 ## 公开导出与 Props
 
-导出 `NotificationCenter`、`NotificationCenterItem`、`NotificationCenterLabels`、`NotificationCenterStatusTone` 和 props 类型。状态字段包括 `isLoading`、`isError`、`streamActive`。
+导出 `NotificationCenter`、`NotificationCenterItem`、`NotificationCenterLabels`、`NotificationCenterProps`、`NotificationCenterSourceType` 和 `NotificationCenterStatusTone`。状态字段包括 `isLoading`、`isError`、`streamActive`。
 
 ## 加载、空态、错误与状态
 
-组件内置 loading skeleton、错误重试、空态、筛选空态和按状态筛选（全部 / 处理中 / 已完成 / 失败）。示例按钮覆盖四条路径。
+组件内置加载骨架屏、可重试错误态、空态、筛选空态以及状态筛选标签页（全部、处理中、已完成、失败）。
 
 ## 无障碍
 
-触发器的可访问名称会组合 `labels.trigger` 与当前数量、加载或错误状态。通知面板使用 Popover 语义和正常的 Tab 顺序。单条清除动作在对应 item 悬停或获得键盘焦点时出现，并在触屏设备上保持可见。按 Escape 关闭后焦点返回触发器，数量及异步状态变化通过 polite live region 宣布。
+触发器的可访问名称会组合 `labels.trigger` 与当前数量、加载或错误状态。通知面板使用 Popover 语义和正常的 Tab 顺序。单条清除动作在对应条目悬停或获得键盘焦点时出现，并在触屏设备上保持可见。按 Escape 关闭后焦点返回触发器，数量及异步状态变化通过 `aria-live="polite"` 区域播报。

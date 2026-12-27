@@ -155,7 +155,7 @@ components:
     height: 32px
     padding: 0px 10px
   button-outline:
-    backgroundColor: "{colors.background}"
+    backgroundColor: "{colors.card}"
     textColor: "{colors.foreground}"
     typography: "{typography.body-md-medium}"
     rounded: "{rounded.md}"
@@ -233,11 +233,11 @@ components:
     textColor: "{colors.popover-foreground}"
     typography: "{typography.body-md}"
     rounded: "{rounded.lg}"
-    padding: 10px
+    padding: 12px
   badge:
     backgroundColor: "{colors.primary}"
     textColor: "{colors.primary-foreground}"
-    typography: "{typography.body-md-medium}"
+    typography: "{typography.body-sm-medium}"
     rounded: "{rounded.sm}"
     height: 20px
     padding: 0px 8px
@@ -251,7 +251,7 @@ components:
     height: 40px
 ---
 
-# Mapseek UI Design Rules
+# Mapseek UI design rules
 
 [中文版本](./DESIGN.zh-CN.md)
 
@@ -275,6 +275,7 @@ Key rules:
 
 - `registry/theme/registry.json` owns runtime theme variables, including dark-theme values, shadows, elevations, motion, charts, categories, and sidebar tokens.
 - `registry/ui/` owns primitive variants, sizing, keyboard behavior, and accessibility.
+- `registry/ai-elements/` owns AI chat and agent workflow elements built on Base UI primitives and Mapseek tokens.
 - `registry/blocks/` composes primitives into GIS and resource-management panels.
 - `packages/docs/` is the visual acceptance site. Embedded demos live in `packages/docs/src/showcases/`.
 - The front matter above mirrors the main light-theme variables consumed by components. For runtime extensions not listed here, use `registry/theme/registry.json` instead of adding a competing token.
@@ -299,7 +300,7 @@ Mapseek uses a green-axis OKLCH palette surrounded by low-chroma neutrals. The p
 - **Border** is the default 1px line. **Border-strong** is for emphasized boundaries and active drop targets.
 - Input and selection controls use `{colors.input}` for their border and `{colors.input-surface}` for their fill. The light theme keeps the fill transparent.
 - Dark mode reuses the same semantic names with the `.dark` values in `registry/theme/registry.json` rather than inverting colors mechanically. Dark panels stay slightly lighter than the application floor, and editable inputs use a subtle translucent fill.
-- **Emphasis fills invert their foreground, not their base.** In dark mode, `{colors.primary}`, `{colors.destructive}`, and sidebar-primary keep their brightened brand hues while their foregrounds switch to dark text (`oklch(0.1500 0.0100 149)` or `oklch(0.1000 0 0)`). White text on the brightened fills drops below 3:1 contrast, while dark text stays near 7:1. Do not switch foregrounds back to white without darkening the fill.
+- **Emphasis fills invert their foreground, not their base.** In dark mode, `{colors.primary}`, `{colors.destructive}`, and sidebar-primary keep their brightened brand hues while their foregrounds switch to dark text (`oklch(0.1400 0.0120 149)` or `oklch(0.1000 0 0)`). White text on the brightened fills drops below 3:1 contrast, while dark text stays near 7:1. Do not switch foregrounds back to white without darkening the fill.
 - **Light-theme semantic contrast.** In light mode, `{colors.primary}` (`oklch(0.5350 0.1680 149)`) with `{colors.primary-foreground}` and on `{colors.card}` measures 4.72:1, clearing WCAG AA (4.5:1). `{colors.warning}`, `{colors.info}`, and `{colors.destructive}` also meet WCAG AA contrast on light surfaces.
 
 ### Data palettes
@@ -332,7 +333,7 @@ Mapseek uses **Geist Variable** (with system CJK sans-serif fallbacks) for inter
 ### Type rules
 
 - Use weights 400, 500, and 600. `data-display` is an exception for large numeric previews, not a page-heading style.
-- **Legacy scale naming.** `label-sm` (11px) is larger than `label-md` (10px) for backward compatibility. Do not swap them by name. `body-lg` and `body-md` are both 14px and differ only in line height (1.5 vs 1.3333). Pick by content density.
+- **Scale naming.** `label-sm` is 11px and `label-md` is 10px. Do not swap them by name. `body-lg` and `body-md` are both 14px and differ only in line height (1.5 vs 1.3333). Pick by content density.
 - Apply uppercase tracking only to short taxonomy or eyebrow labels, never to sentences or buttons.
 - Use tabular numerals for coordinates, statistics, storage, timestamps, and counts.
 - Long identifiers and data values must truncate with a discoverable full value or scroll horizontally. Never shrink them below readable size.
@@ -390,8 +391,7 @@ Mapseek relies on 1px borders and surface contrast, with single-layer shadows wh
 | `z-[1]` / `z-10` | Local stacking (sticky headers, group headers, focused button-group/tab items) |
 | `z-20` | App top bar, panel headers, and local action badges |
 | `z-30` | In-workspace embedded sheets (for example `AttrTableSheet`) |
-| `z-50` | Standalone popovers and modals (Popover, Dropdown, ContextMenu, Select, Dialog, AlertDialog, Tooltip) |
-| `z-[1060]` | Global slide-over drawer (`Sheet`) |
+| `z-50` | Standalone popovers, modals, and drawers (Popover, Dropdown, ContextMenu, Select, Dialog, AlertDialog, Sheet, Tooltip) |
 
 ## Shapes
 
@@ -400,17 +400,17 @@ Mapseek uses a **token-driven micro-radius scale** derived from `--radius` (defa
 | Token | Formula | Default | Use |
 |---|---|---:|---|
 | `{rounded.none}` | `0px` | 0px | Edge-flush panels, drawers (`Sheet`), scrollbars, row/grid buttons |
-| `{rounded.sm}` | `calc(var(--radius) * 0.5)` | 2px | Checkboxes, badges, tags, kbd, sliders, progress, skeletons, `xs` buttons, menu items |
-| `{rounded.md}` | `var(--radius)` | 4px | Standard buttons, inputs, selects, toggles, tooltips, bubbles, toasts |
-| `{rounded.lg}` | `calc(var(--radius) * 1.5)` | 6px | Cards, tables, popovers, dropdown/context menus, command panels, alerts, artifacts |
-| `{rounded.xl}` | `calc(var(--radius) * 2)` | 8px | Dialogs and alert dialogs |
+| `{rounded.sm}` | `calc(var(--radius) * 0.5)` | 2px | Checkboxes, badges, tags, kbd, sliders, progress, skeletons, menu items |
+| `{rounded.md}` | `var(--radius)` | 4px | Standard and `xs` buttons, inputs, selects, toggles, tooltips, bubbles, toasts |
+| `{rounded.lg}` | `calc(var(--radius) * 1.5)` | 6px | Cards, tables, popovers, dropdown/context menus, command panels, alerts, dialogs, alert dialogs, artifacts |
+| `{rounded.xl}` | `calc(var(--radius) * 2)` | 8px | Reserved upper cap for inline corner radius |
 | `{rounded.full}` | `9999px` | 9999px | Circular status dots, avatars, radio controls, pill switches, dismiss buttons |
 
 - Keep inline corner radii at or below `8px` at default scale. Do not add large pill buttons or `>= 12px` card radii.
 - Icon-only controls are square and follow the 24px, 28px, 32px, 36px, and 40px (`xl`) size scale. The `xl` tier uses a 20px icon and belongs in toolbars with an inner row at least 40px high.
 - Tabler Icons are the default icon set. Keep icon size and stroke consistent within a toolbar or row.
 - Separators are 1px. Do not stack outlines, use thick strokes, or add decorative frames.
-- Keep `public/img/mapseek.png` transparent and unmodified.
+- Keep `packages/docs/public/img/mapseek.png` transparent and unmodified.
 - Place checkerboards, color ramps, glyph samples, and map thumbnails only inside bounded data-preview regions.
 
 ## Components
@@ -457,15 +457,15 @@ Use ordinary wrappers for one-off borders or spacing around headless layout prim
 
 - **`table`** is bordered and scrolls horizontally. Its header is 40px high. Compact cells use 14px regular type, and headers use 14px medium type.
 - **`badge`** is 20px high with 8px horizontal padding for short, high-emphasis states or counts. The default surface is primary green with primary-foreground text. `secondary`, tinted `destructive`, `outline` (primary border and text), `ghost`, and `link` cover lower emphasis levels.
-- **`tag`** is a static short-text label derived from `Badge` for categories, brief metadata, and quiet status. Its `xs`/`sm`/`default`/`lg`/`xl` heights are 12px, 16px, 20px, 24px, and 28px. It uses soft tinted outlines for category colors (`green`, `blue`, `yellow`, `orange`, `purple`, `cyan`, `gray`) plus semantic `info` and `destructive` tones. It sits outside the 24–40px control scale, keeps zero radius across tiers, and scales padding, gap, and direct SVG sizes together. Do not place long values in a `Tag`, and do not use it as a link or button.
+- **`tag`** is a static short-text label derived from `Badge` for categories, brief metadata, and quiet status. Its `xs`/`sm`/`default`/`lg`/`xl` heights are 12px, 16px, 20px, 24px, and 28px. It uses soft tinted outlines for category colors (`green`, `blue`, `yellow`, `orange`, `purple`, `cyan`, `gray`) plus semantic `info` and `destructive` tones. It sits outside the 24–40px control scale, uses `{rounded.sm}` across tiers, and scales padding, gap, and direct SVG sizes together. Do not place long values in a `Tag`, and do not use it as a link or button.
 - **Choosing `Badge` vs `Tag`.** Use `Badge` when a short status or count needs emphasis. Use `Tag` for static categories, metadata, and soft status labels next to dense content.
 - **Progress, skeleton, empty, toast, and notification center** match feedback scope. Persistent state must not live only in a temporary toast.
 - **MapControls, MapCoordinateStatus, and MapSwitcher** use map floating elevation and keep accessible labels or tooltips.
-- **LayerPanel, AttrTable, AttrInspector, and JSONEditor** match primitive density, injectable labels, overflow handling, and state visibility.
+- **LayerPanel, AttrTable, AttrInspector, and JsonEditor** match primitive density, injectable labels, overflow handling, and state visibility.
 
 ### Chat and AI elements
 
-- **Chat primitives** (`MessageScroller`, `Message`, `Bubble`, `Attachment`, `Marker`) and **`registry/ai-elements/*`** (`Conversation`, `PromptInput`, `Reasoning`, `Plan`, `Tool`, `Task`, `Queue`, `Sources`, `InlineCitation`, `Confirmation`, `CodeBlock`, `Shimmer`) inherit the micro-radius, 1px-border, and monospace tokens. Apply `wrap-anywhere` or `wrap-break-word` on message and tool bodies so long coordinates, file paths, and JSON do not overflow.
+- **Chat primitives** (`MessageScroller`, `Message`, `Bubble`, `Attachment`, `Marker`, `Trace`) and **`registry/ai-elements/*`** (`Conversation`, `PromptInput`, `Reasoning`, `Plan`, `Tool`, `Task`, `Queue`, `Sources`, `InlineCitation`, `Confirmation`, `CodeBlock`, `Shimmer`) inherit the micro-radius, 1px-border, and monospace tokens. Apply `wrap-anywhere` or `wrap-break-word` on message and tool bodies so long coordinates, file paths, and JSON do not overflow.
 - **Conversation structure.** Compose threads with `MessageScroller`, `Message`, and `Bubble` (using `align` and `variant` for speaker and tone), files with `Attachment`, and dividers or system notes with `Marker`.
 - **Collapsible process blocks.** Keep `Reasoning`, `Tool`, `Task`, `Plan`, `Queue`, and `Sources` compact with clear status indicators and persistent expand/collapse triggers.
 - **Streaming shimmer.** `Shimmer` reuses `@keyframes mapseek-ai-shimmer` from `registry/theme/registry.json` and keeps `motion-safe` and `forced-colors` fallbacks.

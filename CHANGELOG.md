@@ -107,7 +107,7 @@ Mapseek UI is distributed through GitHub Pages and the shadcn registry. Version 
 - **Accessibility and runtime fixes.** Removed nested `<button>` hydration errors in `StackTrace` and shared one `<Collapsible>` for `aria-controls`. Fixed React controlled/uncontrolled warnings when passing `defaultValue` to `InputOTP`. Changed `InputGroupAddon` to `<div role="group">` so buttons are not nested inside `role="button"`. Fixed blank date pickers on first open in `AddFieldForm` and `AttrInspector`, duplicate keys in `MapSwitcherShowcase` and `CrsPickerShowcase`, and horizontal overflow on narrow mobile screens in the `Tabs` demo.
 - **Engineering and docs.** Added automated API catalog generation and bilingual docs checks across Biome, Oxlint, TypeScript, and Vitest.
 
-## [0.0.2] - 2026-08-05
+## [0.0.2] - 2026-08-09
 
 - Published the initial stable registry and GitHub Pages documentation site.
 

@@ -4,7 +4,7 @@ export type RegistryItemDescription = {
 }
 
 export const REGISTRY_DESCRIPTIONS: Readonly<Record<string, RegistryItemDescription>> = {
-  // UI Primitives (68)
+  // UI Primitives (70)
   accordion: { zh: "可折叠展开的内容分区。", en: "Expandable content sections." },
   "alert-dialog": {
     zh: "需要明确确认的关键操作弹窗。",
@@ -136,7 +136,7 @@ export const REGISTRY_DESCRIPTIONS: Readonly<Record<string, RegistryItemDescript
   toggle: { zh: "可按下与取消的单个切换按钮。", en: "Pressable toggle control." },
   tooltip: { zh: "简短的悬停说明提示。", en: "Contextual help overlay." },
 
-  // AI Elements (19)
+  // AI Elements (28)
   "ai-artifact": {
     zh: "展示生成结果与操作的独立面板。",
     en: "Display generated content with a title and actions.",
@@ -259,8 +259,8 @@ export const REGISTRY_DESCRIPTIONS: Readonly<Record<string, RegistryItemDescript
     en: "Raster band summary stats and 64-bin histogram.",
   },
   "crs-picker": {
-    zh: "带内置 EPSG 与分组搜索的坐标系选择器，支持命令面板与下拉框（CrsCombobox）两种形态。",
-    en: "CRS picker with shared EPSG groups in both command panel and combobox (CrsCombobox) forms.",
+    zh: "带内置 EPSG 与分组搜索的坐标系选择器，提供命令面板与下拉框两种形态。",
+    en: "CRS picker with built-in EPSG groups and search in command-panel and combobox forms.",
   },
   "filter-panel": {
     zh: "支持条件行与 SQL 模式的过滤面板。",
@@ -299,7 +299,7 @@ export const REGISTRY_DESCRIPTIONS: Readonly<Record<string, RegistryItemDescript
     en: "Raster pixel probe result inspector.",
   },
   "processing-timeline": {
-    zh: "任务处理步骤时间线与日志入口。",
+    zh: "任务处理步骤时间线与错误日志入口。",
     en: "Processing step timeline with error log actions.",
   },
   "raster-style-panel": {
@@ -311,7 +311,7 @@ export const REGISTRY_DESCRIPTIONS: Readonly<Record<string, RegistryItemDescript
     en: "Controlled schema-driven form renderer.",
   },
   "service-endpoint-row": {
-    zh: "带方法、复制与跳转操作的服务端点行。",
+    zh: "带方法徽标、复制与打开操作的服务端点行。",
     en: "Service endpoint row with method badge, copy, and open actions.",
   },
   "split-tool-picker": {
@@ -319,7 +319,7 @@ export const REGISTRY_DESCRIPTIONS: Readonly<Record<string, RegistryItemDescript
     en: "Split button tool picker with dropdown options.",
   },
   "storage-meter": {
-    zh: "存储容量用量条与错误重试提示。",
+    zh: "带刷新与错误状态的存储用量组件。",
     en: "Storage usage meter with refresh and error states.",
   },
   "toggle-config-popover": {

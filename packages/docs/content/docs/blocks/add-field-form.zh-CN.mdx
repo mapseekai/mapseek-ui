@@ -9,7 +9,7 @@ showcase: add-field-form
 import { ShowcaseDemo } from "@/components/ShowcaseDemo"
 import { RegistryInstall } from "@/components/RegistryItem"
 
-AddFieldForm 是受控的“新增属性字段”表单主体。它只处理字段名、字段类型、与类型匹配的默认值、nullable 和说明输入。弹窗、底栏提交、schema 写入和校验策略由调用方负责。
+AddFieldForm 是受控的“新增属性字段”表单主体。它只处理字段名、字段类型、与类型匹配的默认值、是否可空（`nullable`）和说明输入。弹窗、底栏提交、schema 写入和校验策略由调用方负责。
 
 ## 安装
 
@@ -31,11 +31,11 @@ import {
 
 ## 受控字段表单
 
-<ShowcaseDemo registryName="add-field-form" title="受控字段表单" description="示例展示文字、整型、浮点型、布尔和日期字段类型，随类型切换的默认值控件、nullable 复选框和实时 value 输出。" minHeight={620} />
+<ShowcaseDemo registryName="add-field-form" title="受控字段表单" description="展示文本、整型、浮点型、布尔和日期字段类型，以及随类型切换的默认值控件、可空复选框与实时值输出。" minHeight={620} />
 
 ## 用法
 
-从 `EMPTY_ADD_FIELD` 初始化 `value`，把 `fieldTypes` 作为业务允许的类型列表传入，并在 `onChange` 中保存完整草稿。支持的类型是 `text`、`integer`、`float`、`boolean` 和 `date`。默认值会分别使用文本、数字（浮点型步长为 `0.1`）、“是 / 否”选择，或默认显示当天的 Calendar 日期选择器。提交按钮通常放在外层 Dialog 或 Drawer 中，并根据调用方规则检查 `value.name` 和重复字段名。
+从 `EMPTY_ADD_FIELD` 初始化 `value`，把 `fieldTypes` 作为业务允许的类型列表传入，并在 `onChange` 中保存完整草稿。支持的类型是 `text`、`integer`、`float`、`boolean` 和 `date`。默认值控件随类型切换：文本输入框、数字输入框（`integer` 步长为 `1`，`float` 步长为 `0.1`）、使用 `labels.booleanTrueLabel` 与 `labels.booleanFalseLabel` 的布尔下拉框，或默认选中当天的 Calendar 日期选择器。提交按钮通常放在外层 Dialog 或 Drawer 中，并根据调用方规则检查 `value.name` 和重复字段名。
 
 ## 公开导出与 Props
 
@@ -43,8 +43,8 @@ import {
 
 ## 状态与校验
 
-组件本身不提交、不弹错、不去重。它保持所有字段输入可编辑，并把每次变化同步给调用方。示例中的“可提交 / 字段名必填”状态展示了外层如何把草稿转换为提交可用性。
+组件本身不提交、不弹错、不去重。它保持所有字段输入可编辑，并把每次变化同步给调用方。在外层 Dialog 或 Drawer 中根据当前 `AddFieldValue` 草稿计算提交可用性（例如校验 `value.name` 非空且不重名）。
 
 ## 无障碍
 
-字段使用可读标签和输入控件。类型按钮是 `button`，日期选择器由可聚焦触发按钮与 Calendar 组成，nullable 使用复选框与 `label` 绑定。外层提交区应提供明确的错误文本，并把 Dialog 标题、说明和提交按钮状态暴露给键盘与读屏用户。
+字段使用可读标签和输入控件。类型按钮是 `button`，日期选择器由可聚焦触发按钮与 Calendar 组成，可空选项通过复选框与标签关联。外层提交区应提供明确的错误文本，并把 Dialog 标题、说明和提交按钮状态暴露给键盘与读屏用户。

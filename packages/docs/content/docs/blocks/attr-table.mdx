@@ -30,11 +30,11 @@ import {
 
 ## Schema, data table, and sheet
 
-<ShowcaseDemo registryName="attr-table" title="Schema, data table, and sheet" description="Shows field search, copy buttons, row selection, loading/error/empty states, and a closeable bottom attribute-table sheet." minHeight={720} />
+<ShowcaseDemo registryName="attr-table" title="Schema, data table, and sheet" description="Shows field search, copy buttons, row selection, loading, error, and empty states, and a closeable bottom attribute-table sheet." minHeight={720} />
 
 ## Usage
 
-`SchemaTable` reads field names and types and filters geometry/geography columns. `DataTable` consumes a `RowSource` plus `getRowKey`, `renderCell`, and `onRowClick`. Use optional `getCellText` to expose the complete text of custom cell content. `AttrTableSheet` is a bottom-anchored resizable shell for map overlays.
+`SchemaTable` reads field names and types and filters geometry and geography columns. `DataTable` consumes a `RowSource` plus `getRowKey`, `renderCell`, `getCellText`, and optional `onRowClick`. Return the full string (or `undefined`) from `getCellText` to expose complete text for truncated custom cells. `AttrTableSheet` is a bottom-anchored resizable shell for map overlays.
 
 ## Public exports and props
 
@@ -42,8 +42,8 @@ Exports include `AttrTableSheet`, `DataTable`, `SchemaTable`, `attributeColumns`
 
 ## States, empty, and error
 
-`RowSource` expresses `items`, `totalCount`, `isInitialLoading`, `error`, and `refetch`. The demo toggles loading, error, and empty paths. Row selection is controlled through `selectedRowKey`.
+`RowSource` provides `totalCount`, `getRow`, `scrollKey`, `isInitialLoading`, `error`, `refetch`, and optional `onVisibleRangeChange`. Wrap in-memory arrays with `useStaticRowSource(items)`. Control row selection through `selectedRowKey`.
 
 ## Accessibility
 
-Schema search is a native input, and copy/sheet buttons expose accessible names. The sheet resize handle supports Arrow keys, Home, and End. Provide a specific `ariaLabel` for every sheet instance.
+Schema search is a native input, and copy and sheet buttons expose accessible names. The sheet resize handle supports Arrow keys, Home, and End. Provide a specific `ariaLabel` for every sheet instance.

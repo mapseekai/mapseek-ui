@@ -32,11 +32,11 @@ import {
 
 ## 用法
 
-把后端统计结果整理成 `BandStatData`，并注入本地化 `BandStatLabels`。示例展示波段切换，调用方拥有当前波段索引和数据加载。
+把后端统计结果整理成 `BandStatData`，并注入本地化 `BandStatLabels`。当前选中波段和数据加载生命周期由调用方管理。
 
 ## 公开导出与 Props
 
-导出 `BandStat`、`BandStatData`、`BandStatLabels` 和 `BandStatProps`。关键 props 是 `data.band`、`data.histogram`、四个统计值以及 labels 中的轴名和 tooltip 文案。
+导出 `BandStat`、`BandStatData`、`BandStatLabels` 和 `BandStatProps`。组件接收 `data`（含 `band`、`name`、`type`、`min`、`max`、`mean`、`stddev` 与 `histogram`）和 `labels`（指标名称、直方图标题与元信息、坐标轴标签以及提示框计数文案）。
 
 ## 加载、空态、错误与状态
 
@@ -44,4 +44,4 @@ import {
 
 ## 无障碍
 
-直方图使用 Recharts accessibility layer。数值保持等宽和明确 label。不要只用颜色区分波段。
+直方图启用了 Recharts 无障碍层。统计数值以等宽数字展示并配以清晰标签，不要仅靠颜色区分波段。

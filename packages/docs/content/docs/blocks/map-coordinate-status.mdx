@@ -28,7 +28,7 @@ import {
 
 ## Controlled CRS and view
 
-<ShowcaseDemo registryName="map-coordinate-status" title="Controlled CRS and view" description="Shows EPSG:3857 / EPSG:4326 switch, external view update, and bottom-right status bar." minHeight={300} />
+<ShowcaseDemo registryName="map-coordinate-status" title="Controlled CRS and view" description="Shows EPSG:3857 and EPSG:4326 switching, external viewport updates, and a bottom-right status bar." minHeight={300} />
 
 ## Usage
 
@@ -40,8 +40,8 @@ Exports include `MapCoordinateStatus`, `MapCoordinateStatusProps`, `MapCoordinat
 
 ## Controlled state
 
-The component only owns popover open state. `crs` and `view` must be updated by the caller. The demo's `applyCrs` changes both CRS and sample coordinates to model how a real map refreshes center after a projection change.
+The component manages only the popover open state. Update `crs`, `center`, `zoom`, and `scale` (or `readouts`) in caller state whenever the projection or map viewport changes.
 
 ## Accessibility
 
-The CRS trigger uses `labels.switchCrs`, and readout items use localized labels. Longitude/latitude and projected coordinates should retain units or direction. The popup CRS list inherits CrsPicker search, list labeling, and empty-result behavior.
+The CRS trigger uses `labels.switchCrs`, and readout items use localized labels. Longitude, latitude, and projected coordinates should retain units or direction. The popup CRS list inherits CrsPicker search, list labeling, and empty-result behavior.

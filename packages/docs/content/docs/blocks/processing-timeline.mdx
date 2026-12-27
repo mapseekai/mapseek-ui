@@ -36,11 +36,11 @@ Pass ordered `TimelineStep[]`. Each step can be done, active, pending, or failed
 
 ## Public exports and props
 
-Exports include `ProcessingTimeline`, `TimelineStep`, `TimelineEvent`, `ProcessingTimelineLabels`, and props. An error event shows the Log action only when it includes `log` and the caller provides `onLogClick`. Callers can open a log dialog or panel from that callback.
+Exports include `ProcessingTimeline`, `TimelineStep`, `TimelineEvent`, `ProcessingTimelineLabels`, and `ProcessingTimelineProps`. An error event shows the Log action only when it includes `log` and the caller provides `onLogClick`. Callers can open a log dialog or panel from that callback.
 
 ## Loading, empty, error, and status
 
-Progress, failure, and retry state all come from props. `progressKind` supports `percent`, `indeterminate`, and `none`. An empty steps array renders the standard Empty state, and the demo covers active percent progress and a completed history with an error retry.
+Progress, failure, and retry state all come from props. `progressKind` supports `percent`, `indeterminate`, and `none`. Passing an empty `steps` array renders the built-in Empty state.
 
 ## Accessibility
 

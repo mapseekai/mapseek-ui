@@ -9,7 +9,7 @@ showcase: service-endpoint-row
 import { ShowcaseDemo } from "@/components/ShowcaseDemo"
 import { RegistryInstall } from "@/components/RegistryItem"
 
-ServiceEndpointRow displays one GET endpoint, emphasizes URL template parameters with neutral typography, and provides copy/open actions.
+ServiceEndpointRow displays one GET endpoint, emphasizes URL template parameters with neutral typography, and provides copy and open actions.
 
 ## Installation
 
@@ -27,7 +27,7 @@ import { ServiceEndpointRow, type ServiceEndpointRowProps } from "@/components/b
 
 ## Usage
 
-Pass the title, subtitle, URL, icon, and copy callback. Use `openHref` for real navigation. The component renders a native link that opens in a new window. When only `onOpen` is provided, it renders an application-controlled button. When real tokens or authentication are required, set `openDisabled` and explain the reason with `openTooltip`.
+Pass `title`, `subtitle`, `method="GET"`, `url`, `copyLabel`, `openLabel`, `onCopy`, and an optional `icon`. Use `openHref` for real navigation. The component renders a native link that opens in a new window. When only `onOpen` is provided, it renders an application-controlled button. When real tokens or authentication are required, set `openDisabled` and explain the reason with `openTooltip`.
 
 If neither `openHref` nor `onOpen` is provided, the open action automatically becomes a focusable `aria-disabled` control instead of an enabled no-op.
 
@@ -39,7 +39,7 @@ Exports include `ServiceEndpointRow` and `ServiceEndpointRowProps`. Its complete
 - `copiedLabel`: optional localized success feedback. It falls back to `copyLabel`.
 - `onCopy` and `onCopyError`: called after clipboard success and failure, respectively.
 - `openHref`: the real navigation target. An enabled value renders a native link.
-- `onOpen`: the button action when `openHref` is absent, or an auxiliary status/analytics callback when both are present.
+- `onOpen`: the button action when `openHref` is absent, or an auxiliary status or analytics callback when both are present.
 - `openDisabled` and `openTooltip`: control the disabled state and expose its reason.
 
 ## Loading, empty, error, and status

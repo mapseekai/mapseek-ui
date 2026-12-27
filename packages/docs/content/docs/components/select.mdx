@@ -37,10 +37,8 @@ import {
 
 ## States
 
-Use `value/onValueChange` for controlled state and `defaultValue` for static defaults. `SelectTrigger` supports `xs`, `sm`, `default`, and `lg` heights, and every item in the popup matches its trigger height. The trigger defaults to `width="fixed"`. Use `width="content"` to make its external width follow the selected value. When opened with a mouse and a value is selected, the popup aligns that item with the trigger by default. Pass `alignItemWithTrigger={false}` to keep it below the trigger, with Base UI falling back automatically when space is limited. The popup always grows to the longest option. Root-level `disabled` prevents opening the list.
+Use `value` and `onValueChange` for controlled state and `defaultValue` for static defaults. `Select` defaults to `modal={false}`. Long lists expose `select-scroll-up-button` and `select-scroll-down-button` slots. `SelectTrigger` supports `xs`, `sm`, `default`, and `lg` heights, and every item in the popup matches its trigger height. The trigger defaults to `width="fixed"`. Use `width="content"` to make its external width follow the selected value. When opened with a mouse and a value is selected, the popup aligns that item with the trigger by default. Pass `alignItemWithTrigger={false}` to keep it below the trigger, with Base UI falling back automatically when space is limited. The popup always grows to the longest option. Root-level `disabled` prevents opening the list.
 
 ## Accessibility
 
-Selects without visible labels need `aria-label`. Keyboard users should be able to open with Enter/Space, move with arrow keys, choose with Enter, and close with Escape.
-
-Long lists expose the `select-scroll-up-button` and `select-scroll-down-button` slots. `Select` still defaults to `modal={false}`.
+Selects without visible labels need `aria-label`. Keyboard users should be able to open with Enter or Space, move with arrow keys, choose with Enter, and close with Escape.

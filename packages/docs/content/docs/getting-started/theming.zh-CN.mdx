@@ -16,7 +16,7 @@ pnpm dlx shadcn@latest add @mapseek/theme
 
 `@mapseek/theme` 定义了亮色和暗色模式下的语义颜色、排版、圆角、阴影与交互状态 token。这些规则直接写入本地样式文件，而非远程样式表。需要修改品牌色、圆角或阴影时，在应用 CSS 中覆写对应变量即可。
 
-## 配置 src/app.css
+## 配置样式入口文件
 
 在 `components.json` 指定的 CSS 入口中引入 Tailwind。CLI 会将主题变量合并到该文件，同时保留已有的导入、token 覆盖和 `@source` 规则。
 
@@ -24,11 +24,9 @@ pnpm dlx shadcn@latest add @mapseek/theme
 @import "tailwindcss";
 ```
 
-Mapseek 组件使用 `data-[orientation=horizontal]:flex-col` 等标准 Tailwind 选择器，不会改动应用原有的 `data-horizontal` 和 `data-vertical` 变体。如果旧版组件仍依赖方向别名，先更新对应组件再删除别名。
-
 ## 归属范围
 
-应用拥有 `src/app.css` 及所有安装后的主题变量。Mapseek UI 提供初始基准 token，品牌色、暗色微调、字体栈、密度和业务状态色由应用仓库自行维护。
+应用拥有 `components.json` 所配置的 Tailwind CSS 入口文件及全部安装后的主题变量。Mapseek UI 提供初始基准 token，品牌色、暗色微调、字体栈、密度和业务状态色由应用仓库自行维护。
 
 ## 下一步
 

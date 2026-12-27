@@ -710,7 +710,13 @@ async function runOnboardingCase(baseUrl: string, browserChannel?: string): Prom
     )
     await assertLocalizedIndexFilter(page, "/zh-CN/components", "搜索组件", "Button", "button")
     await assertLocalizedIndexFilter(page, "/blocks", "Search blocks", "LayerPanel", "layer-panel")
-    await assertLocalizedIndexFilter(page, "/zh-CN/blocks", "搜索区块", "LayerPanel", "layer-panel")
+    await assertLocalizedIndexFilter(
+      page,
+      "/zh-CN/blocks",
+      "搜索业务组件",
+      "LayerPanel",
+      "layer-panel",
+    )
     await assertLocaleDropdownPreservesPath(page, "/getting-started/installation")
   } finally {
     await browser.close()

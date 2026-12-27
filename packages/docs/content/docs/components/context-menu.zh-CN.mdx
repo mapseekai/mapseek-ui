@@ -36,10 +36,8 @@ import {
 
 ## 状态
 
-菜单项支持 `disabled` 和 `variant="destructive"`。复选项使用 `checked/onCheckedChange`。单选项放在 `ContextMenuRadioGroup` 中。嵌套动作使用 `ContextMenuSub`。
+菜单项支持 `disabled` 和 `variant="destructive"`。复选项使用 `checked` 和 `onCheckedChange`。单选项放在 `ContextMenuRadioGroup` 中。嵌套动作使用 `ContextMenuSub`。`ContextMenuContent` 已包含 Portal，支持 `align`、`alignOffset`、`side` 和 `sideOffset`，自定义弹层可单独使用 `ContextMenuPortal`。
 
 ## 无障碍
 
 触发区域必须可聚焦并可通过键盘打开。菜单打开后应支持方向键导航、Enter 选择、Escape 关闭和焦点返回。关键操作不要只依赖右键入口。
-
-`ContextMenuContent` 已包含 Portal，支持 `align`、`alignOffset`、`side` 和 `sideOffset`。自定义弹层可单独使用 `ContextMenuPortal`。

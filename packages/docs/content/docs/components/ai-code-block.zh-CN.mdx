@@ -23,10 +23,10 @@ import { RegistryInstall } from "@/components/RegistryItem"
 
 将源代码和对应的语言标识分别传给 `code` 和 `language`。
 
-纯文本直接显示。其他语言先查询语言目录，匹配后加载 Oniguruma、对应语法及 GitHub 明暗主题。可使用 `c++`、`elisp`、`ts` 等别名。未知语言或高亮加载失败时保留原文。若加载失败，可在网络恢复后点击 `Retry highlighting` 重试，按钮文案可通过 `retryLabel` 本地化。更新旧项目时一并保留同目录的 `code-block-shiki.ts`。
+纯文本直接显示。其他语言先查询语言目录，匹配后加载 Oniguruma、对应语法及 GitHub 明暗主题。可使用 `c++`、`elisp`、`ts` 等别名。未知语言或高亮加载失败时保留原文。若加载失败，可在网络恢复后点击 `Retry highlighting` 重试，按钮文案可通过 `retryLabel` 本地化。同目录随附的 `code-block-shiki.ts` 负责按需加载语法目录。
 
-## 构建与升级
+## 构建说明
 
-无需安装构建插件。Vite 的 500 kB 告警按压缩前的 JS 文件计算。C++ 和 Emacs Lisp 等大型语法可能触发告警，引用它们的嵌入语言也可能加载对应语法。请在生产构建中分别检查首屏和首次高亮的请求，并为静态资源启用 gzip 或 Brotli。
+无需安装构建插件。Vite 的 500 kB 告警按压缩前的 JS 文件计算，C++ 和 Emacs Lisp 等大型语法（或嵌入它们的语言）可能触发该告警。请在生产构建中分别检查首屏和首次高亮的网络请求，并为静态资源启用 gzip 或 Brotli。
 
-升级时保留应用自己的分组配置。若部署平台限制单文件大小，请检查构建目录中所有实际产物，包括引擎和语法文件。Markdown 解析器可按 [AI Markdown](/zh-CN/components/ai-markdown) 的说明单独分组。
+若部署平台限制单文件体积，请检查构建目录中包括高亮引擎和语法文件在内的全部产物。Markdown 解析器的可选独立分包配置见 [AI Markdown](/zh-CN/components/ai-markdown)。

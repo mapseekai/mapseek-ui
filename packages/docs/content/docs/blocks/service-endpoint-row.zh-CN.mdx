@@ -27,7 +27,7 @@ import { ServiceEndpointRow, type ServiceEndpointRowProps } from "@/components/b
 
 ## 用法
 
-传标题、副标题、URL、图标和复制回调。真实导航使用 `openHref`，组件会渲染在新窗口打开的原生链接。只传 `onOpen` 时则渲染应用控制的按钮。需要真实 token 或鉴权时，可设置 `openDisabled` 并用 `openTooltip` 解释原因。
+传入 `title`、`subtitle`、`method="GET"`、`url`、`copyLabel`、`openLabel`、`onCopy` 以及可选的 `icon`。真实导航使用 `openHref`，组件会渲染在新窗口打开的原生链接。只传 `onOpen` 时则渲染应用控制的按钮。需要真实 token 或鉴权时，可设置 `openDisabled` 并用 `openTooltip` 解释原因。
 
 如果既没有 `openHref` 也没有 `onOpen`，打开入口会自动成为可聚焦的 `aria-disabled` 状态，不会暴露无操作按钮。
 

@@ -9,7 +9,7 @@ showcase: pixel-probe
 import { ShowcaseDemo } from "@/components/ShowcaseDemo"
 import { RegistryInstall } from "@/components/RegistryItem"
 
-PixelProbe 是只读栅格像元探测面板，适合展示 TiTiler `/point` 或类似查询结果。它负责 header、语义化字段行、类型 Tag、锁定标记、空状态、复制按钮、关闭按钮和有边界的像元步进 footer。查询、复制内容和关闭状态由调用方处理。
+PixelProbe 是只读栅格像元探测面板，适合展示 TiTiler `/point` 或类似查询结果。它负责标题栏、语义化字段行、类型 Tag、锁定标记、空状态、复制按钮、关闭按钮和有边界的像元步进底栏。数据查询、复制后的反馈处理与面板显隐由调用方管理，内置复制按钮会将当前 `fields` 格式化为 JSON 写入剪贴板。
 
 ## 安装
 
@@ -29,7 +29,7 @@ import {
 
 ## 栅格像元探测
 
-<ShowcaseDemo registryName="pixel-probe" title="栅格像元探测" description="示例展示字段类型、band 锁、复制 JSON、关闭和 prev / next 像元步进。" minHeight={680} />
+<ShowcaseDemo registryName="pixel-probe" title="栅格像元探测" description="展示字段类型、波段锁定标记、复制 JSON、关闭以及上下像元步进。" minHeight={680} />
 
 ## 用法
 
@@ -41,12 +41,12 @@ import {
 
 ## 受控状态
 
-面板没有内部查询状态。示例把当前像元 index 和关闭状态保存在外层，并在复制、关闭、上一个、下一个回调中更新状态文本。`index <= 1` 时上一个按钮自动禁用。同时提供 `index` 与 `count` 且 `index >= count` 时下一个按钮自动禁用。`prevDisabled` 和 `nextDisabled` 可以额外强制禁用按钮。真实应用通常会在 `onNext` 和 `onPrev` 中重新请求像元数据。
+面板不维护内部查询状态。请在调用方通过 `onCopy`、`onClose`、`onPrev` 和 `onNext` 管理当前像元 `index`、面板显隐及翻页数据请求。`index <= 1` 时上一个按钮自动禁用。同时提供 `index` 与 `count` 且 `index >= count` 时下一个按钮自动禁用。`prevDisabled` 和 `nextDisabled` 可按需额外强制禁用按钮。
 
 ## 空状态与响应式
 
-传入 `fields={[]}` 会在保留 header 的同时渲染组件内置 Empty 状态。长字段值在值框内部水平滚动，单位保持固定。示例在小于 640px 时保留 16px 水平内边距。空间允许时使用稳定的 340px 面板宽度。
+传入 `fields={[]}` 会在保留标题栏的同时渲染内置 Empty 状态。长字段值在值框内部水平滚动，单位保持固定。面板宽度与定位由调用方通过 `className` 控制。
 
 ## 无障碍
 
-面板是以 `labels.title` 命名的 section，字段使用 `dl`、`dt` 与 `dd` 保留名称和值的语义关系。复制和关闭按钮使用 `labels.copy` 与 `labels.close`，prev / next 按钮通过 Tooltip 提供可读说明。`labels.locked` 和 `labels.empty` 分别暴露锁定与空状态。字段值保持可选择，单位和锁定标记只作为辅助信息。
+面板是以 `labels.title` 命名的 section，字段使用 `dl`、`dt` 与 `dd` 保留名称和值的语义关系。复制和关闭按钮使用 `labels.copy` 与 `labels.close`，上一个与下一个按钮通过 Tooltip 提供可读说明。`labels.locked` 和 `labels.empty` 分别暴露锁定与空状态。字段值保持可选择，单位和锁定标记只作为辅助信息。

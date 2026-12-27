@@ -9,7 +9,7 @@ showcase: query-builder
 import { ShowcaseDemo } from "@/components/ShowcaseDemo"
 import { RegistryInstall } from "@/components/RegistryItem"
 
-A composable query builder primitive for nested filter rules and groups, with built-in client-side matching (`matchesQuery`) and parameterized SQL formatting (`formatQuery`).
+Query Builder composes nested filter rules and groups, with built-in client-side matching (`matchesQuery`) and parameterized SQL formatting (`formatQuery`).
 
 ## Installation
 
@@ -52,5 +52,5 @@ import {
 
 - `QueryBuilderRuleList` renders its children once per rule while nested groups reuse the root `QueryBuilderGroup` layout. Use `data-[depth=0]:hidden` and `not-data-[depth=0]:hidden` to vary chrome by nesting depth.
 - When a `select` field exposes both single (`eq` / `ne`) and multi-value (`inArray` / `notInArray`) operators, picking multiple values automatically promotes the operator and removing back to one demotes it.
-- Rule values are stored as strings or string arrays so queries serialize cleanly to JSON or URLs. When compiling to strongly typed targets such as MapLibre filter expressions, coerce `number` and `boolean` values based on `field.type`.
+- Rule values are stored as strings or string arrays so queries serialize directly to JSON or URLs. When compiling to strongly typed targets such as MapLibre filter expressions, coerce `number` and `boolean` values based on `field.type`.
 - Pass `labels` (including `operatorLabel`) to localize every built-in prompt, connector, and operator string.

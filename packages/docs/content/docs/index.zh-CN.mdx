@@ -8,17 +8,13 @@ showcase: none
 
 <DocsHome locale="zh-CN" />
 
-## 源码安装模式
+## 快速安装
 
-通过 shadcn 将组件源码复制到项目仓库中，而不是作为运行时依赖引入 Mapseek UI。组件源码、主题 token 和依赖声明均来自本仓库的 registry 构建产物。
+在 `components.json` 中注册 `@mapseek`（见[安装](/zh-CN/getting-started/installation)）后，即可通过 shadcn CLI 将组件源码安装到项目仓库：
 
 ```bash
-pnpm run registry:build
+pnpm dlx shadcn@latest add @mapseek/theme @mapseek/button @mapseek/layer-panel
 ```
-
-## 双语文档
-
-英文为默认文档，不带路径前缀（`/`）。中文文档发布在 `/zh-CN`，两者页面结构与元数据一致。
 
 ## 阅读入口
 

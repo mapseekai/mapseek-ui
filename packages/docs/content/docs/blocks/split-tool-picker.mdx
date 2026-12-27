@@ -41,7 +41,7 @@ Exports include `SplitToolPicker`, `SplitToolPickerProps`, `SplitToolPickerLabel
 
 ## Controlled state
 
-The component can keep the current tool from `defaultValue`, or be fully controlled with `value`. The example stores selection and drawing tool values separately, then writes tool group, tool label, and trigger source into an outer log from `onAction`.
+The component can keep the current tool from `defaultValue`, or be fully controlled with `value`. Use `onAction(value, source)` to handle immediate primary clicks (`primary`) and dropdown selections (`menu`) separately.
 
 ## Accessibility
 

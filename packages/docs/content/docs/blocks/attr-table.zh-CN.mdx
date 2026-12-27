@@ -30,11 +30,11 @@ import {
 
 ## Schema、数据表与抽屉
 
-<ShowcaseDemo registryName="attr-table" title="Schema、数据表与抽屉" description="示例保留字段搜索、复制按钮、数据行选择、加载/错误/空状态，以及可关闭的底部属性表抽屉。" minHeight={720} />
+<ShowcaseDemo registryName="attr-table" title="Schema、数据表与抽屉" description="展示字段搜索、复制按钮、数据行选择、加载、错误与空状态，以及可关闭的底部属性表抽屉。" minHeight={720} />
 
 ## 用法
 
-`SchemaTable` 读取字段名和类型并自动过滤 geometry/geography 列。`DataTable` 读取 `RowSource`，通过 `getRowKey`、`renderCell` 和 `onRowClick` 接入业务数据。自定义单元格内容可通过可选的 `getCellText` 提供可发现的完整文本。`AttrTableSheet` 是贴底的可调整高度外壳，适合覆盖地图画布。
+`SchemaTable` 读取字段名和类型并自动过滤 geometry 与 geography 列。`DataTable` 接收 `RowSource`、`getRowKey`、`renderCell`、`getCellText` 以及可选的 `onRowClick`。`getCellText` 为必填回调，返回完整单元格文本（或 `undefined`）以暴露截断内容。`AttrTableSheet` 是贴底的可调整高度外壳，适合覆盖地图画布。
 
 ## 公开导出与 Props
 
@@ -42,7 +42,7 @@ import {
 
 ## 状态、空态与错误
 
-`RowSource` 通过 `items`、`totalCount`、`isInitialLoading`、`error` 和 `refetch` 表达数据状态。示例中的开关覆盖加载、错误和空数据路径，行选择通过 `selectedRowKey` 受控。
+`RowSource` 提供 `totalCount`、`getRow`、`scrollKey`、`isInitialLoading`、`error`、`refetch` 及可选的 `onVisibleRangeChange`。内存数组可通过 `useStaticRowSource(items)` 包装为行源。行选择通过 `selectedRowKey` 受控。
 
 ## 无障碍
 

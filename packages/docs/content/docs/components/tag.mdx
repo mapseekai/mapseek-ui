@@ -9,7 +9,7 @@ showcase: tag
 import { ShowcaseDemo } from "@/components/ShowcaseDemo"
 import { RegistryInstall } from "@/components/RegistryItem"
 
-Tag is a compact colored label derived from Badge for categories, brief metadata, and lightweight state. It uses an outline form by default, while the solid variant provides a higher-emphasis semantic fill.
+Tag is a compact colored label for categories, brief metadata, and lightweight state. It uses an outline form by default, while the solid variant provides a higher-emphasis semantic fill.
 
 ## Installation
 
@@ -35,10 +35,10 @@ import { Tag, tagVariants, type TagColor, type TagSize, type TagVariant } from "
 
 `variant` supports `outline` (default) and `solid`. `solid` removes the border, uses the full semantic category color, and applies `primary-foreground`, which is white in the light theme and dark text in the dark theme as defined by the design tokens.
 
-`size` supports `xs` (12px), `sm` (16px), `default` (20px, default), `lg` (24px), and `xl` (28px). Each tier adjusts height, padding, gap, and direct SVG icon size together. Keep one size within a row for easy scanning. Tag only carries brief, self-explanatory text. Use a component that can disclose the full value for long metadata, filenames, and identifiers.
+`size` supports `xs` (12px), `sm` (16px), `default` (20px, default), `lg` (24px), and `xl` (28px). Each tier adjusts height, padding, gap, and direct SVG icon size together. Keep one size within a row for consistent scanning. Tag only carries brief, self-explanatory text. Use a component that can disclose the full value for long metadata, filenames, and identifiers.
 
 Place a decorative SVG before the text to add an inline icon. Tag automatically sizes direct SVG children. Add `data-icon="inline-start"` to apply its compact icon spacing.
 
 ## Accessibility
 
-Use self-explanatory text such as "In review" instead of relying on color alone. Tag does not currently provide a clickable use case. Use a link or button with a clear purpose for navigation or actions.
+Use self-explanatory text such as "In review" instead of relying on color alone. Tag is non-interactive. Use a link or button with a clear purpose for navigation or actions.

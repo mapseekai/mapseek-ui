@@ -9,7 +9,7 @@ showcase: ai-task
 import { ShowcaseDemo } from "@/components/ShowcaseDemo"
 import { RegistryInstall } from "@/components/RegistryItem"
 
-Show the status, details, and resources for a workflow step. Each task opens independently, which suits validation records and tool results.
+Show the status, details, and resources for a workflow step. Each task opens independently. Use it for validation records and tool results.
 
 ## Installation
 
@@ -25,7 +25,7 @@ Place `TaskTrigger` and `TaskContent` inside `Task`. Use `TaskItem` for descript
 
 Pass the execution state to `TaskTrigger`. The application supplies the state and details and runs any actions.
 
-When adapting a Vercel AI Elements example with a custom trigger button, pass that button to `TaskTrigger` through `render`. Use `children` to customize the title inside the default button.
+To render a custom trigger button, pass it to `TaskTrigger` through `render`. Use `children` to customize the title inside the default button.
 
 ## Props
 

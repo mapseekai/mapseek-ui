@@ -37,7 +37,7 @@ Store the current filter as `FilterValue`, pass available fields to `fields`, an
 
 ## Public exports and props
 
-Exports include `FilterPanel`, `EMPTY_FILTER`, `FilterCondition`, `FilterMode`, `FilterPanelProps`, `FilterPanelLabels`, and `FilterValue`. Key props are `fields`, `value`, `onChange`, `labels`, and `children`; Builder operators and SQL keywords are caller-provided.
+Exports include `FilterPanel`, `EMPTY_FILTER`, `FilterCondition`, `FilterMode`, `FilterPanelProps`, `FilterPanelLabels`, and `FilterValue`. Key props are `fields`, `value`, `onChange`, `labels`, and `children`. Pass `ops` to `FilterPanel.Builder` and `keywords` to `FilterPanel.Sql`.
 
 ## States and validation
 
@@ -45,4 +45,4 @@ The block allows builder and SQL modes and keeps each draft. Business validity f
 
 ## Accessibility
 
-Mode switching uses the base Tabs component with arrow-key focus movement and Space activation. AND/OR uses a radio group with keyboard selection and an exposed checked state. Set `labels.field`, `labels.operator`, `labels.connection`, and `labels.value` to localize control names. Each name includes its condition's current row number, starting at 1. Remove buttons also include the row number. `labels` accepts partial overrides and falls back to the default Chinese text. Put result counts and applied state in readable text instead of relying on color alone.
+Mode switching uses the base Tabs component with arrow-key focus movement and Space activation. The AND and OR connector uses a radio group with keyboard selection and an exposed checked state. Set `labels.field`, `labels.operator`, `labels.connection`, and `labels.value` to localize control names. Each name includes its condition's current row number, starting at 1. Remove buttons also include the row number. `labels` accepts partial overrides and falls back to the default Chinese text. Put result counts and applied state in readable text instead of relying on color alone.

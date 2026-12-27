@@ -44,7 +44,7 @@ export function DocsHome({ locale }: DocsHomeProps) {
           statUi: "UI primitives",
           statBlocks: "GIS blocks",
           statAi: "AI & chat",
-          statTotal: "Registry items",
+          statTotal: "Components",
           domainBlocksTitle: "GIS and spatial blocks",
           domainBlocksDesc:
             "Controlled panels for layer trees, raster styling, attribute tables, CRS selection, and pixel inspection.",
@@ -53,7 +53,7 @@ export function DocsHome({ locale }: DocsHomeProps) {
             "Keyboard-accessible Base UI controls styled with semantic tokens for dense toolbars and forms.",
           domainAiTitle: "AI and chat elements",
           domainAiDesc:
-            "Streaming Markdown, tool traces, reasoning blocks, artifacts, and prompt inputs for map assistants.",
+            "Streaming Markdown, tool traces, reasoning blocks, sources, artifacts, and prompt inputs for map assistants.",
           viewAll: "View all",
         }
       : {
@@ -71,9 +71,10 @@ export function DocsHome({ locale }: DocsHomeProps) {
           domainBlocksTitle: "GIS 与空间业务组件",
           domainBlocksDesc: "受控的图层面板、栅格样式面板、属性表、坐标系选择器与像元探测。",
           domainUiTitle: "基础 UI 组件",
-          domainUiDesc: "基于 Base UI 与语义 token 构建，面向高密度工具栏和表单。",
+          domainUiDesc: "支持键盘导航的 Base UI 控件，使用语义 token 适配高密度工具栏和表单。",
           domainAiTitle: "AI 与对话组件",
-          domainAiDesc: "提供流式 Markdown、工具调用轨迹、推理折叠、引用来源与成果面板。",
+          domainAiDesc:
+            "面向地图助手的流式 Markdown、工具调用轨迹、推理折叠、引用来源、成果面板与提示词输入。",
           viewAll: "查看全部",
         }
 

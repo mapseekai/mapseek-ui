@@ -27,4 +27,4 @@ import { LayerPanel, type LayerData } from "@/components/blocks/layer-panel"
 
 ## 受控状态
 
-通过 `layers`、`selectedId`、`query`、`visibleOnly`、`collapsedGroups` 和对应处理器接入项目状态。每个 `LayerData` 图层提供分组、geometry、要素数量和可见性。可见文案统一由 `labels` 注入。
+通过 `layers`、`selectedId`、`query`、`visibleOnly`、`collapsed`、`collapsedGroups` 和对应处理器接入项目状态。每个 `LayerData` 图层提供分组、几何类型（`geometry`）、要素数量和可见性。模块导出 `LayerPanel`、`LayerPanelProps`、`LayerData`、`LayerGeometry`、`LayerPanelLabels`、`LayerPanelActionLabels`、`LAYER_PANEL_LABELS_EN` 和 `LAYER_PANEL_LABELS_ZH_CN`（默认使用 `LAYER_PANEL_LABELS_ZH_CN`）。

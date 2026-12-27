@@ -9,7 +9,7 @@ showcase: map-switcher
 import { ShowcaseDemo } from "@/components/ShowcaseDemo"
 import { RegistryInstall } from "@/components/RegistryItem"
 
-MapSwitcher 是地图底图切换器，基于 Dropdown Menu 构建。它以复合组件方式提供 Trigger、Panel 和 Item，支持两种变体：`icon`（图层图标触发 + 列表面板）和 `image`（缩略图触发 + 图片网格面板）。底图数据、当前选中值、打开状态和底图切换副作用由调用方维护。
+MapSwitcher 是地图底图切换器，基于 Dropdown Menu 构建。它以复合组件方式提供 Trigger、Panel 和 Item，支持两种变体：`icon`（图层图标触发器与列表面板）和 `image`（缩略图触发器与缩略图网格面板）。底图数据、当前选中值、打开状态和底图切换副作用由调用方维护。
 
 ## 安装
 
@@ -27,7 +27,7 @@ import {
 
 ## 底图切换器
 
-<ShowcaseDemo registryName="map-switcher" title="底图切换器" description="示例展示图标触发变体、图片触发变体，以及受控 value + open + 回调日志。" minHeight={980} />
+<ShowcaseDemo registryName="map-switcher" title="底图切换器" description="展示图标触发变体、缩略图触发变体，以及受控 value 与 open 状态和回调记录。" minHeight={980} />
 
 ## 用法
 
@@ -35,11 +35,11 @@ import {
 
 ## 公开导出与 Props
 
-导出 `MapSwitcher`、`MapSwitcherProps` 和 `MapSwitcherItemData`。根组件关键 props 是 `value`、`defaultValue`、`onChange`、`open`、`defaultOpen`、`onOpenChange`、`variant` 和 `children`。`MapSwitcher.Trigger` 接受 `label`（icon 变体的无障碍标签）与 `className`。Item 需要 `id`、`label`，并可选 `image` 与 `color`。
+导出 `MapSwitcher`、`MapSwitcherProps`、`MapSwitcherTriggerProps`、`MapSwitcherPanelProps` 和 `MapSwitcherItemData`。根组件关键 props 是 `value`、`defaultValue`、`onChange`、`open`、`defaultOpen`、`onOpenChange`、`variant` 和 `children`。`MapSwitcher.Trigger` 接受 `label`（icon 变体的无障碍标签）与 `className`。Item 需要 `id`、`label`，并可选 `image` 与 `color`。
 
 ## 受控状态
 
-选中底图和弹出框打开状态都可以受控或非受控。示例的第三组同时控制 `value` 和 `open`，外部按钮可以切换打开状态或切到下一个底图，展示调用方如何把底图状态同步到地图引擎。选中某个底图后弹出框会自动关闭。
+选中底图和菜单展开状态均支持受控或非受控模式。需要与外部控件或地图引擎同步时，传入 `value`、`onChange`、`open` 和 `onOpenChange`。选中某个底图后弹出框会自动关闭。
 
 ## 无障碍
 

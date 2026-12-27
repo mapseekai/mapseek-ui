@@ -30,7 +30,7 @@ export default async function Page({ params }: { params: Promise<{ slug?: string
     : isShowcaseDetail
       ? "max-w-[1200px]"
       : "max-w-[1040px]"
-  const apiHeading = lang === "en" ? "API Reference" : "API 参数"
+  const apiHeading = lang === "en" ? "API reference" : "API 参数"
   const depsHeading = lang === "en" ? "Dependencies" : "依赖"
   const toc = showcaseRegistryName
     ? [

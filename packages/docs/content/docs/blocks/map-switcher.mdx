@@ -27,7 +27,7 @@ import {
 
 ## Basemap switcher
 
-<ShowcaseDemo registryName="map-switcher" title="Basemap switcher" description="Shows the icon-trigger variant, the image-trigger variant, and controlled value + open + callback log." minHeight={980} />
+<ShowcaseDemo registryName="map-switcher" title="Basemap switcher" description="Icon-trigger variant, image-trigger variant, and controlled value and open state with callback logging." minHeight={980} />
 
 ## Usage
 
@@ -35,11 +35,11 @@ Place `MapSwitcher` in a map overlay and compose `MapSwitcher.Trigger`, `MapSwit
 
 ## Public exports and props
 
-Exports include `MapSwitcher`, `MapSwitcherProps`, and `MapSwitcherItemData`. Root props are `value`, `defaultValue`, `onChange`, `open`, `defaultOpen`, `onOpenChange`, `variant`, and `children`. `MapSwitcher.Trigger` accepts `label` (accessible label for the icon variant) and `className`. Items require `id` and `label`, with optional `image` and `color`.
+Exports include `MapSwitcher`, `MapSwitcherProps`, `MapSwitcherTriggerProps`, `MapSwitcherPanelProps`, and `MapSwitcherItemData`. Root props are `value`, `defaultValue`, `onChange`, `open`, `defaultOpen`, `onOpenChange`, `variant`, and `children`. `MapSwitcher.Trigger` accepts `label` (accessible label for the icon variant) and `className`. Items require `id` and `label`, with optional `image` and `color`.
 
 ## Controlled state
 
-The selected basemap and popup open state can be controlled or uncontrolled. The third demo controls both `value` and `open`, so external buttons can toggle the popup or advance to the next basemap, showing how callers can synchronize basemap state with a map engine. The popup closes automatically after a basemap is selected.
+Both the selected basemap and menu open state can be controlled or uncontrolled. Pass `value`, `onChange`, `open`, and `onOpenChange` when external controls or a map engine need to stay in sync. The popup closes automatically after a basemap is selected.
 
 ## Accessibility
 

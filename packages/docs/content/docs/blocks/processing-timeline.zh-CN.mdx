@@ -36,11 +36,11 @@ import {
 
 ## 公开导出与 Props
 
-导出 `ProcessingTimeline`、`TimelineStep`、`TimelineEvent`、`ProcessingTimelineLabels` 和 props。错误事件包含 `log` 且传入 `onLogClick` 时会显示“日志”操作。调用方可在回调中打开日志弹框或面板。
+导出 `ProcessingTimeline`、`TimelineStep`、`TimelineEvent`、`ProcessingTimelineLabels` 和 `ProcessingTimelineProps`。错误事件包含 `log` 且传入 `onLogClick` 时会显示“日志”操作。调用方可在回调中打开日志弹框或面板。
 
 ## 加载、空态、错误与状态
 
-进度、失败和重试都来自 props。`progressKind` 支持 `percent`、`indeterminate` 和 `none`。传入空数组时使用标准 Empty 状态，示例覆盖 active percent 与完成后含错误重试的历史流程。
+进度、失败和重试都来自 props。`progressKind` 支持 `percent`、`indeterminate` 和 `none`。传入空的 `steps` 数组时渲染内置 Empty 状态。
 
 ## 无障碍
 

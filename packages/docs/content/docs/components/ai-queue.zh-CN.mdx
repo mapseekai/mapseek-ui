@@ -27,7 +27,7 @@ import { RegistryInstall } from "@/components/RegistryItem"
 
 应用维护条目顺序、完成状态和空态。把更新逻辑放入 `QueueItemAction` 的 `onClick`，并为只有图标的操作提供 `aria-label`。
 
-迁移 Vercel AI Elements 示例时，将 `completed` 传给 `QueueItem`。列表中的消息和任务使用应用自己定义的数据类型。
+通过 `QueueItem` 的 `completed` 属性标记已完成项，列表中的消息和任务直接使用应用自有数据类型。
 
 ## 属性
 

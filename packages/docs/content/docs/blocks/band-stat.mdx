@@ -32,11 +32,11 @@ import {
 
 ## Usage
 
-Shape backend statistics as `BandStatData` and inject localized `BandStatLabels`. The demo shows the band switch while the caller owns the selected band and loading lifecycle.
+Shape backend statistics as `BandStatData` and inject localized `BandStatLabels`. Manage the selected band and loading lifecycle in the caller.
 
 ## Public exports and props
 
-Exports include `BandStat`, `BandStatData`, `BandStatLabels`, and `BandStatProps`. Key props are `data.band`, `data.histogram`, the four summary values, and axis / tooltip labels.
+Exports include `BandStat`, `BandStatData`, `BandStatLabels`, and `BandStatProps`. The component accepts `data` (`band`, `name`, `type`, `min`, `max`, `mean`, `stddev`, and `histogram`) and `labels` (metric names, histogram title, metadata, axis labels, and tooltip count label).
 
 ## Loading, empty, error, and status
 
@@ -44,4 +44,4 @@ The block renders available data only. Loading, empty, and error branches should
 
 ## Accessibility
 
-The histogram uses the Recharts accessibility layer. Keep numeric values paired with clear labels, and do not distinguish bands by color alone.
+The histogram enables the Recharts accessibility layer. Metric values render in tabular monospace figures paired with clear labels. Do not distinguish bands by color alone.

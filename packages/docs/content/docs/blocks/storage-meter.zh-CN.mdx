@@ -9,7 +9,7 @@ showcase: storage-meter
 import { ShowcaseDemo } from "@/components/ShowcaseDemo"
 import { RegistryInstall } from "@/components/RegistryItem"
 
-StorageMeter 是本地存储用量 chip，展开后显示 OPFS、IndexedDB、Caches 等明细。
+StorageMeter 是本地存储用量指示条，展开弹层后显示 OPFS、IndexedDB 和 Caches 存储明细。
 
 ## 安装
 
@@ -27,9 +27,9 @@ import {
 } from "@/components/blocks/storage-meter"
 ```
 
-## 存储用量与明细 popover
+## 存储用量与明细弹层
 
-<ShowcaseDemo registryName="storage-meter" title="存储用量与明细 popover" description="演示正常、告警、满额、加载与可重试错误等配额状态及明细弹层。" minHeight={460} />
+<ShowcaseDemo registryName="storage-meter" title="存储用量与明细弹层" description="展示正常、告警、接近满额、加载刷新与错误等配额状态及明细弹层。" minHeight={460} />
 
 ## 用法
 
@@ -37,12 +37,12 @@ import {
 
 ## 公开导出与 Props
 
-导出 `StorageMeter`、`formatBytes`、`StorageMeterData`、`StorageMeterLabels` 和 props。关键 props 是 `data`、`loading`、`error`、`errorLabel`、`onRefresh`、`footer`。
+导出 `StorageMeter`、`formatBytes`、`StorageMeterData`、`StorageMeterLabels` 和 `StorageMeterProps`。关键 props 是 `data`、`labels`、`loading`、`error`、`errorLabel`、`onRefresh`、`footer` 和 `className`。
 
 ## 加载、空态、错误与状态
 
-支持正常、接近上限、unsupported、loading refresh 和 error 文案。示例覆盖正常、高水位和不支持三种数据。
+组件支持正常、告警（80% 及以上）、高危（95% 及以上）、浏览器不支持、刷新加载（`loading`）和错误提示等状态。
 
 ## 无障碍
 
-触发按钮的 aria-label 包含已用、配额和百分比。unsupported 分支通过 tooltip 解释原因。
+触发按钮的 `aria-label` 包含已用空间、配额和百分比。浏览器不支持时通过提示框解释原因。

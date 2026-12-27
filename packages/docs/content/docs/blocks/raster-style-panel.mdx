@@ -27,13 +27,13 @@ import {
 
 ## Raster style editing
 
-<ShowcaseDemo registryName="raster-style-panel" title="Raster style editing" description="The demo uses a real controlled value and covers save, reset, validation, and source fidelity." minHeight={680} />
+<ShowcaseDemo registryName="raster-style-panel" title="Raster style editing" description="Controlled raster style editing with save, reset, field validation, and serialized value preview." minHeight={680} />
 
 ## Usage
 
 Keep `value` in caller state and write drafts back through `onChange`. Pass `bandCount`, `autoRange`, and `labels` so the panel can switch available controls for single-band and RGB rendering. The panel is dedicated to style settings and does not render raster metadata. Pass `dataRange` when custom stretch and inline custom-colormap values need authoritative minimum and maximum bounds. Numeric fields use the shared `InputNumber`, while NoData intentionally remains outside that range contract.
 
-Setting `disabled` natively disables selects, radio items, inputs, steppers, and colormap actions so neither keyboard nor pointer input can change the draft. The component provides Chinese fallback copy. Override fields and generator functions from `RasterStylePanelLabels` to localize colormap stops, stretch ranges, errors, and increment/decrement names. Field rows collapse to one column below 640px, while colormap choices switch to two columns.
+Setting `disabled` natively disables selects, radio items, inputs, steppers, and colormap actions so neither keyboard nor pointer input can change the draft. The component provides Chinese fallback copy. Override fields and generator functions from `RasterStylePanelLabels` to localize colormap stops, stretch ranges, errors, and increment and decrement names. Field rows collapse to one column below 640px, while colormap choices switch to two columns.
 
 ## Public exports and props
 
@@ -41,7 +41,7 @@ Exports include `RasterStylePanel`, `ColormapPicker`, `CustomColormapDialog`, `C
 
 ## Loading, empty, error, and status
 
-The block does not fetch raster metadata. The wrapper owns loading and error states. Invalid drafts render a `FieldError` beside the affected control and link it through `aria-invalid` and `aria-describedby`. `onValidityChange` remains available for disabling save controls. Use `resetKey` to reset draft inputs when authoritative data changes.
+The block does not fetch raster metadata. The wrapper owns loading and error states. Invalid drafts render a `FieldError` beside the affected control and link it through `aria-invalid` and `aria-describedby`. Use `onValidityChange` to disable save controls while the draft is invalid. Use `resetKey` to reset draft inputs when authoritative data changes.
 
 ## Accessibility
 

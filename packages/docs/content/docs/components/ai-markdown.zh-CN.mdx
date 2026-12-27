@@ -15,7 +15,7 @@ import { RegistryInstall } from "@/components/RegistryItem"
 
 <RegistryInstall registryName="ai-markdown" />
 
-此项会一并安装 `mdast-util-to-markdown@^2.2.6`，供 CJK 插件使用。已有项目若锁定了 2.1.2，请检查依赖覆盖规则，确保插件解析到兼容版本。
+此项会随附安装 `mdast-util-to-markdown@^2.2.6` 以支持 CJK Markdown 排版。
 
 ## 示例
 
@@ -32,7 +32,7 @@ import { RegistryInstall } from "@/components/RegistryItem"
 
 ## 按需渲染
 
-首屏需要完整 HTML 时，继续使用 `MessageResponse`。只有部分消息需要富文本时，从独立入口导入 `LazyMessageResponse`，用条件渲染控制首次下载。它接受相同的属性，保留中文排版和流式更新。避免在首屏同时静态导入 `markdown`，否则解析器仍会提前加载。
+首屏需要完整 HTML 时，继续使用 `MessageResponse`。只有部分消息需要富文本时，从独立入口导入 `LazyMessageResponse`，用条件渲染控制首次下载。它接受相同的属性，支持 CJK 排版和流式更新。避免在首屏同时静态导入 `markdown`，否则解析器仍会提前加载。
 
 ```tsx
 import { LazyMessageResponse } from "@/components/ai-elements/lazy-markdown"

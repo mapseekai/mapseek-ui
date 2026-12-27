@@ -9,7 +9,7 @@ showcase: attr-inspector
 import { ShowcaseDemo } from "@/components/ShowcaseDemo"
 import { RegistryInstall } from "@/components/RegistryItem"
 
-AttrInspector is a floating attribute panel for one feature. It supports read and edit modes, field metadata, enum editing, read-only primary key hints, confirm/cancel, delete, close, view GeoJSON, and add-field actions.
+AttrInspector is a floating attribute panel for one feature. It supports read and edit modes, field metadata, enum editing, read-only primary key hints, confirm and cancel, delete, close, view GeoJSON, and add-field actions.
 
 ## Installation
 
@@ -29,7 +29,7 @@ import {
 
 ## Attribute inspector
 
-<ShowcaseDemo registryName="attr-inspector" title="Attribute inspector" description="Shows read/edit mode, read-only primary key behavior, enum fields, controlled draft state, confirm/cancel, and tool callbacks." minHeight={680} />
+<ShowcaseDemo registryName="attr-inspector" title="Attribute inspector" description="Read and edit modes, read-only primary key fields, enum options, controlled draft state, confirm and cancel actions, and toolbar callbacks." minHeight={680} />
 
 ## Usage
 
@@ -37,12 +37,12 @@ Pass the current `feature`, field metadata `fields`, `mode`, controlled `draft`,
 
 ## Public exports and props
 
-Exports include `AttrInspector`, `inferAttrFieldKind`, `AttrFieldMeta`, `AttrInspectorFeature`, `AttrInspectorLabels`, `AttrInspectorMode`, and `AttrInspectorProps`. Main props are `feature`, `mode`, `fields`, `draft`, `onFieldChange`, `labels`, `onConfirm`, `onCancel`, `onDelete`, `onViewGeoJSON`, `onAddField`, `onClose`, and `className`.
+Exports include `AttrInspector`, `inferAttrFieldKind`, `AttrFieldKind`, `AttrFieldMeta`, `AttrInspectorFeature`, `AttrInspectorLabels`, `AttrInspectorMode`, and `AttrInspectorProps`. Main props are `feature`, `mode`, `fields`, `draft`, `onFieldChange`, `error`, `labels`, `onConfirm`, `onCancel`, `onDelete`, `onViewGeoJSON`, `onAddField`, `onClose`, and `className`.
 
 ## States and validation
 
-The block does not persist feature data. Draft values override `feature.properties` for display. Confirm and cancel are caller-owned. Primary key fields are inferred as read-only, and enum fields render from `AttrFieldMeta.enumOptions`.
+The block does not persist feature data. Draft values override `feature.properties` for display. Confirm and cancel are caller-owned. Fields named `fid`, `id`, `_id`, or `uuid` are inferred as read-only unless overridden through `AttrFieldMeta.readOnly`, and fields with `AttrFieldMeta.enumOptions` render as select inputs.
 
 ## Accessibility
 
-Panel actions are native buttons with label text. When used as a floating map panel, the outer app should manage initial focus, Escape close behavior, and conflicts with map canvas shortcuts.
+Panel actions use native buttons, with `labels` supplying accessible text for close, delete, confirm, and cancel. When used as a floating map panel, the outer app should manage initial focus, Escape close behavior, and conflicts with map canvas shortcuts.

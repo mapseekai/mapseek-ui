@@ -9,7 +9,7 @@ showcase: map-controls
 import { ShowcaseDemo } from "@/components/ShowcaseDemo"
 import { RegistryInstall } from "@/components/RegistryItem"
 
-MapControls is the familiar bottom-right zoom, locate, and home control cluster for map canvases. It only owns vertical button layout, icons, and tooltips. Zoom level, geolocation permissions, map-instance calls, and status feedback belong to the caller.
+MapControls is a vertical zoom, locate, and home control cluster for map canvases. It only owns vertical button layout, icons, and tooltips. Zoom level, geolocation permissions, map-instance calls, and status feedback belong to the caller.
 
 ## Installation
 
@@ -39,7 +39,7 @@ Exports include `MapControls`, `MapControlsProps`, and `MapControlsLabels`. Key 
 
 ## Controlled state
 
-The control itself has no business state. The example writes each button callback to outer status text. Real apps usually call MapLibre, deck.gl, or a project map controller from those callbacks and handle permission failures, locating state, and animation state outside.
+The control holds no internal state. Wire the callbacks to MapLibre, deck.gl, or your map controller, and manage permission failures, locating progress, and camera animations outside the component.
 
 ## Accessibility
 

@@ -9,7 +9,7 @@ showcase: map-search
 import { ShowcaseDemo } from "@/components/ShowcaseDemo"
 import { RegistryInstall } from "@/components/RegistryItem"
 
-MapSearch combines place lookup and longitude/latitude lookup in a collapsible map-search panel. The block owns inputs, results, async state, and coordinate validation while callers provide geocoding and map-flight behavior through callbacks.
+MapSearch combines place lookup and longitude and latitude lookup in a collapsible map-search panel. The block owns inputs, results, async state, and coordinate validation while callers provide geocoding and map-flight behavior through callbacks.
 
 ## Installation
 
@@ -46,8 +46,8 @@ import {
 
 ## State and validation
 
-Empty keywords do not start a lookup, and the default debounce is 300ms. Loading, empty, search-error, and locate-error states provide readable feedback. Longitude is limited to `[-180, 180]` and latitude to `[-90, 90]`. Parseable out-of-range values report immediately, while empty and non-number values report after blur or a locate attempt. Switching tabs or collapsing preserves current input. Place and coordinate actions use compact icon buttons and stay on the same row as their fields, preventing localized labels from squeezing the inputs.
+Empty keywords do not start a lookup, and `searchDelay` defaults to `300` ms. Initial tab and collapse state can be set with `defaultTab` (`MapSearchTab`) and `defaultCollapsed`. Loading, empty, search-error, and locate-error states provide readable feedback. Longitude is limited to `[-180, 180]` and latitude to `[-90, 90]`. Parseable out-of-range values report immediately, while empty and non-number values report after blur or a locate attempt. Switching tabs or collapsing preserves current input. Place and coordinate actions use compact icon buttons and stay on the same row as their fields, preventing localized labels from squeezing the inputs.
 
 ## Localization and accessibility
 
-The block ships with Chinese defaults and accepts `labels: Partial<MapSearchLabels>` overrides. Place results follow standard Combobox behavior: use Arrow keys or Home/End to browse, Enter to select, and Escape to close the popup. Tabs support keyboard switching, icon-only actions expose accessible names and tooltips, validation connects `aria-invalid` fields to descriptive errors, and the locate button retains its localized accessible name while loading.
+The block ships with Chinese defaults and accepts `labels: Partial<MapSearchLabels>` overrides. Place results follow standard Combobox behavior: use Arrow keys or Home and End to browse, Enter to select, and Escape to close the popup. Tabs support keyboard switching, icon-only actions expose accessible names and tooltips, validation connects `aria-invalid` fields to descriptive errors, and the locate button retains its localized accessible name while loading.

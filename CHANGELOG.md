@@ -4,6 +4,14 @@
 
 Mapseek UI is distributed through GitHub Pages and the shadcn registry. Version numbers match Git tags.
 
+## [0.1.7] - 2026-12-27
+
+### Changed
+
+- **English-first documentation.** Switched the default documentation site locale from Chinese to English at `/` and moved Chinese pages to `/zh-CN` (`*.zh-CN.mdx` and `meta.zh-CN.json`). Switched `README.md`, `CHANGELOG.md`, and `examples/vite-ai/README.md` to English by default with companion `README.zh-CN.md`, `CHANGELOG.zh-CN.md`, and `examples/vite-ai/README.zh-CN.md` files. Set showcase demo default `locale` props to `"en"`.
+- **Documentation copy and parity.** Rewrote headings in sentence case, split semicolon-joined prose, replaced boilerplate demo descriptions, and removed unused label exports from `dialog.mdx`. Backfilled `0.1.3` and `0.0.1` in both changelog files and synced drifted `border`, `border-strong`, and `input` frontmatter tokens in `DESIGN.zh-CN.md` with `DESIGN.md`.
+- **Docs tooling and tests.** Updated `docs-check-utils`, `check-docs-i18n`, `check-docs-examples`, `docs-visual-qa`, and Vitest suites to validate English default routes and `.zh-CN.mdx` pairs.
+
 ## [0.1.6] - 2026-12-27
 
 ### Added

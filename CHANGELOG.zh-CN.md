@@ -4,6 +4,14 @@
 
 Mapseek UI 通过 GitHub Pages 和 shadcn registry 分发，版本号与 Git tag 一致。
 
+## [0.1.7] - 2026-12-27
+
+### 变更
+
+- **默认英文文档。** 文档站点默认语言从中文切换为英文（`/`），中文页面迁移至 `/zh-CN`（`*.zh-CN.mdx` 与 `meta.zh-CN.json`）。`README.md`、`CHANGELOG.md` 和 `examples/vite-ai/README.md` 改为默认英文，并新增 `README.zh-CN.md`、`CHANGELOG.zh-CN.md` 与 `examples/vite-ai/README.zh-CN.md`。将全部 showcase 示例的默认 `locale` 参数设为 `"en"`。
+- **文档文案清理与同步。** 统一英文二级标题为句首大写，拆分过密的分号长句，替换模板化的示例说明，并清理 `dialog.mdx` 中未使用的导出常量。在双语更新日志中补齐 `0.1.3` 和 `0.0.1`，同步修正 `DESIGN.zh-CN.md` frontmatter 中滞后的 `border`、`border-strong` 与 `input` 色值。
+- **文档脚本与测试。** 更新 `docs-check-utils`、`check-docs-i18n`、`check-docs-examples`、`docs-visual-qa` 以及 Vitest 用例以校验英文默认路由和 `.zh-CN.mdx` 配对。
+
 ## [0.1.6] - 2026-12-27
 
 ### 新增

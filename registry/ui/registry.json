@@ -1027,6 +1027,34 @@
       "registryDependencies": ["@mapseek/theme", "@mapseek/utils"],
       "dependencies": ["@base-ui/react", "class-variance-authority"],
       "files": [{ "path": "timeline.tsx", "type": "registry:ui", "target": "@ui/timeline.tsx" }]
+    },
+    {
+      "name": "query-builder",
+      "type": "registry:ui",
+      "title": "Query Builder",
+      "description": "Composable query builder for nested filter rules and groups with client matching and parameterized SQL output.",
+      "categories": ["input"],
+      "registryDependencies": [
+        "@mapseek/theme",
+        "@mapseek/button",
+        "@mapseek/input",
+        "@mapseek/popover",
+        "@mapseek/select",
+        "@mapseek/utils"
+      ],
+      "dependencies": ["@base-ui/react", "@tabler/icons-react"],
+      "files": [
+        {
+          "path": "query-builder-core.ts",
+          "type": "registry:ui",
+          "target": "@ui/query-builder-core.ts"
+        },
+        {
+          "path": "query-builder.tsx",
+          "type": "registry:ui",
+          "target": "@ui/query-builder.tsx"
+        }
+      ]
     }
   ]
 }

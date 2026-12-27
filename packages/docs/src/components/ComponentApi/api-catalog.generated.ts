@@ -21793,6 +21793,1194 @@ export const componentApiCatalog: Readonly<Record<string, readonly ComponentApiE
       ]
     }
   ],
+  "query-builder": [
+    {
+      "name": "QueryBuilder",
+      "props": [
+        {
+          "name": "fields",
+          "type": "QueryField[]",
+          "required": true,
+          "descriptionZh": "字段元数据覆盖配置",
+          "descriptionEn": "Field metadata overrides"
+        },
+        {
+          "name": "defaultValue",
+          "type": "QueryGroup",
+          "required": false,
+          "descriptionZh": "默认值（非受控）",
+          "descriptionEn": "Default value (uncontrolled)"
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "enumValues": [
+            "false",
+            "true"
+          ],
+          "required": false,
+          "defaultValue": "false",
+          "descriptionZh": "是否禁用交互",
+          "descriptionEn": "Whether interaction is disabled"
+        },
+        {
+          "name": "labels",
+          "type": "Partial<{ where: string; and: string; or: string; all: string; any: string; not: string; comb...",
+          "required": false,
+          "descriptionZh": "可注入的界面文案映射",
+          "descriptionEn": "Injectable localized UI labels"
+        },
+        {
+          "name": "maxDepth",
+          "type": "number",
+          "required": false,
+          "defaultValue": "2",
+          "descriptionZh": "允许嵌套分组的最大深度，默认 2",
+          "descriptionEn": "Maximum nesting depth allowed for child groups (default 2)"
+        },
+        {
+          "name": "value",
+          "type": "QueryGroup",
+          "required": false,
+          "descriptionZh": "受控当前值",
+          "descriptionEn": "Controlled value"
+        },
+        {
+          "name": "onValueChange",
+          "type": "((value: QueryGroup) => void)",
+          "required": false,
+          "descriptionZh": "值变化时回调",
+          "descriptionEn": "Callback fired when the value changes"
+        },
+        {
+          "name": "render",
+          "type": "ReactElement | RenderFn",
+          "required": false,
+          "descriptionZh": "自定义渲染宿主元素或组件",
+          "descriptionEn": "Custom element or render function override"
+        }
+      ]
+    },
+    {
+      "name": "QueryBuilderAddGroup",
+      "props": [
+        {
+          "name": "size",
+          "type": "\"menu\" | \"content\" | \"default\" | \"sm\" | \"lg\" | \"resize\" | \"card\" | \"swatch\" | \"xs\" | \"icon\" |...",
+          "enumValues": [
+            "\"menu\"",
+            "\"content\"",
+            "\"default\"",
+            "\"sm\"",
+            "\"lg\"",
+            "\"resize\"",
+            "\"card\"",
+            "\"swatch\"",
+            "\"xs\"",
+            "\"icon\"",
+            "\"icon-2xs\"",
+            "\"icon-xs\"",
+            "\"icon-sm\"",
+            "\"icon-lg\"",
+            "\"tile\""
+          ],
+          "required": false,
+          "descriptionZh": "组件尺寸",
+          "descriptionEn": "Component size"
+        },
+        {
+          "name": "tone",
+          "type": "\"default\" | \"destructive\" | \"muted\" | \"primary\"",
+          "enumValues": [
+            "\"default\"",
+            "\"destructive\"",
+            "\"muted\"",
+            "\"primary\""
+          ],
+          "required": false,
+          "descriptionZh": "语义色调或语调",
+          "descriptionEn": "Semantic tone"
+        },
+        {
+          "name": "variant",
+          "type": "\"link\" | \"map\" | \"menu\" | \"nav\" | \"default\" | \"destructive\" | \"secondary\" | \"outline\" | \"ghos...",
+          "enumValues": [
+            "\"link\"",
+            "\"map\"",
+            "\"menu\"",
+            "\"nav\"",
+            "\"default\"",
+            "\"destructive\"",
+            "\"secondary\"",
+            "\"outline\"",
+            "\"ghost\"",
+            "\"resize\"",
+            "\"row\"",
+            "\"date\"",
+            "\"plain\"",
+            "\"field\"",
+            "\"card\"",
+            "\"dashed\"",
+            "\"segment-grid\"",
+            "\"swatch\"",
+            "\"category\"",
+            "\"dismiss\"",
+            "\"nav-leaf\""
+          ],
+          "required": false,
+          "descriptionZh": "视觉样式变体",
+          "descriptionEn": "Visual style variant"
+        },
+        {
+          "name": "field",
+          "type": "string",
+          "required": false,
+          "descriptionZh": "新增分组内初始规则默认选中的字段键名，未指定时使用第一个字段",
+          "descriptionEn": "Default field key for the initial rule inside a new group (defaults to the first field)"
+        },
+        {
+          "name": "focusableWhenDisabled",
+          "type": "boolean",
+          "enumValues": [
+            "false",
+            "true"
+          ],
+          "required": false,
+          "descriptionZh": "禁用态是否保留焦点能力",
+          "descriptionEn": "Keep focusable when disabled"
+        },
+        {
+          "name": "motion",
+          "type": "\"none\" | \"default\"",
+          "enumValues": [
+            "\"none\"",
+            "\"default\""
+          ],
+          "required": false,
+          "descriptionZh": "动效模式开关",
+          "descriptionEn": "Motion behavior mode"
+        },
+        {
+          "name": "nativeButton",
+          "type": "boolean",
+          "enumValues": [
+            "false",
+            "true"
+          ],
+          "required": false,
+          "descriptionZh": "是否渲染为原生 button 语义",
+          "descriptionEn": "Whether rendered as a native button"
+        },
+        {
+          "name": "reveal",
+          "type": "boolean",
+          "enumValues": [
+            "false",
+            "true"
+          ],
+          "required": false,
+          "descriptionZh": "仅在悬停或聚焦时显示",
+          "descriptionEn": "Reveal only on hover or focus"
+        },
+        {
+          "name": "selected",
+          "type": "boolean",
+          "enumValues": [
+            "false",
+            "true"
+          ],
+          "required": false,
+          "descriptionZh": "是否为选中态",
+          "descriptionEn": "Whether the element is selected"
+        },
+        {
+          "name": "className",
+          "type": "string | ((state) => string)",
+          "required": false,
+          "descriptionZh": "附加 CSS 类名",
+          "descriptionEn": "Additional CSS class name"
+        },
+        {
+          "name": "render",
+          "type": "ReactElement | RenderFn",
+          "required": false,
+          "descriptionZh": "自定义渲染宿主元素或组件",
+          "descriptionEn": "Custom element or render function override"
+        },
+        {
+          "name": "style",
+          "type": "CSSProperties | ((state) => CSSProperties)",
+          "required": false,
+          "descriptionZh": "内联样式对象",
+          "descriptionEn": "Inline style object"
+        }
+      ]
+    },
+    {
+      "name": "QueryBuilderAddRule",
+      "props": [
+        {
+          "name": "size",
+          "type": "\"menu\" | \"content\" | \"default\" | \"sm\" | \"lg\" | \"resize\" | \"card\" | \"swatch\" | \"xs\" | \"icon\" |...",
+          "enumValues": [
+            "\"menu\"",
+            "\"content\"",
+            "\"default\"",
+            "\"sm\"",
+            "\"lg\"",
+            "\"resize\"",
+            "\"card\"",
+            "\"swatch\"",
+            "\"xs\"",
+            "\"icon\"",
+            "\"icon-2xs\"",
+            "\"icon-xs\"",
+            "\"icon-sm\"",
+            "\"icon-lg\"",
+            "\"tile\""
+          ],
+          "required": false,
+          "descriptionZh": "组件尺寸",
+          "descriptionEn": "Component size"
+        },
+        {
+          "name": "tone",
+          "type": "\"default\" | \"destructive\" | \"muted\" | \"primary\"",
+          "enumValues": [
+            "\"default\"",
+            "\"destructive\"",
+            "\"muted\"",
+            "\"primary\""
+          ],
+          "required": false,
+          "descriptionZh": "语义色调或语调",
+          "descriptionEn": "Semantic tone"
+        },
+        {
+          "name": "variant",
+          "type": "\"link\" | \"map\" | \"menu\" | \"nav\" | \"default\" | \"destructive\" | \"secondary\" | \"outline\" | \"ghos...",
+          "enumValues": [
+            "\"link\"",
+            "\"map\"",
+            "\"menu\"",
+            "\"nav\"",
+            "\"default\"",
+            "\"destructive\"",
+            "\"secondary\"",
+            "\"outline\"",
+            "\"ghost\"",
+            "\"resize\"",
+            "\"row\"",
+            "\"date\"",
+            "\"plain\"",
+            "\"field\"",
+            "\"card\"",
+            "\"dashed\"",
+            "\"segment-grid\"",
+            "\"swatch\"",
+            "\"category\"",
+            "\"dismiss\"",
+            "\"nav-leaf\""
+          ],
+          "required": false,
+          "descriptionZh": "视觉样式变体",
+          "descriptionEn": "Visual style variant"
+        },
+        {
+          "name": "field",
+          "type": "string",
+          "required": false,
+          "descriptionZh": "新增规则时默认选中的字段键名，未指定时使用第一个字段",
+          "descriptionEn": "Default field key for newly added rules (defaults to the first field)"
+        },
+        {
+          "name": "focusableWhenDisabled",
+          "type": "boolean",
+          "enumValues": [
+            "false",
+            "true"
+          ],
+          "required": false,
+          "descriptionZh": "禁用态是否保留焦点能力",
+          "descriptionEn": "Keep focusable when disabled"
+        },
+        {
+          "name": "motion",
+          "type": "\"none\" | \"default\"",
+          "enumValues": [
+            "\"none\"",
+            "\"default\""
+          ],
+          "required": false,
+          "descriptionZh": "动效模式开关",
+          "descriptionEn": "Motion behavior mode"
+        },
+        {
+          "name": "nativeButton",
+          "type": "boolean",
+          "enumValues": [
+            "false",
+            "true"
+          ],
+          "required": false,
+          "descriptionZh": "是否渲染为原生 button 语义",
+          "descriptionEn": "Whether rendered as a native button"
+        },
+        {
+          "name": "reveal",
+          "type": "boolean",
+          "enumValues": [
+            "false",
+            "true"
+          ],
+          "required": false,
+          "descriptionZh": "仅在悬停或聚焦时显示",
+          "descriptionEn": "Reveal only on hover or focus"
+        },
+        {
+          "name": "selected",
+          "type": "boolean",
+          "enumValues": [
+            "false",
+            "true"
+          ],
+          "required": false,
+          "descriptionZh": "是否为选中态",
+          "descriptionEn": "Whether the element is selected"
+        },
+        {
+          "name": "className",
+          "type": "string | ((state) => string)",
+          "required": false,
+          "descriptionZh": "附加 CSS 类名",
+          "descriptionEn": "Additional CSS class name"
+        },
+        {
+          "name": "render",
+          "type": "ReactElement | RenderFn",
+          "required": false,
+          "descriptionZh": "自定义渲染宿主元素或组件",
+          "descriptionEn": "Custom element or render function override"
+        },
+        {
+          "name": "style",
+          "type": "CSSProperties | ((state) => CSSProperties)",
+          "required": false,
+          "descriptionZh": "内联样式对象",
+          "descriptionEn": "Inline style object"
+        }
+      ]
+    },
+    {
+      "name": "QueryBuilderCombinator",
+      "props": [
+        {
+          "name": "size",
+          "type": "\"default\" | \"sm\" | \"lg\" | \"xs\"",
+          "enumValues": [
+            "\"default\"",
+            "\"sm\"",
+            "\"lg\"",
+            "\"xs\""
+          ],
+          "required": false,
+          "descriptionZh": "组件尺寸",
+          "descriptionEn": "Component size"
+        },
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "required": false,
+          "descriptionZh": "子节点内容",
+          "descriptionEn": "Child content"
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "enumValues": [
+            "false",
+            "true"
+          ],
+          "required": false,
+          "descriptionZh": "是否禁用交互",
+          "descriptionEn": "Whether interaction is disabled"
+        },
+        {
+          "name": "nativeButton",
+          "type": "boolean",
+          "enumValues": [
+            "false",
+            "true"
+          ],
+          "required": false,
+          "descriptionZh": "是否渲染为原生 button 语义",
+          "descriptionEn": "Whether rendered as a native button"
+        },
+        {
+          "name": "width",
+          "type": "\"content\" | \"fixed\"",
+          "enumValues": [
+            "\"content\"",
+            "\"fixed\""
+          ],
+          "required": false,
+          "descriptionZh": "宽度模式或数值",
+          "descriptionEn": "Width sizing mode or value"
+        },
+        {
+          "name": "className",
+          "type": "string | ((state) => string)",
+          "required": false,
+          "descriptionZh": "附加 CSS 类名",
+          "descriptionEn": "Additional CSS class name"
+        },
+        {
+          "name": "render",
+          "type": "ReactElement | RenderFn",
+          "required": false,
+          "descriptionZh": "自定义渲染宿主元素或组件",
+          "descriptionEn": "Custom element or render function override"
+        },
+        {
+          "name": "style",
+          "type": "CSSProperties | ((state) => CSSProperties)",
+          "required": false,
+          "descriptionZh": "内联样式对象",
+          "descriptionEn": "Inline style object"
+        }
+      ]
+    },
+    {
+      "name": "QueryBuilderConnector",
+      "props": [
+        {
+          "name": "render",
+          "type": "ReactElement | RenderFn",
+          "required": false,
+          "descriptionZh": "自定义渲染宿主元素或组件",
+          "descriptionEn": "Custom element or render function override"
+        }
+      ]
+    },
+    {
+      "name": "QueryBuilderField",
+      "props": [
+        {
+          "name": "size",
+          "type": "\"menu\" | \"content\" | \"default\" | \"sm\" | \"lg\" | \"resize\" | \"card\" | \"swatch\" | \"xs\" | \"icon\" |...",
+          "enumValues": [
+            "\"menu\"",
+            "\"content\"",
+            "\"default\"",
+            "\"sm\"",
+            "\"lg\"",
+            "\"resize\"",
+            "\"card\"",
+            "\"swatch\"",
+            "\"xs\"",
+            "\"icon\"",
+            "\"icon-2xs\"",
+            "\"icon-xs\"",
+            "\"icon-sm\"",
+            "\"icon-lg\"",
+            "\"tile\""
+          ],
+          "required": false,
+          "descriptionZh": "组件尺寸",
+          "descriptionEn": "Component size"
+        },
+        {
+          "name": "tone",
+          "type": "\"default\" | \"destructive\" | \"muted\" | \"primary\"",
+          "enumValues": [
+            "\"default\"",
+            "\"destructive\"",
+            "\"muted\"",
+            "\"primary\""
+          ],
+          "required": false,
+          "descriptionZh": "语义色调或语调",
+          "descriptionEn": "Semantic tone"
+        },
+        {
+          "name": "variant",
+          "type": "\"link\" | \"map\" | \"menu\" | \"nav\" | \"default\" | \"destructive\" | \"secondary\" | \"outline\" | \"ghos...",
+          "enumValues": [
+            "\"link\"",
+            "\"map\"",
+            "\"menu\"",
+            "\"nav\"",
+            "\"default\"",
+            "\"destructive\"",
+            "\"secondary\"",
+            "\"outline\"",
+            "\"ghost\"",
+            "\"resize\"",
+            "\"row\"",
+            "\"date\"",
+            "\"plain\"",
+            "\"field\"",
+            "\"card\"",
+            "\"dashed\"",
+            "\"segment-grid\"",
+            "\"swatch\"",
+            "\"category\"",
+            "\"dismiss\"",
+            "\"nav-leaf\""
+          ],
+          "required": false,
+          "descriptionZh": "视觉样式变体",
+          "descriptionEn": "Visual style variant"
+        },
+        {
+          "name": "focusableWhenDisabled",
+          "type": "boolean",
+          "enumValues": [
+            "false",
+            "true"
+          ],
+          "required": false,
+          "descriptionZh": "禁用态是否保留焦点能力",
+          "descriptionEn": "Keep focusable when disabled"
+        },
+        {
+          "name": "motion",
+          "type": "\"none\" | \"default\"",
+          "enumValues": [
+            "\"none\"",
+            "\"default\""
+          ],
+          "required": false,
+          "descriptionZh": "动效模式开关",
+          "descriptionEn": "Motion behavior mode"
+        },
+        {
+          "name": "nativeButton",
+          "type": "boolean",
+          "enumValues": [
+            "false",
+            "true"
+          ],
+          "required": false,
+          "descriptionZh": "是否渲染为原生 button 语义",
+          "descriptionEn": "Whether rendered as a native button"
+        },
+        {
+          "name": "reveal",
+          "type": "boolean",
+          "enumValues": [
+            "false",
+            "true"
+          ],
+          "required": false,
+          "descriptionZh": "仅在悬停或聚焦时显示",
+          "descriptionEn": "Reveal only on hover or focus"
+        },
+        {
+          "name": "selected",
+          "type": "boolean",
+          "enumValues": [
+            "false",
+            "true"
+          ],
+          "required": false,
+          "descriptionZh": "是否为选中态",
+          "descriptionEn": "Whether the element is selected"
+        },
+        {
+          "name": "className",
+          "type": "string | ((state) => string)",
+          "required": false,
+          "descriptionZh": "附加 CSS 类名",
+          "descriptionEn": "Additional CSS class name"
+        },
+        {
+          "name": "render",
+          "type": "ReactElement | RenderFn",
+          "required": false,
+          "descriptionZh": "自定义渲染宿主元素或组件",
+          "descriptionEn": "Custom element or render function override"
+        },
+        {
+          "name": "style",
+          "type": "CSSProperties | ((state) => CSSProperties)",
+          "required": false,
+          "descriptionZh": "内联样式对象",
+          "descriptionEn": "Inline style object"
+        }
+      ]
+    },
+    {
+      "name": "QueryBuilderGroup",
+      "props": [
+        {
+          "name": "children",
+          "type": "ReactNode | ((group: QueryGroup) => ReactNode)",
+          "required": false,
+          "descriptionZh": "子节点内容",
+          "descriptionEn": "Child content"
+        },
+        {
+          "name": "render",
+          "type": "ReactElement | RenderFn",
+          "required": false,
+          "descriptionZh": "自定义渲染宿主元素或组件",
+          "descriptionEn": "Custom element or render function override"
+        }
+      ]
+    },
+    {
+      "name": "QueryBuilderGroupContent",
+      "props": [
+        {
+          "name": "render",
+          "type": "ReactElement | RenderFn",
+          "required": false,
+          "descriptionZh": "自定义渲染宿主元素或组件",
+          "descriptionEn": "Custom element or render function override"
+        }
+      ]
+    },
+    {
+      "name": "QueryBuilderGroupFooter",
+      "props": [
+        {
+          "name": "render",
+          "type": "ReactElement | RenderFn",
+          "required": false,
+          "descriptionZh": "自定义渲染宿主元素或组件",
+          "descriptionEn": "Custom element or render function override"
+        }
+      ]
+    },
+    {
+      "name": "QueryBuilderGroupHeader",
+      "props": [
+        {
+          "name": "render",
+          "type": "ReactElement | RenderFn",
+          "required": false,
+          "descriptionZh": "自定义渲染宿主元素或组件",
+          "descriptionEn": "Custom element or render function override"
+        }
+      ]
+    },
+    {
+      "name": "QueryBuilderGroupTitle",
+      "props": [
+        {
+          "name": "render",
+          "type": "ReactElement | RenderFn",
+          "required": false,
+          "descriptionZh": "自定义渲染宿主元素或组件",
+          "descriptionEn": "Custom element or render function override"
+        }
+      ]
+    },
+    {
+      "name": "QueryBuilderNegate",
+      "props": [
+        {
+          "name": "size",
+          "type": "\"menu\" | \"content\" | \"default\" | \"sm\" | \"lg\" | \"resize\" | \"card\" | \"swatch\" | \"xs\" | \"icon\" |...",
+          "enumValues": [
+            "\"menu\"",
+            "\"content\"",
+            "\"default\"",
+            "\"sm\"",
+            "\"lg\"",
+            "\"resize\"",
+            "\"card\"",
+            "\"swatch\"",
+            "\"xs\"",
+            "\"icon\"",
+            "\"icon-2xs\"",
+            "\"icon-xs\"",
+            "\"icon-sm\"",
+            "\"icon-lg\"",
+            "\"tile\""
+          ],
+          "required": false,
+          "descriptionZh": "组件尺寸",
+          "descriptionEn": "Component size"
+        },
+        {
+          "name": "tone",
+          "type": "\"default\" | \"destructive\" | \"muted\" | \"primary\"",
+          "enumValues": [
+            "\"default\"",
+            "\"destructive\"",
+            "\"muted\"",
+            "\"primary\""
+          ],
+          "required": false,
+          "descriptionZh": "语义色调或语调",
+          "descriptionEn": "Semantic tone"
+        },
+        {
+          "name": "variant",
+          "type": "\"link\" | \"map\" | \"menu\" | \"nav\" | \"default\" | \"destructive\" | \"secondary\" | \"outline\" | \"ghos...",
+          "enumValues": [
+            "\"link\"",
+            "\"map\"",
+            "\"menu\"",
+            "\"nav\"",
+            "\"default\"",
+            "\"destructive\"",
+            "\"secondary\"",
+            "\"outline\"",
+            "\"ghost\"",
+            "\"resize\"",
+            "\"row\"",
+            "\"date\"",
+            "\"plain\"",
+            "\"field\"",
+            "\"card\"",
+            "\"dashed\"",
+            "\"segment-grid\"",
+            "\"swatch\"",
+            "\"category\"",
+            "\"dismiss\"",
+            "\"nav-leaf\""
+          ],
+          "required": false,
+          "descriptionZh": "视觉样式变体",
+          "descriptionEn": "Visual style variant"
+        },
+        {
+          "name": "focusableWhenDisabled",
+          "type": "boolean",
+          "enumValues": [
+            "false",
+            "true"
+          ],
+          "required": false,
+          "descriptionZh": "禁用态是否保留焦点能力",
+          "descriptionEn": "Keep focusable when disabled"
+        },
+        {
+          "name": "motion",
+          "type": "\"none\" | \"default\"",
+          "enumValues": [
+            "\"none\"",
+            "\"default\""
+          ],
+          "required": false,
+          "descriptionZh": "动效模式开关",
+          "descriptionEn": "Motion behavior mode"
+        },
+        {
+          "name": "nativeButton",
+          "type": "boolean",
+          "enumValues": [
+            "false",
+            "true"
+          ],
+          "required": false,
+          "descriptionZh": "是否渲染为原生 button 语义",
+          "descriptionEn": "Whether rendered as a native button"
+        },
+        {
+          "name": "reveal",
+          "type": "boolean",
+          "enumValues": [
+            "false",
+            "true"
+          ],
+          "required": false,
+          "descriptionZh": "仅在悬停或聚焦时显示",
+          "descriptionEn": "Reveal only on hover or focus"
+        },
+        {
+          "name": "selected",
+          "type": "boolean",
+          "enumValues": [
+            "false",
+            "true"
+          ],
+          "required": false,
+          "descriptionZh": "是否为选中态",
+          "descriptionEn": "Whether the element is selected"
+        },
+        {
+          "name": "className",
+          "type": "string | ((state) => string)",
+          "required": false,
+          "descriptionZh": "附加 CSS 类名",
+          "descriptionEn": "Additional CSS class name"
+        },
+        {
+          "name": "render",
+          "type": "ReactElement | RenderFn",
+          "required": false,
+          "descriptionZh": "自定义渲染宿主元素或组件",
+          "descriptionEn": "Custom element or render function override"
+        },
+        {
+          "name": "style",
+          "type": "CSSProperties | ((state) => CSSProperties)",
+          "required": false,
+          "descriptionZh": "内联样式对象",
+          "descriptionEn": "Inline style object"
+        }
+      ]
+    },
+    {
+      "name": "QueryBuilderOperator",
+      "props": [
+        {
+          "name": "size",
+          "type": "\"menu\" | \"content\" | \"default\" | \"sm\" | \"lg\" | \"resize\" | \"card\" | \"swatch\" | \"xs\" | \"icon\" |...",
+          "enumValues": [
+            "\"menu\"",
+            "\"content\"",
+            "\"default\"",
+            "\"sm\"",
+            "\"lg\"",
+            "\"resize\"",
+            "\"card\"",
+            "\"swatch\"",
+            "\"xs\"",
+            "\"icon\"",
+            "\"icon-2xs\"",
+            "\"icon-xs\"",
+            "\"icon-sm\"",
+            "\"icon-lg\"",
+            "\"tile\""
+          ],
+          "required": false,
+          "descriptionZh": "组件尺寸",
+          "descriptionEn": "Component size"
+        },
+        {
+          "name": "tone",
+          "type": "\"default\" | \"destructive\" | \"muted\" | \"primary\"",
+          "enumValues": [
+            "\"default\"",
+            "\"destructive\"",
+            "\"muted\"",
+            "\"primary\""
+          ],
+          "required": false,
+          "descriptionZh": "语义色调或语调",
+          "descriptionEn": "Semantic tone"
+        },
+        {
+          "name": "variant",
+          "type": "\"link\" | \"map\" | \"menu\" | \"nav\" | \"default\" | \"destructive\" | \"secondary\" | \"outline\" | \"ghos...",
+          "enumValues": [
+            "\"link\"",
+            "\"map\"",
+            "\"menu\"",
+            "\"nav\"",
+            "\"default\"",
+            "\"destructive\"",
+            "\"secondary\"",
+            "\"outline\"",
+            "\"ghost\"",
+            "\"resize\"",
+            "\"row\"",
+            "\"date\"",
+            "\"plain\"",
+            "\"field\"",
+            "\"card\"",
+            "\"dashed\"",
+            "\"segment-grid\"",
+            "\"swatch\"",
+            "\"category\"",
+            "\"dismiss\"",
+            "\"nav-leaf\""
+          ],
+          "required": false,
+          "descriptionZh": "视觉样式变体",
+          "descriptionEn": "Visual style variant"
+        },
+        {
+          "name": "focusableWhenDisabled",
+          "type": "boolean",
+          "enumValues": [
+            "false",
+            "true"
+          ],
+          "required": false,
+          "descriptionZh": "禁用态是否保留焦点能力",
+          "descriptionEn": "Keep focusable when disabled"
+        },
+        {
+          "name": "motion",
+          "type": "\"none\" | \"default\"",
+          "enumValues": [
+            "\"none\"",
+            "\"default\""
+          ],
+          "required": false,
+          "descriptionZh": "动效模式开关",
+          "descriptionEn": "Motion behavior mode"
+        },
+        {
+          "name": "nativeButton",
+          "type": "boolean",
+          "enumValues": [
+            "false",
+            "true"
+          ],
+          "required": false,
+          "descriptionZh": "是否渲染为原生 button 语义",
+          "descriptionEn": "Whether rendered as a native button"
+        },
+        {
+          "name": "reveal",
+          "type": "boolean",
+          "enumValues": [
+            "false",
+            "true"
+          ],
+          "required": false,
+          "descriptionZh": "仅在悬停或聚焦时显示",
+          "descriptionEn": "Reveal only on hover or focus"
+        },
+        {
+          "name": "selected",
+          "type": "boolean",
+          "enumValues": [
+            "false",
+            "true"
+          ],
+          "required": false,
+          "descriptionZh": "是否为选中态",
+          "descriptionEn": "Whether the element is selected"
+        },
+        {
+          "name": "className",
+          "type": "string | ((state) => string)",
+          "required": false,
+          "descriptionZh": "附加 CSS 类名",
+          "descriptionEn": "Additional CSS class name"
+        },
+        {
+          "name": "render",
+          "type": "ReactElement | RenderFn",
+          "required": false,
+          "descriptionZh": "自定义渲染宿主元素或组件",
+          "descriptionEn": "Custom element or render function override"
+        },
+        {
+          "name": "style",
+          "type": "CSSProperties | ((state) => CSSProperties)",
+          "required": false,
+          "descriptionZh": "内联样式对象",
+          "descriptionEn": "Inline style object"
+        }
+      ]
+    },
+    {
+      "name": "QueryBuilderRemove",
+      "props": [
+        {
+          "name": "size",
+          "type": "\"menu\" | \"content\" | \"default\" | \"sm\" | \"lg\" | \"resize\" | \"card\" | \"swatch\" | \"xs\" | \"icon\" |...",
+          "enumValues": [
+            "\"menu\"",
+            "\"content\"",
+            "\"default\"",
+            "\"sm\"",
+            "\"lg\"",
+            "\"resize\"",
+            "\"card\"",
+            "\"swatch\"",
+            "\"xs\"",
+            "\"icon\"",
+            "\"icon-2xs\"",
+            "\"icon-xs\"",
+            "\"icon-sm\"",
+            "\"icon-lg\"",
+            "\"tile\""
+          ],
+          "required": false,
+          "descriptionZh": "组件尺寸",
+          "descriptionEn": "Component size"
+        },
+        {
+          "name": "tone",
+          "type": "\"default\" | \"destructive\" | \"muted\" | \"primary\"",
+          "enumValues": [
+            "\"default\"",
+            "\"destructive\"",
+            "\"muted\"",
+            "\"primary\""
+          ],
+          "required": false,
+          "descriptionZh": "语义色调或语调",
+          "descriptionEn": "Semantic tone"
+        },
+        {
+          "name": "variant",
+          "type": "\"link\" | \"map\" | \"menu\" | \"nav\" | \"default\" | \"destructive\" | \"secondary\" | \"outline\" | \"ghos...",
+          "enumValues": [
+            "\"link\"",
+            "\"map\"",
+            "\"menu\"",
+            "\"nav\"",
+            "\"default\"",
+            "\"destructive\"",
+            "\"secondary\"",
+            "\"outline\"",
+            "\"ghost\"",
+            "\"resize\"",
+            "\"row\"",
+            "\"date\"",
+            "\"plain\"",
+            "\"field\"",
+            "\"card\"",
+            "\"dashed\"",
+            "\"segment-grid\"",
+            "\"swatch\"",
+            "\"category\"",
+            "\"dismiss\"",
+            "\"nav-leaf\""
+          ],
+          "required": false,
+          "descriptionZh": "视觉样式变体",
+          "descriptionEn": "Visual style variant"
+        },
+        {
+          "name": "focusableWhenDisabled",
+          "type": "boolean",
+          "enumValues": [
+            "false",
+            "true"
+          ],
+          "required": false,
+          "descriptionZh": "禁用态是否保留焦点能力",
+          "descriptionEn": "Keep focusable when disabled"
+        },
+        {
+          "name": "motion",
+          "type": "\"none\" | \"default\"",
+          "enumValues": [
+            "\"none\"",
+            "\"default\""
+          ],
+          "required": false,
+          "descriptionZh": "动效模式开关",
+          "descriptionEn": "Motion behavior mode"
+        },
+        {
+          "name": "nativeButton",
+          "type": "boolean",
+          "enumValues": [
+            "false",
+            "true"
+          ],
+          "required": false,
+          "descriptionZh": "是否渲染为原生 button 语义",
+          "descriptionEn": "Whether rendered as a native button"
+        },
+        {
+          "name": "reveal",
+          "type": "boolean",
+          "enumValues": [
+            "false",
+            "true"
+          ],
+          "required": false,
+          "descriptionZh": "仅在悬停或聚焦时显示",
+          "descriptionEn": "Reveal only on hover or focus"
+        },
+        {
+          "name": "selected",
+          "type": "boolean",
+          "enumValues": [
+            "false",
+            "true"
+          ],
+          "required": false,
+          "descriptionZh": "是否为选中态",
+          "descriptionEn": "Whether the element is selected"
+        },
+        {
+          "name": "className",
+          "type": "string | ((state) => string)",
+          "required": false,
+          "descriptionZh": "附加 CSS 类名",
+          "descriptionEn": "Additional CSS class name"
+        },
+        {
+          "name": "render",
+          "type": "ReactElement | RenderFn",
+          "required": false,
+          "descriptionZh": "自定义渲染宿主元素或组件",
+          "descriptionEn": "Custom element or render function override"
+        },
+        {
+          "name": "style",
+          "type": "CSSProperties | ((state) => CSSProperties)",
+          "required": false,
+          "descriptionZh": "内联样式对象",
+          "descriptionEn": "Inline style object"
+        }
+      ]
+    },
+    {
+      "name": "QueryBuilderRule",
+      "props": [
+        {
+          "name": "render",
+          "type": "ReactElement | RenderFn",
+          "required": false,
+          "descriptionZh": "自定义渲染宿主元素或组件",
+          "descriptionEn": "Custom element or render function override"
+        }
+      ]
+    },
+    {
+      "name": "QueryBuilderRuleList",
+      "props": [
+        {
+          "name": "children",
+          "type": "ReactNode | ((node: QueryNode) => ReactNode)",
+          "required": false,
+          "descriptionZh": "子节点内容",
+          "descriptionEn": "Child content"
+        },
+        {
+          "name": "render",
+          "type": "ReactElement | RenderFn",
+          "required": false,
+          "descriptionZh": "自定义渲染宿主元素或组件",
+          "descriptionEn": "Custom element or render function override"
+        }
+      ]
+    },
+    {
+      "name": "QueryBuilderValue",
+      "props": [
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "enumValues": [
+            "false",
+            "true"
+          ],
+          "required": false,
+          "descriptionZh": "是否禁用交互",
+          "descriptionEn": "Whether interaction is disabled"
+        },
+        {
+          "name": "display",
+          "type": "\"summary\" | \"list\"",
+          "enumValues": [
+            "\"summary\"",
+            "\"list\""
+          ],
+          "required": false,
+          "defaultValue": "\"list\"",
+          "descriptionZh": "多选值展示方式（list 显示徽章列表，summary 显示摘要计数）",
+          "descriptionEn": "Multi-value display mode (list of badges or summary count)"
+        }
+      ]
+    }
+  ],
   "radio-group": [
     {
       "name": "Radio",

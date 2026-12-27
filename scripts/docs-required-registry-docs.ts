@@ -367,6 +367,12 @@ export const requiredRegistryDocs: ReadonlyMap<string, RequiredRegistryDoc> = ne
     },
   ],
   [
+    "query-builder",
+    {
+      category: "primitive",
+    },
+  ],
+  [
     "tooltip",
     {
       category: "primitive",

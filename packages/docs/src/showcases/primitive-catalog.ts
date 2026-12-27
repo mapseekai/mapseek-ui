@@ -46,6 +46,7 @@ export const primitiveShowcases = [
   primitive("context-menu", "Context Menu 右键菜单", () => import("./ContextMenuShowcase")),
   primitive("json-viewer", "JSON Viewer 数据查看", () => import("./JsonViewerShowcase")),
   primitive("progress", "Progress 进度", () => import("./ProgressShowcase")),
+  primitive("query-builder", "Query Builder 查询构建器", () => import("./QueryBuilderShowcase")),
   primitive("radio-group", "Radio Group 单选组", () => import("./RadioGroupShowcase")),
   primitive(
     "button-radio-group",

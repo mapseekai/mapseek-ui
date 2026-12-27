@@ -257,6 +257,22 @@ export const SCOPED_PROP_DESCRIPTIONS: Readonly<Record<string, BilingualDescript
     "渲染模式（streaming 或 static）",
     "Rendering mode (streaming or static)",
   ],
+  "query-builder.QueryBuilder.maxDepth": [
+    "允许嵌套分组的最大深度，默认 2",
+    "Maximum nesting depth allowed for child groups (default 2)",
+  ],
+  "query-builder.QueryBuilderValue.display": [
+    "多选值展示方式（list 显示徽章列表，summary 显示摘要计数）",
+    "Multi-value display mode (list of badges or summary count)",
+  ],
+  "query-builder.QueryBuilderAddRule.field": [
+    "新增规则时默认选中的字段键名，未指定时使用第一个字段",
+    "Default field key for newly added rules (defaults to the first field)",
+  ],
+  "query-builder.QueryBuilderAddGroup.field": [
+    "新增分组内初始规则默认选中的字段键名，未指定时使用第一个字段",
+    "Default field key for the initial rule inside a new group (defaults to the first field)",
+  ],
   "ai-markdown.MessageResponse.portal": [
     "浮层挂载的 DOM 节点或返回函数",
     "DOM node for overlays or a getter function",

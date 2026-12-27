@@ -99,6 +99,10 @@ export const REGISTRY_DESCRIPTIONS: Readonly<Record<string, RegistryItemDescript
   pagination: { zh: "分页导航控件。", en: "Page navigation controls." },
   popover: { zh: "锚定在触发元素旁的浮层内容。", en: "Floating contextual content." },
   progress: { zh: "任务进度指示条。", en: "Progress indicator." },
+  "query-builder": {
+    zh: "支持嵌套条件分组、前端过滤与参数化 SQL 输出的组合式查询构建器。",
+    en: "Composable query builder for nested filter rules and groups with client matching and parameterized SQL output.",
+  },
   "radio-group": { zh: "单选组与单选按钮控件。", en: "Radio group and radio button primitives." },
   resizable: { zh: "支持拖拽调整尺寸的面板布局。", en: "Resizable panel layouts." },
   "scroll-area": {

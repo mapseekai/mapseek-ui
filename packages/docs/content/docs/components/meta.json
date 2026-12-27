@@ -81,6 +81,7 @@
     "pagination",
     "popover",
     "progress",
+    "query-builder",
     "radio-group",
     "resizable",
     "scroll-area",

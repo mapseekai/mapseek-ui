@@ -89,6 +89,7 @@ export const BASE_COMPONENTS = [
   "resizable",
   "sidebar",
   "timeline",
+  "query-builder",
 ] as const
 export const AI_ELEMENTS = [
   "ai-conversation",

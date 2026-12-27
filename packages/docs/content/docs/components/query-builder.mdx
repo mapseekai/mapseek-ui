@@ -1,0 +1,56 @@
+---
+title: "Query Builder"
+registryName: query-builder
+category: primitive
+stability: stable
+showcase: query-builder
+---
+
+import { ShowcaseDemo } from "@/components/ShowcaseDemo"
+import { RegistryInstall } from "@/components/RegistryItem"
+
+用于构建嵌套过滤规则与条件分组的可组合查询构建器原语，内置前端记录匹配（`matchesQuery`）与参数化 SQL 生成（`formatQuery`）。
+
+## 安装
+
+<RegistryInstall registryName="query-builder" />
+
+## 导入
+
+```tsx
+import {
+  formatQuery,
+  matchesQuery,
+  QueryBuilder,
+  QueryBuilderAddGroup,
+  QueryBuilderAddRule,
+  QueryBuilderConnector,
+  QueryBuilderField,
+  QueryBuilderGroup,
+  QueryBuilderGroupContent,
+  QueryBuilderGroupFooter,
+  QueryBuilderGroupHeader,
+  QueryBuilderGroupTitle,
+  QueryBuilderNegate,
+  QueryBuilderOperator,
+  QueryBuilderRemove,
+  QueryBuilderRule,
+  QueryBuilderRuleList,
+  QueryBuilderValue,
+} from "@/components/ui/query-builder"
+```
+
+## 默认示例与实时过滤
+
+<ShowcaseDemo registryName="query-builder" demo="overview" title="嵌套条件与前端过滤" description="通过组合式子组件构建多层 AND/OR 条件，并配合 matchesQuery 实时筛选内存要素列表。" />
+
+## 参数化 SQL 输出
+
+<ShowcaseDemo registryName="query-builder" demo="sql" title="参数化 SQL 与分组取反" description="配合 QueryBuilderNegate 与 formatQuery 输出防注入的参数化 WHERE 子句，支持 PostgreSQL、MySQL 与 SQLite。" />
+
+## 使用说明
+
+- `QueryBuilderRuleList` 会对当前分组内的每条规则渲染子元素；嵌套分组会自动复用根 `QueryBuilderGroup` 的布局模板，可结合 `data-[depth=0]:hidden` 与 `not-data-[depth=0]:hidden` 区分根组与子组样式。
+- `select` 字段在同时包含单选（`eq` / `ne`）与多选（`inArray` / `notInArray`）操作符时，选中多个值会自动切换为多选操作符，减回单值时自动还原。
+- 所有规则值以字符串或字符串数组存储以便 JSON/URL 序列化；将查询树编译为 MapLibre 表达式等强类型目标时，请依据字段 `type` 将 `number` 与 `boolean` 字符串转换为目标类型。
+- 传入 `labels` 即可覆盖全部内置文案及 `operatorLabel` 操作符翻译函数。

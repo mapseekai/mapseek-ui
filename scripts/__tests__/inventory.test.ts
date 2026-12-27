@@ -74,6 +74,7 @@ const overlayDataAndFeedbackPrimitives = [
   "resizable",
   "sidebar",
   "timeline",
+  "query-builder",
 ] as const
 
 const overlayDataAndFeedbackDependencies = {
@@ -117,6 +118,13 @@ const overlayDataAndFeedbackDependencies = {
     "@mapseek/utils",
   ],
   timeline: ["@mapseek/utils"],
+  "query-builder": [
+    "@mapseek/button",
+    "@mapseek/input",
+    "@mapseek/popover",
+    "@mapseek/select",
+    "@mapseek/utils",
+  ],
 } as const
 
 const overlayDataAndFeedbackNpmDependencies = {
@@ -146,6 +154,7 @@ const overlayDataAndFeedbackNpmDependencies = {
   resizable: ["react-resizable-panels"],
   sidebar: ["@base-ui/react", "@tabler/icons-react", "class-variance-authority"],
   timeline: ["@base-ui/react", "class-variance-authority"],
+  "query-builder": ["@base-ui/react", "@tabler/icons-react"],
 } as const
 
 const appendedOverlayPrimitives = [
@@ -155,6 +164,7 @@ const appendedOverlayPrimitives = [
   "resizable",
   "sidebar",
   "timeline",
+  "query-builder",
 ] as const
 const appendedOverlayPrimitiveSet = new Set<string>(appendedOverlayPrimitives)
 
@@ -332,9 +342,22 @@ describe("overlay, data, and feedback primitive inventory", () => {
       const item = itemsByName.get(name)
       expect(item, `missing ${name}`).toBeDefined()
       expect(item?.type).toBe("registry:ui")
-      expect(item?.files).toEqual([
-        { path: `registry/ui/${name}.tsx`, type: "registry:ui", target: `@ui/${name}.tsx` },
-      ])
+      expect(item?.files).toEqual(
+        name === "query-builder"
+          ? [
+              {
+                path: "registry/ui/query-builder-core.ts",
+                type: "registry:ui",
+                target: "@ui/query-builder-core.ts",
+              },
+              {
+                path: "registry/ui/query-builder.tsx",
+                type: "registry:ui",
+                target: "@ui/query-builder.tsx",
+              },
+            ]
+          : [{ path: `registry/ui/${name}.tsx`, type: "registry:ui", target: `@ui/${name}.tsx` }],
+      )
       expect(item?.registryDependencies).toEqual([
         "@mapseek/theme",
         ...overlayDataAndFeedbackDependencies[name],

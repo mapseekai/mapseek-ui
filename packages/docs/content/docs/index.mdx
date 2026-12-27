@@ -6,26 +6,26 @@ stability: stable
 showcase: none
 ---
 
-<DocsHome locale="zh-CN" />
+<DocsHome locale="en" />
 
-## 安装方式
+## Source-owned installation
 
-使用 shadcn 将组件源码安装到项目中，而不是把 Mapseek UI 当作运行时组件包引入。组件源码、样式 token 和依赖声明来自本仓库的 registry 输出。
+Install components into your repository with shadcn instead of adding Mapseek UI as a runtime package. Source files, theme tokens, and dependency lists come from this repository's registry build.
 
 ```bash
 pnpm run registry:build
 ```
 
-## 双语文档
+## Languages
 
-中文为默认文档，不带路径前缀；英文文档发布在 `/en`，两者页面结构与元数据保持一致。
+English is the default site at `/`. Chinese is served at `/zh-CN` with matching page structure and metadata.
 
-## 后续内容
+## Where to start
 
-从安装流程开始，再进入组件、业务组件和 registry 交付说明：
+Read the setup guides first, then browse the registry:
 
-- [安装](/getting-started/installation)
-- [主题](/getting-started/theming)
+- [Installation](/getting-started/installation)
+- [Theming](/getting-started/theming)
 - [Registry](/getting-started/registry)
-- [组件](/components)
-- [业务组件](/blocks)
+- [Components](/components)
+- [Blocks](/blocks)

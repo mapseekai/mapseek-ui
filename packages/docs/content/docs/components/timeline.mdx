@@ -9,13 +9,13 @@ showcase: timeline
 import { ShowcaseDemo } from "@/components/ShowcaseDemo"
 import { RegistryInstall } from "@/components/RegistryItem"
 
-按时间顺序展示事件、里程碑与有序阶段进度的基础时间轴组件，支持垂直与水平方向以及多种节点指示器样式。
+A chronological timeline primitive for displaying events, milestones, and ordered stage progress in vertical or horizontal layouts.
 
-## 安装
+## Installation
 
 <RegistryInstall registryName="timeline" />
 
-## 导入
+## Import
 
 ```tsx
 import {
@@ -30,20 +30,20 @@ import {
 } from "@/components/ui/timeline"
 ```
 
-## 默认示例
+## Overview
 
-<ShowcaseDemo registryName="timeline" demo="overview" title="默认时间轴" description="通过 defaultValue 或 value 控制已完成步骤，已完成的节点与连接线自动高亮为主色。" />
+<ShowcaseDemo registryName="timeline" demo="overview" title="Default timeline" description="Control completed progress via defaultValue or value. Completed indicators and separators highlight with the primary color." />
 
-## 指示器样式
+## Indicator variants
 
-<ShowcaseDemo registryName="timeline" demo="indicators" title="图标与实心圆点指示器" description="TimelineIndicator 支持 default、icon 与 dot 三种内置样式变体。" />
+<ShowcaseDemo registryName="timeline" demo="indicators" title="Icon and dot indicators" description="TimelineIndicator provides default, icon, and dot variants aligned with the design system." />
 
-## 水平方向
+## Horizontal orientation
 
-<ShowcaseDemo registryName="timeline" demo="horizontal" title="水平时间轴" description="设置 orientation='horizontal' 即可横向排布阶段进度。" />
+<ShowcaseDemo registryName="timeline" demo="horizontal" title="Horizontal timeline" description="Set orientation='horizontal' to lay out ordered stages in a row." />
 
-## 使用说明
+## Usage notes
 
-- 每个 `TimelineItem` 必须是 `Timeline` 的直接子元素，否则最后一项的 `TimelineSeparator` 隐藏逻辑会失效。
-- `defaultValue` 默认为 `1`（即 `step={1}` 默认处于完成态）；若尚未有任何步骤完成，请传入 `defaultValue={0}`。
-- 所有子组件均支持 Base UI 的 `render` 属性，可在保持语义和样式的同时替换底层渲染元素。
+- Keep each `TimelineItem` a direct child of `Timeline` so the trailing `TimelineSeparator` hides on the final item.
+- `defaultValue` defaults to `1`, marking `step={1}` as completed. Pass `defaultValue={0}` when no steps are completed yet.
+- Every subcomponent supports Base UI's `render` prop to swap the underlying element while preserving styles and attributes.

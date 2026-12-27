@@ -14,7 +14,7 @@ const labels = {
   },
 }
 
-export function CopyButtonOverviewDemo({ locale = "zh-CN" }: LocalizedDemoProps) {
+export function CopyButtonOverviewDemo({ locale = "en" }: LocalizedDemoProps) {
   const copy = labels[locale]
 
   return (

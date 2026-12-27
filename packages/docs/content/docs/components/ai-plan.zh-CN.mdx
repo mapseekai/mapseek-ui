@@ -1,0 +1,35 @@
+---
+title: "AI Plan"
+registryName: ai-plan
+category: primitive
+stability: stable
+showcase: ai-plan
+---
+
+import { ShowcaseDemo } from "@/components/ShowcaseDemo"
+import { RegistryInstall } from "@/components/RegistryItem"
+
+在 AI 回复中展示可展开的执行计划。用户可以先查看标题和摘要，再打开计划核对步骤。
+
+## 安装
+
+<RegistryInstall registryName="ai-plan" />
+
+## 示例
+
+<ShowcaseDemo registryName="ai-plan" demo="overview" title="AI Plan" description="展开道路导出计划查看步骤，或重新生成计划以查看流式状态。" />
+
+## 用法
+
+用 `PlanHeader` 组合 `PlanTitle`、`PlanDescription` 和 `PlanAction`。将 `PlanTrigger` 放在 `PlanAction` 中，把步骤放进 `PlanContent`，把始终可用的操作放进 `PlanFooter`。
+
+将 `isStreaming` 设为 `true` 时，标题和摘要中的字符串会显示 Shimmer 动画。将节点传入标题或摘要时，组件直接渲染该节点。应用负责提供计划和生成状态。
+
+## 属性
+
+| 组件 | 属性 | 用法 |
+| --- | --- | --- |
+| `Plan` | `defaultOpen` | 非受控模式的初始展开状态，默认收起。 |
+| `Plan` | `open`、`onOpenChange` | 由应用控制展开状态。 |
+| `Plan` | `isStreaming` | 默认为 `false`。设为 `true` 时会标记计划为忙碌，并为标题及摘要的字符串启用 Shimmer。 |
+| `PlanTrigger` | `aria-label`、`children`、`render` | 用 `aria-label` 提供图标按钮的本地化名称，或传入可见的按钮文本。用 `render` 替换按钮。 |

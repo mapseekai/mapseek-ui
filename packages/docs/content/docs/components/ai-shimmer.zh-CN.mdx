@@ -1,0 +1,24 @@
+---
+title: "AI Shimmer"
+registryName: ai-shimmer
+category: primitive
+stability: stable
+showcase: ai-shimmer
+---
+
+import { ShowcaseDemo } from "@/components/ShowcaseDemo"
+import { RegistryInstall } from "@/components/RegistryItem"
+
+用扫光动画显示 AI 任务的进度提示。
+
+## 安装
+
+<RegistryInstall registryName="ai-shimmer" />
+
+## 示例
+
+<ShowcaseDemo registryName="ai-shimmer" demo="overview" title="AI Shimmer" description="查看检查几何的进度提示。" />
+
+## 用法
+
+`Shimmer` 接收文本子元素。对于动态更新的状态，把它放在 `role="status"` 的容器里。

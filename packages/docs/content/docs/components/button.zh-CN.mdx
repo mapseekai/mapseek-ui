@@ -1,0 +1,54 @@
+---
+title: "Button"
+registryName: button
+category: primitive
+stability: stable
+showcase: button
+---
+
+import { ShowcaseDemo } from "@/components/ShowcaseDemo"
+import { RegistryInstall } from "@/components/RegistryItem"
+
+`Button` 用于触发明确操作，例如提交表单、执行地图查询或确认设置。
+
+## 安装
+
+<RegistryInstall registryName="button" />
+
+## 导入
+
+```tsx
+import { Button } from "@/components/ui/button"
+```
+
+示例使用默认的 shadcn 路径别名。如果在 `components.json` 中自定义了 `aliases.ui`，按实际配置调整导入路径。
+
+## 基础用法
+
+<ShowcaseDemo registryName="button" demo="basic" title="基础用法" description="默认 Button 是主操作，禁用态会移除指针交互并降低不透明度。" minHeight={180} />
+
+## 变体
+
+<ShowcaseDemo registryName="button" demo="variants" title="变体" description="六种变体用于区分主操作、次操作和行内链接，同一区域只放一个 primary。" minHeight={120} />
+
+## 尺寸
+
+<ShowcaseDemo registryName="button" demo="sizes" title="尺寸" description="xs、sm、default、lg 对应 24、28、32、36px 高度，同一工具栏保持单一高度。" minHeight={120} />
+
+## API
+
+`Button` 导出 `Button` 组件和 `buttonVariants` 样式函数。它继承 Base UI `Button` 的全部 props，并增加 `variant` 与 `size`。
+
+```tsx
+import { Button, buttonVariants } from "@/components/ui/button"
+```
+
+`Button` 基于 `@base-ui/react/button`，保留原生按钮语义、键盘触发和焦点行为。传入 `disabled` 会透传给 Base UI，并应用 `pointer-events-none` 与 `opacity-50`。
+
+## Button 与 IconButton
+
+有文字的命令使用 `Button`（例如“保存”、“运行查询”、“删除图层”）。纯图标工具按钮使用 `IconButton` 并提供可访问名称。只有在需要 `Button` 属性同时保留方形图标尺寸时，再使用 `icon`、`icon-xs`、`icon-sm`、`icon-lg`。
+
+## 无障碍
+
+按钮文案应说明执行结果，避免只写“确定”或“点击”。危险操作使用 `destructive` 变体，并在外层流程中提供确认或撤销。按钮处于禁用态时，在相邻内容中说明原因，不要只靠禁用样式传达规则。

@@ -1,7 +1,7 @@
 import { Marker, MarkerContent, MarkerIcon } from "@/registry/ui/marker"
 import type { LocalizedDemoProps } from "./types"
 
-export function MarkerOverviewDemo({ locale = "zh-CN" }: LocalizedDemoProps) {
+export function MarkerOverviewDemo({ locale = "en" }: LocalizedDemoProps) {
   const isChinese = locale === "zh-CN"
 
   return (

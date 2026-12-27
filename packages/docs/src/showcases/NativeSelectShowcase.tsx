@@ -18,7 +18,7 @@ const labels = {
   },
 } as const
 
-export function NativeSelectOverviewDemo({ locale = "zh-CN" }: LocalizedDemoProps) {
+export function NativeSelectOverviewDemo({ locale = "en" }: LocalizedDemoProps) {
   const demoLabels = labels[locale]
 
   return (

@@ -18,7 +18,7 @@ const ENTRIES = [
   { id: "ready", zh: "文件已就绪", en: "File ready" },
 ]
 
-export function MessageScrollerOverviewDemo({ locale = "zh-CN" }: LocalizedDemoProps) {
+export function MessageScrollerOverviewDemo({ locale = "en" }: LocalizedDemoProps) {
   const isChinese = locale === "zh-CN"
 
   return (

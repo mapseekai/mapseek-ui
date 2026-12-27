@@ -9,14 +9,13 @@ showcase: map-controls
 import { ShowcaseDemo } from "@/components/ShowcaseDemo"
 import { RegistryInstall } from "@/components/RegistryItem"
 
+MapControls is the familiar bottom-right zoom, locate, and home control cluster for map canvases. It only owns vertical button layout, icons, and tooltips. Zoom level, geolocation permissions, map-instance calls, and status feedback belong to the caller.
 
-MapControls 是地图画布右下角常见的缩放、定位和归位控制组。它只负责竖向按钮布局、图标和 tooltip；缩放层级、定位权限、地图实例调用和状态反馈由调用方拥有。
-
-## 安装
+## Installation
 
 <RegistryInstall registryName="map-controls" />
 
-## 导入
+## Import
 
 ```tsx
 import {
@@ -26,22 +25,22 @@ import {
 } from "@/components/blocks/map-controls"
 ```
 
-## 地图控制组
+## Map control cluster
 
-<ShowcaseDemo registryName="map-controls" title="地图控制组" description="示例展示右下角 overlay、放大、缩小、定位和归位回调。" minHeight={420} />
+<ShowcaseDemo registryName="map-controls" title="Map control cluster" description="Shows bottom-right overlay, zoom in, zoom out, locate, and home callbacks." minHeight={420} />
 
-## 用法
+## Usage
 
-把组件放在相对定位的地图容器中，并用 `className` 定位到角落。`onZoomIn` 和 `onZoomOut` 是必需处理器；`onLocate` 和 `onHome` 可选，缺失时对应按钮不渲染。所有文案通过 `labels` 注入。
+Place the component inside a relatively positioned map container and use `className` to anchor it to a corner. `onZoomIn` and `onZoomOut` are required handlers. `onLocate` and `onHome` are optional, and their buttons are not rendered when omitted. All copy is injected through `labels`.
 
-## 公开导出与 Props
+## Public exports and props
 
-导出 `MapControls`、`MapControlsProps` 和 `MapControlsLabels`。关键 props 是 `onZoomIn`、`onZoomOut`、`onLocate`、`onHome`、`labels` 和 `className`。组件不读取地图实例，也不保存当前 zoom 或定位状态。
+Exports include `MapControls`, `MapControlsProps`, and `MapControlsLabels`. Key props are `onZoomIn`, `onZoomOut`, `onLocate`, `onHome`, `labels`, and `className`. The component does not read a map instance or store current zoom or location state.
 
-## 受控状态
+## Controlled state
 
-控件本身无内部业务状态。示例把每个按钮回调写入外层状态文本；真实应用通常会在回调中调用 MapLibre、deck.gl 或自有地图控制器，并在外层处理权限失败、定位中和动画中状态。
+The control itself has no business state. The example writes each button callback to outer status text. Real apps usually call MapLibre, deck.gl, or a project map controller from those callbacks and handle permission failures, locating state, and animation state outside.
 
-## 无障碍
+## Accessibility
 
-每个按钮使用对应 label 作为 `aria-label`，tooltip 只作为视觉补充。调用方应确保地图容器中的其他 overlay 不遮挡按钮，定位按钮需要在权限失败时提供可读反馈。
+Each button uses its label as `aria-label`, and the tooltip is only visual reinforcement. Ensure other overlays in the map container do not cover the controls, and provide readable feedback when the locate action fails.

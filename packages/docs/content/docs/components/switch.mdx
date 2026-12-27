@@ -9,35 +9,34 @@ showcase: switch
 import { ShowcaseDemo } from "@/components/ShowcaseDemo"
 import { RegistryInstall } from "@/components/RegistryItem"
 
+Switch represents immediate on/off settings such as cache, visibility, and sync state. Its default pill track and thumb are an intentional exception to Mapseek's micro-radius control scale.
 
-Switch 表达立即生效的开关设置，例如缓存、可见性和同步状态。默认的圆形轨道与 thumb 是 Mapseek 方角规则中的有意例外。
-
-## 安装
+## Installation
 
 <RegistryInstall registryName="switch" />
 
-## 导入
+## Import
 
 ```tsx
 import { Switch } from "@/components/ui/switch"
 ```
 
-## 用法
+## Usage
 
-<ShowcaseDemo registryName="switch" demo="overview" title="开关状态" description="覆盖 sm/default 尺寸、默认与 square 变体的 checked/unchecked、disabled checked、invalid 和受控状态。" minHeight={430} />
+<ShowcaseDemo registryName="switch" demo="overview" title="Switch states" description="Covers sm/default sizes, default and square variant checked/unchecked states, disabled checked, invalid, and controlled state." minHeight={430} />
 
-## 导出
+## Exports
 
-`switch.tsx` 导出 `Switch`。组件继承 Base UI Switch root props，并额外接受 `size="sm" | "default"` 与 `variant="default" | "square"`。
+`switch.tsx` exports `Switch`. The component inherits Base UI Switch root props and adds `size="sm" | "default"` plus `variant="default" | "square"`.
 
-## 变体
+## Variants
 
-默认圆形轨道用于一般设置。`variant="square"` 保留配置弹层头部使用的 24×16px 直角紧凑开关；仅用于这种高密度配置上下文，不应用于一般表单。
+Use the default rounded track for general settings. `variant="square"` preserves the compact 24×16px square-cornered switch used in configuration popover headers. Reserve it for that dense configuration context rather than general forms.
 
-## 状态
+## States
 
-使用 `checked/onCheckedChange` 控制开关，或用 `defaultChecked` 设置初始状态。`disabled` 表示不可切换，`aria-invalid` 表示当前设置无效。
+Use `checked/onCheckedChange` to control the switch, or `defaultChecked` for initial state. `disabled` marks it unavailable. `aria-invalid` marks an invalid setting.
 
-## 无障碍
+## Accessibility
 
-Switch 需要可读名称。它适合即时开关，不适合需要“保存”才能生效的普通表单选择；这类场景优先用 Checkbox。
+Switch needs an accessible name. Use it for immediate toggles, not form choices that require a Save action. Those are usually better as Checkbox.

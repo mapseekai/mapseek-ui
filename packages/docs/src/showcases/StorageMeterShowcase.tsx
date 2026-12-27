@@ -71,7 +71,7 @@ const labels = {
   },
 }
 
-export function StorageMeterDemo({ locale = "zh-CN" }: LocalizedDemoProps) {
+export function StorageMeterDemo({ locale = "en" }: LocalizedDemoProps) {
   const demoLabels = labels[locale]
   const [mode, setMode] = useState<keyof typeof samples>("normal")
   const [status, setStatus] = useState(demoLabels.normal)

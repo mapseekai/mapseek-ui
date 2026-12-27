@@ -37,7 +37,7 @@ const labels = {
   },
 }
 
-export function FilterPanelDemo({ locale = "zh-CN" }: LocalizedDemoProps) {
+export function FilterPanelDemo({ locale = "en" }: LocalizedDemoProps) {
   const demoLabels = labels[locale]
   const [value, setValue] = useState<FilterValue>({
     mode: "builder",

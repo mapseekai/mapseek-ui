@@ -128,7 +128,7 @@ function ListItem({
   )
 }
 
-export function NavigationMenuOverviewDemo({ locale = "zh-CN" }: LocalizedDemoProps) {
+export function NavigationMenuOverviewDemo({ locale = "en" }: LocalizedDemoProps) {
   const demoLabels = labels[locale]
   return (
     <NavigationMenu>

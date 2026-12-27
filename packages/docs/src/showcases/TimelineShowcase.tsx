@@ -66,7 +66,7 @@ const overviewItems = {
   ],
 } as const
 
-export function TimelineOverviewDemo({ locale = "zh-CN" }: LocalizedDemoProps) {
+export function TimelineOverviewDemo({ locale = "en" }: LocalizedDemoProps) {
   const items = overviewItems[locale]
 
   return (
@@ -137,7 +137,7 @@ const indicatorItems = {
   ],
 } as const
 
-export function TimelineIndicatorsDemo({ locale = "zh-CN" }: LocalizedDemoProps) {
+export function TimelineIndicatorsDemo({ locale = "en" }: LocalizedDemoProps) {
   const items = indicatorItems[locale]
 
   return (
@@ -221,7 +221,7 @@ const horizontalItems = {
   ],
 } as const
 
-export function TimelineHorizontalDemo({ locale = "zh-CN" }: LocalizedDemoProps) {
+export function TimelineHorizontalDemo({ locale = "en" }: LocalizedDemoProps) {
   const items = horizontalItems[locale]
 
   return (

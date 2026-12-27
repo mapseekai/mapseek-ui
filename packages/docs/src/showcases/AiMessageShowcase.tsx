@@ -1,7 +1,7 @@
 import { Message, MessageContent } from "@/registry/ai-elements/message"
 import type { LocalizedDemoProps } from "./types"
 
-export function AiMessageOverviewDemo({ locale = "zh-CN" }: LocalizedDemoProps) {
+export function AiMessageOverviewDemo({ locale = "en" }: LocalizedDemoProps) {
   const isChinese = locale === "zh-CN"
 
   return (

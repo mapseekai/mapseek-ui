@@ -36,7 +36,7 @@ const labels = {
   },
 } as const
 
-export function BreadcrumbOverviewDemo({ locale = "zh-CN" }: LocalizedDemoProps) {
+export function BreadcrumbOverviewDemo({ locale = "en" }: LocalizedDemoProps) {
   const demoLabels = labels[locale]
   return (
     <Breadcrumb>

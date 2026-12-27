@@ -99,7 +99,7 @@ const labels = {
   } satisfies SchemaFormDemoLabels,
 }
 
-export function SchemaFormDemo({ locale = "zh-CN" }: LocalizedDemoProps) {
+export function SchemaFormDemo({ locale = "en" }: LocalizedDemoProps) {
   const demoLabels = labels[locale]
   const [emptyOptions, setEmptyOptions] = useState(false)
   const fields = useMemo<SchemaFormField[]>(

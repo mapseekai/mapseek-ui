@@ -51,7 +51,7 @@ const labels = {
   },
 } as const
 
-export function CardTabsOverviewDemo({ locale = "zh-CN" }: LocalizedDemoProps) {
+export function CardTabsOverviewDemo({ locale = "en" }: LocalizedDemoProps) {
   const demoLabels = labels[locale]
   const [controlledValue, setControlledValue] = useState("schema")
 

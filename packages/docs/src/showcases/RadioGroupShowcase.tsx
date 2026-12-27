@@ -18,7 +18,7 @@ const labels = {
   },
 } as const
 
-export function RadioGroupOverviewDemo({ locale = "zh-CN" }: LocalizedDemoProps) {
+export function RadioGroupOverviewDemo({ locale = "en" }: LocalizedDemoProps) {
   const demoLabels = labels[locale]
   const [value, setValue] = useState("comfortable")
 

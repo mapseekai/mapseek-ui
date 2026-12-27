@@ -81,7 +81,7 @@ const labels = {
   },
 }
 
-export function TagOverviewDemo({ locale = "zh-CN" }: LocalizedDemoProps) {
+export function TagOverviewDemo({ locale = "en" }: LocalizedDemoProps) {
   const demoLabels = labels[locale]
 
   return (

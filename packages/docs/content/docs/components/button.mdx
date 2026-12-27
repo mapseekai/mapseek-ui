@@ -9,47 +9,46 @@ showcase: button
 import { ShowcaseDemo } from "@/components/ShowcaseDemo"
 import { RegistryInstall } from "@/components/RegistryItem"
 
+`Button` triggers actions such as submitting a form, running a map query, or confirming a setting.
 
-Button 是 Mapseek UI 的基础操作触发器，用于提交表单、执行地图查询、确认设置或打开后续流程。它作为源码安装到项目中，样式和行为由你的应用直接拥有。
-
-## 安装
+## Installation
 
 <RegistryInstall registryName="button" />
 
-## 导入
+## Import
 
 ```tsx
 import { Button } from "@/components/ui/button"
 ```
 
-示例使用默认的 shadcn 安装别名。如果你在 `components.json` 中自定义了 `aliases.ui`，请相应调整导入路径。
+Examples use the default shadcn alias. If you set a different `aliases.ui` in `components.json`, update the import path to match.
 
-## 基础用法
+## Basic usage
 
-<ShowcaseDemo registryName="button" demo="basic" title="基础用法" description="默认 Button 是主要操作；禁用态会移除指针交互并降低不透明度。" minHeight={180} />
+<ShowcaseDemo registryName="button" demo="basic" title="Basic usage" description="Default Button is the primary action. Disabled buttons disable pointer interaction and lower opacity." minHeight={180} />
 
-## 变体
+## Variants
 
-<ShowcaseDemo registryName="button" demo="variants" title="变体" description="六种变体用于区分主操作、次操作和内联链接；同一区域只放一个 primary。" minHeight={120} />
+<ShowcaseDemo registryName="button" demo="variants" title="Variants" description="Six variants separate primary, secondary, and inline link actions. Keep one primary button per area." minHeight={120} />
 
-## 尺寸
+## Sizes
 
-<ShowcaseDemo registryName="button" demo="sizes" title="尺寸" description="xs/sm/default/lg 对应 24/28/32/36px 控件高度；同一工具栏保持单一高度。" minHeight={120} />
+<ShowcaseDemo registryName="button" demo="sizes" title="Sizes" description="xs, sm, default, and lg map to 24, 28, 32, and 36px heights. Keep one height per toolbar." minHeight={120} />
 
 ## API
 
-`Button` 导出 `Button` 组件和 `buttonVariants` 样式函数。组件继承 Base UI `Button` 的 props，并额外接受 `variant` 与 `size` 变体参数。
+`Button` exports the `Button` component and the `buttonVariants` style helper. It accepts Base UI `Button` props along with `variant` and `size`.
 
 ```tsx
 import { Button, buttonVariants } from "@/components/ui/button"
 ```
 
-`Button` 基于 `@base-ui/react/button`，所以会保留原生按钮语义、键盘激活、焦点行为和常用按钮属性。`disabled` 会传递到 Base UI，并由样式层应用 `pointer-events-none` 与 `opacity-50`。
+Because `Button` wraps `@base-ui/react/button`, it keeps native button semantics, keyboard activation, and focus handling. Passing `disabled` forwards the state to Base UI and applies `pointer-events-none` and `opacity-50`.
 
-## Button 与 IconButton
+## Button vs IconButton
 
-使用 `Button` 承载有文字的明确命令，例如“保存”“运行查询”或“删除图层”。只包含图标的工具按钮应使用 `IconButton`，并提供可访问名称；`Button` 中的 `icon`、`icon-xs`、`icon-sm`、`icon-lg` 尺寸只适合在你确实需要按钮语义和图标尺寸变体时使用。
+Use `Button` for labeled commands such as "Save", "Run query", or "Delete layer". Use `IconButton` for icon-only toolbar actions and always give it an accessible name. Use the `icon`, `icon-xs`, `icon-sm`, and `icon-lg` sizes on `Button` only when you need `Button` props with square icon sizing.
 
-## 无障碍
+## Accessibility
 
-按钮文本应描述执行结果，不要只写“确定”或“点击”。危险操作使用 `destructive` 变体，并在流程层提供确认或撤销机会。禁用按钮需要由相邻内容说明原因；不要只依赖禁用态传达业务规则。
+Write labels that state the result instead of vague text like "OK" or "Click". Use `destructive` for destructive actions and add confirmation or undo in the surrounding flow. When a button is disabled, explain why in nearby text rather than relying on the disabled state alone.

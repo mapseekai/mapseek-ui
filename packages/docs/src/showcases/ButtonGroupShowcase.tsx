@@ -62,7 +62,7 @@ const labels = {
   },
 } as const
 
-export function ButtonGroupOverviewDemo({ locale = "zh-CN" }: LocalizedDemoProps) {
+export function ButtonGroupOverviewDemo({ locale = "en" }: LocalizedDemoProps) {
   const demoLabels = labels[locale]
   const [label, setLabel] = useState("personal")
 

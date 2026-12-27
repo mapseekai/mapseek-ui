@@ -134,23 +134,23 @@ it("serves the generated registry from the docs public directory", async () => {
 it("renders manifest-derived component and block indexes in the static build", async () => {
   const components = await readFile("packages/docs/out/components/index.html", "utf8")
   const blocks = await readFile("packages/docs/out/blocks/index.html", "utf8")
-  const enComponents = await readFile("packages/docs/out/en/components/index.html", "utf8")
-  const enBlocks = await readFile("packages/docs/out/en/blocks/index.html", "utf8")
+  const zhComponents = await readFile("packages/docs/out/zh-CN/components/index.html", "utf8")
+  const zhBlocks = await readFile("packages/docs/out/zh-CN/blocks/index.html", "utf8")
 
-  expect(components).toContain("搜索组件")
-  expect(components).toContain('placeholder="输入名称、包名或描述"')
+  expect(components).toContain("Search components")
+  expect(components).toContain('placeholder="Enter a name, package, or description"')
   expect(components).toContain("Button")
   expect(components).toContain("/components/button")
-  expect(blocks).toContain("搜索区块")
-  expect(blocks).toContain('placeholder="输入名称、包名或描述"')
+  expect(blocks).toContain("Search blocks")
+  expect(blocks).toContain('placeholder="Enter a name, package, or description"')
   expect(blocks).toContain("Layer Panel")
   expect(blocks).toContain("/blocks/layer-panel")
-  expect(enComponents).toContain("Search components")
-  expect(enComponents).toContain('placeholder="Enter a name, package, or description"')
-  expect(enComponents).toContain("/en/components/button")
-  expect(enBlocks).toContain("Search blocks")
-  expect(enBlocks).toContain('placeholder="Enter a name, package, or description"')
-  expect(enBlocks).toContain("/en/blocks/layer-panel")
+  expect(zhComponents).toContain("搜索组件")
+  expect(zhComponents).toContain('placeholder="输入名称、包名或描述"')
+  expect(zhComponents).toContain("/zh-CN/components/button")
+  expect(zhBlocks).toContain("搜索区块")
+  expect(zhBlocks).toContain('placeholder="输入名称、包名或描述"')
+  expect(zhBlocks).toContain("/zh-CN/blocks/layer-panel")
 })
 
 it("includes every public docs route in sidebar navigation", async () => {
@@ -167,9 +167,9 @@ it("includes every public docs route in sidebar navigation", async () => {
 it("keeps component and block summary pages first in localized sidebar metadata", async () => {
   for (const file of [
     "packages/docs/content/docs/components/meta.json",
-    "packages/docs/content/docs/components/meta.en.json",
+    "packages/docs/content/docs/components/meta.zh-CN.json",
     "packages/docs/content/docs/blocks/meta.json",
-    "packages/docs/content/docs/blocks/meta.en.json",
+    "packages/docs/content/docs/blocks/meta.zh-CN.json",
   ]) {
     const meta = JSON.parse(await readFile(file, "utf8"))
     expect(meta.pages[0]).toBe("index")
@@ -180,8 +180,8 @@ it("keeps index routing derived from docs metadata instead of MDX whitelists", a
   const files = [
     "packages/docs/content/docs/components/index.mdx",
     "packages/docs/content/docs/blocks/index.mdx",
-    "packages/docs/content/docs/components/index.en.mdx",
-    "packages/docs/content/docs/blocks/index.en.mdx",
+    "packages/docs/content/docs/components/index.zh-CN.mdx",
+    "packages/docs/content/docs/blocks/index.zh-CN.mdx",
     "packages/docs/src/components/ComponentIndex/ComponentIndex.tsx",
   ]
   const sources = await Promise.all(files.map((file) => readFile(file, "utf8")))

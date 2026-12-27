@@ -9,14 +9,13 @@ showcase: popover
 import { ShowcaseDemo } from "@/components/ShowcaseDemo"
 import { RegistryInstall } from "@/components/RegistryItem"
 
+Popover renders actionable or readable floating content such as layer metadata, local settings, and short contextual details.
 
-Popover 用于可操作或可阅读的浮层内容，例如图层元数据、局部设置和短说明。
-
-## 安装
+## Installation
 
 <RegistryInstall registryName="popover" />
 
-## 导入
+## Import
 
 ```tsx
 import {
@@ -26,18 +25,18 @@ import {
 } from "@/components/ui/popover"
 ```
 
-## 用法
+## Usage
 
-<ShowcaseDemo registryName="popover" demo="overview" title="局部浮层" description="覆盖基础内容、方向、对齐和受控关闭，portal 内容保持在视口内。" minHeight={440} />
+<ShowcaseDemo registryName="popover" demo="overview" title="Contextual floating content" description="Covers basic content, side, alignment, and controlled close while keeping portal content inside the viewport." minHeight={440} />
 
-## 导出
+## Exports
 
-`popover.tsx` 导出 `Popover`、`PopoverTrigger`、`PopoverContent`、`PopoverHeader`、`PopoverTitle` 和 `PopoverDescription`。
+`popover.tsx` exports `Popover`, `PopoverTrigger`, `PopoverContent`, `PopoverHeader`, `PopoverTitle`, and `PopoverDescription`.
 
-## 状态
+## States
 
-非受控模式由触发器管理开关；受控模式使用 `open/onOpenChange`。用 `side`、`align` 和 offset 控制位置。
+Uncontrolled mode lets the trigger manage open state. Controlled mode uses `open/onOpenChange`. Use `side`, `align`, and offsets for placement.
 
-## 无障碍
+## Accessibility
 
-触发器必须有明确名称。可操作内容应放入 Popover 而不是 Tooltip；Escape 关闭后焦点应返回触发器。
+Triggers need clear names. Put actionable content in Popover rather than Tooltip; Escape close should return focus to the trigger.

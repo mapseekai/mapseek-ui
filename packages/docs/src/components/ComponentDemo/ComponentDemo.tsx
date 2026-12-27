@@ -45,7 +45,7 @@ export function ComponentDemo({
 }: ComponentDemoProps) {
   const params = useParams()
   const segs = (params.slug as string[] | undefined) ?? []
-  const locale = segs[0] === "en" ? "en" : "zh-CN"
+  const locale = segs[0] === "zh-CN" ? "zh-CN" : "en"
   const [mounted, setMounted] = useState(false)
   const [revision, setRevision] = useState(0)
   const [sourceVisible, setSourceVisible] = useState(false)

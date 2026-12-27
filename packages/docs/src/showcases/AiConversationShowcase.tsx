@@ -44,7 +44,7 @@ const TRANSCRIPT = [
   { id: "done", zh: "parcels.geojson 已准备就绪。", en: "parcels.geojson is ready." },
 ]
 
-export function AiConversationOverviewDemo({ locale = "zh-CN" }: LocalizedDemoProps) {
+export function AiConversationOverviewDemo({ locale = "en" }: LocalizedDemoProps) {
   const isChinese = locale === "zh-CN"
 
   return (

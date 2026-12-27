@@ -9,14 +9,13 @@ showcase: dropdown-menu
 import { ShowcaseDemo } from "@/components/ShowcaseDemo"
 import { RegistryInstall } from "@/components/RegistryItem"
 
+Dropdown Menu groups secondary commands behind a button, fitting toolbars, layer actions, export formats, and grouped commands.
 
-Dropdown Menu 用于按钮触发的动作集合，适合工具栏、图层操作、导出格式和带分组的次级命令。
-
-## 安装
+## Installation
 
 <RegistryInstall registryName="dropdown-menu" />
 
-## 导入
+## Import
 
 ```tsx
 import {
@@ -27,18 +26,18 @@ import {
 } from "@/components/ui/dropdown-menu"
 ```
 
-## 用法
+## Usage
 
-<ShowcaseDemo registryName="dropdown-menu" demo="overview" title="动作菜单" description="覆盖基础动作、标签分组、对齐、disabled、destructive、checkbox、radio 与 submenu。" minHeight={420} />
+<ShowcaseDemo registryName="dropdown-menu" demo="overview" title="Action menu" description="Covers basic actions, labeled groups, alignment, disabled, destructive, checkbox, radio, and submenu states." minHeight={420} />
 
-## 导出
+## Exports
 
-`dropdown-menu.tsx` 导出根、触发器、portal、内容、分组、标签、普通项、checkbox 项、radio 组、submenu、分隔线和快捷键组件。
+`dropdown-menu.tsx` exports root, trigger, portal, content, group, label, item, checkbox item, radio group, submenu, separator, and shortcut components.
 
-## 状态
+## States
 
-使用 `align`、`side` 和 offset 控制 portal 位置。用 `disabled` 表示当前不可用项，用 `variant="destructive"` 标记危险动作。
+Use `align`, `side`, and offsets to control portal placement. Use `disabled` for unavailable items and `variant="destructive"` for dangerous actions.
 
-## 无障碍
+## Accessibility
 
-触发器使用真实按钮并提供可读名称。菜单打开后应支持方向键、Home/End、Enter 选择、Escape 关闭和触发器焦点返回。
+Use a real button trigger with an accessible name. Open menus should support arrow keys, Home/End, Enter selection, Escape close, and trigger focus return.

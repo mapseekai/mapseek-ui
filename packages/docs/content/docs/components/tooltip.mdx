@@ -9,14 +9,13 @@ showcase: tooltip
 import { ShowcaseDemo } from "@/components/ShowcaseDemo"
 import { RegistryInstall } from "@/components/RegistryItem"
 
+Tooltip provides brief supplemental help such as icon button names, dangerous action hints, and toolbar assistance.
 
-Tooltip 用于补充简短说明，例如图标按钮名称、危险动作提示和工具栏辅助信息。
-
-## 安装
+## Installation
 
 <RegistryInstall registryName="tooltip" />
 
-## 导入
+## Import
 
 ```tsx
 import {
@@ -27,18 +26,18 @@ import {
 } from "@/components/ui/tooltip"
 ```
 
-## 用法
+## Usage
 
-<ShowcaseDemo registryName="tooltip" demo="overview" title="提示状态" description="覆盖 hover/focus 触发、四个方向、disabled 和图标工具栏提示。" minHeight={560} />
+<ShowcaseDemo registryName="tooltip" demo="overview" title="Tooltip states" description="Covers hover/focus triggers, four sides, disabled rendering, and icon toolbar labels." minHeight={560} />
 
-## 导出
+## Exports
 
-`tooltip.tsx` 导出 `TooltipProvider`、`Tooltip`、`TooltipTrigger` 和 `TooltipContent`。将已有元素通过 `TooltipTrigger render={<Button />}` 作为触发器，并把提示文本放入 `TooltipContent`。
+`tooltip.tsx` exports `TooltipProvider`, `Tooltip`, `TooltipTrigger`, and `TooltipContent`. Reuse an existing element with `TooltipTrigger render={<Button />}` and place the supplemental label inside `TooltipContent`.
 
-## 状态
+## States
 
-`TooltipContent` 的 `side` 控制方向，`TooltipProvider` 的 `delay` 控制默认延迟，根组件的 `disabled` 禁用浮层。使用 Base UI 的 `render` 组合已有可聚焦元素。
+`TooltipContent` uses `side` for placement, `TooltipProvider` controls the default `delay`, and root-level `disabled` disables the overlay. Base UI's `render` prop composes an existing focusable trigger.
 
-## 无障碍
+## Accessibility
 
-Tooltip 只能补充短文本，不能承载关键任务信息或可操作内容。图标按钮仍需要 `aria-label`；Tooltip 不应成为唯一可读名称。
+Tooltip is only for short supplemental text, not critical task information or actions. Icon buttons still need `aria-label`; Tooltip should not be the only accessible name.

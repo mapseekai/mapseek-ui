@@ -20,7 +20,7 @@ const SURVEY_POINT = {
   properties: { id: "survey-01" },
 }
 
-export function AiArtifactOverviewDemo({ locale = "zh-CN" }: LocalizedDemoProps) {
+export function AiArtifactOverviewDemo({ locale = "en" }: LocalizedDemoProps) {
   const isChinese = locale === "zh-CN"
   const titleId = useId()
   const [open, setOpen] = useState(true)

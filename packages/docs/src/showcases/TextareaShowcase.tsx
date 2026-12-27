@@ -22,7 +22,7 @@ const labels = {
   },
 } as const
 
-export function TextareaOverviewDemo({ locale = "zh-CN" }: LocalizedDemoProps) {
+export function TextareaOverviewDemo({ locale = "en" }: LocalizedDemoProps) {
   const demoLabels = labels[locale]
   const [value, setValue] = useState("")
 

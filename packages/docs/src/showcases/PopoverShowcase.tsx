@@ -45,7 +45,7 @@ const labels = {
   },
 } as const
 
-export function PopoverOverviewDemo({ locale = "zh-CN" }: LocalizedDemoProps) {
+export function PopoverOverviewDemo({ locale = "en" }: LocalizedDemoProps) {
   const demoLabels = labels[locale]
   const [open, setOpen] = useState(false)
 

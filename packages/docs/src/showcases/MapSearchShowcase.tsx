@@ -101,7 +101,7 @@ function waitForSearch(signal: AbortSignal): Promise<void> {
   })
 }
 
-export function MapSearchDemo({ locale = "zh-CN" }: LocalizedDemoProps) {
+export function MapSearchDemo({ locale = "en" }: LocalizedDemoProps) {
   const copy = demoCopy[locale]
   const [status, setStatus] = useState(copy.idle)
 

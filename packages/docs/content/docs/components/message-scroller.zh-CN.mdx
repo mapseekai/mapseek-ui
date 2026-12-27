@@ -1,0 +1,26 @@
+---
+title: "Message Scroller"
+registryName: message-scroller
+category: primitive
+stability: stable
+showcase: message-scroller
+---
+
+import { ShowcaseDemo } from "@/components/ShowcaseDemo"
+import { RegistryInstall } from "@/components/RegistryItem"
+
+为消息或活动记录提供可滚动的区域和跳转控件。
+
+## 安装
+
+<RegistryInstall registryName="message-scroller" />
+
+此组件使用 `@shadcn/react`，需要 React 19 或更高版本。TypeScript 项目请同时使用相应版本的 `@types/react`。
+
+## 示例
+
+<ShowcaseDemo registryName="message-scroller" demo="overview" title="Message Scroller" description="滚动导出记录，使用按钮跳到最新条目。" />
+
+## 用法
+
+用 `MessageScrollerProvider` 包裹 `MessageScroller`，并限定容器高度。在 `MessageScrollerViewport` 内用 `MessageScrollerContent` 包裹各个 `MessageScrollerItem`，并将 `MessageScrollerButton` 放在视口旁边。

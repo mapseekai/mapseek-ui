@@ -9,16 +9,16 @@ showcase: attachment
 import { ShowcaseDemo } from "@/components/ShowcaseDemo"
 import { RegistryInstall } from "@/components/RegistryItem"
 
-显示文件名、文件状态和附件操作。
+Display a file name, attachment status, and available actions.
 
-## 安装
+## Installation
 
 <RegistryInstall registryName="attachment" />
 
-## 示例
+## Example
 
-<ShowcaseDemo registryName="attachment" demo="overview" title="Attachment" description="查看上传成功和失败的文件，并移除失败项。" />
+<ShowcaseDemo registryName="attachment" demo="overview" title="Attachment" description="Compare a completed and failed upload, then remove the failed file." />
 
-## 用法
+## Usage
 
-为 `Attachment` 设置 `state` 以展示上传、处理、失败或完成的样式。用 `AttachmentMedia` 展示图标或缩略图，并在 `AttachmentActions` 中放置操作按钮。
+Set `state` on `Attachment` to style uploading, processing, error, or completed files. Use `AttachmentMedia` for an icon or thumbnail and put action buttons in `AttachmentActions`.

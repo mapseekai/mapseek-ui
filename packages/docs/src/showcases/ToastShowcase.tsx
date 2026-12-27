@@ -41,7 +41,7 @@ const labels = {
   },
 } as const
 
-export function ToastOverviewDemo({ locale = "zh-CN" }: LocalizedDemoProps) {
+export function ToastOverviewDemo({ locale = "en" }: LocalizedDemoProps) {
   const demoLabels = labels[locale]
 
   function showToast() {

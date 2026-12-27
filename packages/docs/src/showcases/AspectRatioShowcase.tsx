@@ -12,7 +12,7 @@ const labels = {
   },
 } as const
 
-export function AspectRatioOverviewDemo({ locale = "zh-CN" }: LocalizedDemoProps) {
+export function AspectRatioOverviewDemo({ locale = "en" }: LocalizedDemoProps) {
   const demoLabels = labels[locale]
   return (
     <AspectRatio ratio={16 / 9} className="w-full max-w-sm">

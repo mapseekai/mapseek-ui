@@ -9,31 +9,30 @@ showcase: input-group
 import { ShowcaseDemo } from "@/components/ShowcaseDemo"
 import { RegistryInstall } from "@/components/RegistryItem"
 
+InputGroup combines inputs, textareas, icons, units, and inline buttons inside one boundary. Use it for search, coordinates, unit values, and multiline notes.
 
-InputGroup 用于把 input、textarea、图标、单位和内嵌按钮组合到同一个边界内。它适合搜索、坐标、单位值和多行备注。
-
-## 安装
+## Installation
 
 <RegistryInstall registryName="input-group" />
 
-## 导入
+## Import
 
 ```tsx
 import { InputGroup, InputGroupAddon, InputGroupInput, InputGroupText } from "@/components/ui/input-group"
 ```
 
-## 用法
+## Usage
 
-<ShowcaseDemo registryName="input-group" demo="overview" title="输入组合" description="覆盖图标前缀、文字后缀、invalid 和 block-start textarea addon，展示组合方式。" minHeight={380} />
+<ShowcaseDemo registryName="input-group" demo="overview" title="Input composition" description="Covers icon prefix, text suffix, invalid state, and block-start textarea addon and shows compositions." minHeight={380} />
 
-## 导出
+## Exports
 
-`input-group.tsx` 导出 `InputGroup`、`InputGroupAddon`、`InputGroupButton`、`InputGroupInput`、`InputGroupText` 和 `InputGroupTextarea`。
+`input-group.tsx` exports `InputGroup`, `InputGroupAddon`, `InputGroupButton`, `InputGroupInput`, `InputGroupText`, and `InputGroupTextarea`.
 
-## 状态
+## States
 
-addon 可使用 `inline-start`、`inline-end`、`block-start` 或 `block-end`。子控件 `aria-invalid` 会提升到 group 边界；禁用子控件会降低整体可用性样式。
+Addons support `inline-start`, `inline-end`, `block-start`, and `block-end`. Child `aria-invalid` styles the group boundary. Disabled children lower the whole group state.
 
-## 无障碍
+## Accessibility
 
-addon 不替代 label。搜索、坐标和备注输入仍应拥有可见 label 或 `aria-label`；单位文本应避免成为唯一的错误提示。
+Addons do not replace labels. Search, coordinate, and notes fields still need a visible label or `aria-label`. Unit text should not be the only error signal.

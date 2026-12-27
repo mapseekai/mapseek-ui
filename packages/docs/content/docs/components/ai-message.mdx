@@ -9,22 +9,22 @@ showcase: ai-message
 import { ShowcaseDemo } from "@/components/ShowcaseDemo"
 import { RegistryInstall } from "@/components/RegistryItem"
 
-呈现用户、助手和系统消息。
+Present user, assistant, and system messages.
 
-## 安装
+## Installation
 
 <RegistryInstall registryName="ai-message" />
 
-## 示例
+## Example
 
-<ShowcaseDemo registryName="ai-message" demo="overview" title="AI Message" description="查看提问和回复的对齐方式。" />
+<ShowcaseDemo registryName="ai-message" demo="overview" title="AI Message" description="Compare the alignment of a question and reply." />
 
-## 用法
+## Usage
 
-将 `Message` 的 `from` 设为 `user`、`assistant` 或 `system`，并将正文放入 `MessageContent`。
+Set `Message`'s `from` prop to `user`, `assistant`, or `system` and put the body inside `MessageContent`.
 
-要展示多条备选回复，请在 `MessageBranch` 的 `MessageBranchContent` 中放入各条回复。默认仅渲染当前选中的回复。回复被选中后，即使切换到其他回复，也会保持挂载并保留自身状态。若回复顺序可能变化，请为每条回复设置稳定的 React `key`。
+To display alternative responses, put each response in `MessageBranchContent` inside a `MessageBranch`. By default, only the selected response renders at first. Once selected, a response stays mounted while hidden so it keeps its local state. Give each response a stable React `key` if their order can change.
 
-如果需要立即渲染所有回复，包括服务端渲染时，请为 `MessageBranchContent` 设置 `forceMount`。
+Set `forceMount` on `MessageBranchContent` to render all responses immediately, including during server rendering.
 
-要让服务端直接输出页码和导航，请将一个 `MessageBranchContent` 直接放在 `MessageBranch` 内。嵌套包装组件中的内容会在挂载后注册数量。受控模式下，`onBranchChange` 只请求切换，实际显示由 `branch` 决定。请让服务端和客户端首次渲染使用相同的分支顺序和索引。
+For server-rendered navigation and page numbers, place one `MessageBranchContent` directly inside `MessageBranch`. Wrapped content registers its count after mounting. In controlled mode, `onBranchChange` requests a switch and `branch` determines the visible reply. Use the same branch order and index on the server and the first client render.

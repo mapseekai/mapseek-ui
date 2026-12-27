@@ -9,30 +9,30 @@ showcase: ai-task
 import { ShowcaseDemo } from "@/components/ShowcaseDemo"
 import { RegistryInstall } from "@/components/RegistryItem"
 
-展示一项工作流步骤的状态、细节和资源。任务可以独立展开，适用于检查记录和工具执行结果。
+Show the status, details, and resources for a workflow step. Each task opens independently, which suits validation records and tool results.
 
-## 安装
+## Installation
 
 <RegistryInstall registryName="ai-task" />
 
-## 示例
+## Example
 
-<ShowcaseDemo registryName="ai-task" demo="overview" title="AI Task" description="打开道路图层任务查看输入文件，完成校验后查看生成的报告。" />
+<ShowcaseDemo registryName="ai-task" demo="overview" title="AI Task" description="Open the road layer task to inspect its input file. Complete validation to see the resulting report." />
 
-## 用法
+## Usage
 
-在 `Task` 中放置 `TaskTrigger` 和 `TaskContent`。在 `TaskContent` 中用 `TaskItem` 展示结果或说明，用 `TaskItemFile` 展示关联资源。
+Place `TaskTrigger` and `TaskContent` inside `Task`. Use `TaskItem` for descriptions or results and `TaskItemFile` for related resources.
 
-将执行状态传给 `TaskTrigger`。应用提供状态和详情，也负责发起操作。
+Pass the execution state to `TaskTrigger`. The application supplies the state and details and runs any actions.
 
-如果 Vercel AI Elements 示例使用了自定义触发按钮，通过 `TaskTrigger` 的 `render` 传入该按钮。用 `children` 定制默认按钮内的标题。
+When adapting a Vercel AI Elements example with a custom trigger button, pass that button to `TaskTrigger` through `render`. Use `children` to customize the title inside the default button.
 
-## 属性
+## Props
 
-| 组件 | 属性 | 用法 |
+| Component | Prop | Usage |
 | --- | --- | --- |
-| `Task` | `defaultOpen` | 非受控模式的初始展开状态，默认为 `true`。 |
-| `Task` | `open`、`onOpenChange` | 由应用控制展开状态。 |
-| `TaskTrigger` | `title` | 任务标题。可用 `children` 定制标题内容。 |
-| `TaskTrigger` | `status` | 可选。支持 `pending`、`running`、`completed` 和 `failed`。 |
-| `TaskTrigger` | `statusLabel` | 覆盖默认的英文状态文本。使用此属性传入本地化状态。 |
+| `Task` | `defaultOpen` | Sets the initial disclosure state in uncontrolled mode. Defaults to `true`. |
+| `Task` | `open`, `onOpenChange` | Let the application control whether the task is open. |
+| `TaskTrigger` | `title` | Sets the task title. Pass `children` to customize the title content. |
+| `TaskTrigger` | `status` | Optional. Accepts `pending`, `running`, `completed`, and `failed`. |
+| `TaskTrigger` | `statusLabel` | Overrides the default English status text. Supply a localized label here. |

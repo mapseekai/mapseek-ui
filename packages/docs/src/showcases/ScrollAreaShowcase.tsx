@@ -14,7 +14,7 @@ const labels = {
   },
 } as const
 
-export function ScrollAreaOverviewDemo({ locale = "zh-CN" }: LocalizedDemoProps) {
+export function ScrollAreaOverviewDemo({ locale = "en" }: LocalizedDemoProps) {
   const demoLabels = labels[locale]
   return (
     <div className="w-48 rounded-md border border-border">

@@ -19,7 +19,7 @@ const labels = {
   },
 } as const
 
-export function ProgressOverviewDemo({ locale = "zh-CN" }: LocalizedDemoProps) {
+export function ProgressOverviewDemo({ locale = "en" }: LocalizedDemoProps) {
   const demoLabels = labels[locale]
   const [progress, setProgress] = useState(13)
 

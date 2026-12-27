@@ -56,7 +56,7 @@ const labels = {
   },
 } as const
 
-export function ContextMenuOverviewDemo({ locale = "zh-CN" }: LocalizedDemoProps) {
+export function ContextMenuOverviewDemo({ locale = "en" }: LocalizedDemoProps) {
   const demoLabels = labels[locale]
   const [showBookmarks, setShowBookmarks] = useState(true)
   const [showFullUrls, setShowFullUrls] = useState(false)

@@ -42,7 +42,7 @@ const labels = {
   },
 } as const
 
-export function AlertDialogOverviewDemo({ locale = "zh-CN" }: LocalizedDemoProps) {
+export function AlertDialogOverviewDemo({ locale = "en" }: LocalizedDemoProps) {
   const demoLabels = labels[locale]
   return (
     <div className="flex flex-col gap-8">

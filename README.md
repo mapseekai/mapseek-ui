@@ -1,24 +1,24 @@
 # Mapseek UI
 
-面向地图与空间数据界面的 shadcn 源码组件与区块 registry。
+[中文](./README.zh-CN.md) · [Documentation](https://mapseekai.github.io/mapseek-ui/) · [Changelog](./CHANGELOG.md)
 
-## 环境要求
+Mapseek UI is a shadcn source registry of UI primitives, GIS workbench blocks, and AI chat components for map and spatial data applications.
+
+## Requirements
 
 - Node.js `>=20.19`
 - pnpm `10.14.0`
 
-## 开发
+## Local development
 
 ```bash
 pnpm install
 pnpm docs:dev
 ```
 
-`pnpm docs:dev` 启动文档站点：
+`pnpm docs:dev` starts the documentation site at <http://localhost:3000/>. English is served at `/` and Chinese at `/zh-CN`.
 
-- 文档站点：<http://localhost:3000/>
-
-常用检查命令：
+Common checks:
 
 ```bash
 pnpm typecheck
@@ -28,39 +28,35 @@ pnpm test
 pnpm registry:validate
 ```
 
-`pnpm lint` 保留 Biome 检查；`pnpm lint:shadcn` 使用 Oxlint 运行 `@shadcn/lint`
-设计系统检查，`pnpm lint:all` 依次运行两者。规则配置位于 `.oxlintrc.json`，
-目前启用 `shadcn/no-restyle`（组件调用处允许布局类，其他样式应通过组件的
-variant/size 或在组件定义中调整；`registry/ui` 是基础组件定义，不受该规则限制）、
-`shadcn/no-raw-colors`、`shadcn/no-unknown-classes`（含必要钩子类白名单，
-测试文件跳过未知类检查）与 `shadcn/require-static-classes`（覆盖 `registry/blocks`、
-`packages/docs/src/showcases` 与 `examples`，避免动态拼接绕过 `no-restyle`；豁免 Base UI 回调、
-CSS Modules 与具名 slot className 透传文件），并在 `packages/docs/src/showcases` 与 `examples`
-中启用 `shadcn/no-inline-styles`；生成文件和构建产物不参与检查。
-检查不会自动修改源码；新增样式应先扩展基础组件的语义属性，再由区块使用。
+`pnpm lint` runs Biome. `pnpm lint:shadcn` runs `@shadcn/lint` through Oxlint, and `pnpm lint:all` runs both in sequence. Rules live in `.oxlintrc.json`:
 
-构建文档站点和 registry：
+- `shadcn/no-restyle` allows layout classes at component call sites and requires visual styling to live in component variants, sizes, or `registry/ui` definitions.
+- `shadcn/no-raw-colors` blocks raw color literals where semantic tokens exist.
+- `shadcn/no-unknown-classes` checks utility classes against an allowlist of required hook classes and skips test files.
+- `shadcn/require-static-classes` covers `registry/blocks`, `packages/docs/src/showcases`, and `examples` so dynamic class strings do not bypass `no-restyle`. Base UI callbacks, CSS Modules, and named slot pass-through files are exempt.
+- `shadcn/no-inline-styles` applies to `packages/docs/src/showcases` and `examples`.
+
+Generated files and build artifacts are excluded from linting. None of these checks modify source files. When a block needs a new visual style, extend the primitive's semantic props first and consume them from the block.
+
+Build the documentation site and registry output:
 
 ```bash
 pnpm docs:build
 ```
 
-### 独立验证文档示例
+### Verify documentation examples in isolation
 
-`pnpm verify:examples` 重新生成 registry 和示例源码，然后为每个示例创建独立的
-Vite 消费项目。每个项目只安装对应的组件、它的传递依赖以及示例列出的额外依赖。
-脚本将示例导出挂到 React 入口，执行 TypeScript 检查和生产构建，完成后清理临时目录。
-交互行为需要另行在浏览器中验证。
+`pnpm verify:examples` rebuilds the registry and showcase sources, then creates a temporary Vite project for each example. Each project installs only the target component, its transitive dependencies, and the extra packages listed for that example. The script mounts the example export in a React entry, runs TypeScript checking and a production build, and deletes the temporary directory afterward. Interactive behavior requires separate browser verification.
 
-全量检查会逐个安装依赖。开发时可以指定一个或多个名称，每个名称仍使用独立项目。
+A full run installs dependencies for every example. During development, pass one or more names to check only those examples in isolated projects:
 
 ```sh
 pnpm verify:examples add-field-form attachment ai-markdown
 ```
 
-## 使用 registry
+## Install from the registry
 
-文档站点发布后，在应用的 `components.json` 中配置 registry：
+Add the `@mapseek` registry to your application's `components.json`:
 
 ```json
 {
@@ -70,11 +66,7 @@ pnpm verify:examples add-field-form attachment ai-markdown
 }
 ```
 
-在线地址：
-
-- 文档站点：<https://mapseekai.github.io/mapseek-ui/>
-
-然后安装组件、区块、主题或工具：
+Then install primitives, blocks, theme tokens, or utilities:
 
 ```bash
 pnpm dlx shadcn@latest add @mapseek/button
@@ -83,11 +75,9 @@ pnpm dlx shadcn@latest add @mapseek/theme
 pnpm dlx shadcn@latest add @mapseek/utils
 ```
 
-## 聊天与 AI 组件
+## Chat and AI components
 
-聊天布局、AI 展示和富文本分别安装。下面的名称适用于包含本次改动的 registry 构建。
-本地验证时，运行 `pnpm registry:build` 和 `pnpm registry:serve`，把应用中的
-`@mapseek` 地址临时指向 `http://127.0.0.1:4174/r/{name}.json`。
+Chat layouts, AI activity elements, and rich Markdown renderers are installed as separate items. To test against a local build, run `pnpm registry:build` and `pnpm registry:serve`, then point `@mapseek` in `components.json` to `http://127.0.0.1:4174/r/{name}.json`.
 
 ```bash
 pnpm dlx shadcn@4.16.1 add @mapseek/message @mapseek/bubble
@@ -96,50 +86,35 @@ pnpm dlx shadcn@4.16.1 add @mapseek/ai-markdown
 pnpm dlx shadcn@4.16.1 add @mapseek/ai-question
 ```
 
-- 按交互需要单独安装 `ai-suggestion`（快捷建议）、`ai-question`（收集回答）、
-  `ai-confirmation`（审批）或 `ai-model-selector`（搜索模型）。消费项目提供模型列表、处理回答和审批结果。
-- 用 `ai-plan` 展示计划，`ai-task` 展示步骤，`ai-queue` 管理队列视图。
-  `ai-artifact` 承载生成结果，`ai-inline-citation` 提供行内来源预览。
-  这九项均可独立安装，不要求 AI SDK、Markdown 或 Shiki。
-- 浮层和模态框分别读取 `--elevation-popup`、`--elevation-modal`。已有项目可以从
-  [主题](registry/theme/registry.json)合并亮暗两套变量，保留本地主题定制。
-  对公开浮层内容的组件传入 `className="shadow-none"` 可单独关闭阴影。
-- 通用消息放在 `@/components/ui/message`，按 `align` 布局。AI 消息放在
-  `@/components/ai-elements/message`，按 `from` 区分角色。两个组件可在同一应用共存。
-- 消费项目负责请求、模型、认证、存储和中止生成。将输入交给 `onSubmit`，
-  将应用状态传给 `status`，在 `PromptInputSubmit` 上提供 `onStop`。
-  文件在提交时编码为 data URL。应用应设置 `accept`、`maxFileSize` 和 `maxFiles`。
-- 需要流式 Markdown 时，在 `MessageContent` 内组合 `ai-markdown` 的 `MessageResponse`。
-  按[使用说明](packages/docs/content/docs/components/ai-markdown.mdx)配置 Tailwind 扫描路径。
-  `ai-code-block` 按需加载 Shiki，`ai-tool` 依赖它。普通消息不引入这些渲染器。
-- 首屏只显示纯文本时，从 `@/components/ai-elements/lazy-markdown` 导入
-  `LazyMessageResponse`，在需要富文本时再挂载。启用 HTTP 压缩的站点建议沿用默认按需加载。
-  Shiki 语法按需加载，个别异步文件可能超过 500 kB。消费项目自行配置分包。
-  见[跨项目配置与可运行示例](examples/vite-ai/README.md)。
-- [原生聊天组件](registry/ui/registry.json)采用 shadcn Base Lyra。
-  [AI 组件](registry/ai-elements/registry.json)基于 Vercel AI Elements 适配，
-  使用 Base UI、Tabler 和 Mapseek 设计变量。来源和许可见[第三方声明](registry/lib/THIRD_PARTY_NOTICES.md)。
-  安装依赖 `@mapseek/utils` 的组件时，声明随附到 `@lib/mapseek-ui-notices.md`。
+- Install `ai-suggestion` (quick prompts), `ai-question` (structured input), `ai-confirmation` (approval), or `ai-model-selector` (searchable picker) only when your UI uses them. Your application supplies the model list and handles submitted answers and approvals.
+- Use `ai-plan` for plans, `ai-task` for step lists, `ai-queue` for queues, `ai-artifact` for generated outputs, and `ai-inline-citation` for inline source previews. None of these nine items require the AI SDK, Markdown, or Shiki.
+- Popups read `--elevation-popup` and modals read `--elevation-modal`. Existing apps can merge light and dark variables from [the theme registry](registry/theme/registry.json) without losing local overrides. Pass `className="shadow-none"` to an exposed popup content slot to remove its shadow.
+- General chat messages live in `@/components/ui/message` and align with `align`. AI messages live in `@/components/ai-elements/message` and distinguish roles with `from`. Both can coexist in the same app.
+- Your application owns network requests, model calls, authentication, storage, and cancellation. Handle input in `onSubmit`, pass request state to `status`, and wire cancellation through `PromptInputSubmit`'s `onStop`. Files encode as data URLs on submit, so configure `accept`, `maxFileSize`, and `maxFiles`.
+- For streaming Markdown, place `MessageResponse` from `ai-markdown` inside `MessageContent` and add the Tailwind `@source` paths documented in [AI Markdown](packages/docs/content/docs/components/ai-markdown.mdx). `ai-code-block` loads Shiki on demand and `ai-tool` depends on it. Plain text messages do not pull in either renderer.
+- When initial messages are plain text, import `LazyMessageResponse` from `@/components/ai-elements/lazy-markdown` so the Markdown parser loads only when needed. Sites with HTTP compression can keep the default lazy loading. Shiki loads grammars on demand, and some async grammar chunks exceed 500 kB. Configure chunking in your app bundler as needed. See the [Vite lazy-loading example](examples/vite-ai/README.md).
+- [Core chat primitives](registry/ui/registry.json) follow shadcn Base Lyra. [AI elements](registry/ai-elements/registry.json) adapt Vercel AI Elements to Base UI, Tabler icons, and Mapseek tokens. See [third-party notices](registry/lib/THIRD_PARTY_NOTICES.md) for attribution and licenses. Any component that depends on `@mapseek/utils` installs that notice file to `@lib/mapseek-ui-notices.md`.
 
-### 从 AI Elements 迁移
+### Migrating from Vercel AI Elements
 
-对照[上游组件目录](https://elements.ai-sdk.dev/api/registry/registry.json)时，请使用 Mapseek 示例中的导入和属性。以下差异会影响直接复制上游 JSX 的项目。
+When adapting examples from the [upstream registry](https://elements.ai-sdk.dev/api/registry/registry.json), follow the Mapseek imports and props. These differences affect projects that copy upstream JSX directly:
 
-| 组件 | Mapseek 的接入方式 |
+| Component | Mapseek integration |
 | --- | --- |
-| Suggestion | `onClick` 接收建议文本。横向滚动使用原生容器。示例中的编辑框需另装 `@mapseek/textarea`。 |
-| Question | 用 `prompt`、`options` 和 `textInput` 描述问题。通过 `value` 和 `onValueChange` 控制草稿，`onSubmit` 接收有效回答。 |
-| Confirmation | 将应用的审批状态映射为 `state.status`，用 `onDecision` 提交决定。每个请求使用独立的 React key。 |
-| Model Selector | 传入 `models`、选中 ID 和 `onValueChange`。用 `logo` 提供本地图标。 |
-| Plan、Task | 保留折叠区组合。自定义触发按钮使用 Base UI 的 `render`，避免嵌套按钮。 |
-| Queue | 应用维护排序与分组，完成状态只传给 `QueueItem` 的 `completed`。 |
-| Artifact | 图标操作使用 `label`，应用负责关闭及恢复面板。示例中的重新打开按钮需另装 `@mapseek/button`。 |
-| Inline Citation | 用 `sources` 传入来源。点击或键盘激活后在弹层中切换来源，支持触屏。 |
+| Suggestion | `onClick` receives the suggestion text. Horizontal scrolling uses a native container. The demo input requires `@mapseek/textarea`. |
+| Question | Describe questions with `prompt`, `options`, and `textInput`. Control draft state with `value` and `onValueChange`, and receive valid answers in `onSubmit`. |
+| Confirmation | Map application approval state to `state.status` and handle decisions in `onDecision`. Give each request a unique React key. |
+| Model Selector | Pass `models`, the selected ID, and `onValueChange`. Provide local icons through `logo`. |
+| Plan, Task | Keep collapsible composition. Use Base UI's `render` prop for custom triggers instead of nesting buttons. |
+| Queue | Manage sorting and grouping in your application. Pass completion state only to `QueueItem`'s `completed` prop. |
+| Artifact | Icon actions require `label`, and your application handles closing and reopening the panel. The demo reopen button requires `@mapseek/button`. |
+| Inline Citation | Pass sources through `sources`. Click or keyboard activation opens the popover to switch sources, including on touch devices. |
 
-上游与 Mapseek 默认都写入 `components/ai-elements`。已有同名源码时，先比较目标文件和调用方，避免覆盖本地定制。
+Both upstream AI Elements and Mapseek write to `components/ai-elements` by default. If you already have files there, diff the target paths and callers before installing so you do not overwrite local edits.
 
-## 项目结构
+## Repository layout
 
-- `registry/`：组件、区块、主题和工具源码。
-- `packages/docs/`：文档站点与内置示例源码（`packages/docs/src/showcases/`）。
-- `scripts/`：registry 构建、校验和文档检查脚本。
+- `registry/`: component, block, theme, and utility source files.
+- `packages/docs/`: documentation site and showcase source files (`packages/docs/src/showcases/`).
+- `scripts/`: registry build, validation, and documentation check scripts.
+- `examples/`: standalone consumer examples.

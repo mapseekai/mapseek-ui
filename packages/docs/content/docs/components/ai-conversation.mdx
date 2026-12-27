@@ -9,16 +9,16 @@ showcase: ai-conversation
 import { ShowcaseDemo } from "@/components/ShowcaseDemo"
 import { RegistryInstall } from "@/components/RegistryItem"
 
-在有固定高度的区域中展示对话记录，并提供返回最新消息的控件。
+Display a transcript in a bounded area with a control that returns to the latest message.
 
-## 安装
+## Installation
 
 <RegistryInstall registryName="ai-conversation" />
 
-## 示例
+## Example
 
-<ShowcaseDemo registryName="ai-conversation" demo="overview" title="AI Conversation" description="向上滚动后，使用按钮返回最新消息。" />
+<ShowcaseDemo registryName="ai-conversation" demo="overview" title="AI Conversation" description="Scroll up, then use the button to return to the latest message." />
 
-## 用法
+## Usage
 
-给 `Conversation` 或它的父容器设置高度。把消息放在 `ConversationContent` 中，并在滚动区域内放置 `ConversationScrollButton`。
+Give `Conversation` or its parent a height. Render messages inside `ConversationContent` and place `ConversationScrollButton` inside the scroll container.

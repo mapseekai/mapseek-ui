@@ -52,7 +52,7 @@ const labels = {
   },
 } as const
 
-function ConfirmDialogActions({ locale = "zh-CN" }: LocalizedDemoProps) {
+function ConfirmDialogActions({ locale = "en" }: LocalizedDemoProps) {
   const demoLabels = labels[locale]
   const confirm = useConfirm()
   const [lastResult, setLastResult] = useState<string>(demoLabels.initialResult)
@@ -133,7 +133,7 @@ function ConfirmDialogActions({ locale = "zh-CN" }: LocalizedDemoProps) {
   )
 }
 
-export function ConfirmDialogOverviewDemo({ locale = "zh-CN" }: LocalizedDemoProps) {
+export function ConfirmDialogOverviewDemo({ locale = "en" }: LocalizedDemoProps) {
   return (
     <ConfirmProvider>
       <ConfirmDialogActions locale={locale} />

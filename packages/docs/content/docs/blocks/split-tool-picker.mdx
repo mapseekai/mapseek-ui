@@ -9,14 +9,13 @@ showcase: split-tool-picker
 import { ShowcaseDemo } from "@/components/ShowcaseDemo"
 import { RegistryInstall } from "@/components/RegistryItem"
 
+SplitToolPicker is a split tool button: the primary button runs the current tool, and the dropdown menu switches tools. It fits selection, drawing, measurement, and similar map tool groups. Active tool state, tool actions, and toolbar layout stay with the caller.
 
-SplitToolPicker 是拆分式工具按钮：主按钮触发当前工具，下拉菜单切换工具。它适合选择、绘制、测量等地图工具组；活动工具、工具动作和工具栏布局由调用方维护。
-
-## 安装
+## Installation
 
 <RegistryInstall registryName="split-tool-picker" />
 
-## 导入
+## Import
 
 ```tsx
 import {
@@ -28,22 +27,22 @@ import {
 } from "@/components/blocks/split-tool-picker"
 ```
 
-## 拆分工具按钮
+## Split tool button
 
-<ShowcaseDemo registryName="split-tool-picker" title="拆分工具按钮" description="示例展示选择工具组、绘制工具组、主按钮动作、菜单动作、当前状态和禁用态。" minHeight={420} />
+<ShowcaseDemo registryName="split-tool-picker" title="Split tool button" description="Shows selection group, drawing group, primary action, menu action, current state, and disabled state." minHeight={420} />
 
-## 用法
+## Usage
 
-为每个工具提供 `id`、Tabler `icon`、`label`，并可选 `hint` 与 `description`。受控模式下传 `value` 和 `onValueChange`。`onAction` 会收到工具 id 和来源，来源为 `primary` 或 `menu`，可用于区分立即执行和菜单选择。
+Provide each tool with `id`, a Tabler `icon`, and `label`, plus optional `hint` and `description`. In controlled mode, pass `value` and `onValueChange`. `onAction` receives the tool id and source, where source is `primary` or `menu`, so callers can distinguish immediate execution from menu selection.
 
-## 公开导出与 Props
+## Public exports and props
 
-导出 `SplitToolPicker`、`SplitToolPickerProps`、`SplitToolPickerLabels`、`SplitToolItem` 和 `SplitToolActionSource`。关键 props 是 `items`、`value`、`defaultValue`、`onValueChange`、`onAction`、`active`、`disabled`、`label`、`labels`、`className` 和 `contentClassName`。
+Exports include `SplitToolPicker`, `SplitToolPickerProps`, `SplitToolPickerLabels`, `SplitToolItem`, and `SplitToolActionSource`. Key props are `items`, `value`, `defaultValue`, `onValueChange`, `onAction`, `active`, `disabled`, `label`, `labels`, `className`, and `contentClassName`.
 
-## 受控状态
+## Controlled state
 
-组件可用 `defaultValue` 自持当前工具，也可用 `value` 完全受控。示例中选择工具和绘制工具分别保存当前值，`onAction` 把工具组、工具名和触发来源写入外层日志。
+The component can keep the current tool from `defaultValue`, or be fully controlled with `value`. The example stores selection and drawing tool values separately, then writes tool group, tool label, and trigger source into an outer log from `onAction`.
 
-## 无障碍
+## Accessibility
 
-主按钮使用当前工具 label 作为 `aria-label`，并通过 `aria-pressed` 表示 active。菜单 trigger 使用工具组 label 和菜单文案组合成可访问名称。菜单项使用 `role="option"` 和 `aria-selected`，工具 hint 不应作为唯一标签。
+The primary button uses the current tool label as `aria-label` and reports active state through `aria-pressed`. The menu trigger combines the tool group label with menu copy for its accessible name. Menu items use `role="option"` and `aria-selected`. Tool hints should not be the only label.

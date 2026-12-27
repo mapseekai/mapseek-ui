@@ -18,22 +18,22 @@ describe("SwitchOverviewDemo", () => {
   })
 
   it("describes square variant coverage in both documentation locales", async () => {
-    const [chinese, english] = await Promise.all([
+    const [english, chinese] = await Promise.all([
       readFile(resolve(docsPath, "switch.mdx"), "utf8"),
-      readFile(resolve(docsPath, "switch.en.mdx"), "utf8"),
+      readFile(resolve(docsPath, "switch.zh-CN.mdx"), "utf8"),
     ])
 
-    expect(chinese).toContain("square 变体")
     expect(english).toContain("square variant")
+    expect(chinese).toContain("square 变体")
   })
 
   it("documents the compact 24px square variant width in both locales", async () => {
-    const [chinese, english] = await Promise.all([
+    const [english, chinese] = await Promise.all([
       readFile(resolve(docsPath, "switch.mdx"), "utf8"),
-      readFile(resolve(docsPath, "switch.en.mdx"), "utf8"),
+      readFile(resolve(docsPath, "switch.zh-CN.mdx"), "utf8"),
     ])
 
-    expect(chinese).toContain("24×16px")
     expect(english).toContain("24×16px")
+    expect(chinese).toContain("24×16px")
   })
 })

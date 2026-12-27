@@ -1,0 +1,24 @@
+---
+title: "Bubble"
+registryName: bubble
+category: primitive
+stability: stable
+showcase: bubble
+---
+
+import { ShowcaseDemo } from "@/components/ShowcaseDemo"
+import { RegistryInstall } from "@/components/RegistryItem"
+
+用可对齐的气泡展示对话内容和回应操作。
+
+## 安装
+
+<RegistryInstall registryName="bubble" />
+
+## 示例
+
+<ShowcaseDemo registryName="bubble" demo="overview" title="Bubble" description="查看消息对齐方式及回应数量。" />
+
+## 用法
+
+`Bubble` 的 `variant` 控制样式，`align` 控制对齐。把消息放进 `BubbleContent`，并用 `BubbleReactions` 放置回应操作。

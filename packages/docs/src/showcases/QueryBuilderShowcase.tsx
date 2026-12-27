@@ -211,7 +211,7 @@ const INITIAL_OVERVIEW_QUERY: QueryGroup = {
   ],
 }
 
-export function QueryBuilderOverviewDemo({ locale = "zh-CN" }: LocalizedDemoProps) {
+export function QueryBuilderOverviewDemo({ locale = "en" }: LocalizedDemoProps) {
   const isChinese = locale === "zh-CN"
   const fields = useMemo(() => getFields(isChinese), [isChinese])
   const rows = isChinese ? PARCELS : PARCELS_EN
@@ -312,7 +312,7 @@ const INITIAL_SQL_QUERY: QueryGroup = {
   ],
 }
 
-export function QueryBuilderSqlDemo({ locale = "zh-CN" }: LocalizedDemoProps) {
+export function QueryBuilderSqlDemo({ locale = "en" }: LocalizedDemoProps) {
   const isChinese = locale === "zh-CN"
   const fields = useMemo(() => getFields(isChinese), [isChinese])
   const [dialect, setDialect] = useState<SqlDialect>("postgres")

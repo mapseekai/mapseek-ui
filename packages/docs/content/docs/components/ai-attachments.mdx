@@ -9,18 +9,18 @@ showcase: ai-attachments
 import { ShowcaseDemo } from "@/components/ShowcaseDemo"
 import { RegistryInstall } from "@/components/RegistryItem"
 
-显示 AI 消息或提示词中的文件与来源文档。
+Display files and source documents in AI messages or prompts.
 
-## 安装
+## Installation
 
 <RegistryInstall registryName="ai-attachments" />
 
-## 示例
+## Example
 
-<ShowcaseDemo registryName="ai-attachments" demo="overview" title="AI Attachments" description="试着移除文件，查看列表如何响应。" />
+<ShowcaseDemo registryName="ai-attachments" demo="overview" title="AI Attachments" description="Remove the file to see how the list responds." />
 
-## 用法
+## Usage
 
-`Attachments` 决定附件布局。将文件或来源文档传给 `Attachment` 的 `data`，用 `AttachmentPreview` 和 `AttachmentInfo` 展示内容。需要移除按钮时，向 `Attachment` 传入 `onRemove`，并在其中渲染 `AttachmentRemove`。
+Choose the layout with `Attachments`. Pass a file or source document to `Attachment` as `data` and display it with `AttachmentPreview` and `AttachmentInfo`. For removable attachments, pass `onRemove` to `Attachment` and render an `AttachmentRemove` inside it.
 
-文件没有文件名时，默认显示英文的 “Image” 或 “Attachment”，来源文档显示 “Source”。向 `Attachments` 或 `Attachment` 传入 `labels={{ image, attachment, source }}` 即可替换为本地化文案。
+When a file has no filename, the component falls back to "Image" or "Attachment", and to "Source" for source documents. Pass `labels={{ image, attachment, source }}` to `Attachments` or `Attachment` to localize these fallbacks.

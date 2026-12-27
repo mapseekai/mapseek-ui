@@ -35,7 +35,7 @@ const labels = {
   },
 } as const
 
-export function CardOverviewDemo({ locale = "zh-CN" }: LocalizedDemoProps) {
+export function CardOverviewDemo({ locale = "en" }: LocalizedDemoProps) {
   const demoLabels = labels[locale]
   return (
     <Card className="w-full max-w-sm" data-demo="card-basic">

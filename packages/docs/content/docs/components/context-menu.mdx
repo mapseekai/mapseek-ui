@@ -9,14 +9,13 @@ showcase: context-menu
 import { ShowcaseDemo } from "@/components/ShowcaseDemo"
 import { RegistryInstall } from "@/components/RegistryItem"
 
+Context Menu provides right-click and contextual actions for map layers, table rows, and resource cards.
 
-Context Menu 用于右键或上下文触发的局部动作，适合地图图层、表格行和资源卡片的次级操作。
-
-## 安装
+## Installation
 
 <RegistryInstall registryName="context-menu" />
 
-## 导入
+## Import
 
 ```tsx
 import {
@@ -27,20 +26,20 @@ import {
 } from "@/components/ui/context-menu"
 ```
 
-## 用法
+## Usage
 
-<ShowcaseDemo registryName="context-menu" demo="overview" title="图层上下文菜单" description="覆盖标签、快捷键、disabled、destructive、checkbox、radio 与 submenu 状态，并通过 portal 避免被预览容器裁切。" minHeight={320} />
+<ShowcaseDemo registryName="context-menu" demo="overview" title="Layer context menu" description="Covers labels, shortcuts, disabled, destructive, checkbox, radio, and submenu states, with portal content outside the preview clipping boundary." minHeight={320} />
 
-## 导出
+## Exports
 
-`context-menu.tsx` 导出根、触发器、内容、分组、标签、普通项、checkbox 项、radio 组、submenu、分隔线和快捷键组件。
+`context-menu.tsx` exports root, trigger, content, group, label, item, checkbox item, radio group, submenu, separator, and shortcut components.
 
-## 状态
+## States
 
-菜单项支持 `disabled` 和 `variant="destructive"`。复选项使用 `checked/onCheckedChange`；单选项放在 `ContextMenuRadioGroup` 中；嵌套动作使用 `ContextMenuSub`。
+Items support `disabled` and `variant="destructive"`. Checkbox items use `checked/onCheckedChange`. Radio items live inside `ContextMenuRadioGroup`. Nested actions use `ContextMenuSub`.
 
-## 无障碍
+## Accessibility
 
-触发区域必须可聚焦并可通过键盘打开。菜单打开后应支持方向键导航、Enter 选择、Escape 关闭和焦点返回。关键操作不要只依赖右键入口。
+The trigger region must be focusable and keyboard reachable. After opening, the menu should support arrow navigation, Enter selection, Escape close, and focus return. Do not make right click the only path to critical actions.
 
-`ContextMenuContent` 已包含 Portal，支持 `align`、`alignOffset`、`side` 和 `sideOffset`。自定义弹层可单独使用 `ContextMenuPortal`。
+`ContextMenuContent` includes a portal and accepts `align`, `alignOffset`, `side` and `sideOffset`. Use `ContextMenuPortal` for custom overlays.

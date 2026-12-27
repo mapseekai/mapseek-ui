@@ -20,7 +20,7 @@ const labels = {
   },
 } as const
 
-export function CalendarOverviewDemo({ locale = "zh-CN" }: LocalizedDemoProps) {
+export function CalendarOverviewDemo({ locale = "en" }: LocalizedDemoProps) {
   const demoLabels = labels[locale]
   const [date, setDate] = useState<Date | undefined>(new Date(2026, 11, 22))
   const [pickerDate, setPickerDate] = useState<Date | undefined>(undefined)

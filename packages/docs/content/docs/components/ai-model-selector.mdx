@@ -9,20 +9,20 @@ showcase: ai-model-selector
 import { ShowcaseDemo } from "@/components/ShowcaseDemo"
 import { RegistryInstall } from "@/components/RegistryItem"
 
-基于 `DropdownMenu` 构建的模型选择器，按提供商分组展示并支持直接与 `InputGroup` 组合使用。
+A `DropdownMenu`-based model selector grouped by provider, designed to compose cleanly inside `InputGroup`.
 
-## 安装
+## Installation
 
 <RegistryInstall registryName="ai-model-selector" />
 
-## 示例
+## Example
 
-<ShowcaseDemo registryName="ai-model-selector" demo="overview" title="AI Model Selector" description="在输入区底部使用下拉菜单切换模型和思考强度，选中后自动关闭菜单。" />
+<ShowcaseDemo registryName="ai-model-selector" demo="overview" title="AI Model Selector" description="Switch the model and reasoning effort from dropdown menus in the composer bar. Selecting an option closes the menu." />
 
-## 用法
+## Usage
 
-将模型列表传给 `models`，将当前选中模型的 `id` 传给 `value`，并在 `onValueChange` 中更新应用状态。省略 `value` 时，触发按钮显示 `labels.placeholder` 或默认标题。
+Pass options in `models` and the selected model ID in `value`, updating application state in `onValueChange`. When `value` is omitted, the trigger displays `labels.placeholder` or the default title.
 
-每个模型需要唯一的 `id` 与可显示的 `name`。传入 `provider` 时，组件会按提供商自动分组，并通过 `DropdownMenuLabel` 和 `DropdownMenuSeparator` 渲染分组标题与分割线；可选传入 `description`、`logo` 和 `disabled`。
+Each model provides a unique `id` and visible `name`. Models with a `provider` are grouped automatically with `DropdownMenuLabel` headings and `DropdownMenuSeparator` dividers. Optional `description`, `logo`, and `disabled` props are also supported.
 
-在对话框底部工具栏中，可将 `ModelSelector` 与另一个 `DropdownMenu`（如思考强度 `Effort`）共同放入 `InputGroupAddon align="block-end"`，对齐标准 shadcn/ui AI Elements 组合方式。
+Inside a chat composer, place `ModelSelector` alongside a second `DropdownMenu` (such as an Effort menu) inside `InputGroupAddon align="block-end"` following the standard shadcn/ui AI Elements pattern.

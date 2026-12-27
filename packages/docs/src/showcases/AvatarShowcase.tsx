@@ -20,7 +20,7 @@ const labels = {
   },
 } as const
 
-export function AvatarOverviewDemo({ locale = "zh-CN" }: LocalizedDemoProps) {
+export function AvatarOverviewDemo({ locale = "en" }: LocalizedDemoProps) {
   const demoLabels = labels[locale]
   return (
     <div className="w-full space-y-8">

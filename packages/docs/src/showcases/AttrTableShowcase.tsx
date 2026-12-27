@@ -102,7 +102,7 @@ const labels = {
   },
 }
 
-export function AttrTableDemo({ locale = "zh-CN" }: LocalizedDemoProps) {
+export function AttrTableDemo({ locale = "en" }: LocalizedDemoProps) {
   const demoLabels = labels[locale]
   const [section, setSection] = useState<Section>("schema")
   const [simulateLoading, setSimulateLoading] = useState(false)

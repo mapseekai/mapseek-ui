@@ -62,7 +62,7 @@ function initialOptions(demoLabels: (typeof labels)["zh-CN"]): Option[] {
   return [1, 2, 3].map((index) => ({ label: demoLabels.layer(index), value: `layer-${index}` }))
 }
 
-export function ButtonRadioGroupOverviewDemo({ locale = "zh-CN" }: LocalizedDemoProps) {
+export function ButtonRadioGroupOverviewDemo({ locale = "en" }: LocalizedDemoProps) {
   const demoLabels = labels[locale]
   const [options, setOptions] = useState(() => initialOptions(demoLabels))
   const [value, setValue] = useState("layer-1")

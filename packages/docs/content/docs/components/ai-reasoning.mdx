@@ -9,18 +9,18 @@ showcase: ai-reasoning
 import { ShowcaseDemo } from "@/components/ShowcaseDemo"
 import { RegistryInstall } from "@/components/RegistryItem"
 
-在可折叠区域中显示应用提供的分析摘要。
+Display an analysis summary supplied by the application in a collapsible panel.
 
-## 安装
+## Installation
 
 <RegistryInstall registryName="ai-reasoning" />
 
-## 示例
+## Example
 
-<ShowcaseDemo registryName="ai-reasoning" demo="overview" title="AI Reasoning" description="展开面板查看地块检查的步骤。" />
+<ShowcaseDemo registryName="ai-reasoning" demo="overview" title="AI Reasoning" description="Expand the panel to read the parcel check steps." />
 
-## 用法
+## Usage
 
-将 `ReasoningTrigger` 和 `ReasoningContent` 放在 `Reasoning` 中。将要展示的文字传给 `ReasoningContent`。
+Place `ReasoningTrigger` and `ReasoningContent` inside `Reasoning`, and pass the text to `ReasoningContent`.
 
-受控模式下，请同时传入 `open` 和 `onOpenChange`。流式输出开始时默认请求展开，结束一秒后请求收起。用户手动切换后，本轮不再自动收起。设置 `autoCloseDelay={false}` 可关闭自动收起。
+For controlled use, pass both `open` and `onOpenChange`. By default, the panel requests opening when streaming starts and closing one second after it ends. A manual toggle cancels automatic closing for that stream. Set `autoCloseDelay={false}` to disable automatic closing.

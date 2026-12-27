@@ -253,58 +253,58 @@ components:
 
 # Mapseek UI Design Rules
 
-[Chinese version](./DESIGN.zh-CN.md)
+[中文版本](./DESIGN.zh-CN.md)
 
 ## Overview
 
-Mapseek UI is the working interface for GIS analysis, map styling, data inspection, and resource management. Its character is **precision-first technical minimalism**: compact, calm, and explicit about state. It should feel like a calibrated professional instrument, not a marketing site. Maps, rasters, charts, coordinates, schemas, and resource metadata are the visual content; chrome exists to organize and operate on that content.
+Mapseek UI is a compact, micro-radius component library for GIS analysis, map styling, data inspection, and resource management. Maps, rasters, charts, coordinates, schemas, and resource metadata carry the visual weight. Interface chrome stays neutral and uses 1px borders to separate regions.
 
-The defining visual rhythm is a near-neutral canvas, micro-radius 1px-bounded surfaces, and a restrained green that only signals the current action, focus, or selection. Geist Sans keeps interface copy and long panels crisp and scannable, while Geist Mono keeps coordinates, identifiers, counts, and data values aligned during long desktop sessions.
+The palette pairs near-neutral surfaces with a single green reserved for primary actions, keyboard focus, and persistent selection. Geist Sans sets interface copy and dense panels, and Geist Mono aligns coordinates, identifiers, counts, and numeric data.
 
-**Key characteristics:**
+Key rules:
 
-- Neutral light and dark canvases; green is functional rather than decorative.
-- Geist Variable (with CJK sans-serif fallbacks) for UI copy and headings; Geist Mono Variable for coordinates, identifiers, statistics, and code.
-- Token-driven micro-radius scale derived from `--radius: 0.25rem` (`sm: 2px`, `md: 4px`, `lg: 6px`, `xl: 8px`); override `--radius: 0rem` to revert to zero radius.
-- Compact 24px, 28px, 32px, 36px, and 40px control sizes on a 4px spacing rhythm; reserve the 40px `xl` tier for top-level icon-tool clusters.
-- Use borders and surface contrast as the structural base, and pair cards, accented panels, map controls, and floating overlays with single-layer shadows.
+- Neutral light and dark canvases. Green signals state or action only.
+- Geist Variable (with CJK sans-serif fallbacks) for UI copy and headings. Geist Mono Variable for coordinates, identifiers, statistics, and code.
+- Micro-radius scale derived from `--radius: 0.25rem` (`sm: 2px`, `md: 4px`, `lg: 6px`, `xl: 8px`). Override `--radius: 0rem` to switch to zero radius.
+- Compact 24px, 28px, 32px, 36px, and 40px control sizes on a 4px spacing grid. Reserve the 40px `xl` tier for top-level icon toolbars.
+- Borders and surface contrast define structure. Cards, accented panels, map controls, and overlays add a single-layer shadow.
 - Selected, loading, empty, error, and disabled states never rely on color alone.
-- Desktop-first data and panel layouts remain understandable when space narrows.
+- Desktop-first layouts stay usable when the viewport narrows.
 
-### Source of Truth
+### Source of truth
 
-- `registry/theme/registry.json` owns the runtime theme variables, including dark-theme values, shadow and elevation scales, motion, charts, categories, and sidebar tokens.
+- `registry/theme/registry.json` owns runtime theme variables, including dark-theme values, shadows, elevations, motion, charts, categories, and sidebar tokens.
 - `registry/ui/` owns primitive variants, sizing, keyboard behavior, and accessibility.
-- `registry/blocks/` composes primitives into GIS and resource-management patterns.
-- `packages/docs/` is the visual acceptance surface (embedded demos live in `packages/docs/src/showcases/`).
-- This front matter mirrors the primary light-theme variables consumed by components. When a runtime extension is not represented here, use `registry/theme/registry.json`; do not create a competing token.
+- `registry/blocks/` composes primitives into GIS and resource-management panels.
+- `packages/docs/` is the visual acceptance site. Embedded demos live in `packages/docs/src/showcases/`.
+- The front matter above mirrors the main light-theme variables consumed by components. For runtime extensions not listed here, use `registry/theme/registry.json` instead of adding a competing token.
 
 ## Colors
 
 Mapseek uses a green-axis OKLCH palette surrounded by low-chroma neutrals. The primary green identifies a meaningful active state, while maps, raster previews, charts, and symbology remain the visual emphasis.
 
-### Action, State, and Text
+### Action, state, and text
 
 - **Primary** (`{colors.primary}`) is the single high-emphasis action, selected navigation treatment, keyboard focus source, and limited progress accent. Its foreground is `{colors.primary-foreground}`.
-- **Focus ring** uses `{colors.ring}` at 20% opacity and a 3px width consistently across keyboard-focusable controls.
+- **Focus ring** uses `{colors.ring}` at 20% opacity and a 3px width across keyboard-focusable controls.
 - **Secondary** (`{colors.secondary}`) and **accent** (`{colors.accent}`) provide lower-emphasis actions and grouped choices. Their foregrounds are the matching `*-foreground` tokens.
-- **Interaction and selection** use separate surfaces: ordinary interactive elements use `{colors.accent}` at 50% opacity, matching the documentation sidebar hover treatment. `{colors.accent}` is now a neutral gray whose 50% overlay darkens hovered text to `{colors.foreground}`, separating ordinary pointer hover in hue from persistent green selection. Persistent selections and active controls use the full `{colors.selection-bg}` token with `{colors.primary}` text and may progress toward `{colors.selection-bg-deep}`; they retain both their state surface and primary text on hover instead of applying the ordinary hover treatment. They must also use selected semantics, an edge, a checkmark, or another lasting indicator. `aria-expanded` disclosure triggers are not persistent selections: while open, they use exactly their normal hover surface and text treatment. Card-type elements (resource cards, icon tiles) are an exception for prominence: both hover and selected use a `{colors.primary}` 5% fill with a 1px primary ring; the selected state persists the same fill and ring as its lasting indicator, paired with selected semantics or a checkmark. Drag and resize handles (splitter strips, reorder grips) are another exception: their hover uses a `{colors.primary}` tint (e.g. 40%) as an action affordance, since the neutral 50% accent fill is not legible on thin handles.
-- **Transparency mixing.** For a single semantic color token mixed with `transparent`, specify the intended alpha (for example, primary at 80%). `color-mix(in oklch, ...)` and Tailwind opacity utilities that compile to `color-mix(in oklab, ...)` are equivalent in this single-color case and both conform. This exception does not extend to mixing two visible colors: their interpolation space must be explicit, and an OKLCH mix must also state its hue interpolation method.
-- **Destructive**, **warning**, and **info** are semantic signals, not decorative categories. Pair them with text or an icon; destructive actions remain tinted rather than solid red.
+- **Interaction and selection** use separate surfaces. Ordinary interactive elements use `{colors.accent}` at 50% opacity, matching the documentation sidebar hover state. `{colors.accent}` is a neutral gray whose 50% overlay darkens hovered text to `{colors.foreground}`, separating pointer hover from persistent green selection. Persistent selections and active controls use `{colors.selection-bg}` with `{colors.primary}` text and may step toward `{colors.selection-bg-deep}`. They keep their selection surface and primary text on hover instead of applying the ordinary hover fill, and they pair the fill with selected semantics, an edge, a checkmark, or another persistent indicator. `aria-expanded` disclosure triggers are not persistent selections. While open, they use their normal hover surface and text treatment. Card-type elements (resource cards, icon tiles) are an exception: both hover and selected use a `{colors.primary}` 5% fill with a 1px primary ring, and selected keeps the fill and ring with selected semantics or a checkmark. Drag and resize handles (splitter strips, reorder grips) use a `{colors.primary}` tint (for example 40%) on hover because the neutral 50% accent fill is hard to see on thin handles.
+- **Transparency mixing.** When mixing one semantic color token with `transparent`, specify the alpha (for example, primary at 80%). Both `color-mix(in oklch, ...)` and Tailwind opacity utilities that compile to `color-mix(in oklab, ...)` produce the same result for a single color. When mixing two visible colors, specify the interpolation space explicitly, and include the hue interpolation method for OKLCH.
+- **Destructive**, **warning**, and **info** are semantic signals, not decorative categories. Pair them with text or an icon. Destructive actions use a tinted fill rather than solid red.
 
-### Surfaces, Borders, and Dark Theme
+### Surfaces, borders, and dark theme
 
-- **Background** (`{colors.background}`) is the application floor; **card** and **popover** are discrete elevated surfaces with their matching foreground tokens.
-- **Muted** supports table headers, metadata bands, and empty-state scaffolding; it is not the default interactive hover fill. Do not use `{colors.muted-foreground}` for essential small text.
-- **Border** is the default 1px structure; **border-strong** is reserved for emphasized boundaries and active drop targets.
-- Input and selection-control input surfaces use `{colors.input}` for their border and `{colors.input-surface}` for their fill. The light theme deliberately keeps the fill transparent.
-- Dark mode reuses the same semantic names with the `.dark` values in the runtime theme; it is not a mechanical inversion. Dark panels remain only slightly lighter than the application floor, and editable inputs use a quiet translucent fill.
-- **Emphasis fills invert their foreground, not their base.** In dark mode, `{colors.primary}`, `{colors.destructive}`, and sidebar-primary keep their brand hues (slightly brightened), while their foregrounds switch to dark text (`oklch(0.1500 0.0100 149)` / `oklch(0.1000 0 0)`). This is deliberate: white text on the brightened fills falls below a 3:1 contrast ratio, while dark text holds roughly 7:1. Do not "fix" the inversion back to white without darkening the base color.
-- **Light-theme semantic contrast.** In light mode, `{colors.primary}` (`oklch(0.5350 0.1680 149)`) with `{colors.primary-foreground}` and on `{colors.card}` measures 4.72:1, clearing the WCAG AA 4.5:1 baseline. `{colors.warning}`, `{colors.info}`, and `{colors.destructive}` are calibrated to meet WCAG AA contrast on light surfaces as well.
+- **Background** (`{colors.background}`) is the application floor. **Card** and **popover** are separate surfaces with their matching foreground tokens.
+- **Muted** supports table headers, metadata bands, and empty-state placeholders. It is not the default hover fill. Do not use `{colors.muted-foreground}` for essential small text.
+- **Border** is the default 1px line. **Border-strong** is for emphasized boundaries and active drop targets.
+- Input and selection controls use `{colors.input}` for their border and `{colors.input-surface}` for their fill. The light theme keeps the fill transparent.
+- Dark mode reuses the same semantic names with the `.dark` values in `registry/theme/registry.json` rather than inverting colors mechanically. Dark panels stay slightly lighter than the application floor, and editable inputs use a subtle translucent fill.
+- **Emphasis fills invert their foreground, not their base.** In dark mode, `{colors.primary}`, `{colors.destructive}`, and sidebar-primary keep their brightened brand hues while their foregrounds switch to dark text (`oklch(0.1500 0.0100 149)` or `oklch(0.1000 0 0)`). White text on the brightened fills drops below 3:1 contrast, while dark text stays near 7:1. Do not switch foregrounds back to white without darkening the fill.
+- **Light-theme semantic contrast.** In light mode, `{colors.primary}` (`oklch(0.5350 0.1680 149)`) with `{colors.primary-foreground}` and on `{colors.card}` measures 4.72:1, clearing WCAG AA (4.5:1). `{colors.warning}`, `{colors.info}`, and `{colors.destructive}` also meet WCAG AA contrast on light surfaces.
 
-### Data Palettes
+### Data palettes
 
-Chart and category palettes are runtime extensions. Preserve their declared order in `registry/theme/registry.json` unless the data domain supplies a stable semantic mapping. Color ramps, satellite imagery, and map symbology are content palettes and never redefine the interface palette.
+Chart and category palettes are runtime extensions. Keep their declared order in `registry/theme/registry.json` unless the data domain defines a fixed semantic mapping. Color ramps, satellite imagery, and map symbology are content palettes and never redefine interface tokens.
 
 ## Typography
 
@@ -320,7 +320,7 @@ Mapseek uses **Geist Variable** (with system CJK sans-serif fallbacks) for inter
 | `{typography.body-base}` | 16px | 400 | 1.5 | 0 | Root document scale and prose-oriented surfaces |
 | `{typography.body-lg}` | 14px | 400 | 1.5 | 0 | Prominent interface copy and resource names |
 | `{typography.body-lg-medium}` | 14px | 500 | 1.5 | 0 | Emphasized resource names and identifiers |
-| `{typography.body-md}` | 14px | 400 | 1.3333 | 0 | Content text in tables, fields, and panels; compact (`xs`) button labels |
+| `{typography.body-md}` | 14px | 400 | 1.3333 | 0 | Content text in tables, fields, and panels, plus compact (`xs`) button labels |
 | `{typography.body-md-medium}` | 14px | 500 | 1.3333 | 0 | Interactive controls, tabs, badges, and table headers |
 | `{typography.body-md-strong}` | 14px | 600 | 1.3333 | 0 | Panel and section titles within dense surfaces |
 | `{typography.body-sm}` | 12px | 400 | 1.5 | 0 | Metadata, counts, and compact status text |
@@ -329,47 +329,47 @@ Mapseek uses **Geist Variable** (with system CJK sans-serif fallbacks) for inter
 | `{typography.label-md}` | 10px | 500 | 1.2 | 0.04em | Short taxonomy and section labels |
 | `{typography.data-display}` | 42px | 600 | 1 | -0.02em | Exceptional data or specimen previews |
 
-### Type Rules
+### Type rules
 
-- Use weights 400, 500, and 600. The data-display token is an exception, not a general page-heading style.
-- **Legacy scale naming:** `label-sm` (11px) is intentionally larger than `label-md` (10px) for backward compatibility. Do not swap them by name. `body-lg` and `body-md` share the 14px size and differ only in line height (1.5 vs 1.3333); pick by content density.
-- Apply uppercase tracking only to brief taxonomy or eyebrow labels, never to sentences or buttons.
+- Use weights 400, 500, and 600. `data-display` is an exception for large numeric previews, not a page-heading style.
+- **Legacy scale naming.** `label-sm` (11px) is larger than `label-md` (10px) for backward compatibility. Do not swap them by name. `body-lg` and `body-md` are both 14px and differ only in line height (1.5 vs 1.3333). Pick by content density.
+- Apply uppercase tracking only to short taxonomy or eyebrow labels, never to sentences or buttons.
 - Use tabular numerals for coordinates, statistics, storage, timestamps, and counts.
-- Long identifiers and data values must truncate with a discoverable full value or scroll horizontally; never shrink them into unreadability.
-- Do not introduce a contrasting editorial or geometric display face. Hierarchy comes from size, weight, spacing, and structure.
+- Long identifiers and data values must truncate with a discoverable full value or scroll horizontally. Never shrink them below readable size.
+- Do not introduce a contrasting display face. Build hierarchy from size, weight, spacing, and structure.
 
 ## Layout
 
-The layout system is desktop-first and built on a 4px baseline, with 2px and 6px intermediate steps for exact alignment. Keep related controls close and preserve breathing room between independent groups.
+The layout system is desktop-first on a 4px grid, with 2px and 6px steps for fine alignment. Keep related controls close and separate independent groups.
 
-### Spacing System
+### Spacing system
 
 - `{spacing.hairline}` (1px): rules and borders.
-- `{spacing.micro}` (2px): icon correction and tightly-coupled state details.
+- `{spacing.micro}` (2px): icon offsets and tightly coupled state details.
 - `{spacing.xs}` (4px) and `{spacing.sm}` (6px): compact toolbar and control gaps.
 - `{spacing.md}` (8px) and `{spacing.lg}` (12px): field groups, row padding, and small containers.
 - `{spacing.xl}` (16px): standard card, dialog, and panel padding.
 - `{spacing.2xl}` (24px) and `{spacing.3xl}` (32px): major separations and spacious empty states.
 
-### Application Structure
+### Application structure
 
-- The common shell is **top bar → navigation or resource rail → working canvas → contextual panel or overlay**.
-- Toolbars use one control height per cluster. Keep persistent actions in the top bar or a panel footer. A centered `xl` icon-tool cluster has a reserved middle column; at intermediate desktop widths, collapse secondary context before it can overlap the center controls.
-- Sidebars and editors have stable widths, a 1px boundary, and independent scrolling. The primary working area owns remaining width and must retain `min-width: 0` behavior.
-- Resource grids use `auto-fill` with domain-specific minimum card widths. Tables use an explicit bounded container and horizontal overflow rather than compressed columns.
-- Field rows can be vertical, inline, or responsive, but editor layouts retain a stable label column and a flexible content column when space permits.
-- Required field names use `FieldLabel required` or `FieldLegend required`. These primitives append a destructive-red `*` directly after the human-readable name; preserve the matching native `required` or `aria-required` semantics on the control itself.
+- The common shell is **top bar -> navigation or resource rail -> working canvas -> contextual panel or overlay**.
+- Toolbars use one control height per cluster. Keep persistent actions in the top bar or a panel footer. A centered `xl` icon-tool cluster has a reserved middle column. At intermediate desktop widths, collapse secondary context before it overlaps the center controls.
+- Sidebars and editors have fixed widths, a 1px border, and independent scrolling. The main working area takes the remaining width and keeps `min-width: 0`.
+- Resource grids use `auto-fill` with domain-specific minimum card widths. Tables use a bounded container with horizontal scrolling instead of compressed columns.
+- Field rows can be vertical, inline, or responsive. Editor layouts keep a fixed label column and a flexible content column when space allows.
+- Required field names use `FieldLabel required` or `FieldLegend required`. These primitives append a destructive-red `*` directly after the label text. Keep native `required` or `aria-required` on the control itself.
 
-### Responsive Behavior
+### Responsive behavior
 
-- Below 640px, stack dialog actions, preserve 16px viewport margins, collapse multi-column grids, and move secondary panel content behind an explicit trigger.
-- Between 640px and 1023px, preserve the working canvas first; collapse or overlay secondary rails when they would make the map, table, or editor unusable.
-- At 1024px and above, use the complete desktop shell with persistent sidebars, toolbars, working canvas, and contextual panels.
-- Toolbars may wrap only at meaningful action-group boundaries. Prefer an overflow menu for low-frequency actions.
+- Below 640px, stack dialog actions, keep 16px viewport margins, collapse multi-column grids, and move secondary panel content behind an explicit trigger.
+- Between 640px and 1023px, keep the working canvas primary. Collapse or overlay secondary rails when they crowd the map, table, or editor.
+- At 1024px and above, use the full desktop shell with persistent sidebars, toolbars, working canvas, and contextual panels.
+- Wrap toolbars only at action-group boundaries. Move low-frequency actions into an overflow menu.
 
 ## Elevation & Depth
 
-Mapseek is **border-first and surface-first**, paired with single-layer decorative and elevation shadows where depth helps orient the user. Always keep a 1px border as the structural boundary; shadows reinforce hierarchy rather than replacing borders.
+Mapseek relies on 1px borders and surface contrast, with single-layer shadows where depth separates floating UI. Keep the 1px border as the structural edge. Shadows reinforce hierarchy rather than replacing borders.
 
 | Level | Treatment | Use |
 |---|---|---|
@@ -379,23 +379,23 @@ Mapseek is **border-first and surface-first**, paired with single-layer decorati
 | Floating | Popover surface with 1px border/ring plus `--elevation-popup` (menus/popovers) or `--elevation-modal` (dialogs/sheets) | Menus, popovers, dialogs, sheets, toasts |
 | Map floating | Bordered surface with clear contrast plus `--shadow-map-float` | Controls directly above map content |
 
-- Tooltips are an intentional exception: they use an inverted surface (`{colors.foreground}` fill with `{colors.background}` text, no border) so hints stay visually distinct from interactive popovers and menus.
-- **Decorative shadows.** Soft, single-layer shadows (`--shadow-2xs`–`--shadow-md`, `--shadow-map-float`, `--elevation-popup`, `--elevation-modal`) are permitted on cards, emphasized containers, map controls, and overlays. In dark mode, `--shadow-color` darkens automatically alongside `--elevation-popup` and `--elevation-modal`. Avoid heavy blurred drop shadows, colored neon glows, or stacking shadows on nested containers.
-- Dialog scrims are light (`black/10`) and may use a small blur so spatial context remains visible.
-- Existing primitives use short, functional transitions. Prefer opacity, color, and small transforms; honor reduced motion and do not invent long choreography for routine UI.
-- Use the established `z-index` tiers below instead of incrementing `z-index` ad hoc:
+- Tooltips are an exception. They use an inverted surface (`{colors.foreground}` fill with `{colors.background}` text and no border) so hints stay distinct from interactive popovers and menus.
+- **Decorative shadows.** Soft, single-layer shadows (`--shadow-2xs`–`--shadow-md`, `--shadow-map-float`, `--elevation-popup`, `--elevation-modal`) are allowed on cards, emphasized containers, map controls, and overlays. In dark mode, `--shadow-color` darkens alongside `--elevation-popup` and `--elevation-modal`. Avoid heavy blurred drop shadows, colored glows, or stacked shadows on nested containers.
+- Dialog scrims are light (`black/10`) and may use a small blur so spatial context stays visible.
+- Primitives use short transitions on opacity, color, and small transforms. Honor reduced motion and avoid long animations for routine UI.
+- Use the `z-index` tiers below instead of ad-hoc values:
 
 | Tier | Use |
 |---|---|
 | `z-[1]` / `z-10` | Local stacking (sticky headers, group headers, focused button-group/tab items) |
 | `z-20` | App top bar, panel headers, and local action badges |
-| `z-30` | In-workspace embedded sheets (e.g. `AttrTableSheet`) |
+| `z-30` | In-workspace embedded sheets (for example `AttrTableSheet`) |
 | `z-50` | Standalone popovers and modals (Popover, Dropdown, ContextMenu, Select, Dialog, AlertDialog, Tooltip) |
 | `z-[1060]` | Global slide-over drawer (`Sheet`) |
 
 ## Shapes
 
-Mapseek uses a **token-driven micro-radius scale** derived from `--radius` (default `0.25rem` = 4px). Overriding `--radius: 0rem` in the theme restores a crisp zero-radius aesthetic across every primitive without changing component source code.
+Mapseek uses a **token-driven micro-radius scale** derived from `--radius` (default `0.25rem` = 4px). Overriding `--radius: 0rem` in the theme restores zero-radius corners across every primitive without changing component source code.
 
 | Token | Formula | Default | Use |
 |---|---|---:|---|
@@ -406,103 +406,87 @@ Mapseek uses a **token-driven micro-radius scale** derived from `--radius` (defa
 | `{rounded.xl}` | `calc(var(--radius) * 2)` | 8px | Dialogs and alert dialogs |
 | `{rounded.full}` | `9999px` | 9999px | Circular status dots, avatars, radio controls, pill switches, dismiss buttons |
 
-- Keep inline corner radii restrained (`<= 8px` at default scale); do not introduce large consumer-style pill buttons or `>= 12px` card radii.
-- Icon-only controls are square and follow the 24px, 28px, 32px, 36px, and 40px (`xl`) size scale. The `xl` tier uses a 20px icon and is reserved for toolbars with an inner row at least 40px high.
-- Tabler Icons are the default icon language. Within a toolbar or row, keep icon size and stroke consistent.
-- Separators are 1px; do not stack outlines, use thick strokes, or add decorative frames to create hierarchy.
-- Preserve `public/img/mapseek.png` in its full, transparent, unmodified form.
-- Checkerboards, color ramps, glyph samples, and map thumbnails belong only inside clearly bounded data-preview regions.
+- Keep inline corner radii at or below `8px` at default scale. Do not add large pill buttons or `>= 12px` card radii.
+- Icon-only controls are square and follow the 24px, 28px, 32px, 36px, and 40px (`xl`) size scale. The `xl` tier uses a 20px icon and belongs in toolbars with an inner row at least 40px high.
+- Tabler Icons are the default icon set. Keep icon size and stroke consistent within a toolbar or row.
+- Separators are 1px. Do not stack outlines, use thick strokes, or add decorative frames.
+- Keep `public/img/mapseek.png` transparent and unmodified.
+- Place checkerboards, color ramps, glyph samples, and map thumbnails only inside bounded data-preview regions.
 
 ## Components
 
-Components follow a fixed ownership model: theme → primitives → domain blocks → product screens. The theme defines semantic values, primitives define reusable behavior, blocks define GIS composition, and products supply data and business actions.
+Components follow a fixed ownership order: theme -> primitives -> domain blocks -> product screens. The theme defines tokens, primitives define reusable controls, blocks compose GIS workflows, and applications supply data and actions.
 
 ### Styling ownership and lint
 
-Run `pnpm lint:all` after changes. `shadcn/no-restyle`, `shadcn/no-raw-colors`,
-`shadcn/no-unknown-classes`, and `shadcn/require-static-classes` run via Oxlint
-(`.oxlintrc.json`); `packages/docs/src/showcases` and `examples` also enforce `shadcn/no-inline-styles`.
-`shadcn/no-restyle` checks primitive consumers while `registry/ui` owns the implementations.
-Keep `className` for placement, width, overflow,
-and responsive layout. Put reusable appearance and state in primitive props:
+Run `pnpm lint:all` after changes. Oxlint (`.oxlintrc.json`) runs `shadcn/no-restyle`, `shadcn/no-raw-colors`, `shadcn/no-unknown-classes`, and `shadcn/require-static-classes`. `packages/docs/src/showcases` and `examples` also enforce `shadcn/no-inline-styles`. `shadcn/no-restyle` checks primitive call sites while `registry/ui` owns the component styles. Use `className` for placement, width, overflow, and responsive layout. Put reusable appearance and state in primitive props:
 
-- `Button`: `variant="plain"` for background-free text actions, `field` for input-like
-  triggers, `card` for resource previews, `menu` for selectable options, `nav`/`nav-leaf`
-  for sidebar navigation rows, `row` for interactive data rows, and `map` for opaque map controls. Use `selected` for persistent
-  selection and `tone` for muted, primary, or destructive text. Preserve `aria-pressed`,
-  `aria-current`, or the relevant selection semantics at the call site.
-- `Button` content, tile, card, and menu sizes own padding and gaps; `motion="none"`
-  suppresses row-action movement. `reveal` keeps hover actions visible on focus and touch.
-  The tiny `dismiss` variant is the circular overlay exception for color-stop removal.
-- `FieldGroup`, `Field`, and `FieldSet` use `density` for compact spacing.
-  FieldGroup panel/section/options variants own their borders and padding.
-- `Input` uses `controlSize`, `leadingIcon`, and `numeric`; `InputNumber` uses
-  `reserveControls` for stable control space. Avoid descendant-selector overrides.
-- `PopoverContent` flush/bare/compact and `DialogContent` flush/panel variants own
-  content spacing. `ToggleGroupItem selection="soft" | "solid"`, category/status Badge
-  variants, and `Progress tone="warning" | "destructive"` keep state colors in primitives.
+- `Button`: `variant="plain"` for background-free text actions, `field` for input-like triggers, `card` for resource previews, `menu` for selectable options, `nav` and `nav-leaf` for sidebar navigation rows, `row` for interactive data rows, and `map` for opaque map controls. Use `selected` for persistent selection and `tone` for muted, primary, or destructive text. Keep `aria-pressed`, `aria-current`, or matching selection semantics at the call site.
+- `Button` content, tile, card, and menu sizes own padding and gaps. `motion="none"` disables row-action press movement. `reveal` keeps hover actions visible on focus and touch. The small `dismiss` variant is the circular overlay exception for removing color stops.
+- `FieldGroup`, `Field`, and `FieldSet` use `density` for compact spacing. `FieldGroup` panel, section, and options variants own their borders and padding.
+- `Input` uses `controlSize`, `leadingIcon`, and `numeric`. `InputNumber` uses `reserveControls` to keep control space stable. Avoid descendant-selector overrides.
+- `PopoverContent` flush, bare, and compact variants and `DialogContent` flush and panel variants own content spacing. `ToggleGroupItem selection="soft" | "solid"`, category and status `Badge` variants, and `Progress tone="warning" | "destructive"` keep state colors inside primitives.
 
-Use ordinary wrappers for one-off borders or content spacing around headless layout
-primitives. Do not disable lint or move arbitrary styles into alternate props to bypass it.
+Use ordinary wrappers for one-off borders or spacing around headless layout primitives. Do not disable lint rules or move arbitrary styles into alternate props to bypass them.
 
-### Buttons and Actions
+### Buttons and actions
 
-- **`button-primary`** is a 32px green action with 14px medium type and 10px horizontal padding. Use one dominant primary action per local task. Hover lowers primary intensity; press can translate by 1px; focus adds a visible ring. The compact 24px `button-xs` is the explicit exception: it uses 14px regular type.
-- **Outline, secondary, ghost, and link variants** preserve hierarchy without creating a new action color. `link` is for genuine inline navigation or low-chrome actions.
-- **`button-destructive`** uses a tinted destructive surface, `border-destructive/10` border, and destructive text. Hover raises both surface and border to `hover:bg-destructive/20` and `hover:border-destructive/20`; ask for confirmation when an action is irreversible or difficult to recover.
-- **`button-group`** connects related Button controls on one shared edge. It may be horizontal or vertical, collapses adjacent interior borders, and raises a focused child above its neighbours.
-- **Icon buttons** are square and sized 24–40px. `xl` is 40px with a 20px icon, for a top-level toolbar that affords a 40px inner row. They need an accessible name and, where the symbol is not self-evident, a tooltip.
+- **`button-primary`** is a 32px green action with 14px medium type and 10px horizontal padding. Use one primary action per local task. Hover lowers primary intensity, press translates by 1px, and focus adds a visible ring. Compact 24px `button-xs` is the exception and uses 14px regular type.
+- **Outline, secondary, ghost, and link variants** establish hierarchy without adding a second action color. Use `link` for inline navigation or low-chrome actions.
+- **`button-destructive`** uses a tinted destructive surface, `border-destructive/10` border, and destructive text. Hover raises both surface and border to `hover:bg-destructive/20` and `hover:border-destructive/20`. Ask for confirmation when an action is irreversible or hard to recover.
+- **`button-group`** joins related `Button` controls along a shared edge. It supports horizontal and vertical layouts, collapses interior borders, and raises a focused child above its neighbors.
+- **Icon buttons** are square and sized 24–40px. `xl` is 40px with a 20px icon for top-level toolbars with a 40px inner row. Always provide an accessible name, and add a tooltip when the icon alone is ambiguous.
 
-### Forms and Selection
+### Forms and selection
 
-- **`input`** is 32px high, uses micro-radius (`{rounded.md}`), 14px regular type, a 1px input border, 10px horizontal padding, and a transparent light-theme fill. Placeholder text supports, but never replaces, a label.
-- **Transparent input contrast contract.** `input`, `textarea`, `input-group` (including the combobox input), `select-trigger`, `native-select`, and `combobox-chips` use `{colors.input-surface}`, so evaluate their text contrast after compositing with the host surface. They may appear only on `background`, `card`, or `popover`, and each supported theme must meet a 4.5:1 text contrast ratio. Do not place them on primary, destructive, imagery, maps, data visualizations, or any unlisted colored surface. `muted` is not an approved host until it is explicitly added to the contrast matrix. Select and combobox popups remain opaque `{colors.popover}` surfaces; individual chips retain their own state fill.
-- **`field`** composes label, description, control, and error. Invalid controls expose `aria-invalid` and visible error copy; `FieldError` announces with `role="alert"`.
-- **`button-radio-group`** is a connected radio selection control. Its default selected state is solid `{colors.primary}` with `{colors.primary-foreground}` text; its `soft` selected state uses `{colors.selection-bg}` with `{colors.primary}` text and remains selected on hover. It supports 24/28/32/36px (`xs`/`sm`/`default`/`lg`) heights.
-- **Checkbox, switch, slider, select, combobox, toggle, and tabs** keep their existing Base UI keyboard semantics. Checked and selected states require a persistent indicator beyond hover.
-- **Compact selection controls separate visible size from pointer target size.** Checkbox and radio indicators are 16×16px, while the slider thumb is 12×12px. Their pseudo-elements expand the pointer targets to 40×32px, 32×32px, and 28×28px respectively, so the visible indicators do not belong to the 24/28/32/36px single-line and icon-control scale. `textarea` is a multi-line input with a 64px minimum height (two default input rows) and grows with its content; its minimum height is likewise outside that scale.
-- **`switch`** retains compact visual tracks: `default` is 32×18px with a 16px thumb, and `sm` is 24×14px with a 12px thumb. Its `after` pointer target extends 8px above and below the visual track; these tracks are an explicit exception to the general control-height scale.
+- **`input`** is 32px high with `{rounded.md}`, 14px regular type, a 1px input border, 10px horizontal padding, and a transparent light-theme fill. Placeholder text hints at format and never replaces a label.
+- **Transparent input contrast contract.** `input`, `textarea`, `input-group` (including the combobox input), `select-trigger`, `native-select`, and `combobox-chips` use `{colors.input-surface}`. Evaluate text contrast after compositing with the host surface. Place them only on `background`, `card`, or `popover`, and keep text contrast at or above 4.5:1 in every supported theme. Do not place them on primary, destructive, imagery, maps, charts, or unlisted colored surfaces. `muted` is not an approved host unless explicitly added to the contrast matrix. Select and combobox popups stay opaque on `{colors.popover}`, and individual chips keep their own state fill.
+- **`field`** composes label, description, control, and error. Invalid controls set `aria-invalid` and show visible error text. `FieldError` announces with `role="alert"`.
+- **`button-radio-group`** is a connected radio control. Its default selected state uses solid `{colors.primary}` with `{colors.primary-foreground}` text. Its `soft` selected state uses `{colors.selection-bg}` with `{colors.primary}` text and stays selected on hover. Heights match `xs`/`sm`/`default`/`lg` (24/28/32/36px).
+- **Checkbox, switch, slider, select, combobox, toggle, and tabs** keep their Base UI keyboard semantics. Checked and selected states need a persistent indicator beyond hover.
+- **Compact selection controls separate visible size from pointer target size.** Checkbox and radio indicators are 16×16px and the slider thumb is 12×12px. Pseudo-elements expand their pointer targets to 40×32px, 32×32px, and 28×28px, so these indicators sit outside the 24/28/32/36px control-height scale. `textarea` has a 64px minimum height (two input rows) and grows with content, so its minimum height is also outside that scale.
+- **`switch`** keeps compact tracks: `default` is 32×18px with a 16px thumb, and `sm` is 24×14px with a 12px thumb. Its `after` pointer target extends 8px above and below the track. These tracks are an explicit exception to the control-height scale.
 
-### Containers and Overlays
+### Containers and overlays
 
-- **`card`** groups related content with a 1px `{colors.border}` boundary and `{rounded.lg}` radius, 16px default spacing, and a 12px compact variant.
-- **`dialog`** uses `DialogContent → DialogHeader / DialogBody / DialogFooter`, 16px padding, a readable title, and end-aligned footer actions that stack on narrow screens.
-- **`sheet`** serves long editing or detail workflows; **popover**, **dropdown**, **context menu**, **command**, and **tooltip** offer local floating choices without obscuring the active task.
+- **`card`** groups related content with a 1px `{colors.border}` border, `{rounded.lg}` radius, 16px default padding, and a 12px compact variant.
+- **`dialog`** uses `DialogContent -> DialogHeader / DialogBody / DialogFooter`, 16px padding, a readable title, and end-aligned footer actions that stack on narrow screens.
+- **`sheet`** handles long editing or detail flows. **Popover**, **dropdown**, **context menu**, **command**, and **tooltip** provide local floating choices without blocking the main canvas.
 
-### Data and Domain Blocks
+### Data and domain blocks
 
-- **`table`** is bordered and horizontally scrollable. Its header is 40px high; compact cells preserve readable 14px regular data type, while headers use 14px medium type.
-- **`badge`** is 20px high with 8px horizontal padding and holds short, high-emphasis states or counts. The default surface is primary green with primary-foreground text; `secondary`, tinted `destructive`, `outline` (primary border and text), `ghost`, and `link` variants cover the remaining hierarchy.
-- **`tag`** is a Badge-derived, static short-text label for low-noise categories, brief metadata, and lightweight state. Its `xs`/`sm`/`default`/`lg`/`xl` heights are 12px, 16px, 20px, 24px, and 28px. It uses soft tinted outlines supporting category colors (`green`/`blue`/`yellow`/`orange`/`purple`/`cyan`/`gray`) plus semantic `info` and `destructive` tones. This is a label exception to the 24–40px control-height scale; every tier retains zero radius and scales padding, gap, and direct SVG dimensions together. Do not put long values in a Tag, and do not use it as a link or button.
-- **Choosing `Badge` vs `Tag`.** Pick `Badge` when a short status or counter needs high emphasis; pick `Tag` for static taxonomy, metadata, and soft semantic status labels that should stay quiet alongside dense content.
+- **`table`** is bordered and scrolls horizontally. Its header is 40px high. Compact cells use 14px regular type, and headers use 14px medium type.
+- **`badge`** is 20px high with 8px horizontal padding for short, high-emphasis states or counts. The default surface is primary green with primary-foreground text. `secondary`, tinted `destructive`, `outline` (primary border and text), `ghost`, and `link` cover lower emphasis levels.
+- **`tag`** is a static short-text label derived from `Badge` for categories, brief metadata, and quiet status. Its `xs`/`sm`/`default`/`lg`/`xl` heights are 12px, 16px, 20px, 24px, and 28px. It uses soft tinted outlines for category colors (`green`, `blue`, `yellow`, `orange`, `purple`, `cyan`, `gray`) plus semantic `info` and `destructive` tones. It sits outside the 24–40px control scale, keeps zero radius across tiers, and scales padding, gap, and direct SVG sizes together. Do not place long values in a `Tag`, and do not use it as a link or button.
+- **Choosing `Badge` vs `Tag`.** Use `Badge` when a short status or count needs emphasis. Use `Tag` for static categories, metadata, and soft status labels next to dense content.
 - **Progress, skeleton, empty, toast, and notification center** match feedback scope. Persistent state must not live only in a temporary toast.
-- **MapControls, MapCoordinateStatus, and MapSwitcher** use map-specific floating elevation and retain labels or tooltips.
-- **LayerPanel, AttrTable, AttrInspector, and JSONEditor** keep data density, injected labels, overflow handling, and state visibility consistent with the primitives.
+- **MapControls, MapCoordinateStatus, and MapSwitcher** use map floating elevation and keep accessible labels or tooltips.
+- **LayerPanel, AttrTable, AttrInspector, and JSONEditor** match primitive density, injectable labels, overflow handling, and state visibility.
 
-### Chat and AI Elements
+### Chat and AI elements
 
-- **Chat primitives** (`MessageScroller`, `Message`, `Bubble`, `Attachment`, `Marker`) and **`registry/ai-elements/*`** (`Conversation`, `PromptInput`, `Reasoning`, `Plan`, `Tool`, `Task`, `Queue`, `Sources`, `InlineCitation`, `Confirmation`, `CodeBlock`, `Shimmer`) inherit the micro-radius, 1px-border, monospaced contract. Apply `wrap-anywhere` or `wrap-break-word` on message and tool bodies so long coordinates, file paths, and JSON never overflow.
-- **Conversation structure.** Compose threads with `MessageScroller` + `Message` + `Bubble` (using `align` and `variant` for speaker and semantic tone), files with `Attachment`, and system notes or dividers with `Marker`.
-- **Collapsible process blocks.** Keep `Reasoning`, `Tool`, `Task`, `Plan`, `Queue`, and `Sources` compact with clear status semantics and persistent expand/collapse affordances.
-- **Streaming shimmer.** `Shimmer` reuses `@keyframes mapseek-ai-shimmer` from `registry/theme/registry.json` and must preserve `motion-safe` and `forced-colors` fallbacks.
+- **Chat primitives** (`MessageScroller`, `Message`, `Bubble`, `Attachment`, `Marker`) and **`registry/ai-elements/*`** (`Conversation`, `PromptInput`, `Reasoning`, `Plan`, `Tool`, `Task`, `Queue`, `Sources`, `InlineCitation`, `Confirmation`, `CodeBlock`, `Shimmer`) inherit the micro-radius, 1px-border, and monospace tokens. Apply `wrap-anywhere` or `wrap-break-word` on message and tool bodies so long coordinates, file paths, and JSON do not overflow.
+- **Conversation structure.** Compose threads with `MessageScroller`, `Message`, and `Bubble` (using `align` and `variant` for speaker and tone), files with `Attachment`, and dividers or system notes with `Marker`.
+- **Collapsible process blocks.** Keep `Reasoning`, `Tool`, `Task`, `Plan`, `Queue`, and `Sources` compact with clear status indicators and persistent expand/collapse triggers.
+- **Streaming shimmer.** `Shimmer` reuses `@keyframes mapseek-ai-shimmer` from `registry/theme/registry.json` and keeps `motion-safe` and `forced-colors` fallbacks.
 
 ## Do's and Don'ts
 
 ### Do
 
 - Use semantic theme tokens and existing primitive variants before adding local styles.
-- Keep neighboring controls aligned to one established height and preserve the 4px spacing rhythm.
-- Use green only for primary action, current focus, selection, and high-value progress.
-- Pair state color with text, an icon, a border, progress, or another structural change.
-- Verify light mode, dark mode, keyboard navigation, RTL, narrow widths, overflow, reduced motion, and loading/empty/error states.
-- Update the theme, this document, bilingual documentation, and the relevant showcase together when a public visual contract changes.
+- Align neighboring controls to one height and keep the 4px spacing grid.
+- Reserve green for primary actions, keyboard focus, persistent selection, and high-value progress.
+- Pair state color with text, an icon, a border, progress, or another structural indicator.
+- Verify light mode, dark mode, keyboard navigation, RTL, narrow widths, overflow, reduced motion, and loading, empty, and error states.
+- Update the theme, this document, bilingual docs, and the relevant showcase together when a visual contract changes.
 
 ### Don't
 
-- Do not introduce marketing-page whitespace, hero typography, gradients, glassmorphism, or decorative blur.
-- Do not use large consumer-style corner radii (`>= 12px`) on controls, cards, panels, dialogs, menus, or fields; always drive radii through the `--radius` token scale.
-- Avoid heavy blurred drop shadows, colored glows, or stacked shadows across nested containers; restrained decorative shadows must remain secondary to 1px borders.
-- Do not use primary green for unrelated categories, every chart series, or passive ornament.
+- Do not add marketing whitespace, display hero type, gradients, glassmorphism, or decorative blur.
+- Do not use large corner radii (`>= 12px`) on controls, cards, panels, dialogs, menus, or fields. Drive radii through the `--radius` scale.
+- Do not use heavy blurred drop shadows, colored glows, or stacked shadows on nested containers. Keep shadows secondary to 1px borders.
+- Do not use primary green for unrelated categories, every chart series, or decoration.
 - Do not copy color literals into components when a semantic token exists.
-- Do not hide essential actions behind an unlabeled icon, hover-only treatment, or color-only affordance.
-- Do not duplicate primitive behavior or embed non-injectable product copy and network behavior inside domain blocks.
+- Do not hide required actions behind unlabeled icons, hover-only reveals, or color-only indicators.
+- Do not duplicate primitive behavior or embed hardcoded product copy and network calls inside domain blocks.

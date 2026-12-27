@@ -361,8 +361,12 @@ async function closeWithButtonAndAssertFocus(
   await expect(trigger).toBeFocused()
 }
 
+function isChinesePath(path: string): boolean {
+  return path === "/zh-CN" || path.startsWith("/zh-CN/")
+}
+
 function localizedDiscardStatus(path: string): string {
-  return path.startsWith("/en/") ? "Discarded changes" : "已放弃修改"
+  return isChinesePath(path) ? "已放弃修改" : "Discarded changes"
 }
 
 async function runDialogCase(baseUrl: string, browserChannel?: string) {
@@ -379,7 +383,7 @@ async function runDialogCase(baseUrl: string, browserChannel?: string) {
       })
     ).newPage()
 
-    for (const path of ["/components/dialog", "/en/components/dialog"] as const) {
+    for (const path of ["/components/dialog", "/zh-CN/components/dialog"] as const) {
       for (const theme of ["light", "dark"] as const) {
         await page.goto(withDocsBasePath(path))
         await setDocsTheme(page, theme)
@@ -551,35 +555,35 @@ async function assertLayerPanelPilot(page: Page, path: string): Promise<void> {
   const panel = demo.locator('[data-slot="layer-panel"]')
   await panel
     .getByRole("button", {
-      name: path.startsWith("/en/") ? "Collapse layer panel" : "收起图层面板",
+      name: isChinesePath(path) ? "收起图层面板" : "Collapse layer panel",
     })
     .click()
   await expect(panel).toHaveAttribute("data-collapsed", "true")
   await panel
     .getByRole("button", {
-      name: path.startsWith("/en/") ? "Expand layer panel" : "展开图层面板",
+      name: isChinesePath(path) ? "展开图层面板" : "Expand layer panel",
     })
     .click()
   await expect(panel).not.toHaveAttribute("data-collapsed", "true")
 
   const search = panel.getByRole("searchbox", {
-    name: path.startsWith("/en/") ? "Search layers" : "搜索图层",
+    name: isChinesePath(path) ? "搜索图层" : "Search layers",
   })
-  await search.fill(path.startsWith("/en/") ? "road" : "道路")
+  await search.fill(isChinesePath(path) ? "道路" : "road")
   await expect(
-    panel.getByText(path.startsWith("/en/") ? "Road centerlines" : "道路中心线"),
+    panel.getByText(isChinesePath(path) ? "道路中心线" : "Road centerlines"),
   ).toBeVisible()
-  await expect(panel.getByText(path.startsWith("/en/") ? "Land use" : "用地分类")).toHaveCount(0)
+  await expect(panel.getByText(isChinesePath(path) ? "用地分类" : "Land use")).toHaveCount(0)
   await search.fill("")
 
   await activateByKeyboard(
     panel.getByRole("button", {
-      name: path.startsWith("/en/") ? "Hide layer Road centerlines" : "隐藏图层 道路中心线",
+      name: isChinesePath(path) ? "隐藏图层 道路中心线" : "Hide layer Road centerlines",
     }),
   )
   await expect(
     panel.getByRole("button", {
-      name: path.startsWith("/en/") ? "Show layer Road centerlines" : "显示图层 道路中心线",
+      name: isChinesePath(path) ? "显示图层 道路中心线" : "Show layer Road centerlines",
     }),
   ).toBeVisible()
   await assertLayerPanelDemoFits(demo, `${path} interactive LayerPanel`)
@@ -604,7 +608,7 @@ async function runPilotsCase(baseUrl: string, browserChannel?: string): Promise<
         })
       ).newPage()
       try {
-        for (const path of ["/components/button", "/en/components/button"] as const) {
+        for (const path of ["/components/button", "/zh-CN/components/button"] as const) {
           for (const theme of ["light", "dark"] as const) {
             await page.goto(withDocsBasePath(path))
             await setDocsTheme(page, theme)
@@ -612,7 +616,7 @@ async function runPilotsCase(baseUrl: string, browserChannel?: string): Promise<
           }
         }
 
-        for (const path of ["/components/dialog", "/en/components/dialog"] as const) {
+        for (const path of ["/components/dialog", "/zh-CN/components/dialog"] as const) {
           for (const theme of ["light", "dark"] as const) {
             await page.goto(withDocsBasePath(path))
             await setDocsTheme(page, theme)
@@ -620,7 +624,7 @@ async function runPilotsCase(baseUrl: string, browserChannel?: string): Promise<
           }
         }
 
-        for (const path of ["/blocks/layer-panel", "/en/blocks/layer-panel"] as const) {
+        for (const path of ["/blocks/layer-panel", "/zh-CN/blocks/layer-panel"] as const) {
           for (const theme of ["light", "dark"] as const) {
             await page.goto(withDocsBasePath(path))
             await setDocsTheme(page, theme)
@@ -654,16 +658,16 @@ async function assertLocalizedIndexFilter(
 
 async function assertLocaleDropdownPreservesPath(page: Page, path: string): Promise<void> {
   await page.goto(withDocsBasePath(path))
-  const localeDropdown = page.getByRole("button", { name: "简体中文", exact: true })
+  const localeDropdown = page.getByRole("button", { name: "English", exact: true })
   await expect(localeDropdown).toBeVisible()
   await localeDropdown.click()
 
-  const englishLink = page.getByRole("menuitem", { name: "English", exact: true })
-  await expect(englishLink).toBeVisible()
-  await englishLink.click()
-  await expect(page).toHaveURL(new RegExp(`${escapeRegExp(withDocsBasePath(`/en${path}`))}/?$`))
+  const chineseLink = page.getByRole("menuitem", { name: "简体中文", exact: true })
+  await expect(chineseLink).toBeVisible()
+  await chineseLink.click()
+  await expect(page).toHaveURL(new RegExp(`${escapeRegExp(withDocsBasePath(`/zh-CN${path}`))}/?$`))
   await expect(
-    page.getByRole("heading", { level: 1, name: "Install Mapseek UI", exact: true }),
+    page.getByRole("heading", { level: 1, name: "安装 Mapseek UI", exact: true }),
   ).toBeVisible()
 }
 
@@ -682,12 +686,12 @@ async function runOnboardingCase(baseUrl: string, browserChannel?: string): Prom
     ).newPage()
 
     await page.goto(withDocsBasePath("/"))
-    await page.getByRole("link", { name: "安装", exact: true }).click()
+    await page.getByRole("link", { name: "Installation", exact: true }).first().click()
     await expect(
-      page.getByRole("heading", { level: 1, name: "安装 Mapseek UI", exact: true }),
+      page.getByRole("heading", { level: 1, name: "Install Mapseek UI", exact: true }),
     ).toBeVisible()
     const article = page.getByRole("article")
-    await expect(article.getByRole("link", { name: "主题", exact: true })).toHaveAttribute(
+    await expect(article.getByRole("link", { name: "Theming", exact: true })).toHaveAttribute(
       "href",
       withDocsBasePath("/getting-started/theming/"),
     )
@@ -696,22 +700,17 @@ async function runOnboardingCase(baseUrl: string, browserChannel?: string): Prom
       withDocsBasePath("/getting-started/registry/"),
     )
 
-    await assertLocalizedIndexFilter(page, "/components", "搜索组件", "Button", "button", "dialog")
     await assertLocalizedIndexFilter(
       page,
-      "/en/components",
+      "/components",
       "Search components",
       "Button",
       "button",
+      "dialog",
     )
-    await assertLocalizedIndexFilter(page, "/blocks", "搜索区块", "LayerPanel", "layer-panel")
-    await assertLocalizedIndexFilter(
-      page,
-      "/en/blocks",
-      "Search blocks",
-      "LayerPanel",
-      "layer-panel",
-    )
+    await assertLocalizedIndexFilter(page, "/zh-CN/components", "搜索组件", "Button", "button")
+    await assertLocalizedIndexFilter(page, "/blocks", "Search blocks", "LayerPanel", "layer-panel")
+    await assertLocalizedIndexFilter(page, "/zh-CN/blocks", "搜索区块", "LayerPanel", "layer-panel")
     await assertLocaleDropdownPreservesPath(page, "/getting-started/installation")
   } finally {
     await browser.close()
@@ -1389,7 +1388,7 @@ export async function assertPrimitiveInteraction(
 }
 
 function localized(path: string, zh: string, en: string): string {
-  return path.startsWith("/en/") ? en : zh
+  return isChinesePath(path) ? zh : en
 }
 
 const registryWidgetSentinels = [
@@ -1399,7 +1398,7 @@ const registryWidgetSentinels = [
 
 async function assertInstallWidget(page: Page, path: string): Promise<void> {
   const article = page.getByRole("article")
-  const isEnglish = path.startsWith("/en/")
+  const isEnglish = !isChinesePath(path)
   const copyName = isEnglish ? "Copy install command" : "复制安装命令"
   const otherCopyName = isEnglish ? "复制安装命令" : "Copy install command"
 
@@ -1429,7 +1428,7 @@ async function assertLocalizedSentinelLabels(
   sentinels: readonly { readonly zh: string; readonly en: string }[],
 ): Promise<void> {
   const article = page.getByRole("article")
-  const isEnglish = path.startsWith("/en/")
+  const isEnglish = !isChinesePath(path)
 
   for (const sentinel of sentinels) {
     await expect(
@@ -1677,7 +1676,7 @@ export async function assertBlockInteraction(
       .first()
     const collapseIcon = collapseButton.locator("svg")
 
-    if (path.startsWith("/en/")) {
+    if (!isChinesePath(path)) {
       await mapSearch.evaluate((element) => {
         const mapSearchElement = element as HTMLElement
         mapSearchElement.style.width = "17.5rem"
@@ -2592,7 +2591,10 @@ async function runPrimitiveCategoryCase(
         for (const primitive of only
           ? primitivePages.filter((name) => only.includes(name))
           : primitivePages) {
-          for (const path of [`/components/${primitive}`, `/en/components/${primitive}`] as const) {
+          for (const path of [
+            `/components/${primitive}`,
+            `/zh-CN/components/${primitive}`,
+          ] as const) {
             for (const theme of ["light", "dark"] as const) {
               await page.goto(withDocsBasePath(path))
               await setDocsTheme(page, theme)
@@ -2640,7 +2642,7 @@ async function runBlockCategoryCase(
         for (const block of only
           ? blockPages.filter((entry) => only.includes(entry.name))
           : blockPages) {
-          for (const path of [`/blocks/${block.name}`, `/en/blocks/${block.name}`] as const) {
+          for (const path of [`/blocks/${block.name}`, `/zh-CN/blocks/${block.name}`] as const) {
             for (const theme of ["light", "dark"] as const) {
               await page.goto(withDocsBasePath(path))
               await setDocsTheme(page, theme)

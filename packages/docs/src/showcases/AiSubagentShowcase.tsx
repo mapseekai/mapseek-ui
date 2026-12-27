@@ -23,7 +23,7 @@ const steps = [
   },
 ]
 
-export function AiSubagentOverviewDemo({ locale = "zh-CN" }: LocalizedDemoProps) {
+export function AiSubagentOverviewDemo({ locale = "en" }: LocalizedDemoProps) {
   const copy =
     locale === "zh-CN"
       ? {

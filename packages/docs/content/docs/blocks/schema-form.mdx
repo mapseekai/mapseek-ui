@@ -9,14 +9,13 @@ showcase: schema-form
 import { ShowcaseDemo } from "@/components/ShowcaseDemo"
 import { RegistryInstall } from "@/components/RegistryItem"
 
+SchemaForm is a schema-driven form body for number, text, select, and multiselect fields. The caller converts domain fields into those primitive types and owns values, validation, and submission.
 
-SchemaForm 是 schema 驱动的表单主体，支持 number、text、select 和 multiselect 四种字段。调用方负责把领域字段转换为这些基础类型，并保存、校验和提交 values。
-
-## 安装
+## Installation
 
 <RegistryInstall registryName="schema-form" />
 
-## 导入
+## Import
 
 ```tsx
 import {
@@ -31,26 +30,26 @@ import {
 } from "@/components/blocks/schema-form"
 ```
 
-## Schema 驱动表单
+## Schema-driven form
 
-<ShowcaseDemo registryName="schema-form" title="Schema 驱动表单" description="示例保留 number、text、select、multiselect、必填校验、最小选择数量、空选项提示和 values 输出。" minHeight={680} />
+<ShowcaseDemo registryName="schema-form" title="Schema-driven form" description="Shows number, text, select, multiselect, required validation, minimum selection count, empty option hints, and values output." minHeight={680} />
 
-## 用法
+## Usage
 
-`values` 是当前受控值来源；用 `seedSchemaFormValues(fields)` 只在初始化或重置时生成它。把 `fields`、`values`、`onChange` 传给 `SchemaForm`，提交按钮通常读取 `isSchemaFormValid(fields, values)` 来决定是否可运行。
+`values` is the current controlled source. Use `seedSchemaFormValues(fields)` only to initialize or reset it. Pass `fields`, `values`, and `onChange` to `SchemaForm`. Submit buttons usually read `isSchemaFormValid(fields, values)` to decide whether the operation can run.
 
-## 公开导出与 Props
+## Public exports and props
 
-导出 `SchemaForm`、`seedSchemaFormValues`、`isSchemaFormValid`、`SchemaFormField`、`SchemaFormLabels`、`SchemaFormOption`、`SchemaFormProps`、`SCHEMA_FORM_LABELS_EN` 和 `SCHEMA_FORM_LABELS_ZH_CN`。关键 props 是 `fields`、`values`、`onChange`、`errors`、`labels`、`idPrefix` 和 `className`。
+Exports include `SchemaForm`, `seedSchemaFormValues`, `isSchemaFormValid`, `SchemaFormField`, `SchemaFormLabels`, `SchemaFormOption`, `SchemaFormProps`, `SCHEMA_FORM_LABELS_EN`, and `SCHEMA_FORM_LABELS_ZH_CN`. Key props are `fields`, `values`, `onChange`, `errors`, `labels`, `idPrefix`, and `className`.
 
-字段可指定 `name`、`autoComplete` 和 text 字段的 `spellCheck`；未指定的 name 使用字段 key，number/text 默认 `autoComplete="off"`。`errors` 是调用方拥有的、按字段 key 索引的本地化错误文本，`SchemaFormLabels` 是可注入的 `labels` 契约，`SCHEMA_FORM_LABELS_EN` 和 `SCHEMA_FORM_LABELS_ZH_CN` 分别是可直接使用的英文和简体中文默认标签集，其中 `labels.emptyOptions` 提供全局空选项回退文案。
+Fields can specify `name`, `autoComplete`, and text `spellCheck`. An omitted name uses the field key, while number/text default to `autoComplete="off"`. `errors` is caller-owned localized error text by field key. `SchemaFormLabels` is the injectable `labels` contract, while `SCHEMA_FORM_LABELS_EN` and `SCHEMA_FORM_LABELS_ZH_CN` are ready-to-use English and Simplified Chinese defaults. `labels.emptyOptions` provides the global empty-option fallback copy.
 
-## 状态与校验
+## States and validation
 
-组件不保存业务状态。number 值必须是有限数值，并校验 `min`/`max`；multiselect 在定义 `min` 时校验最小选择数，即使字段不是必填。select 和 multiselect 的空 options 使用 `field.emptyHint`，未提供时回退到 `labels.emptyOptions`。
+The component stores no business state. Number values must be finite and honor `min`/`max`. Multiselect honors `min` even when the field is optional. Empty select and multiselect options use `field.emptyHint`, falling back to `labels.emptyOptions`.
 
-`seedSchemaFormValues` 会填充字段默认值，方便重置；之后的外部 values 更新会立即反映到受控控件。每个实例生成独立的字段 id，`idPrefix` 仅用于调用方需要稳定前缀的场景。
+`seedSchemaFormValues` fills field defaults for reset. Subsequent external value updates immediately render in the controlled controls. Every instance generates unique field IDs, while `idPrefix` is available when callers need a stable prefix.
 
-## 无障碍
+## Accessibility
 
-每个字段都有与控件关联的 Label。required 会显示星号并设置原生或 ARIA 必填语义；有 `errors` 时，控件会标记为无效并关联带 `role="alert"` 的字段错误。调用方负责生成本地化错误，并可在提交区域补充错误汇总。
+Every field has a Label associated with its control. `required` renders an asterisk and native or ARIA required semantics. `errors` marks the control invalid and links it to a field error with `role="alert"`. Callers own localized errors and can add an error summary near submission.

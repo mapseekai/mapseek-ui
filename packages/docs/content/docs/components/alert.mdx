@@ -9,27 +9,26 @@ showcase: alert
 import { ShowcaseDemo } from "@/components/ShowcaseDemo"
 import { RegistryInstall } from "@/components/RegistryItem"
 
+Alert presents an inline status, validation result, or error that needs immediate attention. It standardizes the layout for an icon, title, description, and optional action instead of making each business component rebuild a callout.
 
-Alert 用于页面内需要立即说明的状态、校验结果或错误提示。它统一图标、标题、说明和可选操作的布局，避免业务组件重复拼接提示框样式。
-
-## 安装
+## Installation
 
 <RegistryInstall registryName="alert" />
 
-## 导入
+## Import
 
 ```tsx
 import { Alert, AlertAction, AlertDescription, AlertTitle } from "@/components/ui/alert"
 ```
 
-## 状态提示
+## Status alerts
 
-<ShowcaseDemo registryName="alert" demo="overview" title="默认与危险状态" description="展示成功校验和可恢复错误两种提示。" minHeight={260} />
+<ShowcaseDemo registryName="alert" demo="overview" title="Default and destructive states" description="Shows a successful validation result and a recoverable error." minHeight={260} />
 
-## 导出
+## Exports
 
-`Alert` 是根容器，`AlertTitle` 与 `AlertDescription` 提供结构化文案，`AlertAction` 放置恢复操作。`variant` 支持 `default`、`info`、`success`、`warning` 和 `destructive`。
+`Alert` is the root, `AlertTitle` and `AlertDescription` structure its copy, and `AlertAction` contains a recovery action. `variant` supports `default`, `info`, `success`, `warning`, and `destructive`.
 
-## 无障碍
+## Accessibility
 
-组件默认带有 `role="alert"`，适合需要即时宣布的动态结果。静态说明若不需要打断屏幕阅读器，应根据场景覆盖为更温和的语义。提示不能只依赖颜色，文案应说明状态及下一步。
+The component uses `role="alert"` by default for dynamic results that need immediate announcement. Override it with a less disruptive semantic role for static guidance when appropriate. Never communicate status through color alone. Explain the state and the next step in text.

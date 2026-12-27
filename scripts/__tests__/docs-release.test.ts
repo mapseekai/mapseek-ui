@@ -3,9 +3,9 @@ import { expect, it } from "vitest"
 
 const releaseArtifacts = [
   "packages/docs/out/index.html",
-  "packages/docs/out/en/index.html",
+  "packages/docs/out/zh-CN/index.html",
   "packages/docs/out/components/button/index.html",
-  "packages/docs/out/en/components/button/index.html",
+  "packages/docs/out/zh-CN/components/button/index.html",
   "packages/docs/out/r/registry.json",
   "packages/docs/out/r/button.json",
   "public/r/registry.json",

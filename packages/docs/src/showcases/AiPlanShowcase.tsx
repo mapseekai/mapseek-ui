@@ -12,7 +12,7 @@ import {
 import { Button } from "@/registry/ui/button"
 import type { LocalizedDemoProps } from "./types"
 
-export function AiPlanOverviewDemo({ locale = "zh-CN" }: LocalizedDemoProps) {
+export function AiPlanOverviewDemo({ locale = "en" }: LocalizedDemoProps) {
   const [isStreaming, setIsStreaming] = useState(false)
   const copy =
     locale === "zh-CN"

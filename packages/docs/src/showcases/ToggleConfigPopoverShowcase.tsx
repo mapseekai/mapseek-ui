@@ -45,7 +45,7 @@ const toggleTargets: Array<{
   { key: "edge", Icon: IconLine },
 ]
 
-export function ToggleConfigPopoverDemo({ locale = "zh-CN" }: LocalizedDemoProps) {
+export function ToggleConfigPopoverDemo({ locale = "en" }: LocalizedDemoProps) {
   const demoLabels = labels[locale]
   const [enabled, setEnabled] = useState(true)
   const [threshold, setThreshold] = useState(8)

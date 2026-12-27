@@ -77,23 +77,23 @@ describe("parseDocSource", () => {
 it("collects markdown docs by locale-independent relative path", async () => {
   await writeFixture("components/button.mdx", doc())
   await writeFixture(
-    "components/button.en.mdx",
-    doc().replace("title: Button", "title: Button (en)"),
+    "components/button.zh-CN.mdx",
+    doc().replace("title: Button", "title: Button (zh)"),
   )
   await writeFixture("components/button.txt", doc().replace("title: Button", "title: Ignored"))
 
-  const zhDocs = await collectDocs(fixtureRoot)
-  const enDocs = await collectDocs(fixtureRoot, "en")
+  const enDocs = await collectDocs(fixtureRoot)
+  const zhDocs = await collectDocs(fixtureRoot, "zh")
 
-  expect(zhDocs.get("components/button")).toMatchObject({
+  expect(enDocs.get("components/button")).toMatchObject({
     relativePath: "components/button.mdx",
     metadata: { title: "Button" },
   })
-  expect(enDocs.get("components/button")).toMatchObject({
-    relativePath: "components/button.en.mdx",
-    metadata: { title: "Button (en)" },
+  expect(zhDocs.get("components/button")).toMatchObject({
+    relativePath: "components/button.zh-CN.mdx",
+    metadata: { title: "Button (zh)" },
   })
-  expect(zhDocs.has("components/ignored")).toBe(false)
+  expect(enDocs.has("components/ignored")).toBe(false)
 })
 
 it("keeps Task9A primitive coverage in the shared required docs manifest", () => {

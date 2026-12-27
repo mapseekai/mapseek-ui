@@ -48,7 +48,7 @@ function guideDoc(): string {
 
 async function writeLocalizedDocs(source = doc()): Promise<void> {
   await writeFixture("content/docs/components/button.mdx", source)
-  await writeFixture("content/docs/components/button.en.mdx", source)
+  await writeFixture("content/docs/components/button.zh-CN.mdx", source)
 }
 
 async function writeShowcaseCatalog(names: readonly string[]): Promise<void> {
@@ -95,20 +95,20 @@ it("reports docs whose Showcase metadata does not match the registry name", asyn
 
 it("reports missing localized docs for published registry items", async () => {
   await writeFixture("content/docs/intro.mdx", guideDoc())
-  await writeFixture("content/docs/intro.en.mdx", guideDoc())
+  await writeFixture("content/docs/intro.zh-CN.mdx", guideDoc())
   await writeShowcaseCatalog(["button"])
 
   expect(await validateExampleCoverage(fixtureRoot, catalog)).toContainEqual({
     code: "registry-doc-count",
     item: "button",
-    detail: "zh",
+    detail: "en",
   })
 })
 
 it("allows guide pages to declare that they have no Showcase", async () => {
   await writeLocalizedDocs()
   await writeFixture("content/docs/intro.mdx", guideDoc())
-  await writeFixture("content/docs/intro.en.mdx", guideDoc())
+  await writeFixture("content/docs/intro.zh-CN.mdx", guideDoc())
   await writeShowcaseCatalog(["button"])
 
   expect(await validateExampleCoverage(fixtureRoot, catalog)).toEqual([])
@@ -169,7 +169,7 @@ it("prints Showcase coverage failures and exits non-zero from the CLI", async ()
       }),
       JSON.stringify({
         code: "missing-showcase",
-        item: "components/button.en.mdx",
+        item: "components/button.zh-CN.mdx",
         detail: "button",
       }),
     ])

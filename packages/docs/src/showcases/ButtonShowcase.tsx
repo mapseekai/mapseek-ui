@@ -18,7 +18,7 @@ const basicLabels = {
   },
 } as const
 
-export function ButtonBasicDemo({ locale = "zh-CN" }: LocalizedDemoProps) {
+export function ButtonBasicDemo({ locale = "en" }: LocalizedDemoProps) {
   const [presses, setPresses] = useState(0)
   const demoLabels = basicLabels[locale]
 
@@ -57,7 +57,7 @@ const sizesLabels = {
   en: { xSmall: "XSmall", small: "Small", default: "Default", large: "Large" },
 } as const
 
-export function ButtonSizesDemo({ locale = "zh-CN" }: LocalizedDemoProps) {
+export function ButtonSizesDemo({ locale = "en" }: LocalizedDemoProps) {
   const demoLabels = sizesLabels[locale]
 
   return (
@@ -97,7 +97,7 @@ const variantsLabels = {
   },
 } as const
 
-export function ButtonVariantsDemo({ locale = "zh-CN" }: LocalizedDemoProps) {
+export function ButtonVariantsDemo({ locale = "en" }: LocalizedDemoProps) {
   const demoLabels = variantsLabels[locale]
 
   return (

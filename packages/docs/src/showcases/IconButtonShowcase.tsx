@@ -40,7 +40,7 @@ const labels = {
   },
 }
 
-export function IconButtonOverviewDemo({ locale = "zh-CN" }: LocalizedDemoProps) {
+export function IconButtonOverviewDemo({ locale = "en" }: LocalizedDemoProps) {
   const demoLabels = labels[locale]
 
   return (

@@ -37,7 +37,7 @@ const labels = {
   },
 } as const
 
-export function JsonEditorDemo({ locale = "zh-CN" }: LocalizedDemoProps) {
+export function JsonEditorDemo({ locale = "en" }: LocalizedDemoProps) {
   const demoLabels = labels[locale]
   const [value, setValue] = useState<unknown>(sample)
   const [theme, setTheme] = useState<DemoTheme>("app")

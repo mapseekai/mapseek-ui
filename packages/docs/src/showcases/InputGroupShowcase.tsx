@@ -28,7 +28,7 @@ const labels = {
   },
 } as const
 
-export function InputGroupOverviewDemo({ locale = "zh-CN" }: LocalizedDemoProps) {
+export function InputGroupOverviewDemo({ locale = "en" }: LocalizedDemoProps) {
   const demoLabels = labels[locale]
 
   return (

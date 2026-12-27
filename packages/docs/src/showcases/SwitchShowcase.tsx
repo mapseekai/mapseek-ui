@@ -21,7 +21,7 @@ const labels = {
   },
 } as const
 
-export function SwitchOverviewDemo({ locale = "zh-CN" }: LocalizedDemoProps) {
+export function SwitchOverviewDemo({ locale = "en" }: LocalizedDemoProps) {
   const demoLabels = labels[locale]
 
   return (

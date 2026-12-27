@@ -9,14 +9,13 @@ showcase: select
 import { ShowcaseDemo } from "@/components/ShowcaseDemo"
 import { RegistryInstall } from "@/components/RegistryItem"
 
+Select is a finite single-value picker for CRS, formats, and modes. It is built on Base UI Select and maps item labels back into the trigger value.
 
-Select 用于有限选项的单值选择，例如 CRS、格式和模式。它基于 Base UI Select，并把 item label 映射到 trigger value。
-
-## 安装
+## Installation
 
 <RegistryInstall registryName="select" />
 
-## 导入
+## Import
 
 ```tsx
 import {
@@ -28,20 +27,20 @@ import {
 } from "@/components/ui/select"
 ```
 
-## 用法
+## Usage
 
-<ShowcaseDemo registryName="select" demo="overview" title="选择器状态" description="覆盖受控选择、预选值、四档尺寸、两种宽度和 disabled。" minHeight={720} />
+<ShowcaseDemo registryName="select" demo="overview" title="Select states" description="Covers controlled selection, preselected value, all four sizes, both width modes, and disabled." minHeight={720} />
 
-## 导出
+## Exports
 
-`select.tsx` 按标准组合方式导出 `Select`、`SelectTrigger`、`SelectValue`、`SelectContent`、`SelectGroup`、`SelectLabel`、`SelectItem`、`SelectSeparator` 和滚动按钮。状态属性放在根组件，尺寸和无障碍属性放在 trigger。
+`select.tsx` follows the standard composition API and exports `Select`, `SelectTrigger`, `SelectValue`, `SelectContent`, `SelectGroup`, `SelectLabel`, `SelectItem`, `SelectSeparator`, and the scroll buttons. State props belong on the root. Sizing and accessible labels belong on the trigger.
 
-## 状态
+## States
 
-受控值使用 `value/onValueChange`；静态默认值使用 `defaultValue`。`SelectTrigger` 支持 `xs`、`sm`、`default` 和 `lg` 四档高度，展开框中的每个 item 会与对应 trigger 等高。trigger 默认使用 `width="fixed"` 保持固定宽度；使用 `width="content"` 时，外部宽度会跟随当前选中内容变化。鼠标打开且有已选项时，展开框默认将该项与 trigger 对齐；传入 `alignItemWithTrigger={false}` 可固定显示在 trigger 下方，空间不足时由 Base UI 自动回退。展开框始终根据最长选项自适应宽度；根组件的 `disabled` 阻止打开列表。
+Use `value/onValueChange` for controlled state and `defaultValue` for static defaults. `SelectTrigger` supports `xs`, `sm`, `default`, and `lg` heights, and every item in the popup matches its trigger height. The trigger defaults to `width="fixed"`. Use `width="content"` to make its external width follow the selected value. When opened with a mouse and a value is selected, the popup aligns that item with the trigger by default. Pass `alignItemWithTrigger={false}` to keep it below the trigger, with Base UI falling back automatically when space is limited. The popup always grows to the longest option. Root-level `disabled` prevents opening the list.
 
-## 无障碍
+## Accessibility
 
-为无可见 label 的 select 提供 `aria-label`。键盘用户应能通过 Enter/Space 打开、方向键移动、Enter 选择、Escape 关闭。
+Selects without visible labels need `aria-label`. Keyboard users should be able to open with Enter/Space, move with arrow keys, choose with Enter, and close with Escape.
 
-长列表的滚动按钮提供 `select-scroll-up-button` 和 `select-scroll-down-button` 两个 `data-slot`。`Select` 默认保留 `modal={false}`。
+Long lists expose the `select-scroll-up-button` and `select-scroll-down-button` slots. `Select` still defaults to `modal={false}`.

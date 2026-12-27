@@ -17,7 +17,7 @@ const labels = {
   },
 } as const
 
-export function SliderOverviewDemo({ locale = "zh-CN" }: LocalizedDemoProps) {
+export function SliderOverviewDemo({ locale = "en" }: LocalizedDemoProps) {
   const demoLabels = labels[locale]
   const [single, setSingle] = useState<number>(75)
   const [range, setRange] = useState<[number, number]>([25, 75])

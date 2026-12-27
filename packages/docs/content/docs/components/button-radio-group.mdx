@@ -9,33 +9,33 @@ showcase: button-radio-group
 import { ShowcaseDemo } from "@/components/ShowcaseDemo"
 import { RegistryInstall } from "@/components/RegistryItem"
 
-Button Radio Group 是紧密连接的单选按钮组。它保留 Base UI 的 Radio Group 键盘、焦点和表单语义，支持图标、四档高度，并能在空间不足时自动换行。
+Button Radio Group presents a radio group as a connected segmented control. It retains Base UI keyboard, focus, and form semantics, supports icons and four heights, and wraps options when horizontal space runs out.
 
-## 安装
+## Installation
 
 <RegistryInstall registryName="button-radio-group" />
 
-## 导入
+## Import
 
 ```tsx
 import { ButtonRadioGroup, ButtonRadioGroupItem } from "@/components/ui/button-radio-group"
 ```
 
-## 用法
+## Usage
 
-<ShowcaseDemo registryName="button-radio-group" demo="overview" title="动态选项、图标、选中态与四档尺寸" description="展示图标加文字和仅图标选项，对比 Default 深色实底与 Soft 浅色选中态，并展示四档高度。" minHeight={940} />
+<ShowcaseDemo registryName="button-radio-group" demo="overview" title="Dynamic options, icons, selected states, and four sizes" description="Show icon-and-label and icon-only options, compare the solid Default and tinted Soft selected states, and show all four heights." minHeight={940} />
 
 ```tsx
-<ButtonRadioGroup size="sm" variant="soft" defaultValue="layer-1" aria-label="选择活动图层">
-  <ButtonRadioGroupItem value="layer-1" icon={<IconStack2 />}>图层 1</ButtonRadioGroupItem>
-  <ButtonRadioGroupItem value="layer-2">图层 2</ButtonRadioGroupItem>
+<ButtonRadioGroup size="sm" variant="soft" defaultValue="layer-1" aria-label="Choose an active layer">
+  <ButtonRadioGroupItem value="layer-1" icon={<IconStack2 />}>Layer 1</ButtonRadioGroupItem>
+  <ButtonRadioGroupItem value="layer-2">Layer 2</ButtonRadioGroupItem>
 </ButtonRadioGroup>
 ```
 
-## 行为
+## Behavior
 
-`ButtonRadioGroupItem` 的 `icon` 可与现有 `variant`、`size` 和状态组合使用，图标会自动跟随尺寸缩放。`variant` 支持深色实底的 `default` 和使用项目统一 `selection-bg` 选中背景的 `soft`；`soft` 与 ToggleGroup、FilterPanel、Table 等组件共享选中态颜色。`size` 支持 `xs`、`sm`、`default`、`lg`，高度依次为 24px、28px、32px、36px，未设置时使用 32px 的 `default`。组件默认设置 `required`；请传入 `defaultValue` 或受控的 `value` 以提供初始选择。
+The `ButtonRadioGroupItem` `icon` prop composes with every existing `variant`, `size`, and state, and scales the icon with the group size. `variant` accepts a solid `default` selected state or a `soft` state using the shared `selection-bg` token. The soft treatment matches selected states in ToggleGroup, FilterPanel, and Table. `size` accepts `xs`, `sm`, `default`, or `lg`, mapping to 24px, 28px, 32px, and 36px heights. It defaults to the 32px `default` size. The component sets `required` by default. Pass `defaultValue` or a controlled `value` to provide an initial selection.
 
-## 无障碍
+## Accessibility
 
-为 `ButtonRadioGroup` 提供 `aria-label` 或 `aria-labelledby`。仅显示图标的 `ButtonRadioGroupItem` 还必须提供描述该选项的 `aria-label`；传入的图标本身按装饰元素处理。`ButtonRadioGroupItem` 保持 radio 角色，支持方向键导航，且再次点击当前项不会取消选择。
+Give `ButtonRadioGroup` an `aria-label` or `aria-labelledby`. An icon-only `ButtonRadioGroupItem` also needs an `aria-label` describing the option. The supplied icon is treated as decorative. `ButtonRadioGroupItem` keeps the radio role and arrow-key navigation. Clicking the selected item again does not clear it.

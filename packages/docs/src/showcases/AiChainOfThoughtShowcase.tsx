@@ -9,7 +9,7 @@ import {
 } from "@/registry/ai-elements/chain-of-thought"
 import type { LocalizedDemoProps } from "./types"
 
-export function AiChainOfThoughtOverviewDemo({ locale = "zh-CN" }: LocalizedDemoProps) {
+export function AiChainOfThoughtOverviewDemo({ locale = "en" }: LocalizedDemoProps) {
   const copy =
     locale === "zh-CN"
       ? {

@@ -32,7 +32,7 @@ const labels = {
   },
 } as const
 
-export function AccordionOverviewDemo({ locale = "zh-CN" }: LocalizedDemoProps) {
+export function AccordionOverviewDemo({ locale = "en" }: LocalizedDemoProps) {
   const demoLabels = labels[locale]
   return (
     <div className="grid w-full max-w-lg gap-8">

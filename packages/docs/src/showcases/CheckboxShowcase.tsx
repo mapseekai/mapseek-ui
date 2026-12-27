@@ -30,7 +30,7 @@ const labels = {
   },
 } as const
 
-export function CheckboxOverviewDemo({ locale = "zh-CN" }: LocalizedDemoProps) {
+export function CheckboxOverviewDemo({ locale = "en" }: LocalizedDemoProps) {
   const demoLabels = labels[locale]
   const [checked, setChecked] = useState(true)
 

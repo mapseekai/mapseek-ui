@@ -18,20 +18,20 @@ function normalize(pathname: string): string {
 
 export function LocaleSwitcher() {
   const pathname = normalize(usePathname() ?? "/")
-  const isEnglish = pathname === "/en" || pathname.startsWith("/en/")
-  const zhPath = isEnglish ? pathname.replace(/^\/en/, "") || "/" : pathname
-  const enPath = isEnglish ? pathname : `/en${pathname === "/" ? "" : pathname}`
+  const isChinese = pathname === "/zh-CN" || pathname.startsWith("/zh-CN/")
+  const enPath = isChinese ? pathname.replace(/^\/zh-CN/, "") || "/" : pathname
+  const zhPath = isChinese ? pathname : `/zh-CN${pathname === "/" ? "" : pathname}`
 
   return (
     <DropdownMenu>
       <DropdownMenuTrigger render={<Button variant="ghost" size="sm" tone="muted" />}>
-        {isEnglish ? "English" : "简体中文"}
+        {isChinese ? "简体中文" : "English"}
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end" className="min-w-28">
-        {isEnglish ? (
-          <DropdownMenuItem render={<a href={`${basePath}${zhPath}`} />}>简体中文</DropdownMenuItem>
-        ) : (
+        {isChinese ? (
           <DropdownMenuItem render={<a href={`${basePath}${enPath}`} />}>English</DropdownMenuItem>
+        ) : (
+          <DropdownMenuItem render={<a href={`${basePath}${zhPath}`} />}>简体中文</DropdownMenuItem>
         )}
       </DropdownMenuContent>
     </DropdownMenu>

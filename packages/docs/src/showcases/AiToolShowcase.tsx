@@ -1,7 +1,7 @@
 import { Tool, ToolContent, ToolHeader, ToolOutput } from "@/registry/ai-elements/tool"
 import type { LocalizedDemoProps } from "./types"
 
-export function AiToolOverviewDemo({ locale = "zh-CN" }: LocalizedDemoProps) {
+export function AiToolOverviewDemo({ locale = "en" }: LocalizedDemoProps) {
   const isChinese = locale === "zh-CN"
 
   return (

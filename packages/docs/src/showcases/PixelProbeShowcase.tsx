@@ -64,7 +64,7 @@ const labels = {
 
 const pointCount = 3
 
-export function PixelProbeDemo({ locale = "zh-CN" }: LocalizedDemoProps) {
+export function PixelProbeDemo({ locale = "en" }: LocalizedDemoProps) {
   const demoLabels = labels[locale]
   const [point, setPoint] = useState(1)
   const [closed, setClosed] = useState(false)

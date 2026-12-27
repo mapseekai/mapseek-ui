@@ -1,7 +1,7 @@
 import { Source, Sources, SourcesContent, SourcesTrigger } from "@/registry/ai-elements/sources"
 import type { LocalizedDemoProps } from "./types"
 
-export function AiSourcesOverviewDemo({ locale = "zh-CN" }: LocalizedDemoProps) {
+export function AiSourcesOverviewDemo({ locale = "en" }: LocalizedDemoProps) {
   const isChinese = locale === "zh-CN"
 
   return (

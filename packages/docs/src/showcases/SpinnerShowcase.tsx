@@ -18,7 +18,7 @@ const labels = {
   },
 } as const
 
-export function SpinnerOverviewDemo({ locale = "zh-CN" }: LocalizedDemoProps) {
+export function SpinnerOverviewDemo({ locale = "en" }: LocalizedDemoProps) {
   const demoLabels = labels[locale]
   return (
     <div className="flex w-full max-w-xs flex-col gap-4">

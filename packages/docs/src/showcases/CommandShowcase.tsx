@@ -45,7 +45,7 @@ const labels = {
   },
 } as const
 
-export function CommandOverviewDemo({ locale = "zh-CN" }: LocalizedDemoProps) {
+export function CommandOverviewDemo({ locale = "en" }: LocalizedDemoProps) {
   const demoLabels = labels[locale]
 
   return (

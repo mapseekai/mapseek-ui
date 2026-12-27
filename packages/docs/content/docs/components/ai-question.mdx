@@ -9,22 +9,22 @@ showcase: ai-question
 import { ShowcaseDemo } from "@/components/ShowcaseDemo"
 import { RegistryInstall } from "@/components/RegistryItem"
 
-让助手在缺少信息时先向用户提问。一个问题可以接受单选、多选、自由文本，也可以同时提供选项和文本输入。
+Ask for missing information before the assistant continues. A question can accept one or several choices, free text, or both.
 
-## 安装
+## Installation
 
 <RegistryInstall registryName="ai-question" />
 
-## 示例
+## Example
 
-<ShowcaseDemo registryName="ai-question" demo="overview" title="AI Question" description="为道路图层选择导出字段或填写自定义要求，再提交回答。" />
+<ShowcaseDemo registryName="ai-question" demo="overview" title="AI Question" description="Choose fields for a road layer export or enter custom instructions, then submit the answer." />
 
-## 用法
+## Usage
 
-将问题内容传给 `prompt`，并为 `options` 中的每个选项提供唯一的 `value` 和一个 `label`。通过 `selectionMode="multiple"` 启用多选。需要自由文本时，传入带有可见 `label` 和可选 `placeholder` 的 `textInput`。纯文本问题可以省略 `options`。
+Pass the question as `prompt` and an `options` array with a unique `value` and a `label` for each choice. Set `selectionMode="multiple"` to allow several choices. Use `textInput` with a visible `label` and an optional `placeholder` to accept free text. Omit `options` for a text-only question.
 
-用 `defaultValue` 设置初始回答。由应用维护草稿时，传入 `value` 并通过 `onValueChange` 更新它。两者都使用包含 `selectedValues` 和 `text` 的 `QuestionValue`。编辑多选回答时，草稿会保留暂时不可用的选项值。
+Use `defaultValue` to set an initial answer. Pass `value` and update it in `onValueChange` when your app owns the draft. Both props use `QuestionValue` with `selectedValues` and `text`. Editing a multiple-choice draft keeps any temporarily unavailable choices in the draft.
 
-`onSubmit` 接收当前可选的 `selectedValues` 和去除首尾空白后的可选 `text`。回答至少需要一个选项或一段非空文本。发送期间设置 `pending`，失败时通过 `error` 显示错误。问题会保留草稿供用户重试。更换问题时，请使用新的 React `key`。
+`onSubmit` receives the currently available `selectedValues` and optional, trimmed `text`. An answer must contain a choice or nonblank text. Set `pending` while sending the answer and pass an `error` to show a failure. The question keeps the draft so the user can retry. Use a new React `key` for a different question.
 
-用 `submitLabel` 和 `pendingLabel` 自定义操作和提交进度文案。
+`submitLabel` and `pendingLabel` customize the button and progress message.

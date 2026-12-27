@@ -15,7 +15,7 @@ const labels = {
   },
 } as const
 
-export function HoverCardOverviewDemo({ locale = "zh-CN" }: LocalizedDemoProps) {
+export function HoverCardOverviewDemo({ locale = "en" }: LocalizedDemoProps) {
   const demoLabels = labels[locale]
   return (
     <HoverCard>

@@ -9,16 +9,16 @@ showcase: message
 import { ShowcaseDemo } from "@/components/ShowcaseDemo"
 import { RegistryInstall } from "@/components/RegistryItem"
 
-为对话条目提供头像、正文和元数据插槽。
+Lay out a conversation entry with slots for avatar, content, and metadata.
 
-## 安装
+## Installation
 
 <RegistryInstall registryName="message" />
 
-## 示例
+## Example
 
-<ShowcaseDemo registryName="message" demo="overview" title="Message" description="比较双方的消息位置、头像和时间。" />
+<ShowcaseDemo registryName="message" demo="overview" title="Message" description="Compare message alignment, avatars, and timestamps for each speaker." />
 
-## 用法
+## Usage
 
-用 `MessageGroup` 聚合相关条目，并在 `Message` 上设置 `align="start"` 或 `align="end"`。将头像放进 `MessageAvatar`，并在 `MessageContent` 内放置可选的 `MessageHeader` 和 `MessageFooter`。
+Group related entries with `MessageGroup` and set `align="start"` or `align="end"` on `Message`. Use `MessageAvatar` for the avatar and optional `MessageHeader` and `MessageFooter` inside `MessageContent`.

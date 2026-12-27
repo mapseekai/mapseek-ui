@@ -22,7 +22,7 @@ const labels = {
   },
 } as const
 
-export function SeparatorOverviewDemo({ locale = "zh-CN" }: LocalizedDemoProps) {
+export function SeparatorOverviewDemo({ locale = "en" }: LocalizedDemoProps) {
   const demoLabels = labels[locale]
   return (
     <div className="flex flex-col gap-8">

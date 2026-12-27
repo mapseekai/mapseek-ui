@@ -25,7 +25,7 @@ const labels = {
   },
 } as const
 
-export function ItemOverviewDemo({ locale = "zh-CN" }: LocalizedDemoProps) {
+export function ItemOverviewDemo({ locale = "en" }: LocalizedDemoProps) {
   const demoLabels = labels[locale]
   return (
     <div className="flex w-full max-w-md flex-col gap-6">

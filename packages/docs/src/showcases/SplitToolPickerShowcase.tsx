@@ -139,7 +139,7 @@ function buildEditTools(labels: SplitToolPickerDemoLabels): SplitToolItem[] {
   ]
 }
 
-export function SplitToolPickerDemo({ locale = "zh-CN" }: LocalizedDemoProps) {
+export function SplitToolPickerDemo({ locale = "en" }: LocalizedDemoProps) {
   const demoLabels = labels[locale]
   const selectTools = buildSelectTools(demoLabels)
   const editTools = buildEditTools(demoLabels)

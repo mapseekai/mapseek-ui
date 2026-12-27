@@ -12,7 +12,7 @@ const labels = {
   },
 } as const
 
-export function KbdOverviewDemo({ locale = "zh-CN" }: LocalizedDemoProps) {
+export function KbdOverviewDemo({ locale = "en" }: LocalizedDemoProps) {
   const demoLabels = labels[locale]
   return (
     <div className="flex flex-col items-start gap-6">

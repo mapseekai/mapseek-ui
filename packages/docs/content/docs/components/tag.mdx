@@ -9,36 +9,36 @@ showcase: tag
 import { ShowcaseDemo } from "@/components/ShowcaseDemo"
 import { RegistryInstall } from "@/components/RegistryItem"
 
-Tag 基于 Badge 改造，用于分类、简短元数据和轻量状态的紧凑彩色标签。默认使用轮廓态，实底变体则提供更高强调度的语义填充。
+Tag is a compact colored label derived from Badge for categories, brief metadata, and lightweight state. It uses an outline form by default, while the solid variant provides a higher-emphasis semantic fill.
 
-## 安装
+## Installation
 
 <RegistryInstall registryName="tag" />
 
-## 导入
+## Import
 
 ```tsx
 import { Tag, tagVariants, type TagColor, type TagSize, type TagVariant } from "@/components/ui/tag"
 ```
 
-## 颜色与尺寸
+## Colors and sizes
 
-<ShowcaseDemo registryName="tag" demo="overview" title="颜色与尺寸" description="展示轮廓与实底分类色、12/16/20/24/28px 五档尺寸，以及常见元数据用法。" minHeight={400} />
+<ShowcaseDemo registryName="tag" demo="overview" title="Colors and sizes" description="Shows outline and solid category fills, the 12/16/20/24/28px five-step scale, and typical metadata uses." minHeight={400} />
 
-## 导出
+## Exports
 
-`Tag` 导出组件，`tagVariants` 导出 class-variance-authority 样式函数，`TagColor` / `TagSize` / `TagVariant` 分别导出具名颜色、尺寸和变体联合类型。组件默认以非交互 `span` 展示。
+`Tag` exports the component, `tagVariants` exports the class-variance-authority style helper, and `TagColor` / `TagSize` / `TagVariant` export the named color, size, and variant unions. The component renders as a non-interactive `span` by default.
 
-## 状态与行为
+## States and behavior
 
-`color` 支持 `green`、`blue`、`yellow`、`orange`、`purple`、`cyan`、`gray` 分类色，以及 `info`、`destructive` 语义色。`green` 为默认值，对应主题主色；分类色对应 `cat-*` token，`gray` 使用中性的 muted 表面，`info` 和 `destructive` 分别对应信息与危险语义 token。
+`color` supports the category colors `green`, `blue`, `yellow`, `orange`, `purple`, `cyan`, and `gray`, plus the semantic colors `info` and `destructive`. `green` is the default and maps to the theme primary color. Category colors map to `cat-*` tokens, `gray` uses the neutral muted background, and `info` / `destructive` map to semantic status tokens.
 
-`variant` 支持 `outline`（默认）和 `solid`。`solid` 移除边框、使用完整的分类语义色，并应用 `primary-foreground`：亮色主题为白字，暗色主题为深色文字，均由设计 token 定义。
+`variant` supports `outline` (default) and `solid`. `solid` removes the border, uses the full semantic category color, and applies `primary-foreground`, which is white in the light theme and dark text in the dark theme as defined by the design tokens.
 
-`size` 支持 `xs`（12px）、`sm`（16px）、`default`（20px，默认）、`lg`（24px）和 `xl`（28px）。每档会同时调整高度、内边距、间距和直接 SVG 图标尺寸；同一行内保持相同尺寸以便扫描。Tag 仅承载简短、可自解释的文本；长元数据、文件名和标识符应使用能完整披露内容的组件。
+`size` supports `xs` (12px), `sm` (16px), `default` (20px, default), `lg` (24px), and `xl` (28px). Each tier adjusts height, padding, gap, and direct SVG icon size together. Keep one size within a row for easy scanning. Tag only carries brief, self-explanatory text. Use a component that can disclose the full value for long metadata, filenames, and identifiers.
 
-在文本前放置装饰性 SVG，即可加入行内图标。Tag 会自动设置直接 SVG 子元素的尺寸；添加 `data-icon="inline-start"` 可应用紧凑的图标间距。
+Place a decorative SVG before the text to add an inline icon. Tag automatically sizes direct SVG children. Add `data-icon="inline-start"` to apply its compact icon spacing.
 
-## 无障碍
+## Accessibility
 
-使用“待审核”这类自解释文本，不要只依赖颜色。Tag 当前不提供可点击用法；导航或操作请使用带明确目的的链接或按钮。
+Use self-explanatory text such as "In review" instead of relying on color alone. Tag does not currently provide a clickable use case. Use a link or button with a clear purpose for navigation or actions.

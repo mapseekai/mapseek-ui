@@ -66,7 +66,7 @@ const labels = {
   },
 } as const
 
-export function DropdownMenuOverviewDemo({ locale = "zh-CN" }: LocalizedDemoProps) {
+export function DropdownMenuOverviewDemo({ locale = "en" }: LocalizedDemoProps) {
   const demoLabels = labels[locale]
   const [showStatusBar, setShowStatusBar] = useState(true)
   const [showPanel, setShowPanel] = useState(false)

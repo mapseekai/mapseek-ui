@@ -12,7 +12,7 @@ import {
 } from "@/registry/ai-elements/context"
 import type { LocalizedDemoProps } from "./types"
 
-export function AiContextOverviewDemo({ locale = "zh-CN" }: LocalizedDemoProps) {
+export function AiContextOverviewDemo({ locale = "en" }: LocalizedDemoProps) {
   const labels =
     locale === "zh-CN"
       ? { input: "输入", output: "输出", reasoning: "推理", cache: "缓存", total: "总成本" }

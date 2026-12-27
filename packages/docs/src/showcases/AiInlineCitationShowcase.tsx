@@ -1,7 +1,7 @@
 import { InlineCitation } from "@/registry/ai-elements/inline-citation"
 import type { LocalizedDemoProps } from "./types"
 
-export function AiInlineCitationOverviewDemo({ locale = "zh-CN" }: LocalizedDemoProps) {
+export function AiInlineCitationOverviewDemo({ locale = "en" }: LocalizedDemoProps) {
   const isChinese = locale === "zh-CN"
 
   return (

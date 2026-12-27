@@ -10,7 +10,7 @@ const GEOJSON = `{
   "properties": { "name": "Beijing" }
 }`
 
-export function AiCodeBlockOverviewDemo({ locale = "zh-CN" }: LocalizedDemoProps) {
+export function AiCodeBlockOverviewDemo({ locale = "en" }: LocalizedDemoProps) {
   return (
     <section
       className="mx-auto w-full max-w-lg"

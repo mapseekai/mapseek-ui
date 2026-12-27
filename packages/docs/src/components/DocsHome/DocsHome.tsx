@@ -13,11 +13,11 @@ import { getRegistryDocItems } from "../RegistryItem/registry-data"
 import styles from "./styles.module.css"
 
 export type DocsHomeProps = {
-  readonly locale: "zh-CN" | "en"
+  readonly locale: "en" | "zh-CN"
 }
 
 export function DocsHome({ locale }: DocsHomeProps) {
-  const prefix = locale === "en" ? "/en" : ""
+  const prefix = locale === "zh-CN" ? "/zh-CN" : ""
 
   const stats = useMemo(() => {
     const primitives = getRegistryDocItems("primitive")
@@ -34,46 +34,46 @@ export function DocsHome({ locale }: DocsHomeProps) {
   const copy =
     locale === "en"
       ? {
-          eyebrow: "Mapseek UI · Spatial Design System",
-          headline: "Source-owned components for maps and spatial data UI.",
+          eyebrow: "Mapseek UI · Spatial UI registry",
+          headline: "Source-owned components for maps and spatial data apps.",
           subline:
-            "Includes GIS workbenches, vector style editors, and AI chat components. Install source files directly into your repository via shadcn registry.",
-          ctaBlocks: "Explore GIS Blocks",
-          ctaComponents: "Browse Primitives",
+            "UI primitives, GIS workbench blocks, and AI chat elements installed as source files through the shadcn registry.",
+          ctaBlocks: "Browse GIS blocks",
+          ctaComponents: "Browse primitives",
           ctaInstall: "Installation",
-          statUi: "UI Primitives",
-          statBlocks: "GIS Blocks",
-          statAi: "AI & Chat",
-          statTotal: "Registry Items",
-          domainBlocksTitle: "GIS & Spatial Blocks",
+          statUi: "UI primitives",
+          statBlocks: "GIS blocks",
+          statAi: "AI & chat",
+          statTotal: "Registry items",
+          domainBlocksTitle: "GIS and spatial blocks",
           domainBlocksDesc:
-            "Controlled panels for layer trees, MapLibre style editing, attribute tables, CRS pickers, and pixel inspection.",
-          domainUiTitle: "Core UI Primitives",
+            "Controlled panels for layer trees, raster styling, attribute tables, CRS selection, and pixel inspection.",
+          domainUiTitle: "Core UI primitives",
           domainUiDesc:
-            "Accessible interactive primitives styled with semantic tokens for dense toolbars and forms.",
-          domainAiTitle: "AI & Chat Elements",
+            "Keyboard-accessible Base UI controls styled with semantic tokens for dense toolbars and forms.",
+          domainAiTitle: "AI and chat elements",
           domainAiDesc:
-            "Streaming markdown, tool traces, reasoning blocks, artifacts, and prompt inputs for map assistants.",
+            "Streaming Markdown, tool traces, reasoning blocks, artifacts, and prompt inputs for map assistants.",
           viewAll: "View all",
         }
       : {
-          eyebrow: "Mapseek UI · 空间数据设计系统",
-          headline: "面向地图与空间数据界面的源码组件库。",
+          eyebrow: "Mapseek UI · 空间界面组件库",
+          headline: "面向地图与空间数据应用的源码组件库。",
           subline:
-            "包含基础交互原语、GIS 业务面板和 AI 对话组件。通过 shadcn registry 直接将源码复制到项目仓库，由应用团队自行维护。",
+            "通过 shadcn registry 将基础控件、GIS 业务面板和 AI 对话组件作为源码安装到项目仓库中，由应用团队直接维护。",
           ctaBlocks: "浏览 GIS 业务组件",
-          ctaComponents: "浏览基础原语",
+          ctaComponents: "浏览基础组件",
           ctaInstall: "安装指南",
-          statUi: "基础原语",
+          statUi: "基础组件",
           statBlocks: "GIS 业务组件",
           statAi: "AI 与对话",
           statTotal: "组件总数",
-          domainBlocksTitle: "GIS 地图与空间业务组件",
-          domainBlocksDesc: "覆盖图层面板、样式表达式编辑器、属性表、坐标系选择器与像元探测。",
-          domainUiTitle: "基础原语与高密度表单",
-          domainUiDesc: "使用统一的语义 Token，适配数据工具栏与高密度属性表单。",
-          domainAiTitle: "AI Agent 与对话要素",
-          domainAiDesc: "提供流式消息、工具调用追踪、推理折叠、引用来源与成果面板。",
+          domainBlocksTitle: "GIS 与空间业务组件",
+          domainBlocksDesc: "受控的图层面板、栅格样式面板、属性表、坐标系选择器与像元探测。",
+          domainUiTitle: "基础 UI 组件",
+          domainUiDesc: "基于 Base UI 与语义 token 构建，面向高密度工具栏和表单。",
+          domainAiTitle: "AI 与对话组件",
+          domainAiDesc: "提供流式 Markdown、工具调用轨迹、推理折叠、引用来源与成果面板。",
           viewAll: "查看全部",
         }
 

@@ -9,31 +9,30 @@ showcase: table
 import { ShowcaseDemo } from "@/components/ShowcaseDemo"
 import { RegistryInstall } from "@/components/RegistryItem"
 
+Table displays structured row-and-column data such as feature attributes, service status, and batch results. It provides the scroll container, header, body, rows, cells, and caption.
 
-Table 用于展示结构化行列数据，例如要素属性、服务状态和批处理结果。它提供滚动容器、表头、表体、行、单元格和 caption。
-
-## 安装
+## Installation
 
 <RegistryInstall registryName="table" />
 
-## 导入
+## Import
 
 ```tsx
 import { Table, TableBody, TableCaption, TableCell, TableFooter, TableHead, TableHeader, TableRow } from "@/components/ui/table"
 ```
 
-## 数据表格
+## Data table
 
-<ShowcaseDemo registryName="table" demo="overview" title="数据表格" description="展示要素行、表头、等宽 ID 和横向滚动容器。" minHeight={280} />
+<ShowcaseDemo registryName="table" demo="overview" title="Data table" description="Shows feature rows, header, monospace ID, and horizontal scroll container." minHeight={280} />
 
-## 导出
+## Exports
 
-`Table` 创建带边框和横向滚动的容器。`TableHeader`、`TableBody`、`TableFooter`、`TableRow`、`TableHead`、`TableCell` 和 `TableCaption` 映射原生表格元素。
+`Table` creates the bordered horizontal scroll container. `TableHeader`, `TableBody`, `TableFooter`, `TableRow`, `TableHead`, `TableCell`, and `TableCaption` map to native table elements.
 
-## 状态与行为
+## States and behavior
 
-行支持 hover 背景，并会响应 `data-state="selected"` 与 `aria-expanded`。调用方可以通过 `containerClassName` 调整滚动容器。
+Rows support hover background and respond to `data-state="selected"` and `aria-expanded`. Callers can adjust the scroll wrapper through `containerClassName`.
 
-## 无障碍
+## Accessibility
 
-使用真实表格语义，不要用 div 网格替代表格数据。复杂表格需要 caption 或相邻标题，并让列头文本准确描述数据。
+Use real table semantics rather than div grids for tabular data. Complex tables need a caption or nearby heading, and column headers should describe the values accurately.

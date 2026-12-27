@@ -9,16 +9,16 @@ showcase: trace
 import { ShowcaseDemo } from "@/components/ShowcaseDemo"
 import { RegistryInstall } from "@/components/RegistryItem"
 
-用于展示 AI 推理、工具调用或执行步骤的活动轨迹行，支持运行中、错误、等待状态与可折叠详情。
+Activity trace lines for AI reasoning, tool calls, and execution steps with running, error, pending states, and collapsible details.
 
-## 安装
+## Installation
 
 <RegistryInstall registryName="trace" />
 
-## 示例
+## Example
 
-<ShowcaseDemo registryName="trace" demo="overview" title="Trace" description="展示带可折叠详情、运行中扫光、等待态和错误态的活动轨迹列表。" />
+<ShowcaseDemo registryName="trace" demo="overview" title="Trace" description="Display collapsible details alongside running shimmer, pending, and error trace lines." />
 
-## 用法
+## Usage
 
-用 `Trace` 垂直排列步骤行；在 `TraceLine` 中组合 `TraceIcon`、`TraceTitle` 与 `TraceDescription`，并通过 `status="running" | "error" | "pending"` 表达执行状态。需要展开中间过程时，用 `TraceCollapsible`、`TraceCollapsibleTrigger` 和 `TraceCollapsibleContent` 包裹即可。
+Stack activity rows inside `Trace`. Compose `TraceIcon`, `TraceTitle`, and `TraceDescription` inside `TraceLine`, and pass `status="running" | "error" | "pending"` to indicate progress. Wrap expandable steps in `TraceCollapsible`, `TraceCollapsibleTrigger`, and `TraceCollapsibleContent`.

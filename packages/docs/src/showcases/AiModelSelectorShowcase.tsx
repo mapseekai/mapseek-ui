@@ -19,7 +19,7 @@ import {
 } from "@/registry/ui/input-group"
 import type { LocalizedDemoProps } from "./types"
 
-export function AiModelSelectorOverviewDemo({ locale = "zh-CN" }: LocalizedDemoProps) {
+export function AiModelSelectorOverviewDemo({ locale = "en" }: LocalizedDemoProps) {
   const isChinese = locale === "zh-CN"
   const formRef = useRef<HTMLFormElement>(null)
   const [text, setText] = useState("")

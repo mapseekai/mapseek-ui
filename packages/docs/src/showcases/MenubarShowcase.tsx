@@ -84,7 +84,7 @@ const labels = {
   },
 } as const
 
-export function MenubarOverviewDemo({ locale = "zh-CN" }: LocalizedDemoProps) {
+export function MenubarOverviewDemo({ locale = "en" }: LocalizedDemoProps) {
   const demoLabels = labels[locale]
   const [bookmarksBar, setBookmarksBar] = useState(false)
   const [fullUrls, setFullUrls] = useState(true)

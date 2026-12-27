@@ -9,31 +9,30 @@ showcase: chart
 import { ShowcaseDemo } from "@/components/ShowcaseDemo"
 import { RegistryInstall } from "@/components/RegistryItem"
 
+Chart provides Mapseek UI wrappers for Recharts containers, theme variables, Tooltip, and Legend. Use it for feature counts, service metrics, and processing statistics.
 
-Chart 提供 Mapseek UI 对 Recharts 的容器、主题变量、Tooltip 和 Legend 封装。它适合展示要素数量、服务指标和处理进度统计。
-
-## 安装
+## Installation
 
 <RegistryInstall registryName="chart" />
 
-## 导入
+## Import
 
 ```tsx
 import { ChartContainer, ChartTooltip, ChartTooltipContent, type ChartConfig } from "@/components/ui/chart"
 ```
 
-## 月度统计
+## Monthly statistics
 
-<ShowcaseDemo registryName="chart" demo="overview" title="月度统计" description="展示柱状图、主题色变量和 tooltip 内容。" minHeight={360} />
+<ShowcaseDemo registryName="chart" demo="overview" title="Monthly statistics" description="Shows bar chart, theme color variable, and tooltip content." minHeight={360} />
 
-## 导出
+## Exports
 
-`ChartContainer` 提供上下文与 CSS 变量，`ChartTooltip` 和 `ChartLegend` 直接复用 Recharts primitive，`ChartTooltipContent` 与 `ChartLegendContent` 提供 Mapseek UI 样式。
+`ChartContainer` provides context and CSS variables. `ChartTooltip` and `ChartLegend` reuse Recharts primitives, while `ChartTooltipContent` and `ChartLegendContent` provide Mapseek UI styling.
 
-## 状态与行为
+## States and behavior
 
-`ChartConfig` 将数据 key 映射到 label、icon 和颜色。容器生成 `--color-*` 变量，并支持按 light/dark theme 输出不同颜色。
+`ChartConfig` maps data keys to labels, icons, and colors. The container creates `--color-*` variables and supports different values for light and dark themes.
 
-## 无障碍
+## Accessibility
 
-优先在 Recharts 图表上启用 `accessibilityLayer`，并在页面文案或表格中提供关键数值。不要只用颜色区分序列。
+Prefer enabling `accessibilityLayer` on Recharts charts, and provide key values in nearby prose or tables. Do not rely on color alone to distinguish series.

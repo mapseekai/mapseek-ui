@@ -9,14 +9,13 @@ showcase: add-field-form
 import { ShowcaseDemo } from "@/components/ShowcaseDemo"
 import { RegistryInstall } from "@/components/RegistryItem"
 
+AddFieldForm is the controlled body for adding an attribute field. It handles field name, type, type-aware default value, nullable, and description inputs. Dialog chrome, footer submission, schema writes, and validation policy stay with the caller.
 
-AddFieldForm 是受控的“新增属性字段”表单主体。它只处理字段名、字段类型、与类型匹配的默认值、nullable 和说明输入；弹窗、底栏提交、schema 写入和校验策略由调用方负责。
-
-## 安装
+## Installation
 
 <RegistryInstall registryName="add-field-form" />
 
-## 导入
+## Import
 
 ```tsx
 import {
@@ -30,22 +29,22 @@ import {
 } from "@/components/blocks/add-field-form"
 ```
 
-## 受控字段表单
+## Controlled field form
 
-<ShowcaseDemo registryName="add-field-form" title="受控字段表单" description="示例展示文字、整型、浮点型、布尔和日期字段类型，随类型切换的默认值控件、nullable 复选框和实时 value 输出。" minHeight={620} />
+<ShowcaseDemo registryName="add-field-form" title="Controlled field form" description="Shows text, integer, float, boolean, and date types with type-aware default-value controls, a nullable checkbox, and live value output." minHeight={620} />
 
-## 用法
+## Usage
 
-从 `EMPTY_ADD_FIELD` 初始化 `value`，把 `fieldTypes` 作为业务允许的类型列表传入，并在 `onChange` 中保存完整草稿。支持的类型是 `text`、`integer`、`float`、`boolean` 和 `date`；默认值会分别使用文本、数字（浮点型步长为 `0.1`）、“是 / 否”选择，或默认显示当天的 Calendar 日期选择器。提交按钮通常放在外层 Dialog 或 Drawer 中，并根据调用方规则检查 `value.name` 和重复字段名。
+Initialize from `EMPTY_ADD_FIELD`, pass the allowed `fieldTypes`, and store the complete draft in `onChange`. Supported types are `text`, `integer`, `float`, `boolean`, and `date`. Their defaults use text, number (with a `0.1` float step), a Yes/No select, or the Calendar date picker initialized to the current date. Submit actions usually live in an outer Dialog or Drawer and check `value.name` and duplicate keys.
 
-## 公开导出与 Props
+## Public exports and props
 
-导出 `AddFieldForm`、`EMPTY_ADD_FIELD`、`AddFieldDefaultValue`、`AddFieldType`、`AddFieldFormProps`、`AddFieldFormLabels`、`AddFieldValue` 和 `FieldTypeOption`。关键 props 是 `value`、`onChange`、`fieldTypes`、`labels` 和 `className`；`FieldTypeOption` 为每个受支持类型提供标签和图标。
+Exports include `AddFieldForm`, `EMPTY_ADD_FIELD`, `AddFieldDefaultValue`, `AddFieldType`, `AddFieldFormProps`, `AddFieldFormLabels`, `AddFieldValue`, and `FieldTypeOption`. Key props are `value`, `onChange`, `fieldTypes`, `labels`, and `className`. `FieldTypeOption` provides a label and icon for each supported type.
 
-## 状态与校验
+## States and validation
 
-组件本身不提交、不弹错、不去重；它保持所有字段输入可编辑，并把每次变化同步给调用方。示例中的“可提交 / 字段名必填”状态展示了外层如何把草稿转换为提交可用性。
+The block does not submit, show errors, or deduplicate names by itself. It keeps every field editable and reports changes to the caller. The demo status shows how an outer shell can turn a draft into submit availability.
 
-## 无障碍
+## Accessibility
 
-字段使用可读标签和输入控件。类型按钮是 `button`，日期选择器由可聚焦触发按钮与 Calendar 组成，nullable 使用复选框与 `label` 绑定。外层提交区应提供明确的错误文本，并把 Dialog 标题、说明和提交按钮状态暴露给键盘与读屏用户。
+Fields use readable labels and input controls. Type choices are buttons. The date picker pairs a focusable trigger with Calendar, and nullable is a checkbox paired with a label. Outer submit UI should expose error text, dialog title, description, and disabled submit state to keyboard and screen reader users.

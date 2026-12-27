@@ -13,7 +13,7 @@ const labels = {
   },
 } as const
 
-export function ToggleOverviewDemo({ locale = "zh-CN" }: LocalizedDemoProps) {
+export function ToggleOverviewDemo({ locale = "en" }: LocalizedDemoProps) {
   const demoLabels = labels[locale]
 
   return (

@@ -90,7 +90,7 @@ const labels = {
   },
 } as const
 
-export function FieldOverviewDemo({ locale = "zh-CN" }: LocalizedDemoProps) {
+export function FieldOverviewDemo({ locale = "en" }: LocalizedDemoProps) {
   const demoLabels = labels[locale]
 
   return (

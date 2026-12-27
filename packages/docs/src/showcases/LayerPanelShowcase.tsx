@@ -63,7 +63,7 @@ function projectLayers(locale: "zh-CN" | "en"): readonly LayerData[] {
       ]
 }
 
-export function LayerPanelDemo({ locale = "zh-CN" }: LocalizedDemoProps) {
+export function LayerPanelDemo({ locale = "en" }: LocalizedDemoProps) {
   const [layers, setLayers] = useState(() => projectLayers(locale))
   const [selectedId, setSelectedId] = useState("land")
   const [query, setQuery] = useState("")

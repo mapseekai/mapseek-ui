@@ -27,7 +27,7 @@ const initialJobs = [
   { id: "import", en: "Import survey data", "zh-CN": "导入普查数据", completed: true },
 ]
 
-export function AiQueueOverviewDemo({ locale = "zh-CN" }: LocalizedDemoProps) {
+export function AiQueueOverviewDemo({ locale = "en" }: LocalizedDemoProps) {
   const [jobs, setJobs] = useState(initialJobs)
   const pendingTriggerRef = useRef<HTMLButtonElement>(null)
   const completedTriggerRef = useRef<HTMLButtonElement>(null)

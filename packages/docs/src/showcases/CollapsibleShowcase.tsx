@@ -31,7 +31,7 @@ const labels = {
   },
 } as const
 
-export function CollapsibleOverviewDemo({ locale = "zh-CN" }: LocalizedDemoProps) {
+export function CollapsibleOverviewDemo({ locale = "en" }: LocalizedDemoProps) {
   const demoLabels = labels[locale]
   const [isOpen, setIsOpen] = useState(false)
 

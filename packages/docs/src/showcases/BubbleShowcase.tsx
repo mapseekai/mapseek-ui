@@ -1,7 +1,7 @@
 import { Bubble, BubbleContent, BubbleGroup, BubbleReactions } from "@/registry/ui/bubble"
 import type { LocalizedDemoProps } from "./types"
 
-export function BubbleOverviewDemo({ locale = "zh-CN" }: LocalizedDemoProps) {
+export function BubbleOverviewDemo({ locale = "en" }: LocalizedDemoProps) {
   const isChinese = locale === "zh-CN"
 
   return (

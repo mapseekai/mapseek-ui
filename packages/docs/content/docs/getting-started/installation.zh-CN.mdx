@@ -1,0 +1,81 @@
+---
+title: "安装 Mapseek UI"
+registryName: theme
+category: primitive
+stability: stable
+showcase: none
+---
+
+Mapseek UI 通过 shadcn registry 分发源码。安装条目会把组件、业务组件、工具或主题 token 复制到你的应用仓库中，后续由应用团队维护。
+
+## 配置 components.json
+
+先确认项目已初始化 shadcn 且根目录存在 `components.json`。尚未初始化时运行：
+
+```bash
+pnpm dlx shadcn@latest init
+```
+
+用 CLI 注册公开的 `@mapseek` registry：
+
+```bash
+pnpm dlx shadcn@latest registry add '@mapseek=https://mapseekai.github.io/mapseek-ui/r/{name}.json'
+```
+
+也可以手动在 `components.json` 中写入相同配置：
+
+```json
+{
+  "registries": {
+    "@mapseek": "https://mapseekai.github.io/mapseek-ui/r/{name}.json"
+  }
+}
+```
+
+公开 registry 托管在 GitHub Pages。可以直接打开 [Button registry JSON](https://mapseekai.github.io/mapseek-ui/r/button.json) 检查是否可访问。
+
+## 安装条目
+
+按名称安装基础组件或业务组件：
+
+```bash
+pnpm dlx shadcn@latest add @mapseek/button
+pnpm dlx shadcn@latest add @mapseek/layer-panel
+```
+
+安装主题和公共工具：
+
+```bash
+pnpm dlx shadcn@latest add @mapseek/theme
+pnpm dlx shadcn@latest add @mapseek/utils
+```
+
+## 目标路径
+
+基础组件安装到 shadcn UI 目录，例如 `@ui/button.tsx`。多文件业务组件安装到应用组件目录，例如 `@components/blocks/layer-panel/LayerPanel.tsx`、`@components/blocks/layer-panel/types.ts` 和同目录 `index.ts`。
+
+安装后的常见导入：
+
+```tsx
+import { Button } from "@/components/ui/button"
+import { LayerPanel, type LayerData } from "@/components/blocks/layer-panel"
+```
+
+如果项目使用不同的路径别名，保持目标文件位置不变，只调整导入路径。
+
+## 源码归属与升级
+
+shadcn 复制源码而非引入运行时包，因此应用团队直接负责审查、提交、修改和升级这些文件。需要升级时，重新运行 `pnpm dlx shadcn@latest add @mapseek/<name>` 并与本地修改比对差异。
+
+### 已有基础组件的项目
+
+新增或升级业务组件时，一并核对它依赖的基础组件。例如当前 `AddFieldForm` 使用 `Button variant="field"`，保留旧版 `button.tsx` 时安装可能通过，但类型检查会失败。
+
+可以在临时项目中安装同一条目，对照生成的基础组件文件，把缺少的属性和样式合并到本地版本，同时保留应用定制。合并后运行类型检查、生产构建，并复测共用这些基础组件的页面。当前组件直接匹配 `data-orientation`，无需在应用主题中重定义 Tailwind 的方向变体。
+
+## 下一步
+
+- [主题](/zh-CN/getting-started/theming)
+- [Registry](/zh-CN/getting-started/registry)
+- [组件](/zh-CN/components)
+- [业务组件](/zh-CN/blocks)

@@ -1,7 +1,7 @@
 import { Reasoning, ReasoningContent, ReasoningTrigger } from "@/registry/ai-elements/reasoning"
 import type { LocalizedDemoProps } from "./types"
 
-export function AiReasoningOverviewDemo({ locale = "zh-CN" }: LocalizedDemoProps) {
+export function AiReasoningOverviewDemo({ locale = "en" }: LocalizedDemoProps) {
   const isChinese = locale === "zh-CN"
 
   return (

@@ -18,7 +18,7 @@ const RESPONSE = {
   ].join("\n"),
 }
 
-export function AiMarkdownOverviewDemo({ locale = "zh-CN" }: LocalizedDemoProps) {
+export function AiMarkdownOverviewDemo({ locale = "en" }: LocalizedDemoProps) {
   return (
     <div className="mx-auto w-full max-w-md">
       <MessageResponse>{RESPONSE[locale]}</MessageResponse>

@@ -1,0 +1,28 @@
+---
+title: "AI Model Selector"
+registryName: ai-model-selector
+category: primitive
+stability: stable
+showcase: ai-model-selector
+---
+
+import { ShowcaseDemo } from "@/components/ShowcaseDemo"
+import { RegistryInstall } from "@/components/RegistryItem"
+
+基于 `DropdownMenu` 构建的模型选择器，按提供商分组展示并支持直接与 `InputGroup` 组合使用。
+
+## 安装
+
+<RegistryInstall registryName="ai-model-selector" />
+
+## 示例
+
+<ShowcaseDemo registryName="ai-model-selector" demo="overview" title="AI Model Selector" description="在输入区底部使用下拉菜单切换模型和思考强度，选中后自动关闭菜单。" />
+
+## 用法
+
+将模型列表传给 `models`，将当前选中模型的 `id` 传给 `value`，并在 `onValueChange` 中更新应用状态。省略 `value` 时，触发按钮显示 `labels.placeholder` 或默认标题。
+
+每个模型需要唯一的 `id` 与可显示的 `name`。传入 `provider` 时，组件会按提供商自动分组，并通过 `DropdownMenuLabel` 和 `DropdownMenuSeparator` 渲染分组标题与分割线。可选传入 `description`、`logo` 和 `disabled`。
+
+在对话框底部工具栏中，可将 `ModelSelector` 与另一个 `DropdownMenu`（如思考强度 `Effort`）共同放入 `InputGroupAddon align="block-end"`，对齐标准 shadcn/ui AI Elements 组合方式。

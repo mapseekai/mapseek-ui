@@ -1,0 +1,28 @@
+---
+title: "AI Confirmation"
+registryName: ai-confirmation
+category: primitive
+stability: stable
+showcase: ai-confirmation
+---
+
+import { ShowcaseDemo } from "@/components/ShowcaseDemo"
+import { RegistryInstall } from "@/components/RegistryItem"
+
+让用户审批助手请求的操作，例如导出当前图层。
+
+## 安装
+
+<RegistryInstall registryName="ai-confirmation" />
+
+## 示例
+
+<ShowcaseDemo registryName="ai-confirmation" demo="overview" title="AI Confirmation" description="允许或拒绝导出，查看记录的审批结果。" />
+
+## 用法
+
+将操作摘要传给 `title`，将详细信息传给 `description`。将 `state.status` 设为 `"requested"` 以显示两个操作按钮。从 `onDecision` 接收 `"approve"` 或 `"deny"`，并将决定交给应用处理。
+
+让 `onDecision` 返回提交中的 Promise，可在提交完成前禁用两个按钮。Promise 被拒绝时，组件会显示重试提示。应用等待响应时也可以传入 `{ status: "pending" }`。决定记录后，将 `state.status` 更新为 `"approved"` 或 `"denied"`。两种最终状态都可以提供 `reason`。
+
+应用自行处理提交错误时，可在待审批状态中传入 `error`。通过 `labels` 自定义操作、状态和重试文案。每个审批请求可用自己的标识作为 React `key`，独立管理交互状态。

@@ -9,14 +9,13 @@ showcase: processing-timeline
 import { ShowcaseDemo } from "@/components/ShowcaseDemo"
 import { RegistryInstall } from "@/components/RegistryItem"
 
+ProcessingTimeline renders long-running upload, ingest, and publish steps with progress bars, standard Tag state markers, event cards, and error-log entry points.
 
-ProcessingTimeline 渲染上传、入库、发布等长任务步骤，包含进度条、标准 Tag 状态标记、事件卡和错误日志入口。
-
-## 安装
+## Installation
 
 <RegistryInstall registryName="processing-timeline" />
 
-## 导入
+## Import
 
 ```tsx
 import {
@@ -27,22 +26,22 @@ import {
 } from "@/components/blocks/processing-timeline"
 ```
 
-## 处理时间线与日志入口
+## Processing timeline and log entry
 
-<ShowcaseDemo registryName="processing-timeline" title="处理时间线与日志入口" description="示例复用同一个 TSX 模块作为预览和源码，覆盖原示例的核心状态与交互。" minHeight={720} />
+<ShowcaseDemo registryName="processing-timeline" title="Processing timeline and log entry" description="Steps through active percentage progress, retry attempts, and completed stages with clickable error log actions." minHeight={720} />
 
-## 用法
+## Usage
 
-传入有序 `TimelineStep[]`。每步可以是 done、active、pending 或 failed，并可携带 percent 进度、消息和事件。
+Pass ordered `TimelineStep[]`. Each step can be done, active, pending, or failed, with optional percent progress, messages, and events.
 
-## 公开导出与 Props
+## Public exports and props
 
-导出 `ProcessingTimeline`、`TimelineStep`、`TimelineEvent`、`ProcessingTimelineLabels` 和 props。错误事件包含 `log` 且传入 `onLogClick` 时会显示“日志”操作；调用方可在回调中打开日志弹框或面板。
+Exports include `ProcessingTimeline`, `TimelineStep`, `TimelineEvent`, `ProcessingTimelineLabels`, and props. An error event shows the Log action only when it includes `log` and the caller provides `onLogClick`. Callers can open a log dialog or panel from that callback.
 
-## 加载、空态、错误与状态
+## Loading, empty, error, and status
 
-进度、失败和重试都来自 props；`progressKind` 支持 `percent`、`indeterminate` 和 `none`。传入空数组时使用标准 Empty 状态，示例覆盖 active percent 与完成后含错误重试的历史流程。
+Progress, failure, and retry state all come from props. `progressKind` supports `percent`, `indeterminate`, and `none`. An empty steps array renders the standard Empty state, and the demo covers active percent progress and a completed history with an error retry.
 
-## 无障碍
+## Accessibility
 
-步骤使用有序列表；状态标记提供文本化状态，进度条使用带名称的 `role="progressbar"` 与 aria 数值。长步骤名会截断并保留完整 title，事件内容会自动换行以避免横向溢出；动效在减少动态效果偏好下会关闭。
+Steps render as an ordered list. State markers have text alternatives, and progress bars use a named `role="progressbar"` with aria values. Long step labels truncate with their full value in a title, event content wraps to avoid horizontal overflow, and motion is disabled when users prefer reduced motion.

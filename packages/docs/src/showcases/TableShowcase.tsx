@@ -43,7 +43,7 @@ const labels = {
   },
 } as const
 
-export function TableOverviewDemo({ locale = "zh-CN" }: LocalizedDemoProps) {
+export function TableOverviewDemo({ locale = "en" }: LocalizedDemoProps) {
   const demoLabels = labels[locale]
   return (
     <Table>

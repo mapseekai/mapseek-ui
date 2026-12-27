@@ -82,7 +82,7 @@ const labels = {
   },
 }
 
-export function CrsPickerDemo({ locale = "zh-CN" }: LocalizedDemoProps) {
+export function CrsPickerDemo({ locale = "en" }: LocalizedDemoProps) {
   const demoLabels = labels[locale]
   const [value, setValue] = useState("EPSG:4326")
   const [log, setLog] = useState<Array<{ id: number; text: string }>>([])

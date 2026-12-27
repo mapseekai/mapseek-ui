@@ -4,7 +4,7 @@ import { Task, TaskContent, TaskItem, TaskItemFile, TaskTrigger } from "@/regist
 import { Button } from "@/registry/ui/button"
 import type { LocalizedDemoProps } from "./types"
 
-export function AiTaskOverviewDemo({ locale = "zh-CN" }: LocalizedDemoProps) {
+export function AiTaskOverviewDemo({ locale = "en" }: LocalizedDemoProps) {
   const [isOpen, setIsOpen] = useState(true)
   const [isComplete, setIsComplete] = useState(false)
   const copy =

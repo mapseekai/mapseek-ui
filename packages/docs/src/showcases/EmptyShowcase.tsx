@@ -41,7 +41,7 @@ const labels = {
   },
 } as const
 
-export function EmptyOverviewDemo({ locale = "zh-CN" }: LocalizedDemoProps) {
+export function EmptyOverviewDemo({ locale = "en" }: LocalizedDemoProps) {
   const demoLabels = labels[locale]
   return (
     <div className="grid w-full max-w-xl">

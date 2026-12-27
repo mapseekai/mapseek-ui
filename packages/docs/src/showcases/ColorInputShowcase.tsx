@@ -21,7 +21,7 @@ const labels = {
   },
 }
 
-export function ColorInputOverviewDemo({ locale = "zh-CN" }: LocalizedDemoProps) {
+export function ColorInputOverviewDemo({ locale = "en" }: LocalizedDemoProps) {
   const [value, setValue] = useState("#2563eb")
   const demoLabels = labels[locale]
 

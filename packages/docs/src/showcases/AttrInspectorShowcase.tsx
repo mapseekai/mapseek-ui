@@ -73,7 +73,7 @@ const labels = {
   },
 }
 
-export function AttrInspectorDemo({ locale = "zh-CN" }: LocalizedDemoProps) {
+export function AttrInspectorDemo({ locale = "en" }: LocalizedDemoProps) {
   const demoLabels = labels[locale]
   const [mode, setMode] = useState<AttrInspectorMode>("edit")
   const [draft, setDraft] = useState<Record<string, unknown>>({})

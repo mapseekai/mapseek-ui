@@ -31,7 +31,7 @@ const labels = {
   },
 }
 
-export function JsonViewerOverviewDemo({ locale = "zh-CN" }: LocalizedDemoProps) {
+export function JsonViewerOverviewDemo({ locale = "en" }: LocalizedDemoProps) {
   const demoLabels = labels[locale]
 
   return (

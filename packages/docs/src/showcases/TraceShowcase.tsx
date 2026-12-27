@@ -13,7 +13,7 @@ import {
 } from "@/registry/ui/trace"
 import type { LocalizedDemoProps } from "./types"
 
-export function TraceOverviewDemo({ locale = "zh-CN" }: LocalizedDemoProps) {
+export function TraceOverviewDemo({ locale = "en" }: LocalizedDemoProps) {
   const isChinese = locale === "zh-CN"
 
   return (

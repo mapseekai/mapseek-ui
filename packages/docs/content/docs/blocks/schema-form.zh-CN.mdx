@@ -1,0 +1,55 @@
+---
+title: "SchemaForm"
+registryName: schema-form
+category: block
+stability: stable
+showcase: schema-form
+---
+
+import { ShowcaseDemo } from "@/components/ShowcaseDemo"
+import { RegistryInstall } from "@/components/RegistryItem"
+
+SchemaForm 是 schema 驱动的表单主体，支持 number、text、select 和 multiselect 四种字段。调用方负责把领域字段转换为这些基础类型，并保存、校验和提交 values。
+
+## 安装
+
+<RegistryInstall registryName="schema-form" />
+
+## 导入
+
+```tsx
+import {
+  SchemaForm,
+  SCHEMA_FORM_LABELS_EN,
+  SCHEMA_FORM_LABELS_ZH_CN,
+  isSchemaFormValid,
+  seedSchemaFormValues,
+  type SchemaFormField,
+  type SchemaFormLabels,
+  type SchemaFormOption,
+} from "@/components/blocks/schema-form"
+```
+
+## Schema 驱动表单
+
+<ShowcaseDemo registryName="schema-form" title="Schema 驱动表单" description="示例保留 number、text、select、multiselect、必填校验、最小选择数量、空选项提示和 values 输出。" minHeight={680} />
+
+## 用法
+
+`values` 是当前受控值来源。用 `seedSchemaFormValues(fields)` 只在初始化或重置时生成它。把 `fields`、`values`、`onChange` 传给 `SchemaForm`，提交按钮通常读取 `isSchemaFormValid(fields, values)` 来决定是否可运行。
+
+## 公开导出与 Props
+
+导出 `SchemaForm`、`seedSchemaFormValues`、`isSchemaFormValid`、`SchemaFormField`、`SchemaFormLabels`、`SchemaFormOption`、`SchemaFormProps`、`SCHEMA_FORM_LABELS_EN` 和 `SCHEMA_FORM_LABELS_ZH_CN`。关键 props 是 `fields`、`values`、`onChange`、`errors`、`labels`、`idPrefix` 和 `className`。
+
+字段可指定 `name`、`autoComplete` 和 text 字段的 `spellCheck`。未指定的 name 使用字段 key，number/text 默认 `autoComplete="off"`。`errors` 是调用方拥有的、按字段 key 索引的本地化错误文本，`SchemaFormLabels` 是可注入的 `labels` 契约，`SCHEMA_FORM_LABELS_EN` 和 `SCHEMA_FORM_LABELS_ZH_CN` 分别是可直接使用的英文和简体中文默认标签集，其中 `labels.emptyOptions` 提供全局空选项回退文案。
+
+## 状态与校验
+
+组件不保存业务状态。number 值必须是有限数值，并校验 `min`/`max`。multiselect 在定义 `min` 时校验最小选择数，即使字段不是必填。select 和 multiselect 的空 options 使用 `field.emptyHint`，未提供时回退到 `labels.emptyOptions`。
+
+`seedSchemaFormValues` 会填充字段默认值，方便重置。之后的外部 values 更新会立即反映到受控控件。每个实例生成独立的字段 id，`idPrefix` 仅用于调用方需要稳定前缀的场景。
+
+## 无障碍
+
+每个字段都有与控件关联的 Label。required 会显示星号并设置原生或 ARIA 必填语义。有 `errors` 时，控件会标记为无效并关联带 `role="alert"` 的字段错误。调用方负责生成本地化错误，并可在提交区域补充错误汇总。

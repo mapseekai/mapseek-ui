@@ -24,7 +24,7 @@ const labels = {
   },
 } as const
 
-export function InputOverviewDemo({ locale = "zh-CN" }: LocalizedDemoProps) {
+export function InputOverviewDemo({ locale = "en" }: LocalizedDemoProps) {
   const demoLabels = labels[locale]
   const [email, setEmail] = useState("")
 

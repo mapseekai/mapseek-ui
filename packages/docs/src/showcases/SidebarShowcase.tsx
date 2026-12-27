@@ -50,7 +50,7 @@ const labels = {
   },
 } as const
 
-export function SidebarOverviewDemo({ locale = "zh-CN" }: LocalizedDemoProps) {
+export function SidebarOverviewDemo({ locale = "en" }: LocalizedDemoProps) {
   const demoLabels = labels[locale]
 
   return (

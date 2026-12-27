@@ -11,7 +11,7 @@ interface DemoMessage {
   content: string
 }
 
-export function AiCheckpointOverviewDemo({ locale = "zh-CN" }: LocalizedDemoProps) {
+export function AiCheckpointOverviewDemo({ locale = "en" }: LocalizedDemoProps) {
   const initialMessages: DemoMessage[] =
     locale === "zh-CN"
       ? [

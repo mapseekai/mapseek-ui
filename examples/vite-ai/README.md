@@ -1,48 +1,50 @@
-# 在 Vite 项目按需加载 AI 消息
+# Lazy-load AI messages in Vite
 
-使用已初始化 shadcn 的 React、Tailwind CSS 4 和 Vite 7 或 8 项目。先按[仓库说明](../../README.md)配置 `@mapseek`，本地开发可指向本机 registry。示例假定 `@/` 对应 `src/`。其他别名请同步调整导入。
+[中文](./README.zh-CN.md)
+
+Start with a React, Tailwind CSS 4, and Vite 7 or 8 project that already has shadcn initialized. Configure `@mapseek` following the [repository README](../../README.md), or point it at a local registry during development. This example assumes `@/` maps to `src/`. If your project uses another alias, adjust the imports to match.
 
 ```sh
 pnpm dlx shadcn@4.16.1 add @mapseek/ai-message @mapseek/ai-code-block @mapseek/ai-markdown
 ```
 
-用 [main.tsx](main.tsx) 替换演示项目的 `src/main.tsx`。将 [app.css](app.css) 中的两条 `@source` 加到项目现有的 Tailwind 样式表，按样式表位置调整相对路径，并保留已有主题和 Tailwind 导入。如果样式表是 `src/index.css`，把入口中的 `import "./app.css"` 改成 `import "./index.css"`。示例使用 `#root` 挂载点。实际应用可以只复制消息渲染部分。
+Replace the demo project's `src/main.tsx` with [main.tsx](main.tsx). Copy the two `@source` directives from [app.css](app.css) into your existing Tailwind stylesheet, adjust the relative paths for that stylesheet's location, and keep your existing theme and Tailwind imports. If your stylesheet is `src/index.css`, update `import "./app.css"` in the entry file to `import "./index.css"`. The demo mounts on `#root`. In a real app, copy only the message rendering code you need.
 
-- 只需要代码高亮时，仅安装 `ai-code-block`。保留随附的 `code-block-shiki.ts`，它使用完整的语言及别名目录和 Oniguruma。不要复制 Showcase 的 JSON 专用别名。
-- 只需要 Markdown 时，仅安装 `ai-markdown`。`LazyMessageResponse` 从 `lazy-markdown` 单独导入。服务端和首次水合时显示转义后的原文，水合后再加载解析器。需要完整服务端 HTML 的页面继续从 `markdown` 导入 `MessageResponse`。首屏静态导入同一模块会使懒加载失效。
-- 纯文本仍可直接用 React 文本节点。按需入口在加载期间直接显示原文，不触发外层 `Suspense` 的占位。Markdown 模块下载失败时，`LazyMessageResponse` 会保留可读的原文，后续更新仍会显示。网络恢复后，点击 `Retry Markdown` 重新请求模块。若部署已删除旧版本分包，重试同一地址仍会失败。应用仍可使用错误边界处理渲染错误。
+- If you only need syntax highlighting, install `ai-code-block`. Keep the bundled `code-block-shiki.ts`, which uses the full language alias catalog and Oniguruma. Do not copy the JSON-only showcase alias.
+- If you only need Markdown, install `ai-markdown`. Import `LazyMessageResponse` from `lazy-markdown`. On the server and during initial hydration it renders escaped plain text, then loads the parser on the client. For full server-rendered HTML, import `MessageResponse` from `markdown` instead. Static imports of `markdown` in the initial route defeat lazy loading.
+- Render plain text with normal React text nodes. The lazy entry shows plain text while loading and does not trigger an outer `Suspense` fallback. If the Markdown chunk fails to download, `LazyMessageResponse` keeps showing readable plain text for current and future updates. Once the network recovers, select `Retry Markdown` to request the chunk again. If a new deployment deleted the old chunk hash, retrying the same URL still fails. Keep an error boundary around rendering failures as usual.
 
-示例中，初始分支只显示原文。第一次切到 Markdown 才挂载富文本分支，切回后仍保留组件状态。需要在隐藏分支中预渲染内容时，可在 `MessageBranchContent` 上设置 `forceMount`。已经访问过的分支仍会接收属性更新。若直接静态导入 `MessageResponse`，即使分支尚未挂载，打包器也会把解析器放进静态依赖。
+In the demo, the initial branch renders plain text. Switching to Markdown mounts the rich branch on first visit and keeps its state when switching back. To pre-render hidden branches, set `forceMount` on `MessageBranchContent`. Branches already visited still receive prop updates. Importing `MessageResponse` statically causes the bundler to include the parser in the initial graph even before the branch mounts.
 
-## 消费项目的构建配置
+## Bundler configuration
 
-保留应用原有的 Vite 配置。组件使用动态导入，不需要改写 Shiki 源码。建议在静态资源服务器启用 gzip 或 Brotli。
+Keep your existing Vite configuration. Components rely on dynamic imports and do not patch Shiki source files. Enable gzip or Brotli compression on your static asset server.
 
-- Vite 7 使用 Rollup。不要添加 Vite 8 的 `rolldownOptions`。
-- Vite 8 使用 Rolldown。如需单独缓存 Markdown 解析器，可参考 [Markdown 示例](../../packages/docs/content/docs/components/ai-markdown.mdx#vite-8)。若已有 `manualChunks`，不要叠加 `codeSplitting`，否则原分组可能失效。
-- 其他打包器请保留动态导入边界。不要把所有第三方依赖强制合并进同一个首屏文件。
+- Vite 7 uses Rollup. Do not add Vite 8's `rolldownOptions`.
+- Vite 8 uses Rolldown. To cache the Markdown parser in its own chunk, see the [Vite 8 section in AI Markdown](../../packages/docs/content/docs/components/ai-markdown.mdx#vite-8). If you already configure `manualChunks`, do not combine it with `codeSplitting`, because existing chunk groups can stop applying.
+- In other bundlers, preserve dynamic import boundaries. Do not force all third-party dependencies into one entry bundle.
 
-### 首屏就要显示完整内容时
+### When rich content appears on first paint
 
-独立图表、波段统计、JSON 编辑器和同步 Markdown 页面在首屏就需要各自的渲染器。优先在业务路由、弹窗或标签页入口延迟挂载。保留 Vite 默认分包，除非有明确的单文件限制或独立缓存需求。
+Standalone charts, band statistics, JSON editors, and synchronous Markdown pages need their renderers on first paint. Defer mounting behind route splits, dialogs, or tabs when possible. Keep Vite's default chunking unless you have a strict file-size limit or a dedicated caching rule.
 
-如果复制过本次试用的 `consumerGroups`，请从 Vite 配置中移除该导入和对应的 `groups` 条目，保留项目原有规则。把 `rehype-harden` 和 `parse5` 固定到同一文件，会让只用到前者的入口提前下载后者。调整分组后，请分别检查首次打开页面和首次使用功能时的资源请求。
+If you copied the experimental `consumerGroups` helper, remove its import and `groups` entries from your Vite config and keep your own rules. Pinning `rehype-harden` and `parse5` into one chunk forces entries that only need `rehype-harden` to download `parse5` early. After changing chunk groups, check network requests both on initial page load and on first feature use.
 
-### 迁移试用版构建助手
+### Removing the unreleased build helper
 
-本次未发布的 `@mapseek/vite-ai` 不再分发。已在本地试用的项目请从 Vite 配置移除 `compactShikiGrammars()` 和对应导入。若仍需 `markdownParserGroup`，按上面的 Markdown 示例把 `markdown-parser` 分组追加到现有配置。确认没有其他引用后再移除 `mapseek-ai.vite.ts`。组件导入和属性无需改动。
+The unreleased `@mapseek/vite-ai` helper is no longer distributed. If you tested it locally, remove `compactShikiGrammars()` and its import from your Vite config. If you still want the `markdown-parser` chunk group, add it directly from the AI Markdown docs linked above. Delete `mapseek-ai.vite.ts` once nothing references it. Component imports and props do not change.
 
-### 体积告警与部署限制
+### Chunk size warnings and host limits
 
-Vite 检查压缩前的 JS 文件。Shiki 的 C++、Emacs Lisp 语法和部分版本的 WASM 加载器可能超过 500 kB。实际请求随语言及嵌入依赖变化。按需加载不会减小单个语法文件，也不能保证所有文件满足托管平台的限制。
+Vite measures uncompressed JS files. Shiki's C++ grammar, Emacs Lisp grammar, and some WASM loader builds can exceed 500 kB. Actual transfer size depends on the requested language and its embedded grammars. Lazy loading does not shrink an individual grammar file and cannot guarantee that every emitted asset fits a host's per-file limit.
 
-升级打包器或 Shiki 时，记录锁文件中的版本，重新构建并检查每个文件。若托管平台有硬性上限，在应用 CI 按其限制验证整个产物目录。不要依赖源码中的变量名、字符串格式或包内路径来切割文件。
+When upgrading your bundler or Shiki, record the lockfile versions, rebuild, and inspect every emitted chunk. If your hosting platform enforces a hard per-file limit, check the full build directory in CI. Do not split chunks by internal variable names, string literals, or private package paths.
 
-## 验证
+## Verification
 
-执行 `pnpm build`、`pnpm preview`，检查生产构建的网络请求。
+Run `pnpm build` and `pnpm preview`, then inspect network requests on the production build:
 
-1. 初始纯文本不请求语法、WASM 和 Markdown。点击 unknown 后原文仍可见，无需下载高亮引擎。
-2. 分别选择 c++、elisp、json 和 typescript。确认高亮和源码一致，重复选择已加载语言不重复下载。
-3. 刷新后只点 Markdown，确认“图层”加粗，且没有下载 Shiki。再次切换应复用已加载模块。
-4. 在更新 Shiki 或 Vite 后复查分包大小和构建警告。检查已有缓存分组和部署子路径。
+1. Initial plain text requests no Shiki grammars, WASM, or Markdown chunks. Selecting `unknown` keeps the raw text visible without downloading the highlighter.
+2. Select `c++`, `elisp`, `json`, and `typescript` in turn. Confirm the highlighted output matches the source and re-selecting a loaded language triggers no duplicate download.
+3. Reload the page and open only Markdown. Confirm the bold text renders and no Shiki assets download. Switching back and forth reuses the loaded module.
+4. Re-check chunk sizes, build warnings, cache groups, and deployment base paths after upgrading Shiki or Vite.

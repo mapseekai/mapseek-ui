@@ -1,0 +1,49 @@
+---
+title: "Registry"
+registryName: theme
+category: primitive
+stability: stable
+showcase: none
+---
+
+Mapseek UI 的文档站点和 shadcn registry 来自同一份 GitHub Pages 静态构建产物。文档页、指南和 registry JSON 位于同一站点下，方便离线镜像、内网部署和版本固定。
+
+## 同域 JSON 路径
+
+每个可安装条目都在 `/r/` 下提供静态 JSON 文件：
+
+```text
+https://mapseekai.github.io/mapseek-ui/r/button.json
+https://mapseekai.github.io/mapseek-ui/r/layer-panel.json
+https://mapseekai.github.io/mapseek-ui/r/theme.json
+```
+
+在 `components.json` 中填写 URL 模板：
+
+```json
+{
+  "registries": {
+    "@mapseek": "https://mapseekai.github.io/mapseek-ui/r/{name}.json"
+  }
+}
+```
+
+shadcn 会把 `@mapseek/button` 解析为 `https://mapseekai.github.io/mapseek-ui/r/button.json`，把 `@mapseek/layer-panel` 解析为 `https://mapseekai.github.io/mapseek-ui/r/layer-panel.json`。
+
+## 本地与内网部署
+
+把静态构建部署到公司域名或其他子路径时，在 `components.json` 中填写该部署的完整 URL 模板即可。无需托管搜索服务，也不需要单独的 registry 服务。
+
+## 查看 JSON
+
+可以在浏览器中直接打开 registry 文件：
+
+- [Button registry JSON](https://mapseekai.github.io/mapseek-ui/r/button.json)
+- [LayerPanel registry JSON](https://mapseekai.github.io/mapseek-ui/r/layer-panel.json)
+- [Theme registry JSON](https://mapseekai.github.io/mapseek-ui/r/theme.json)
+
+## 下一步
+
+- [安装](/zh-CN/getting-started/installation)
+- [组件](/zh-CN/components)
+- [业务组件](/zh-CN/blocks)

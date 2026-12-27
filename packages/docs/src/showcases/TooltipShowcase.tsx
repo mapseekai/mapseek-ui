@@ -25,7 +25,7 @@ const labels = {
   },
 } as const
 
-export function TooltipOverviewDemo({ locale = "zh-CN" }: LocalizedDemoProps) {
+export function TooltipOverviewDemo({ locale = "en" }: LocalizedDemoProps) {
   const demoLabels = labels[locale]
   const sides = [
     { side: "top" as const, label: demoLabels.top },

@@ -103,7 +103,7 @@ function toolSchemas(locale: "zh-CN" | "en"): Record<string, SchemaFormField[]> 
   }
 }
 
-export function ToolboxDemo({ locale = "zh-CN" }: LocalizedDemoProps) {
+export function ToolboxDemo({ locale = "en" }: LocalizedDemoProps) {
   const [open, setOpen] = useState(true)
   const [query, setQuery] = useState("")
   const [tab, setTab] = useState<ToolboxTab>("all")

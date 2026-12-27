@@ -21,7 +21,7 @@ const labels = {
   },
 } as const
 
-export function ComboboxOverviewDemo({ locale = "zh-CN" }: LocalizedDemoProps) {
+export function ComboboxOverviewDemo({ locale = "en" }: LocalizedDemoProps) {
   const demoLabels = labels[locale]
 
   return (

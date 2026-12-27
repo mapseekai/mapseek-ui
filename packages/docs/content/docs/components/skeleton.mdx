@@ -9,31 +9,30 @@ showcase: skeleton
 import { ShowcaseDemo } from "@/components/ShowcaseDemo"
 import { RegistryInstall } from "@/components/RegistryItem"
 
+Skeleton is a loading placeholder for known content structure while data is still unavailable. It fits text rows, card content, and list placeholders.
 
-Skeleton 是加载占位块，用于内容结构已知但数据尚未到达的状态。它适合文本行、卡片内容和列表占位。
-
-## 安装
+## Installation
 
 <RegistryInstall registryName="skeleton" />
 
-## 导入
+## Import
 
 ```tsx
 import { Skeleton } from "@/components/ui/skeleton"
 ```
 
-## 加载占位
+## Loading placeholders
 
-<ShowcaseDemo registryName="skeleton" demo="overview" title="加载占位" description="展示文字行骨架和卡片骨架。" minHeight={280} />
+<ShowcaseDemo registryName="skeleton" demo="overview" title="Loading placeholders" description="Shows text-row skeletons and card skeleton." minHeight={280} />
 
-## 导出
+## Exports
 
-`Skeleton` 是一个带 `data-slot="skeleton"` 的 `div`，继承标准 `div` props。尺寸由调用方通过 className 控制。
+`Skeleton` is a `div` with `data-slot="skeleton"` and standard `div` props. Callers control dimensions through `className`.
 
-## 状态与行为
+## States and behavior
 
-默认使用 `animate-pulse` 与 `bg-muted`。占位尺寸应接近最终内容，避免加载完成后布局跳动。
+The default style uses `animate-pulse` and `bg-muted`. Placeholder dimensions should approximate final content to avoid layout shift after loading.
 
-## 无障碍
+## Accessibility
 
-Skeleton 本身不应朗读为内容。长时间加载需要在父级区域提供 `aria-busy` 或状态文本，避免屏幕阅读器用户无法知道正在发生什么。
+Skeleton should not be announced as real content. Long loading regions need parent-level `aria-busy` or status text so screen-reader users know work is in progress.

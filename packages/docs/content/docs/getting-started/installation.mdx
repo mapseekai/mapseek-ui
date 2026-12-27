@@ -1,29 +1,28 @@
 ---
-title: "安装 Mapseek UI"
+title: "Install Mapseek UI"
 registryName: theme
 category: primitive
 stability: stable
 showcase: none
 ---
 
+Mapseek UI distributes source files through the shadcn registry. Installing an item copies its components, blocks, utilities, or theme tokens into your repository, where your team owns them.
 
-Mapseek UI 通过 shadcn registry 安装源码。组件、业务组件、工具和主题 token 会复制到你的应用仓库中，后续修改由应用团队拥有。
+## Configure components.json
 
-## components.json
-
-先确保应用已经初始化 shadcn，并且项目根目录存在 `components.json`。尚未初始化时运行：
+Make sure shadcn is initialized and `components.json` exists at your project root. If not, run:
 
 ```bash
 pnpm dlx shadcn@latest init
 ```
 
-然后使用 CLI 注册公开的 Mapseek UI registry：
+Register the public `@mapseek` registry with the CLI:
 
 ```bash
 pnpm dlx shadcn@latest registry add '@mapseek=https://mapseekai.github.io/mapseek-ui/r/{name}.json'
 ```
 
-也可以手动在应用的 `components.json` 中加入相同配置：
+Or add the same entry to `components.json` directly:
 
 ```json
 {
@@ -33,53 +32,50 @@ pnpm dlx shadcn@latest registry add '@mapseek=https://mapseekai.github.io/mapsee
 }
 ```
 
-公开 registry 由 GitHub Pages 托管。可以直接打开 [Button registry JSON](https://mapseekai.github.io/mapseek-ui/r/button.json) 检查服务是否可用。
+GitHub Pages hosts the public registry. Open the [Button registry JSON](https://mapseekai.github.io/mapseek-ui/r/button.json) to check that it is reachable.
 
-## 安装命令
+## Install items
 
-使用 shadcn 安装单个组件或业务组件：
+Add primitives or GIS blocks by name:
 
 ```bash
 pnpm dlx shadcn@latest add @mapseek/button
 pnpm dlx shadcn@latest add @mapseek/layer-panel
 ```
 
-安装主题和工具依赖：
+Install the theme tokens and shared utilities the same way:
 
 ```bash
 pnpm dlx shadcn@latest add @mapseek/theme
 pnpm dlx shadcn@latest add @mapseek/utils
 ```
 
-## 目标路径
+## Target paths
 
-Primitive 组件默认安装到 shadcn UI 目标，例如 `@ui/button.tsx`。复杂业务组件安装到应用组件区，例如 `@components/blocks/layer-panel/LayerPanel.tsx`、`@components/blocks/layer-panel/types.ts` 和同目录 `index.ts`。
+Primitives install into your shadcn UI folder, such as `@ui/button.tsx`. Multi-file blocks install into your components folder, such as `@components/blocks/layer-panel/LayerPanel.tsx`, `@components/blocks/layer-panel/types.ts`, and `index.ts`.
 
-安装后的常见导入：
+Typical imports after installation:
 
 ```tsx
 import { Button } from "@/components/ui/button"
 import { LayerPanel, type LayerData } from "@/components/blocks/layer-panel"
 ```
 
-如果你的项目别名不同，保持文件目标不变，只调整导入路径。
+If your project uses custom path aliases, keep the target directories and adjust only the import paths.
 
-## 源码归属
+## Code ownership and upgrades
 
-Mapseek UI 不是运行时组件包。shadcn 会把源码复制进应用，应用团队负责审查、提交、修改和升级这些文件。后续升级建议重新运行 `pnpm dlx shadcn@latest add @mapseek/<name>`，再按应用差异审查补丁。
+shadcn copies source files into your repository rather than linking a package, so your team reviews, commits, modifies, and upgrades them directly. To upgrade an item later, rerun `pnpm dlx shadcn@latest add @mapseek/<name>` and diff the update against your local edits.
 
-### 已有组件的项目
+### Upgrading projects with existing primitives
 
-新增或升级组件时，一起检查它依赖的基础组件。比如新版 `AddFieldForm` 使用
-`Button variant="field"`。如果选择保留旧版 `button.tsx`，安装可能完成，但类型检查会失败。
+When adding or upgrading a block, check the primitives it depends on. For example, `AddFieldForm` uses `Button variant="field"`. Keeping an older `button.tsx` can let installation succeed while failing TypeScript checks.
 
-在临时项目中按需安装同一组件，对照生成的依赖文件，把缺少的属性和样式合并到本地版本，
-保留应用定制。然后运行应用的类型检查和生产构建，复测使用这些基础组件的页面。
-新版方向样式直接匹配 `data-orientation`，无需在应用主题中重定义 Tailwind 的方向变体。
+To merge safely, install the same item in a temporary project and compare the generated primitives against your local files. Port the missing props and styles while keeping local changes, then run typechecking, production builds, and page checks on screens that share those primitives. Current components match `data-orientation` directly, so your stylesheet can keep Tailwind's default orientation variants.
 
-## 下一步
+## Next
 
-- [主题](/getting-started/theming)
+- [Theming](/getting-started/theming)
 - [Registry](/getting-started/registry)
-- [组件](/components)
-- [业务组件](/blocks)
+- [Components](/components)
+- [Blocks](/blocks)

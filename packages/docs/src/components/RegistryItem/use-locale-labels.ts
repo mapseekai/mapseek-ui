@@ -10,6 +10,6 @@ export type LocaleLabels<T> = {
 export function useLocaleLabels<T>(labels: LocaleLabels<T>): T {
   const params = useParams()
   const segs = (params.slug as string[] | undefined) ?? []
-  const locale = segs[0] === "en" ? "en" : "zh-CN"
+  const locale = segs[0] === "zh-CN" ? "zh-CN" : "en"
   return locale === "zh-CN" ? labels.zh : labels.en
 }

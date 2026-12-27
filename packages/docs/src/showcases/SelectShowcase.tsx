@@ -43,7 +43,7 @@ const labels = {
 
 const sizes = ["xs", "sm", "default", "lg"] as const
 
-export function SelectOverviewDemo({ locale = "zh-CN" }: LocalizedDemoProps) {
+export function SelectOverviewDemo({ locale = "en" }: LocalizedDemoProps) {
   const demoLabels = labels[locale]
   const items = [...fruitItems[locale]]
 

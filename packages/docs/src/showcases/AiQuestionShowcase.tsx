@@ -7,7 +7,7 @@ import {
 import { Button } from "@/registry/ui/button"
 import type { LocalizedDemoProps } from "./types"
 
-export function AiQuestionOverviewDemo({ locale = "zh-CN" }: LocalizedDemoProps) {
+export function AiQuestionOverviewDemo({ locale = "en" }: LocalizedDemoProps) {
   const isChinese = locale === "zh-CN"
   const [selectionMode, setSelectionMode] = useState<QuestionProps["selectionMode"]>("multiple")
   const [response, setResponse] = useState<QuestionResponse>()

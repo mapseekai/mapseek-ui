@@ -16,7 +16,7 @@ const FILE: AttachmentData = {
   url: "data:text/plain,Survey%20notes",
 }
 
-export function AiAttachmentsOverviewDemo({ locale = "zh-CN" }: LocalizedDemoProps) {
+export function AiAttachmentsOverviewDemo({ locale = "en" }: LocalizedDemoProps) {
   const isChinese = locale === "zh-CN"
   const [attached, setAttached] = useState(true)
 

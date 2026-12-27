@@ -1,0 +1,43 @@
+---
+title: "Card Tabs"
+registryName: card-tabs
+category: primitive
+stability: stable
+showcase: card-tabs
+---
+
+import { ShowcaseDemo } from "@/components/ShowcaseDemo"
+import { RegistryInstall } from "@/components/RegistryItem"
+
+Card Tabs 将标签列表和内容收进同一个<span className="whitespace-nowrap">带边框的容器</span>，适合概览卡片、资源分组和<span className="whitespace-nowrap">侧向详情导航</span>。
+
+## 安装
+
+<RegistryInstall registryName="card-tabs" />
+
+## 导入
+
+```tsx
+import {
+  CardTabs,
+  CardTabsContent,
+  CardTabsList,
+  CardTabsTrigger,
+} from "@/components/ui/card-tabs"
+```
+
+## 用法
+
+<ShowcaseDemo registryName="card-tabs" demo="overview" title="受控与纵向 Card Tabs" description="展示与标准 Tabs 一致的选中态、受控横向标签页与纵向侧栏标签页。" minHeight={620} />
+
+## 导出
+
+`card-tabs.tsx` 导出 `CardTabs`、`CardTabsList`、`CardTabsTrigger` 和 `CardTabsContent`。
+
+## 状态
+
+使用 `defaultValue` 创建非受控状态，或通过 `value/onValueChange` 控制选中项。标签列表沿用标准 Tabs 的选中态样式，并与内容区通过容器分割线自然衔接，支持横向与纵向布局。内容区可放置任意 React 内容。
+
+## 无障碍
+
+组件使用标准 tab/tabpanel 语义，支持方向键导航、Enter/Space 激活和 disabled trigger。键盘焦点与标准 Tabs 保持一致，不会额外改变卡片边界。

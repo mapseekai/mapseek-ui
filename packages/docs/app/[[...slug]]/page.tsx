@@ -69,7 +69,7 @@ export function generateStaticParams() {
   for (const lang of i18n.languages) {
     for (const page of source.getPages(lang)) {
       const slug = page.slugs.length > 0 ? [...page.slugs] : []
-      params.push(lang === "en" ? { slug: ["en", ...slug] } : { slug })
+      params.push(lang === "zh-CN" ? { slug: ["zh-CN", ...slug] } : { slug })
     }
   }
   return params

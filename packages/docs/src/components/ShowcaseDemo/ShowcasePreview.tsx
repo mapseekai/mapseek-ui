@@ -24,7 +24,7 @@ export function ShowcasePreview({
 }: ShowcaseDemoProps & { readonly source: string; readonly extras?: readonly string[] }) {
   const params = useParams()
   const segs = (params.slug as string[] | undefined) ?? []
-  const locale = (segs[0] === "en" ? "en" : "zh-CN") satisfies DemoLocale
+  const locale = (segs[0] === "zh-CN" ? "zh-CN" : "en") satisfies DemoLocale
   const entry = showcaseEntries.find((candidate) => candidate.registryName === registryName)
   const exportName = `${titleFromName(registryName)}${demo ? titleFromName(demo) : ""}Demo`
   const demoId = demo ? `${registryName}-${demo}` : registryName

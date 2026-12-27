@@ -34,7 +34,7 @@ function matchesQuery(item: RegistryDocItem, query: string): boolean {
 }
 
 function hrefForItem(category: RegistryDocItem["category"], name: string, locale: "en" | "zh-CN") {
-  const prefix = locale === "en" ? "/en" : ""
+  const prefix = locale === "zh-CN" ? "/zh-CN" : ""
   const section = category === "block" ? "blocks" : "components"
   return `${prefix}/${section}/${name}`
 }
@@ -48,7 +48,7 @@ export function ComponentIndex({
   const params = useParams()
   const searchId = useId()
   const segs = (params.slug as string[] | undefined) ?? []
-  const locale = segs[0] === "en" ? "en" : "zh-CN"
+  const locale = segs[0] === "zh-CN" ? "zh-CN" : "en"
   const [query, setQuery] = useState("")
   const [activeGroup, setActiveGroup] = useState<"all" | RegistryGroupId>("all")
   const normalizedQuery = normalize(query)

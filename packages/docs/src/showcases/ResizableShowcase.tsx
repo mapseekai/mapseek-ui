@@ -14,7 +14,7 @@ const labels = {
   },
 } as const
 
-export function ResizableOverviewDemo({ locale = "zh-CN" }: LocalizedDemoProps) {
+export function ResizableOverviewDemo({ locale = "en" }: LocalizedDemoProps) {
   const demoLabels = labels[locale]
   return (
     <div className="w-full max-w-md rounded-lg border border-border" data-demo="resizable-nested">

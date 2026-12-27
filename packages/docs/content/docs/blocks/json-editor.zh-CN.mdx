@@ -1,0 +1,76 @@
+---
+title: "JsonEditor"
+registryName: json-editor
+category: block
+stability: stable
+showcase: json-editor
+---
+
+import { ShowcaseDemo } from "@/components/ShowcaseDemo"
+import { RegistryInstall } from "@/components/RegistryItem"
+
+JsonEditor 是基于 CodeMirror 6 的 JSON 编辑器。它把对象格式化为可编辑 JSON，解析成功时通过 `onChange` 回传对象，解析失败时保留用户正在输入的无效文本。
+
+## 安装
+
+<RegistryInstall registryName="json-editor" />
+
+## 导入
+
+```tsx
+import {
+  JsonEditor,
+  type JsonEditorProps,
+  type JsonEditorTheme,
+} from "@/components/blocks/json-editor"
+```
+
+## JSON 编辑器
+
+<ShowcaseDemo registryName="json-editor" title="JSON 编辑器" description="展示 app、light、dark 和 none 主题、无标题与标题栏版本、焦点回调状态，以及解析后的受控 value 输出。" minHeight={760} />
+
+## 用法
+
+传入任意 JSON 值和 `onChange`。`theme` 默认为 `"app"`，使用 Mapseek 语义 token 并跟随宿主明暗模式。`"light"` 和 `"dark"` 是不受宿主主题影响的完整独立主题。`"none"` 不注入组件配色，由调用方通过继承样式、class 覆盖、CSS 或扩展负责外观。特殊嵌入场景也可以传入完整的 CodeMirror `Extension`。`title` 为字符串时显示标题栏，为 `null` 时隐藏。
+
+## 公开导出与 Props
+
+导出 `JsonEditor`、`JsonEditorProps` 和 `JsonEditorTheme`。`JsonEditorTheme` 为 `"app" | "light" | "dark" | "none" | Extension`。关键 props 是 `value`、`onChange`、`title`、`ariaLabel`、`theme`、`onFocus`、`onBlur`、`withScroll`、`className`、`editorClassName`、`headerClassName` 和 `titleClassName`。
+
+## 状态与校验
+
+编辑器只把能解析的 JSON 传给 `onChange`。如果用户继续输入，父组件延迟回传之前的编辑结果时，编辑器会保留当前草稿，包括尚未写完的 JSON。
+
+编辑期间收到不同的外部值时，编辑器会等到失焦再应用最新值。更早的回传不会取消这次更新。外部替换是单独的撤销步骤。
+
+建议直接回传 `onChange` 给出的原对象或数组。编辑器按引用跟踪原对象和已识别的副本，两者共享一次确认，重复回传会保留草稿。父组件原地修改对象后，编辑器要等到下次渲染才能观察到变化。建议用新对象更新。
+
+编辑器精确比较紧凑的 `JSON.stringify` 结果，键顺序会影响结果。仅由本地输入或焦点变化引起的更新不会重复序列化外部值。父组件重新渲染时仍会检查原地修改。
+
+每个编辑器独立保留最近 8 个不同的编辑值，用于匹配新副本和基本类型。大文档的相邻快照会复用未变化的文本块。替换内容没有可复用的块时，编辑器可以直接保留序列化文本。连续替换为不同文档仍可能每次都占用一份完整快照。
+
+若父组件仍持有原对象或已识别的副本，对应快照可在淘汰后继续存活。请限制父组件的撤销或请求历史长度，及时释放不再使用的引用。窗口外的新副本可能覆盖草稿。外部更新前后若出现相同编辑值，无法判定版本的回传不会取消待应用的外部更新。`value` 不含版本号，父组件仍需过滤过期响应。
+
+要在已保存的值不变时丢弃未完成的草稿，请更换 React `key`。这会重新挂载编辑器，清空撤销记录并失去焦点。仅再次传入相同内容可能被识别为回传。
+
+```tsx
+import { useState } from "react"
+import { JsonEditor } from "@/components/blocks/json-editor"
+
+export function DraftEditor() {
+  const [value, setValue] = useState<unknown>({ id: 0 })
+  const [revision, setRevision] = useState(0)
+  return (
+    <>
+      <JsonEditor key={revision} value={value} onChange={setValue} />
+      <button type="button" onClick={() => setRevision((r) => r + 1)}>
+        丢弃草稿
+      </button>
+    </>
+  )
+}
+```
+
+## 无障碍
+
+有可见 `title` 时，组件会用标题同时标记外层字段组和 CodeMirror 文本框。无标题时使用 `ariaLabel` 描述编辑器目的。编辑器保留光标、选区和活动行等内部反馈，但获得焦点时不会改变外层边框或添加外层光环。外层应提供保存、重置或错误说明，并确保 CodeMirror 焦点不会与页面快捷键冲突。

@@ -22,7 +22,7 @@ const labels = {
   },
 } as const
 
-export function AlertOverviewDemo({ locale = "zh-CN" }: LocalizedDemoProps) {
+export function AlertOverviewDemo({ locale = "en" }: LocalizedDemoProps) {
   const demoLabels = labels[locale]
   return (
     <div className="grid w-full max-w-md items-start gap-4">

@@ -9,33 +9,32 @@ showcase: combobox
 import { ShowcaseDemo } from "@/components/ShowcaseDemo"
 import { RegistryInstall } from "@/components/RegistryItem"
 
+Combobox is a searchable single-value selector for formats, coordinate systems, or resources. It composes input-group, a portal list, empty state, clear button, and trigger button.
 
-Combobox 用于可搜索的单值选择，例如格式、坐标系或资源名称。它组合 input-group、portal list、empty state、清除按钮和触发按钮。
-
-## 安装
+## Installation
 
 <RegistryInstall registryName="combobox" />
 
-## 导入
+## Import
 
 ```tsx
 import { Combobox, ComboboxContent, ComboboxInput, ComboboxItem, ComboboxList } from "@/components/ui/combobox"
 ```
 
-## 用法
+## Usage
 
-<ShowcaseDemo registryName="combobox" demo="overview" title="可搜索选择" description="展示格式选择、CRS 选择、过滤、clear、trigger 和 empty state。" minHeight={300} />
+<ShowcaseDemo registryName="combobox" demo="overview" title="Searchable selection" description="Shows format picker, CRS picker, filtering, clear, trigger, and empty state." minHeight={300} />
 
-## 导出
+## Exports
 
-`combobox.tsx` 导出 `Combobox`、`ComboboxInput`、`ComboboxContent`、`ComboboxList`、`ComboboxItem`、`ComboboxEmpty`、`ComboboxGroup`、`ComboboxLabel`、`ComboboxValue`、`ComboboxTrigger`、`ComboboxClear` 以及 chips 相关组件。
+`combobox.tsx` exports `Combobox`, `ComboboxInput`, `ComboboxContent`, `ComboboxList`, `ComboboxItem`, `ComboboxEmpty`, `ComboboxGroup`, `ComboboxLabel`, `ComboboxValue`, `ComboboxTrigger`, `ComboboxClear`, and chips components.
 
-## 状态
+## States
 
-使用 `value/onValueChange` 控制输入与选中值，过滤结果为空时显示 `ComboboxEmpty`。`showTrigger` 显示下拉按钮，`showClear` 显示清除按钮，`disabled` 会传到输入和按钮。
+Use `value/onValueChange` to control the input and selected value. Render `ComboboxEmpty` when filtering returns no options. `showTrigger` renders the dropdown button, `showClear` renders the clear button, and `disabled` passes to the input and buttons.
 
-## 无障碍
+## Accessibility
 
-为输入提供清晰的 `aria-label` 或可见 label。列表项必须使用稳定的 `value`；键盘用户应能通过输入、方向键、Enter 和 Escape 完成选择和关闭。
+Give the input a clear `aria-label` or visible label. Items need stable `value` props. Keyboard users should be able to use typing, arrow keys, Enter, and Escape.
 
-使用 `ComboboxSeparator` 分隔选项组。`ComboboxClear` 仍可独立使用。
+Use `ComboboxSeparator` between option groups. You can still render `ComboboxClear` separately.

@@ -9,14 +9,13 @@ showcase: band-stat
 import { ShowcaseDemo } from "@/components/ShowcaseDemo"
 import { RegistryInstall } from "@/components/RegistryItem"
 
+BandStat displays min, max, mean, stddev, and a 64-bin histogram for one raster band, suited to raster detail, pixel diagnostics, and processing result views.
 
-BandStat 展示单个栅格波段的 min、max、mean、stddev 和 64-bin 直方图，适合放在栅格详情、像元诊断或处理结果页。
-
-## 安装
+## Installation
 
 <RegistryInstall registryName="band-stat" />
 
-## 导入
+## Import
 
 ```tsx
 import {
@@ -27,22 +26,22 @@ import {
 } from "@/components/blocks/band-stat"
 ```
 
-## 波段统计与直方图
+## Band statistics and histogram
 
-<ShowcaseDemo registryName="band-stat" title="波段统计与直方图" description="示例复用同一个 TSX 模块作为预览和源码，覆盖原示例的核心状态与交互。" minHeight={620} />
+<ShowcaseDemo registryName="band-stat" title="Band statistics and histogram" description="Displays min, max, mean, and standard deviation next to a 64-bin raster histogram with range tooltips." minHeight={620} />
 
-## 用法
+## Usage
 
-把后端统计结果整理成 `BandStatData`，并注入本地化 `BandStatLabels`。示例展示波段切换，调用方拥有当前波段索引和数据加载。
+Shape backend statistics as `BandStatData` and inject localized `BandStatLabels`. The demo shows the band switch while the caller owns the selected band and loading lifecycle.
 
-## 公开导出与 Props
+## Public exports and props
 
-导出 `BandStat`、`BandStatData`、`BandStatLabels` 和 `BandStatProps`。关键 props 是 `data.band`、`data.histogram`、四个统计值以及 labels 中的轴名和 tooltip 文案。
+Exports include `BandStat`, `BandStatData`, `BandStatLabels`, and `BandStatProps`. Key props are `data.band`, `data.histogram`, the four summary values, and axis / tooltip labels.
 
-## 加载、空态、错误与状态
+## Loading, empty, error, and status
 
-组件本身只渲染已获得的数据；加载、空态和错误应由外层详情面板切换到加载占位、Empty 或错误提示。
+The block renders available data only. Loading, empty, and error branches should be switched by the outer detail panel with a loading state, Empty, or an error message.
 
-## 无障碍
+## Accessibility
 
-直方图使用 Recharts accessibility layer。数值保持等宽和明确 label；不要只用颜色区分波段。
+The histogram uses the Recharts accessibility layer. Keep numeric values paired with clear labels, and do not distinguish bands by color alone.

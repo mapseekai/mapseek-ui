@@ -9,14 +9,13 @@ showcase: storage-meter
 import { ShowcaseDemo } from "@/components/ShowcaseDemo"
 import { RegistryInstall } from "@/components/RegistryItem"
 
+StorageMeter is a local storage usage chip with an expanded breakdown for OPFS, IndexedDB, Caches, and related buckets.
 
-StorageMeter 是本地存储用量 chip，展开后显示 OPFS、IndexedDB、Caches 等明细。
-
-## 安装
+## Installation
 
 <RegistryInstall registryName="storage-meter" />
 
-## 导入
+## Import
 
 ```tsx
 import {
@@ -28,22 +27,22 @@ import {
 } from "@/components/blocks/storage-meter"
 ```
 
-## 存储用量与明细 popover
+## Storage usage and detail popover
 
-<ShowcaseDemo registryName="storage-meter" title="存储用量与明细 popover" description="示例复用同一个 TSX 模块作为预览和源码，覆盖原示例的核心状态与交互。" minHeight={460} />
+<ShowcaseDemo registryName="storage-meter" title="Storage usage and detail popover" description="Shows normal, warning, full, loading, and retryable error quota states with a breakdown popover." minHeight={460} />
 
-## 用法
+## Usage
 
-把 `navigator.storage.estimate()` 或后端配额结果整理成 `StorageMeterData`，并传入 labels、刷新回调和可选 footer。
+Shape `navigator.storage.estimate()` or backend quota results as `StorageMeterData`, then pass labels, refresh callback, and optional footer.
 
-## 公开导出与 Props
+## Public exports and props
 
-导出 `StorageMeter`、`formatBytes`、`StorageMeterData`、`StorageMeterLabels` 和 props。关键 props 是 `data`、`loading`、`error`、`errorLabel`、`onRefresh`、`footer`。
+Exports include `StorageMeter`, `formatBytes`, `StorageMeterData`, `StorageMeterLabels`, and props. Key props are `data`, `loading`, `error`, `errorLabel`, `onRefresh`, and `footer`.
 
-## 加载、空态、错误与状态
+## Loading, empty, error, and status
 
-支持正常、接近上限、unsupported、loading refresh 和 error 文案。示例覆盖正常、高水位和不支持三种数据。
+Supports normal, near-limit, unsupported, loading refresh, and error messaging. The demo covers normal, high-watermark, and unsupported data.
 
-## 无障碍
+## Accessibility
 
-触发按钮的 aria-label 包含已用、配额和百分比；unsupported 分支通过 tooltip 解释原因。
+The trigger aria-label includes used storage, quota, and percentage. The unsupported branch explains the reason through a tooltip.

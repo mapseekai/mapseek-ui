@@ -1,0 +1,24 @@
+---
+title: "Message"
+registryName: message
+category: primitive
+stability: stable
+showcase: message
+---
+
+import { ShowcaseDemo } from "@/components/ShowcaseDemo"
+import { RegistryInstall } from "@/components/RegistryItem"
+
+为对话条目提供头像、正文和元数据插槽。
+
+## 安装
+
+<RegistryInstall registryName="message" />
+
+## 示例
+
+<ShowcaseDemo registryName="message" demo="overview" title="Message" description="比较双方的消息位置、头像和时间。" />
+
+## 用法
+
+用 `MessageGroup` 聚合相关条目，并在 `Message` 上设置 `align="start"` 或 `align="end"`。将头像放进 `MessageAvatar`，并在 `MessageContent` 内放置可选的 `MessageHeader` 和 `MessageFooter`。

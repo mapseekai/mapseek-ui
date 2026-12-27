@@ -9,14 +9,13 @@ showcase: attr-inspector
 import { ShowcaseDemo } from "@/components/ShowcaseDemo"
 import { RegistryInstall } from "@/components/RegistryItem"
 
+AttrInspector is a floating attribute panel for one feature. It supports read and edit modes, field metadata, enum editing, read-only primary key hints, confirm/cancel, delete, close, view GeoJSON, and add-field actions.
 
-AttrInspector 是单个要素的浮动属性面板。它支持只读和编辑模式、字段元数据、枚举编辑、主键只读提示、确认/取消、删除、关闭、查看 GeoJSON 和添加字段入口。
-
-## 安装
+## Installation
 
 <RegistryInstall registryName="attr-inspector" />
 
-## 导入
+## Import
 
 ```tsx
 import {
@@ -28,22 +27,22 @@ import {
 } from "@/components/blocks/attr-inspector"
 ```
 
-## 属性检查器
+## Attribute inspector
 
-<ShowcaseDemo registryName="attr-inspector" title="属性检查器" description="示例保留 read/edit 切换、主键只读、枚举字段、受控 draft、确认/取消和工具按钮回调。" minHeight={680} />
+<ShowcaseDemo registryName="attr-inspector" title="Attribute inspector" description="Shows read/edit mode, read-only primary key behavior, enum fields, controlled draft state, confirm/cancel, and tool callbacks." minHeight={680} />
 
-## 用法
+## Usage
 
-传入当前 `feature`、字段元数据 `fields`、模式 `mode`、受控 `draft` 和 `onFieldChange`。只读模式适合审阅和 GeoJSON 入口；编辑模式适合在外层保存 draft，点击确定后再提交到服务端。
+Pass the current `feature`, field metadata `fields`, `mode`, controlled `draft`, and `onFieldChange`. Read mode fits inspection and GeoJSON entry points. Edit mode lets an outer controller submit or discard draft changes.
 
-## 公开导出与 Props
+## Public exports and props
 
-导出 `AttrInspector`、`inferAttrFieldKind`、`AttrFieldMeta`、`AttrInspectorFeature`、`AttrInspectorLabels`、`AttrInspectorMode` 和 `AttrInspectorProps`。主要 props 包括 `feature`、`mode`、`fields`、`draft`、`onFieldChange`、`labels`、`onConfirm`、`onCancel`、`onDelete`、`onViewGeoJSON`、`onAddField`、`onClose` 和 `className`。
+Exports include `AttrInspector`, `inferAttrFieldKind`, `AttrFieldMeta`, `AttrInspectorFeature`, `AttrInspectorLabels`, `AttrInspectorMode`, and `AttrInspectorProps`. Main props are `feature`, `mode`, `fields`, `draft`, `onFieldChange`, `labels`, `onConfirm`, `onCancel`, `onDelete`, `onViewGeoJSON`, `onAddField`, `onClose`, and `className`.
 
-## 状态与校验
+## States and validation
 
-组件不持久化属性数据。`draft` 中的值覆盖 `feature.properties` 的展示，确认和取消由调用方清空或提交 draft。主键字段会按字段名推断为只读；枚举字段通过 `AttrFieldMeta.enumOptions` 渲染为选择输入。
+The block does not persist feature data. Draft values override `feature.properties` for display. Confirm and cancel are caller-owned. Primary key fields are inferred as read-only, and enum fields render from `AttrFieldMeta.enumOptions`.
 
-## 无障碍
+## Accessibility
 
-面板按钮使用原生 `button`，关闭、删除、确认和取消由 `labels` 提供可读文本。作为浮动面板使用时，外层应管理焦点进入、Esc 关闭和地图画布快捷键冲突。
+Panel actions are native buttons with label text. When used as a floating map panel, the outer app should manage initial focus, Escape close behavior, and conflicts with map canvas shortcuts.

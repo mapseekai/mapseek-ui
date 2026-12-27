@@ -9,14 +9,13 @@ showcase: filter-panel
 import { ShowcaseDemo } from "@/components/ShowcaseDemo"
 import { RegistryInstall } from "@/components/RegistryItem"
 
+FilterPanel is a controlled filter builder. It composes builder rows, SQL text, mode switching, estimate display, clear, and apply actions into one compact panel. The caller stores and executes the filter expression.
 
-FilterPanel 是受控过滤构建器。它把 builder 行、SQL 文本、模式切换、统计估算、清空和应用按钮组合成一个紧凑面板，调用方保存过滤表达式并决定何时执行查询。
-
-## 安装
+## Installation
 
 <RegistryInstall registryName="filter-panel" />
 
-## 导入
+## Import
 
 ```tsx
 import {
@@ -28,22 +27,22 @@ import {
 } from "@/components/blocks/filter-panel"
 ```
 
-## Builder 与 SQL 模式
+## Builder and SQL modes
 
-<ShowcaseDemo registryName="filter-panel" title="Builder 与 SQL 模式" description="示例保留模式切换、条件行、SQL 编辑、关键词、估算、清空、应用和外部受控清空。" minHeight={560} />
+<ShowcaseDemo registryName="filter-panel" title="Builder and SQL modes" description="Shows mode switching, condition rows, SQL editing, keywords, estimate, clear, apply, and an external controlled clear." minHeight={560} />
 
-## 用法
+## Usage
 
-用 `FilterValue` 保存当前过滤状态，把可用字段传给 `fields`，并在子组件中组合 `ModeToggle`、`Builder`、`Sql`、`Footer`、`Estimate`、`ClearButton` 和 `ApplyButton`。应用按钮通常触发外层查询或地图图层过滤。
+Store the current filter as `FilterValue`, pass available fields to `fields`, and compose `ModeToggle`, `Builder`, `Sql`, `Footer`, `Estimate`, `ClearButton`, and `ApplyButton`. Apply usually triggers an outer query or map-layer filter.
 
-## 公开导出与 Props
+## Public exports and props
 
-导出 `FilterPanel`、`EMPTY_FILTER`、`FilterCondition`、`FilterMode`、`FilterPanelProps`、`FilterPanelLabels` 和 `FilterValue`。关键 props 是 `fields`、`value`、`onChange`、`labels` 和 `children`；Builder 的操作符和 SQL 的关键词由调用方传入。
+Exports include `FilterPanel`, `EMPTY_FILTER`, `FilterCondition`, `FilterMode`, `FilterPanelProps`, `FilterPanelLabels`, and `FilterValue`. Key props are `fields`, `value`, `onChange`, `labels`, and `children`; Builder operators and SQL keywords are caller-provided.
 
-## 状态与校验
+## States and validation
 
-组件允许 builder 和 SQL 两种模式并保留各自草稿。字段、操作符和值的业务合法性由调用方在应用前校验；`EMPTY_FILTER` 可用于清空回到默认状态。
+The block allows builder and SQL modes and keeps each draft. Business validity for fields, operators, and values belongs to the caller before applying. `EMPTY_FILTER` resets the panel.
 
-## 无障碍
+## Accessibility
 
-模式切换使用基础 Tabs，支持方向键移动焦点并用空格激活；AND/OR 使用支持键盘选择的单选按钮组，并暴露当前选中状态。通过 `labels.field`、`labels.operator`、`labels.connection` 和 `labels.value` 本地化控件名称；名称会附加条件当前的行号，从 1 开始。删除按钮也包含行号。`labels` 接受部分覆盖，未传入的名称保留默认中文。调用方应把过滤结果数量和应用状态放入可感知文本，避免只用颜色表达有效或无效。
+Mode switching uses the base Tabs component with arrow-key focus movement and Space activation. AND/OR uses a radio group with keyboard selection and an exposed checked state. Set `labels.field`, `labels.operator`, `labels.connection`, and `labels.value` to localize control names. Each name includes its condition's current row number, starting at 1. Remove buttons also include the row number. `labels` accepts partial overrides and falls back to the default Chinese text. Put result counts and applied state in readable text instead of relying on color alone.

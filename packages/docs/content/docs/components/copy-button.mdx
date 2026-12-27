@@ -9,31 +9,30 @@ showcase: copy-button
 import { ShowcaseDemo } from "@/components/ShowcaseDemo"
 import { RegistryInstall } from "@/components/RegistryItem"
 
+CopyButton copies short texts such as identifiers and paths, in icon, bordered text, and borderless text variants. After a successful copy it switches to a check confirmation and reverts after a short delay.
 
-CopyButton 用于复制标识、路径等短文本，提供图标、有边框文字和无边框文字三种形态。复制成功后切换为对勾确认态，并在短暂延时后恢复。
-
-## 安装
+## Installation
 
 <RegistryInstall registryName="copy-button" />
 
-## 导入
+## Import
 
 ```tsx
 import { CopyButton } from "@/components/ui/copy-button"
 ```
 
-## 用法
+## Usage
 
-<ShowcaseDemo registryName="copy-button" demo="overview" title="复制按钮形态" description="图标形态用于紧凑工具栏，文字形态提供有边框和无边框两种选择；复制成功后短暂显示确认态。" minHeight={120} />
+<ShowcaseDemo registryName="copy-button" demo="overview" title="Copy button variants" description="The icon variant fits compact toolbars, while text actions can be bordered or borderless. A successful copy briefly shows a confirmation state." minHeight={120} />
 
-## 导出
+## Exports
 
-`copy-button.tsx` 导出 `CopyButton`。组件接受 `content`（待复制文本）、`variant="icon" | "text" | "ghost"`、`label`、`copiedLabel`、`duration` 以及 `onCopy` / `onCopyError` 回调。
+`copy-button.tsx` exports `CopyButton`. The component accepts `content` (text to copy), `variant="icon" | "text" | "ghost"`, `label`, `copiedLabel`, `duration`, and `onCopy` / `onCopyError` callbacks.
 
-## 状态
+## States
 
-默认显示复制图标或 `label` 文案；复制成功后显示对勾与 `copiedLabel`，`duration` 毫秒后恢复。剪贴板不可用时触发 `onCopyError`。
+The button shows the copy icon or `label` by default. After a successful copy it shows a check and `copiedLabel`, reverting after `duration` milliseconds. When the clipboard is unavailable it triggers `onCopyError`.
 
-## 无障碍
+## Accessibility
 
-图标形态必须提供 `aria-label` 说明复制目标；确认态同时更新可访问名称，屏幕阅读器可感知复制结果。
+The icon variant must carry an `aria-label` describing the copy target. The confirmation state updates the accessible name so screen readers perceive the result.

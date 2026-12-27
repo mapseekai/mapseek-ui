@@ -9,44 +9,43 @@ showcase: service-endpoint-row
 import { ShowcaseDemo } from "@/components/ShowcaseDemo"
 import { RegistryInstall } from "@/components/RegistryItem"
 
+ServiceEndpointRow displays one GET endpoint, emphasizes URL template parameters with neutral typography, and provides copy/open actions.
 
-ServiceEndpointRow 展示单个 GET 服务地址，通过中性字重突出 URL 模板参数，并提供复制和打开入口。
-
-## 安装
+## Installation
 
 <RegistryInstall registryName="service-endpoint-row" />
 
-## 导入
+## Import
 
 ```tsx
 import { ServiceEndpointRow, type ServiceEndpointRowProps } from "@/components/blocks/service-endpoint-row"
 ```
 
-## 服务端点与复制动作
+## Service endpoints and copy action
 
-<ShowcaseDemo registryName="service-endpoint-row" title="服务端点与复制动作" description="示例复用同一个 TSX 模块作为预览和源码，覆盖原示例的核心状态与交互。" minHeight={520} />
+<ShowcaseDemo registryName="service-endpoint-row" title="Service endpoints and copy action" description="Renders HTTP method badges, endpoint URLs, one-click copy feedback, and external open actions." minHeight={520} />
 
-## 用法
+## Usage
 
-传标题、副标题、URL、图标和复制回调。真实导航使用 `openHref`，组件会渲染在新窗口打开的原生链接；只传 `onOpen` 时则渲染应用控制的按钮。需要真实 token 或鉴权时，可设置 `openDisabled` 并用 `openTooltip` 解释原因。
+Pass the title, subtitle, URL, icon, and copy callback. Use `openHref` for real navigation. The component renders a native link that opens in a new window. When only `onOpen` is provided, it renders an application-controlled button. When real tokens or authentication are required, set `openDisabled` and explain the reason with `openTooltip`.
 
-如果既没有 `openHref` 也没有 `onOpen`，打开入口会自动成为可聚焦的 `aria-disabled` 状态，不会暴露无操作按钮。
+If neither `openHref` nor `onOpen` is provided, the open action automatically becomes a focusable `aria-disabled` control instead of an enabled no-op.
 
-## 公开导出与 Props
+## Public exports and props
 
-导出 `ServiceEndpointRow` 和 `ServiceEndpointRowProps`。完整行为 props 包括：
+Exports include `ServiceEndpointRow` and `ServiceEndpointRowProps`. Its complete behavior props are:
 
-- `copyLabel`、`openLabel`：复制和打开入口的必填无障碍文案。
-- `copiedLabel`：可选的本地化复制成功文案；省略时回退到 `copyLabel`。
-- `onCopy`、`onCopyError`：分别在剪贴板写入成功和失败后调用。
-- `openHref`：真实导航地址；启用时渲染原生链接。
-- `onOpen`：没有 `openHref` 时作为按钮动作；与 `openHref` 同时使用时可用于状态更新或统计。
-- `openDisabled`、`openTooltip`：控制禁用态并提供可发现的原因。
+- `copyLabel` and `openLabel`: required accessible labels for the copy and open actions.
+- `copiedLabel`: optional localized success feedback. It falls back to `copyLabel`.
+- `onCopy` and `onCopyError`: called after clipboard success and failure, respectively.
+- `openHref`: the real navigation target. An enabled value renders a native link.
+- `onOpen`: the button action when `openHref` is absent, or an auxiliary status/analytics callback when both are present.
+- `openDisabled` and `openTooltip`: control the disabled state and expose its reason.
 
-## 加载、空态、错误与状态
+## Loading, empty, error, and status
 
-复制入口通过 `CopyButton` 使用 Clipboard API。写入成功后调用 `onCopy`，失败后调用 `onCopyError`；组件本身不显示 toast。打开入口由 `openHref` 或 `onOpen` 控制，不会直接调用 `window.open`。
+The copy action uses the Clipboard API through `CopyButton`. It calls `onCopy` after a successful write and `onCopyError` after a failure. The block does not show a toast itself. Opening is controlled by `openHref` or `onOpen` and never calls `window.open` directly.
 
-## 无障碍
+## Accessibility
 
-复制和打开入口必须提供 `copyLabel`、`openLabel`。URL 使用可聚焦的 `code` 区域并保持水平滚动，在 RTL 页面中仍固定为 LTR 且标记为不翻译。真实导航保留链接语义；禁用入口保留键盘焦点，因此 tooltip 仍可被发现。
+Copy and open actions must provide `copyLabel` and `openLabel`. The URL is a focusable, horizontally scrollable `code` region that stays LTR and untranslated inside RTL pages. Navigation retains link semantics, while disabled actions remain keyboard-focusable so their tooltip explanation is discoverable.

@@ -1,0 +1,41 @@
+---
+title: "AI Queue"
+registryName: ai-queue
+category: primitive
+stability: stable
+showcase: ai-queue
+---
+
+import { ShowcaseDemo } from "@/components/ShowcaseDemo"
+import { RegistryInstall } from "@/components/RegistryItem"
+
+在可滚动的列表中展示待处理与已完成的任务，便于用户在工作流中调整顺序或更新状态。
+
+## 安装
+
+<RegistryInstall registryName="ai-queue" />
+
+## 示例
+
+<ShowcaseDemo registryName="ai-queue" demo="overview" title="AI Queue" description="滚动查看任务。可将待处理任务置顶，也可以完成任务后将其移回待处理队列。" />
+
+## 用法
+
+在 `Queue` 中使用 `QueueSection` 分组。将 `QueueSectionLabel` 放入 `QueueSectionTrigger`，将 `QueueList` 放入 `QueueSectionContent`。
+
+每个 `QueueItem` 可组合指示图标、标题、说明和操作。用 `QueueItemAttachment` 包裹 `QueueItemFile` 或 `QueueItemImage` 展示附件。
+
+应用维护条目顺序、完成状态和空态。把更新逻辑放入 `QueueItemAction` 的 `onClick`，并为只有图标的操作提供 `aria-label`。
+
+迁移 Vercel AI Elements 示例时，将 `completed` 传给 `QueueItem`。列表中的消息和任务使用应用自己定义的数据类型。
+
+## 属性
+
+| 组件 | 属性 | 用法 |
+| --- | --- | --- |
+| `QueueSection` | `defaultOpen` | 非受控模式的初始展开状态，默认为 `true`。 |
+| `QueueSection` | `open`、`onOpenChange` | 由应用控制各个分组的展开状态。 |
+| `QueueSectionLabel` | `label`、`count`、`icon` | 分组名称，以及可选的数量和图标。 |
+| `QueueList` | `aria-label`、`aria-labelledby` | 为滚动区域内的列表提供可访问名称。 |
+| `QueueList` | `className` | 滚动区域默认最大高度为 10rem。可传入类名字符串，或根据滚动区域状态返回类名的函数。 |
+| `QueueItem` | `completed`、`statusLabel` | `completed` 默认为 `false`，决定条目的完成样式。用 `statusLabel` 覆盖屏幕阅读器读取的状态文本。 |

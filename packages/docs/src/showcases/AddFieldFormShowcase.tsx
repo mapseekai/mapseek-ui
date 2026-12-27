@@ -70,7 +70,7 @@ const labels = {
   },
 }
 
-export function AddFieldFormDemo({ locale = "zh-CN" }: LocalizedDemoProps) {
+export function AddFieldFormDemo({ locale = "en" }: LocalizedDemoProps) {
   const demoLabels = labels[locale]
   const [value, setValue] = useState<AddFieldValue>({ ...EMPTY_ADD_FIELD, type: "text" })
   const isValid = value.name.trim().length > 0

@@ -9,31 +9,30 @@ showcase: toggle-group
 import { ShowcaseDemo } from "@/components/ShowcaseDemo"
 import { RegistryInstall } from "@/components/RegistryItem"
 
+ToggleGroup combines ToggleGroupItem controls into single-select or multi-select groups for alignment, text style, map tool modes, and related options.
 
-ToggleGroup 把多个 ToggleGroupItem 组合成单选或多选控制，用于对齐、文本样式、地图工具模式等互相关联的选项。
-
-## 安装
+## Installation
 
 <RegistryInstall registryName="toggle-group" />
 
-## 导入
+## Import
 
 ```tsx
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group"
 ```
 
-## 用法
+## Usage
 
-<ShowcaseDemo registryName="toggle-group" demo="overview" title="切换组状态" description="覆盖受控单选、多选、disabled item 和状态回显，展示 alignment/styles 两组。" minHeight={340} />
+<ShowcaseDemo registryName="toggle-group" demo="overview" title="Toggle group states" description="Covers controlled single select, multi select, disabled item, and state readout and shows alignment/styles groups." minHeight={340} />
 
-## 导出
+## Exports
 
-`toggle-group.tsx` 导出 `ToggleGroup` 和 `ToggleGroupItem`。根组件支持 `value/onValueChange`、`variant`、`size`、`spacing` 和 `orientation`。
+`toggle-group.tsx` exports `ToggleGroup` and `ToggleGroupItem`. The root supports `value/onValueChange`, `variant`, `size`, `spacing`, and `orientation`.
 
-## 状态
+## States
 
-`value` 是字符串数组，适合表达单选或多选。`spacing=0` 可让 outline item 形成连续组；disabled item 不响应点击和键盘。
+`value` is a string array, which can represent single or multiple selections. `spacing=0` can form a continuous outline group. Disabled items ignore pointer and keyboard activation.
 
-## 无障碍
+## Accessibility
 
-每个 item 文案应说明选项含义。键盘用户应能在组内移动焦点并用 Enter/Space 切换；状态回显不要只依赖背景色。
+Each item should name the option. Keyboard users should be able to move within the group and toggle with Enter/Space. State readout should not rely on background color alone.

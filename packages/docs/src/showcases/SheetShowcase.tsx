@@ -43,7 +43,7 @@ const labels = {
   },
 } as const
 
-export function SheetOverviewDemo({ locale = "zh-CN" }: LocalizedDemoProps) {
+export function SheetOverviewDemo({ locale = "en" }: LocalizedDemoProps) {
   const demoLabels = labels[locale]
   return (
     <div className="flex flex-wrap gap-3">

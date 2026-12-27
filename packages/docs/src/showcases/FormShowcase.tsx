@@ -48,7 +48,7 @@ const labels = {
   },
 }
 
-export function FormOverviewDemo({ locale = "zh-CN" }: LocalizedDemoProps) {
+export function FormOverviewDemo({ locale = "en" }: LocalizedDemoProps) {
   const demoLabels = labels[locale]
   const form = useForm<DatasetValues>({ defaultValues: { name: "", epsg: "" } })
   const [submitted, setSubmitted] = useState(false)

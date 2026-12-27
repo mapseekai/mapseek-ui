@@ -1,0 +1,58 @@
+---
+title: "Dialog"
+registryName: dialog
+category: primitive
+stability: stable
+showcase: dialog
+---
+
+import { ShowcaseDemo } from "@/components/ShowcaseDemo"
+import { RegistryInstall } from "@/components/RegistryItem"
+
+`Dialog` 用于短流程、确认和局部表单。它通过 portal 渲染在文档根层，避免被滚动面板或 `overflow` 容器裁切，同时保留焦点陷阱、`Escape` 关闭和关闭后焦点返回触发器。
+
+## 安装
+
+<RegistryInstall registryName="dialog" />
+
+## 导入
+
+```tsx
+import {
+  Dialog,
+  DialogBody,
+  DialogClose,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
+} from "@/components/ui/dialog"
+```
+
+## 基础与受控模式
+
+<ShowcaseDemo registryName="dialog" demo="basic" title="基础与受控模式" description="DialogTrigger 负责打开弹窗，受控模式由 open 和 onOpenChange 接管状态。" minHeight={220} />
+
+<ShowcaseDemo registryName="dialog" demo="confirmation" title="确认流程" description="取消、保存和放弃修改都会关闭弹窗并将焦点返回触发器。" minHeight={180} />
+
+<ShowcaseDemo registryName="dialog" demo="long-content" title="长内容" description="正文区域独立滚动，弹窗在窄屏中保持在视口内。" minHeight={180} />
+
+## 结构
+
+`DialogContent` 是浮层容器，负责 portal、遮罩、最大宽度、16px 内边距和区块间距。简单标题直接传 `title` 和 `description`，复杂标题组合使用 `DialogHeader`、`DialogTitle` 和 `DialogDescription`。
+
+`DialogBody` 承载正文，长内容时作为独立滚动边界。`DialogFooter` 在窄屏纵向堆叠，在 `sm` 以上靠尾端对齐。无需在 `DialogHeader` 或 `DialogFooter` 上额外重复加内边距。
+
+## 可访问标题
+
+每个 `Dialog` 都必须有可读标题。优先使用 `DialogContent` 的 `title` 属性或 `DialogTitle`，关闭按钮已内置屏幕阅读器文案。不要用装饰图标或占位符替代标题。
+
+## Dialog 与 Sheet
+
+短确认、少量字段和必须阻塞当前流程的任务用 `Dialog`。长表单、详情阅读、批量编辑和需要频繁滚动的内容用 `Sheet`，保留更多主画布上下文。
+
+## 无障碍
+
+触发按钮应明确说明将打开什么。关闭、取消、保存和危险操作使用真实 `button` 或 `DialogClose`。不要把关键说明藏在次级控件里，也不要只靠颜色传达状态。内置关闭按钮的默认可访问名称为 "Close"，可通过 `closeLabel` 本地化。

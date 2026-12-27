@@ -53,7 +53,7 @@ const labels = {
   },
 }
 
-export function MapCoordinateStatusDemo({ locale = "zh-CN" }: LocalizedDemoProps) {
+export function MapCoordinateStatusDemo({ locale = "en" }: LocalizedDemoProps) {
   const demoLabels = labels[locale]
   const [crs, setCrs] = useState("EPSG:3857")
   const [view, setView] = useState<DemoView>(projectedView)

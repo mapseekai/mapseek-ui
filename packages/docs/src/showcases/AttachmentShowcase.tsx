@@ -12,7 +12,7 @@ import {
 } from "@/registry/ui/attachment"
 import type { LocalizedDemoProps } from "./types"
 
-export function AttachmentOverviewDemo({ locale = "zh-CN" }: LocalizedDemoProps) {
+export function AttachmentOverviewDemo({ locale = "en" }: LocalizedDemoProps) {
   const isChinese = locale === "zh-CN"
   const [showFailedFile, setShowFailedFile] = useState(true)
 

@@ -181,7 +181,7 @@ const labels = {
   },
 }
 
-export function RasterStylePanelDemo({ locale = "zh-CN" }: LocalizedDemoProps) {
+export function RasterStylePanelDemo({ locale = "en" }: LocalizedDemoProps) {
   const demoLabels = labels[locale]
   const [value, setValue] = useState<RasterStyleValue>(initialStyle)
   const [customColormap, setCustomColormap] = useState<CustomColormapValue>(DEFAULT_CUSTOM_COLORMAP)

@@ -94,7 +94,7 @@ async function collectDocPaths(root: string): Promise<readonly string[]> {
   return paths.flat()
 }
 
-const englishSuffix = /\.en\.(md|mdx)$/u
+const chineseSuffix = /\.zh-CN\.(md|mdx)$/u
 
 function toPortablePath(path: string): string {
   return path.replaceAll("\\", "/")
@@ -103,14 +103,14 @@ function toPortablePath(path: string): string {
 /** Collect docs keyed by locale-independent relative path (without extension). */
 export async function collectDocs(
   root: string,
-  locale: "zh" | "en" = "zh",
+  locale: "en" | "zh" = "en",
 ): Promise<ReadonlyMap<string, ParsedDoc>> {
   const docs = new Map<string, ParsedDoc>()
   for (const path of await collectDocPaths(root)) {
-    const isEnglish = englishSuffix.test(path)
-    if (locale === "en" ? !isEnglish : isEnglish) continue
+    const isChinese = chineseSuffix.test(path)
+    if (locale === "zh" ? !isChinese : isChinese) continue
     const rel = toPortablePath(relative(root, path))
-    const key = rel.replace(englishSuffix, "").replace(/\.(md|mdx)$/u, "")
+    const key = rel.replace(chineseSuffix, "").replace(/\.(md|mdx)$/u, "")
     docs.set(key, {
       path,
       relativePath: rel,

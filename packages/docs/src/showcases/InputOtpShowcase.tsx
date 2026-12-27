@@ -12,7 +12,7 @@ const labels = {
   },
 } as const
 
-export function InputOtpOverviewDemo({ locale = "zh-CN" }: LocalizedDemoProps) {
+export function InputOtpOverviewDemo({ locale = "en" }: LocalizedDemoProps) {
   const demoLabels = labels[locale]
 
   return (

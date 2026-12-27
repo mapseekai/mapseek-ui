@@ -8,7 +8,7 @@ import {
 } from "@/registry/ui/message"
 import type { LocalizedDemoProps } from "./types"
 
-export function MessageOverviewDemo({ locale = "zh-CN" }: LocalizedDemoProps) {
+export function MessageOverviewDemo({ locale = "en" }: LocalizedDemoProps) {
   const isChinese = locale === "zh-CN"
 
   return (

@@ -122,7 +122,7 @@ const labels = {
   },
 }
 
-export function ProcessingTimelineDemo({ locale = "zh-CN" }: LocalizedDemoProps) {
+export function ProcessingTimelineDemo({ locale = "en" }: LocalizedDemoProps) {
   const demoLabels = labels[locale]
   const [percent, setPercent] = useState(42)
   const [status, setStatus] = useState(`${demoLabels.status}: 42%`)

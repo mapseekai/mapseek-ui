@@ -9,31 +9,30 @@ showcase: collapsible
 import { ShowcaseDemo } from "@/components/ShowcaseDemo"
 import { RegistryInstall } from "@/components/RegistryItem"
 
+Collapsible is a lightweight single-section disclosure container. It is suited to dataset details, optional settings, and supporting notes, while Accordion is better for a list of related sections.
 
-Collapsible 是轻量的单区块展开容器。它适合数据集详情、可选设置和辅助说明，比 Accordion 更适合独立的一块内容。
-
-## 安装
+## Installation
 
 <RegistryInstall registryName="collapsible" />
 
-## 导入
+## Import
 
 ```tsx
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible"
 ```
 
-## 受控展开
+## Controlled disclosure
 
-<ShowcaseDemo registryName="collapsible" demo="overview" title="受控展开" description="展示受控 open/onOpenChange、按钮触发和展开内容。" minHeight={220} />
+<ShowcaseDemo registryName="collapsible" demo="overview" title="Controlled disclosure" description="Shows controlled open/onOpenChange flow, button trigger, and expanded content." minHeight={220} />
 
-## 导出
+## Exports
 
-`Collapsible`、`CollapsibleTrigger` 和 `CollapsibleContent` 分别对应 Base UI Collapsible 的 root、trigger 和 panel。
+`Collapsible`, `CollapsibleTrigger`, and `CollapsibleContent` map to Base UI Collapsible root, trigger, and panel.
 
-## 状态与行为
+## States and behavior
 
-使用 `open/onOpenChange` 可以让外部按钮文案和业务状态同步。`CollapsibleTrigger render` 允许复用现有 Button 样式。
+Use `open/onOpenChange` when external button text and business state need to stay synchronized. `CollapsibleTrigger render` lets you reuse existing Button styling.
 
-## 无障碍
+## Accessibility
 
-触发器应清楚说明会展开什么内容。展开内容如果包含关键状态，应在收起状态附近保留摘要，避免用户必须展开才能理解当前状态。
+The trigger should describe what it expands. If expanded content contains critical state, keep a summary near the trigger so users do not need to open it to understand the current state.

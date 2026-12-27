@@ -1,37 +1,36 @@
 ---
-title: "主题"
+title: "Theming"
 registryName: theme
 category: primitive
 stability: stable
 showcase: none
 ---
 
+`@mapseek/theme` provides the CSS tokens used by Mapseek UI components. Installing it copies the theme rules into your application stylesheet, where Tailwind and shadcn read them.
 
-Mapseek UI 的基础 token 由 `@mapseek/theme` 提供。安装后，主题 CSS 进入应用源码，并由应用自己的 Tailwind 和 shadcn 配置消费。
-
-## 安装主题
+## Install the theme
 
 ```bash
 pnpm dlx shadcn@latest add @mapseek/theme
 ```
 
-`@mapseek/theme` 提供 Mapseek UI 组件使用的语义颜色、排版、圆角、阴影与交互状态 token，并内置浅色与深色模式。它不是远程样式表；安装后的文件直接进入应用源码，需要定制品牌色、圆角或浮层风格时，在应用 CSS 中覆写对应 CSS 变量即可。
+`@mapseek/theme` defines semantic color, typography, radius, shadow, and interaction tokens for light and dark modes. Because the rules live in your stylesheet rather than a remote bundle, override any CSS variable locally to change brand colors, corner radii, or shadows.
 
-## src/app.css
+## Configure src/app.css
 
-在 `components.json` 指定的 CSS 入口引入 Tailwind。CLI 会把主题合并到这个文件，保留应用已有的导入、token 覆盖和 `@source` 规则。
+Start with Tailwind in the CSS entry file listed in `components.json`. The CLI merges Mapseek tokens into that file without removing existing imports, token overrides, or `@source` directives.
 
 ```css
 @import "tailwindcss";
 ```
 
-Mapseek 组件直接使用 `data-[orientation=horizontal]:flex-col` 等 Tailwind 选择器，主题保留应用原有的 `data-horizontal` 和 `data-vertical` 语义。如果旧版组件依赖方向别名，请先更新相关组件，再清理本地别名。其他组件仍在使用的导入和变体应当保留。
+Mapseek components use standard Tailwind selectors such as `data-[orientation=horizontal]:flex-col`, leaving any existing `data-horizontal` or `data-vertical` variants intact. If older components in your app rely on orientation aliases, update those components before deleting the aliases.
 
-## 归属边界
+## Ownership
 
-应用拥有 `src/app.css` 和安装后的主题文件。Mapseek UI 只提供初始 token 和组件约定；品牌色、暗色模式、字体、密度和业务状态色应在应用层审查后提交。
+Your application owns `src/app.css` and all installed theme variables. Mapseek UI supplies the baseline tokens, while brand colors, dark mode adjustments, font stacks, density, and domain status colors belong to your repository.
 
-## 下一步
+## Next
 
-- [安装](/getting-started/installation)
+- [Installation](/getting-started/installation)
 - [Registry](/getting-started/registry)

@@ -5,7 +5,7 @@ import "./globals.css"
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="zh-CN" suppressHydrationWarning>
+    <html lang="en" suppressHydrationWarning>
       <body className="flex min-h-screen flex-col">
         <RootProvider search={{ enabled: false }}>{children}</RootProvider>
       </body>

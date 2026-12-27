@@ -7,7 +7,7 @@ import {
 } from "@/registry/ai-elements/prompt-input"
 import type { LocalizedDemoProps } from "./types"
 
-export function AiPromptInputOverviewDemo({ locale = "zh-CN" }: LocalizedDemoProps) {
+export function AiPromptInputOverviewDemo({ locale = "en" }: LocalizedDemoProps) {
   const isChinese = locale === "zh-CN"
   const [lastPrompt, setLastPrompt] = useState("")
   const label = isChinese ? "输入地图问题" : "Enter a map question"

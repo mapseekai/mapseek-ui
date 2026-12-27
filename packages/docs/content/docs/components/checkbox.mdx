@@ -9,31 +9,30 @@ showcase: checkbox
 import { ShowcaseDemo } from "@/components/ShowcaseDemo"
 import { RegistryInstall } from "@/components/RegistryItem"
 
+Checkbox handles boolean selection, batch selection, and optional settings. It keeps Base UI keyboard and focus semantics while using Mapseek's border-first state styling.
 
-Checkbox 用于布尔选择、批量选择和可选设置。它保留 Base UI 的键盘与焦点语义，并使用 Mapseek 的方角、边框优先状态样式。
-
-## 安装
+## Installation
 
 <RegistryInstall registryName="checkbox" />
 
-## 导入
+## Import
 
 ```tsx
 import { Checkbox } from "@/components/ui/checkbox"
 ```
 
-## 用法
+## Usage
 
-<ShowcaseDemo registryName="checkbox" demo="overview" title="状态与受控选择" description="覆盖 unchecked、checked、invalid、disabled 与受控切换，和原示例的可见状态保持一致。" minHeight={340} />
+<ShowcaseDemo registryName="checkbox" demo="overview" title="States and controlled selection" description="Covers unchecked, checked, invalid, disabled, and controlled toggling to show every visible state." minHeight={340} />
 
-## 导出
+## Exports
 
-`checkbox.tsx` 导出 `Checkbox`。组件继承 Base UI Checkbox root props，可使用 `checked/onCheckedChange`、`defaultChecked`、`disabled` 和 `aria-invalid`。
+`checkbox.tsx` exports `Checkbox`. The component inherits Base UI Checkbox root props, including `checked/onCheckedChange`, `defaultChecked`, `disabled`, and `aria-invalid`.
 
-## 状态
+## States
 
-受控流程使用 `checked/onCheckedChange`；静态默认值使用 `defaultChecked`。禁用态移除交互并降低透明度，错误态通过 `aria-invalid` 增加 destructive 边框和 ring。
+Use `checked/onCheckedChange` for controlled flows and `defaultChecked` for static defaults. Disabled removes interaction and lowers opacity. Invalid uses `aria-invalid` for destructive border and ring styles.
 
-## 无障碍
+## Accessibility
 
-为每个 checkbox 绑定 `Label` 或 `aria-label`。不要只用颜色表达选择或错误；错误说明应靠近字段或由 `FieldError` 呈现。
+Pair every checkbox with `Label` or `aria-label`. Do not communicate selection or errors with color alone. Place error text near the field or render it with `FieldError`.

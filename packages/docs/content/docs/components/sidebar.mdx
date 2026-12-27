@@ -9,27 +9,27 @@ showcase: sidebar
 import { ShowcaseDemo } from "@/components/ShowcaseDemo"
 import { RegistryInstall } from "@/components/RegistryItem"
 
-用于在应用中组织导航、工作区和辅助操作的可折叠侧边栏。
+A collapsible sidebar for organizing navigation, workspaces, and supporting actions in an application.
 
-## 安装
+## Installation
 
 <RegistryInstall registryName="sidebar" />
 
-## 示例
+## Example
 
-<ShowcaseDemo registryName="sidebar" demo="overview" title="Sidebar" description="用于在应用中组织导航、工作区和辅助操作的可折叠侧边栏。" />
+<ShowcaseDemo registryName="sidebar" demo="overview" title="Sidebar" description="A collapsible sidebar for organizing navigation, workspaces, and supporting actions in an application." />
 
-## 组合
+## Composition
 
 ```tsx
 <SidebarProvider>
   <Sidebar>
     <SidebarContent>
       <SidebarGroup>
-        <SidebarGroupLabel>工作区</SidebarGroupLabel>
+        <SidebarGroupLabel>Workspace</SidebarGroupLabel>
         <SidebarMenu>
           <SidebarMenuItem>
-            <SidebarMenuButton isActive>地图</SidebarMenuButton>
+            <SidebarMenuButton isActive>Map</SidebarMenuButton>
           </SidebarMenuItem>
         </SidebarMenu>
       </SidebarGroup>

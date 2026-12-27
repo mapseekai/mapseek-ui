@@ -27,7 +27,7 @@ const labels = {
   },
 }
 
-export function MapControlsDemo({ locale = "zh-CN" }: LocalizedDemoProps) {
+export function MapControlsDemo({ locale = "en" }: LocalizedDemoProps) {
   const demoLabels = labels[locale]
   const [status, setStatus] = useState(demoLabels.idle)
 

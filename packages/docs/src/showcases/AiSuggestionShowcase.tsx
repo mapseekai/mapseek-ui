@@ -3,7 +3,7 @@ import { Suggestion, Suggestions } from "@/registry/ai-elements/suggestion"
 import { Textarea } from "@/registry/ui/textarea"
 import type { LocalizedDemoProps } from "./types"
 
-export function AiSuggestionOverviewDemo({ locale = "zh-CN" }: LocalizedDemoProps) {
+export function AiSuggestionOverviewDemo({ locale = "en" }: LocalizedDemoProps) {
   const isChinese = locale === "zh-CN"
   const promptId = useId()
   const [prompt, setPrompt] = useState("")

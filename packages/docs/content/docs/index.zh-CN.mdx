@@ -1,0 +1,31 @@
+---
+title: "Mapseek UI"
+registryName: theme
+category: primitive
+stability: stable
+showcase: none
+---
+
+<DocsHome locale="zh-CN" />
+
+## 源码安装模式
+
+通过 shadcn 将组件源码复制到项目仓库中，而不是作为运行时依赖引入 Mapseek UI。组件源码、主题 token 和依赖声明均来自本仓库的 registry 构建产物。
+
+```bash
+pnpm run registry:build
+```
+
+## 双语文档
+
+英文为默认文档，不带路径前缀（`/`）。中文文档发布在 `/zh-CN`，两者页面结构与元数据一致。
+
+## 阅读入口
+
+从安装和主题开始，再查看组件与业务组件：
+
+- [安装](/zh-CN/getting-started/installation)
+- [主题](/zh-CN/getting-started/theming)
+- [Registry](/zh-CN/getting-started/registry)
+- [组件](/zh-CN/components)
+- [业务组件](/zh-CN/blocks)

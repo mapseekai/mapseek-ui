@@ -126,7 +126,7 @@ export const REGISTRY_DESCRIPTIONS: Readonly<Record<string, RegistryItemDescript
   textarea: { zh: "多行文本输入框。", en: "Multi-line text input." },
   timeline: {
     zh: "按时间顺序展示事件与阶段进度的垂直或水平时间轴。",
-    en: "A visual representation of events in chronological order.",
+    en: "Vertical or horizontal timeline for chronological events and step progress.",
   },
   toast: {
     zh: "基于 Base UI 的短暂通知提示。",

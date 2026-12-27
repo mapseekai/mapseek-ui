@@ -9,14 +9,13 @@ showcase: pagination
 import { ShowcaseDemo } from "@/components/ShowcaseDemo"
 import { RegistryInstall } from "@/components/RegistryItem"
 
+Pagination provides page navigation with semantic `nav`, list structure, current-page state, and previous/next controls.
 
-Pagination 用于分页导航，保持语义 `nav`、列表结构、当前页标记和上一页/下一页入口。
-
-## 安装
+## Installation
 
 <RegistryInstall registryName="pagination" />
 
-## 导入
+## Import
 
 ```tsx
 import {
@@ -27,18 +26,18 @@ import {
 } from "@/components/ui/pagination"
 ```
 
-## 用法
+## Usage
 
-<ShowcaseDemo registryName="pagination" demo="overview" title="分页导航" description="覆盖当前页、上一页、下一页、首尾页和省略号状态，展示受控页码行为。" minHeight={180} />
+<ShowcaseDemo registryName="pagination" demo="overview" title="Page navigation" description="Covers current page, previous, next, first and last links, and ellipsis and shows controlled page behavior." minHeight={180} />
 
-## 导出
+## Exports
 
-`pagination.tsx` 导出 `Pagination`、`PaginationContent`、`PaginationItem`、`PaginationLink`、`PaginationPrevious`、`PaginationNext` 和 `PaginationEllipsis`。
+`pagination.tsx` exports `Pagination`, `PaginationContent`, `PaginationItem`, `PaginationLink`, `PaginationPrevious`, `PaginationNext`, and `PaginationEllipsis`.
 
-## 状态
+## States
 
-`PaginationLink isActive` 会设置 `aria-current="page"` 并使用 active 视觉状态。上一页/下一页可根据当前页禁用或限制目标页。
+`PaginationLink isActive` sets `aria-current="page"` and active visual state. Previous and next links can clamp or disable based on the current page.
 
-## 无障碍
+## Accessibility
 
-保留 `nav` 语义和可读链接文本。当前页必须有 `aria-current="page"`；省略号应只表示跳过区间，不应成为唯一导航方式。
+Keep the `nav` semantics and readable link text. The current page must use `aria-current="page"`. Ellipsis should represent skipped ranges, not the only way to navigate.

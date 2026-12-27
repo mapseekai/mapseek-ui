@@ -10,7 +10,7 @@ import {
 import { Bubble, BubbleContent } from "@/registry/ui/bubble"
 import type { LocalizedDemoProps } from "./types"
 
-export function AiChatOverviewDemo({ locale = "zh-CN" }: LocalizedDemoProps) {
+export function AiChatOverviewDemo({ locale = "en" }: LocalizedDemoProps) {
   const messages =
     locale === "zh-CN"
       ? [

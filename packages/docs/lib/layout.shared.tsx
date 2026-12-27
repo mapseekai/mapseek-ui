@@ -5,9 +5,9 @@ import { LocaleSwitcher } from "@/src/components/LocaleSwitcher"
 
 const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? ""
 
-export function baseOptions(lang: "zh-CN" | "en" = "zh-CN"): BaseLayoutProps {
-  const isEn = lang === "en"
-  const prefix = isEn ? "/en" : ""
+export function baseOptions(lang: "en" | "zh-CN" = "en"): BaseLayoutProps {
+  const isZh = lang === "zh-CN"
+  const prefix = isZh ? "/zh-CN" : ""
   return {
     nav: {
       title: (
@@ -18,14 +18,14 @@ export function baseOptions(lang: "zh-CN" | "en" = "zh-CN"): BaseLayoutProps {
       ),
     },
     links: [
-      { text: isEn ? "Docs" : "首页", url: prefix || "/", active: "url" },
+      { text: isZh ? "首页" : "Docs", url: prefix || "/", active: "url" },
       {
-        text: isEn ? "Guides" : "指南",
+        text: isZh ? "指南" : "Guides",
         url: `${prefix}/getting-started/installation`,
         active: "nested-url",
       },
-      { text: isEn ? "Components" : "组件", url: `${prefix}/components`, active: "nested-url" },
-      { text: isEn ? "Blocks" : "业务组件", url: `${prefix}/blocks`, active: "nested-url" },
+      { text: isZh ? "组件" : "Components", url: `${prefix}/components`, active: "nested-url" },
+      { text: isZh ? "业务组件" : "Blocks", url: `${prefix}/blocks`, active: "nested-url" },
       { type: "custom", children: <LocaleSwitcher /> },
     ],
     githubUrl: "https://github.com/mapseekai/mapseek-ui",

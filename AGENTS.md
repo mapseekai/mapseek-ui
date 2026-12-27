@@ -5,6 +5,7 @@
 ## 组件交付
 
 - 交付物是 shadcn registry 的源码条目。根 `registry.json` 引入五份清单。变更公共 API、目标路径或依赖时，检查导出、清单、安装后别名、第三方声明、中英 MDX 和独立消费示例。
+- 公开文档与更新日志默认使用英文（`README.md`、`CHANGELOG.md`、`DESIGN.md`、`packages/docs/content/docs/**/*.mdx`），并同步维护对应中文版本（`*.zh-CN.md`、`*.zh-CN.mdx`、`meta.zh-CN.json`）。发布说明默认英文，同时在 `CHANGELOG.zh-CN.md` 保留中文版。
 - 以 `DESIGN.md` 和 `registry/theme/registry.json` 为准。`registry/ui` 负责变体、尺寸、键盘和焦点。区块组合原语，调用点使用布局类。保留注入的标签、空态与错误态、文件限制及资源清理。
 - GIS 区块从宿主接收数据并发出事件。请求、地图实例、模型和存储由宿主管理。区分未加载、空集和零值。核对坐标单位、直方图区间和视口变化。
 - 修改生成内容时先找源文件或生成脚本，复核生成差异，避免把本地日志、私有配置和内部链接放进公开仓库、站点或 registry。

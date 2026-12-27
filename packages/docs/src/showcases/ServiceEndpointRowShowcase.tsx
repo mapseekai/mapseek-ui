@@ -49,7 +49,7 @@ const labels = {
   } satisfies ServiceEndpointRowDemoLabels,
 }
 
-export function ServiceEndpointRowDemo({ locale = "zh-CN" }: LocalizedDemoProps) {
+export function ServiceEndpointRowDemo({ locale = "en" }: LocalizedDemoProps) {
   const demoLabels = labels[locale]
   const [status, setStatus] = useState(demoLabels.pending)
 

@@ -103,7 +103,7 @@ const labels = {
   },
 } as const
 
-export function DialogBasicDemo({ locale = "zh-CN" }: LocalizedDemoProps) {
+export function DialogBasicDemo({ locale = "en" }: LocalizedDemoProps) {
   const demoLabels = labels[locale].basic
   const [controlledOpen, setControlledOpen] = useState(false)
 
@@ -209,7 +209,7 @@ export function DialogBasicDemo({ locale = "zh-CN" }: LocalizedDemoProps) {
   )
 }
 
-export function DialogConfirmationDemo({ locale = "zh-CN" }: LocalizedDemoProps) {
+export function DialogConfirmationDemo({ locale = "en" }: LocalizedDemoProps) {
   const demoLabels = labels[locale].confirmation
   const [status, setStatus] = useState<string>(demoLabels.idle)
 
@@ -270,7 +270,7 @@ export function DialogConfirmationDemo({ locale = "zh-CN" }: LocalizedDemoProps)
   )
 }
 
-export function DialogLongContentDemo({ locale = "zh-CN" }: LocalizedDemoProps) {
+export function DialogLongContentDemo({ locale = "en" }: LocalizedDemoProps) {
   const demoLabels = labels[locale].longContent
   return (
     <div className="flex flex-wrap gap-3">

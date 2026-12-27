@@ -1,107 +1,108 @@
 # Changelog
 
-本项目通过 GitHub Pages 与 shadcn Registry 分发，版本号与 Git Tag 对应。
+[中文更新日志](./CHANGELOG.zh-CN.md)
+
+Mapseek UI is distributed through GitHub Pages and the shadcn registry. Version numbers match Git tags.
 
 ## [0.1.6] - 2026-12-27
 
-### 新增
+### Added
 
-- **Query Builder** 新增可组合查询构建器基础组件（`QueryBuilder`、`QueryBuilderGroup`、`QueryBuilderRuleList`、`QueryBuilderRule`、`QueryBuilderConnector`、`QueryBuilderCombinator`、`QueryBuilderNegate`、`QueryBuilderField`、`QueryBuilderOperator`、`QueryBuilderValue`、`QueryBuilderAddRule`、`QueryBuilderAddGroup`、`QueryBuilderRemove`），内置前端记录匹配（`matchesQuery`）与多方言参数化 SQL 生成（`formatQuery`），基于 Base UI、Popover 与 Select 对齐 Mapseek UI 规范，并同步补齐第三方归属声明、双语文档、Showcase 示例与单元测试。
+- **Query Builder.** Added composable query builder primitives (`QueryBuilder`, `QueryBuilderGroup`, `QueryBuilderRuleList`, `QueryBuilderRule`, `QueryBuilderConnector`, `QueryBuilderCombinator`, `QueryBuilderNegate`, `QueryBuilderField`, `QueryBuilderOperator`, `QueryBuilderValue`, `QueryBuilderAddRule`, `QueryBuilderAddGroup`, `QueryBuilderRemove`) with client-side record matching (`matchesQuery`) and multi-dialect parameterized SQL output (`formatQuery`). Built on Base UI, Popover, and Select, with third-party attribution, bilingual docs, showcase demos, and unit tests.
 
-### 修复
+### Fixed
 
-- **AI Attachments & Attachment** 修复 `AI Attachments` 覆写底层 `data-slot` 导致卡片内边距丢失、列表项尺寸不匹配与误触发整卡悬停高亮的问题，并修复 `Attachment` 垂直模式下缩略图宽度被水平尺寸类覆盖的问题。
+- **AI Attachments and Attachment.** Stopped `AI Attachments` from overwriting the underlying `data-slot`, which dropped card padding, mismatched list item sizing, and triggered whole-card hover highlights. Fixed vertical `Attachment` thumbnails being overridden by horizontal width classes.
 
 ## [0.1.5] - 2026-12-26
 
-### 新增
+### Added
 
-- **Timeline** 新增基础时间轴组件（`Timeline`、`TimelineItem`、`TimelineHeader`、`TimelineDate`、`TimelineTitle`、`TimelineIndicator`、`TimelineSeparator`、`TimelineContent`），支持垂直/水平方向、`default`/`icon`/`dot` 指示器变体、Base UI `render` 组合与 RTL 布局，并同步补齐双语文档、Showcase 示例与单元测试。
+- **Timeline.** Added timeline primitives (`Timeline`, `TimelineItem`, `TimelineHeader`, `TimelineDate`, `TimelineTitle`, `TimelineIndicator`, `TimelineSeparator`, `TimelineContent`) supporting vertical and horizontal layouts, `default`, `icon`, and `dot` indicator variants, Base UI `render` composition, and RTL layout, along with bilingual docs, showcase demos, and unit tests.
 
 ## [0.1.4] - 2026-12-26
 
-### 修复
+### Fixed
 
-- **属性表** 首次打开时按实际视口高度的 40% 显示。调整窗口大小时保留拖拽设置的高度，退出全屏时按当前视口上限恢复。
-- **波段统计** 横轴刻度对齐分箱中点，保留小数和大偏移量下的数值差异，避免正负极值导致计算溢出。键盘聚焦或鼠标悬停时，提示框同时显示像素区间和计数。
+- **AttrTableSheet.** Opens at 40% of the actual viewport height on first mount. Resizing the window keeps the dragged height, and leaving fullscreen restores it within the current viewport cap.
+- **BandStat.** Aligns x-axis ticks with bin midpoints, preserves small numeric deltas at large offsets, and avoids arithmetic overflow on extreme signed values. Tooltips show both the pixel range and count on keyboard focus or hover.
+
+## [0.1.3] - 2026-12-25
+
+### Added
+
+- **Trace.** Added `registry/ui/trace.tsx` (`Trace`, `TraceLine`, `TraceIcon`, `TraceTitle`, `TraceDescription`, `TraceCollapsible`, `TraceCollapsibleTrigger`, `TraceCollapsibleContent`) with semantic typography tokens, Tabler icons, running shimmer animation, `motion-reduce` support, logical directional styles, bilingual docs, demos, and tests.
+
+### Changed
+
+- **AI components.** Rebuilt `Model Selector` on shadcn Base UI `DropdownMenu` and `InputGroup`. Updated `checkpoint`, `confirmation`, `message`, `prompt-input`, `attachments`, and `file-tree` to compose local UI primitives. Moved `queue`, `plan`, `reasoning`, `sources`, `task`, `chain-of-thought`, `tool`, `subagent`, `stack-trace`, and `test-results` onto `Trace`.
+- **Border contrast.** Lightened `--border`, `--input`, `--border-strong`, and `--sidebar-border` in light and dark themes to match shadcn/ui lightness, and updated `DESIGN.md` and generated theme CSS.
+- **Checkable menu items.** Removed persistent green backgrounds from checked items in `DropdownMenu`, `ContextMenu`, `Select`, `Combobox`, `Command`, and `SplitToolPicker`. Kept the `text-primary` checkmark and neutral `bg-accent/50` hover and highlight state.
+- **SchemaForm, Toolbox, and RasterStylePanel.** Replaced native `<input type="number">` fields in `SchemaForm` and `Toolbox` with `InputNumber` (passing through `autoComplete`). Added a `%` suffix to `RasterStylePanel` percentile stretch inputs and split NoData into a type `Select` (`none`, custom value, `NaN`, `Inf`, `-Inf`) plus `InputNumber`.
+- **Docs site.** Trimmed the home and theming pages and removed the radius switcher (`4px / 3px / 0px`) from the demo preview toolbar.
+
+### Fixed
+
+- Fixed font-size inheritance in `Trace`, `TraceCollapsibleContent`, and `TraceCollapsibleTrigger`, duplicate arrows in `Sources`, and leftover card borders in demos.
+- Fixed checkmarks turning dark on hover or focus in `Command`, `DropdownMenu`, and `ContextMenu`.
+- Fixed `RadioGroup` default layout to stack vertically with `grid w-full gap-2`.
 
 ## [0.1.2] - 2026-12-25
 
-本次版本针对组件预览验收发现的视觉与交互细节进行了统一打磨。
+### Changed
 
-### 优化与修复
+- **Menu selection and spacing.** Aligned `DropdownMenuCheckboxItem`, `DropdownMenuRadioItem` (default variant), `ContextMenuCheckboxItem`, `ContextMenuRadioItem`, and `SelectItem` with `ComboboxItem` (`bg-selection-bg`, `text-primary`, and `text-primary` checkmark). Added `flex flex-col gap-0.5` (2px) to lists and groups in `DropdownMenu`, `ContextMenu`, `Select`, and `Combobox` so hovered rows do not bleed into adjacent selected rows.
+- **Small control radius.** Set the `xs` tier of `Button`, `IconButton`, `Input`, and `Select` back to `rounded-md` (4px) and updated `DESIGN.md` and `DESIGN.zh-CN.md`.
 
-- **菜单与选择项选中态与间距统一**：
-  - `DropdownMenuCheckboxItem`、`DropdownMenuRadioItem`（默认变体）、`ContextMenuCheckboxItem`、`ContextMenuRadioItem` 与 `SelectItem` 统一对齐 `ComboboxItem` 的选中态（`bg-selection-bg` + `text-primary`，右侧对勾为 `text-primary`）；
-  - `DropdownMenu`、`ContextMenu`、`Select`、`Combobox` 列表与分组统一添加 `flex flex-col gap-0.5`（2px 微间隙），消除悬停项与相邻选中项的底色粘连。
-- **小尺寸控件圆角统一**：将 `Button`、`IconButton`、`Input`、`Select` 的 `xs` 档位统一回 `rounded-md`（4px），并同步更新 `DESIGN.md` / `DESIGN.zh-CN.md`，与同面板其他控件保持一致。
-- **`ColorPicker` 百分比输入防遮挡**：加宽 `PercentageInput` 至 `w-16` 并为 `%` 预留 `pe-5`，统一 `font-mono tabular-nums` 与 `focus-visible:z-10`，修复三位数 `100%` 被左侧输入框及焦点环遮挡的问题。
-- **`Switch` 垂直居中对齐**：将 `default` 轨道高度由 `18.4px` 调整为精确整数 `18px`，消除 `0.4px` 亚像素舍入导致的圆球偏下问题。
+### Fixed
+
+- **ColorPicker percentage input.** Widened `PercentageInput` to `w-16`, added `pe-5` for `%`, and applied `font-mono tabular-nums` with `focus-visible:z-10` so `100%` is not clipped by adjacent inputs or focus rings.
+- **Switch thumb alignment.** Changed the `default` track height from `18.4px` to `18px` to eliminate the subpixel offset that pushed the thumb downward.
 
 ## [0.1.1] - 2026-12-25
 
-本次版本围绕全量 118 个组件进行了系统性设计规范审查与一致性收敛，对齐了 shadcn/ui Base UI 规范、WCAG 2.1 AA / WAI-ARIA 标准与 `DESIGN.md` 设计契约。
+### Changed
 
-### 视觉与设计规范统一
+- **Overlay and container borders.** Standardized `Dialog`, `AlertDialog`, `Popover`, `DropdownMenu`, `ContextMenu`, `Select`, `Command`, and `Card` outer borders to `border border-border` (removing the double border on `DialogContent variant="panel"`) to match `HoverCard`, `Sheet`, `Toast`, and `Table`.
+- **Radii and CardTabs.** Aligned `CardTabs` active styling with `Tabs`, standardized `Card`, `Dialog`, `AlertDialog`, `Command`, and `Table` to `rounded-lg`, `Badge` to `rounded-sm`, and `xs` `Button`, `IconButton`, `Input`, and `Select` controls to `rounded-sm`.
+- **Expanded vs selected state.** Set `aria-expanded` and default hover states in `Button`, `Menubar`, `Accordion`, `TableRow`, `Sidebar`, `SplitToolPicker`, and `ToggleConfigPopover` to neutral `bg-accent/50`, keeping `bg-selection-bg` and `text-primary` for persistent selection.
+- **Focus rings, invalid states, and reduced motion.** Replaced hardcoded `ring-3` and `ring-[3px]` classes with `ring-(length:--focus-ring-width)`. Added symmetric light and dark `aria-invalid` styles to `NativeSelect`, `Select`, `RadioGroup`, `ButtonRadioGroup`, `Toggle`, `IconButton`, and `InputOTP`, and added `motion-reduce` handling to overlays, `Skeleton`, and `Switch`.
+- **ConfirmDialog.** Rebuilt `ConfirmDialog` on `AlertDialog` so it exposes `role="alertdialog"`.
 
-- **浮层与容器边框统一**：将 `Dialog`、`AlertDialog`、`Popover`、`DropdownMenu`、`ContextMenu`、`Select`、`Command`、`Card` 的外边框统一为 `border border-border`（消除 `DialogContent variant="panel"` 双边框），并与 `HoverCard`/`Sheet`/`Toast`/`Table` 保持内外线条同色一致。
-- **圆角与卡片标签页对齐**：`CardTabs` 选中态对齐标准 `Tabs`；`Card`/`Dialog`/`AlertDialog`/`Command`/`Table` 统一 `rounded-lg` 微圆角；`Badge` 对齐 `rounded-sm`；`Button`/`IconButton`/`Input`/`Select` 的 `xs` 档位统一 `rounded-sm`。
-- **展开态与选中态语义分离**：`Button`、`Menubar`、`Accordion`、`TableRow`、`Sidebar`、`SplitToolPicker`、`ToggleConfigPopover` 的 `aria-expanded`/普通 hover 态统一回归中性 `bg-accent/50`，持久选中态保留 `bg-selection-bg` + `text-primary`。
-- **焦点环与非法态全站统一**：清零全库硬编码 `ring-3`/`ring-[3px]`，统一改用 `ring-(length:--focus-ring-width)`；补齐 `NativeSelect`、`Select`、`RadioGroup`、`ButtonRadioGroup`、`Toggle`、`IconButton`、`InputOTP` 亮/暗 `aria-invalid` 对称样式；补全全站浮层、`Skeleton`、`Switch` 的 `motion-reduce` 减弱动效支持。
+### Fixed
 
-### 修复与无障碍增强
-
-- **基础原语修复**：
-  - 修复 `FormItem`/`FormLabel`/`FormControl` 覆写子元素 `data-slot` 导致 `Field`/`InputGroup` 组合契约断裂的问题；
-  - 修复 `Alert` 带图标时的网格列错位并补齐 `info`/`success`/`warning` 变体；
-  - 修复 `NavigationMenuTrigger` 展开箭头旋转选择器失效、`TabsTrigger variant="line"` 亮色边框阴影泄漏、`ComboboxContent` `z-3000` 层级越界、`InputGroupButton size="sm"` 高度溢出与 `NativeSelect` 宽度拉伸问题；
-  - 重构 `ConfirmDialog` 底层为 `AlertDialog`（`role="alertdialog"`）；
-  - 修复 `BreadcrumbEllipsis` / `PaginationEllipsis` 的 `aria-hidden` 嵌套 `sr-only` 语义矛盾、`ColorPicker` Hue/Opacity 滑块键盘焦点环与标签、`CopyButton` 图标模式 `aria-live` 反馈，以及 `TableHeader` 行 hover 串扰。
-- **AI Elements 与业务 Blocks 修复**：
-  - 合并 `ChainOfThought` 为单一 `<Collapsible>` 修复 ARIA 关联，并补齐 `FileTree`、`LazyMarkdown`、`Subagent`、`TestResults`、`StackTrace` 键盘焦点环及 `Subagent` 图标区分、`TestResults` `role="progressbar"`、`Terminal` `aria-busy`；
-  - 重构 `MapControls` 改用 Portal `Tooltip` 修复提示被父容器裁切问题；
-  - 为 `FilterPanel` SQL 输入框补齐可注入 `sqlLabel`/`sqlPlaceholder`，补齐 `ProcessingTimeline`/`FilterPanel`/`LayerGroup`/`CustomColormapEditor` 的 `tabular-nums` 与 `text-label-md`，移除 `AttrInspector`/`ServiceEndpointRow` 重复原生 `title`，并补齐多处 RTL 逻辑方向与 `data-slot`。
-- **文档同步**：同步修正 `DESIGN.md` / `DESIGN.zh-CN.md` 过时字阶与圆角描述，补充新增 i18n 与变体参数说明，更新组件 API 目录与主题产物。
+- **UI primitives.** Stopped `FormItem`, `FormLabel`, and `FormControl` from overwriting child `data-slot` attributes (which broke `Field` and `InputGroup` composition). Fixed `Alert` icon grid alignment and added `info`, `success`, and `warning` variants. Fixed `NavigationMenuTrigger` chevron rotation, `TabsTrigger variant="line"` border shadow bleed, `ComboboxContent` `z-3000` z-index overflow, `InputGroupButton size="sm"` height overflow, and `NativeSelect` width stretching. Fixed `aria-hidden` wrapping `sr-only` inside `BreadcrumbEllipsis` and `PaginationEllipsis`, keyboard focus rings and labels on `ColorPicker` Hue and Opacity sliders, `aria-live` feedback in icon-only `CopyButton`, and hover bleed on `TableHeader` rows.
+- **AI elements and GIS blocks.** Merged `ChainOfThought` into one `<Collapsible>` to fix ARIA bindings. Added keyboard focus rings to `FileTree`, `LazyMarkdown`, `Subagent`, `TestResults`, and `StackTrace`, distinct icons for `Subagent`, `role="progressbar"` for `TestResults`, and `aria-busy` for `Terminal`. Moved `MapControls` tooltips to a portal so parent containers do not clip them. Added injectable `sqlLabel` and `sqlPlaceholder` props to `FilterPanel`, applied `tabular-nums` and `text-label-md` to `ProcessingTimeline`, `FilterPanel`, `LayerGroup`, and `CustomColormapEditor`, removed duplicate native `title` attributes from `AttrInspector` and `ServiceEndpointRow`, and added RTL logical properties and `data-slot` attributes.
+- **Documentation.** Updated outdated type-scale and radius tables in `DESIGN.md` and `DESIGN.zh-CN.md`, documented new localization and variant props, and regenerated the API catalog and theme assets.
 
 ## [0.1.0] - 2026-12-24
 
-本次版本对业务组件进行了收敛合并，对齐了最新 shadcn/ui Base UI 与 AI Elements 组件体系，并修复了多项无障碍、控制台报错与交互细节问题。
+### Breaking changes
 
-### 破坏性变更与迁移指引
+- **Removed `sonner`.** Upstream shadcn/ui Base UI standardized on `toast`. Use `@mapseek/toast` instead.
+- **Consolidated GIS blocks (32 down to 22).** Merged `custom-colormap` into `@mapseek/raster-style-panel` (`CustomColormapDialog`) and `coordinate-system-combobox` into `@mapseek/crs-picker` (`CrsCombobox`).
+- **Removed redundant blocks.** Removed `app-top-bar`, `geojson-view`, `layer-editor-group`, `layer-style-editor`, `loading-screen`, `number-range-input`, `placeholder-glyph`, `resource-detail-drawer`, `resource-grid`, `resource-status`, `stat-strip`, `style-color-input`, `style-filter-editor`, `style-function-editor`, and `toolbar`.
+- **Refactored `toolbox`.** Switched to `renderDetail?: (tool: ToolboxTool) => ReactNode` and `canRun?: boolean`.
+- **Removed the legacy `showcase` app.** Previews and source code now live in `packages/docs`.
 
-- **移除 `sonner`**：上游 shadcn/ui Base UI 已统一至 `toast`，请改用 `@mapseek/toast`。
-- **合并业务组件**（业务组件由 32 个精简至 22 个）：
-  - `custom-colormap` → 并入 `@mapseek/raster-style-panel`（`CustomColormapDialog`）
-  - `coordinate-system-combobox` → 并入 `@mapseek/crs-picker`（`CrsCombobox`）
-- **移除冗余业务组件**：`app-top-bar`、`geojson-view`、`layer-editor-group`、`layer-style-editor`、`loading-screen`、`number-range-input`、`placeholder-glyph`、`resource-detail-drawer`、`resource-grid`、`resource-status`、`stat-strip`、`style-color-input`、`style-filter-editor`、`style-function-editor`、`toolbar`。
-- **重构 `toolbox`**：改为通用 `renderDetail?: (tool: ToolboxTool) => ReactNode` 插槽与 `canRun?: boolean` 模式。
-- **移除旧版 `showcase` 应用**：统一由 `packages/docs` 文档站点承载预览与源码。
+### Added
 
-### 新增
+- **UI primitives.** Added `form`, `input-otp`, `resizable`, `sidebar`, and `toast`.
+- **AI elements.** Added `ai-chain-of-thought`, `ai-chat`, `ai-checkpoint`, `ai-context`, `ai-file-tree`, `ai-stack-trace`, `ai-subagent`, `ai-terminal`, and `ai-test-results`, grouped under "AI & Chat" in the docs.
+- **Adaptive `InputNumber` controls.** Added `controls?: "auto" | "inline" | "compact" | "stacked" | "none"` (default `"auto"`). Widths `>= 140px` show inline `− / +`, `84px–139px` show compact inline `− / +`, and `< 84px` stack `+ / −`.
+- **`HoverCardContent` variants.** Added `variant?: "default" | "flush"` to match `PopoverContent`.
+- **`NotificationCenter` filtering.** Added optional `timestamp`, `all`, `filterEmptyTitle`, and `filterEmptyDescription` props, status filter tabs, and failure badges.
 
-- **基础原语**：新增 `form`、`input-otp`、`resizable`、`sidebar`、`toast`。
-- **AI Elements**：补齐 `ai-chain-of-thought`、`ai-chat`、`ai-checkpoint`、`ai-context`、`ai-file-tree`、`ai-stack-trace`、`ai-subagent`、`ai-terminal`、`ai-test-results`，并按「AI 与对话」分类整理文档与示例。
-- **`InputNumber` 宽度自适应**：新增 `controls?: "auto" | "inline" | "compact" | "stacked" | "none"`（默认 `"auto"`），`>= 140px` 标准并排 `− / +`，`84px–139px` 紧凑并排 `− / +`，`< 84px` 上下叠放 `+ / −`。
-- **`HoverCardContent`**：新增 `variant?: "default" | "flush"`（对齐 `PopoverContent`）。
-- **`NotificationCenter`**：支持可选 `timestamp`、`all`、`filterEmptyTitle`、`filterEmptyDescription`，新增按状态筛选 Tab 与失败警示角标。
+### Changed and fixed
 
-### 优化与修复
-
-- **视觉与交互**：
-  - 重构 `NotificationCenter` 顶栏、筛选条、三层通知行及骨架屏，消除冗余与刺眼红底操作按钮；
-  - 对齐最新 Vercel AI Elements / shadcn 的 `AI Context`（`flush` 无外层白边、通栏分割线、柔和底栏）与 `AI Message` / `AI Conversation` 圆角规范；
-  - 为 `Menubar` 补齐 `aria-expanded` / `data-popup-open` 激活高亮并切换容器为 `bg-card`；
-  - 优化 `MapSwitcher` 网格间距与 `SchemaForm` 校验状态徽标圆角；
-  - 修复 `BandStat` / `ChartTooltip` 鼠标移动残影。
-- **Bug 与无障碍修复**：
-  - 修复 `StackTrace` 的 `<button>` 嵌套 `<button>` 水合错误并统一共享 `<Collapsible>` 以关联 `aria-controls`；
-  - 修复 `InputOTP` 传入 `defaultValue` 时触发的 React 受控/非受控冲突报错；
-  - 重构 `InputGroupAddon` 为 `<div role="group">`，消除 `button` 嵌套在 `role="button"` 内部的问题；
-  - 修复 `AddFieldForm` 与 `AttrInspector` 首次打开日期选择器闪空白问题；
-  - 修复 `MapSwitcherShowcase` / `CrsPickerShowcase` 批处理重复 key 警告；
-  - 修复 `Tabs` 示例在英文移动端窄视口下的横向溢出问题。
-- **文档与工程**：统一设计令牌与悬停状态，完善双语文档与 API 目录自动生成，通过 Biome、`oxlint`、类型检查与测试套件。
+- **Visual updates.** Reworked the `NotificationCenter` header, filter bar, notification rows, and skeleton. Aligned `AI Context` (`flush` layout, full-width dividers, muted footer) and `AI Message` / `AI Conversation` radii with Vercel AI Elements and shadcn. Added `aria-expanded` and `data-popup-open` active highlights and `bg-card` to `Menubar`. Adjusted `MapSwitcher` grid gaps and `SchemaForm` badge radii. Fixed hover ghosting in `BandStat` and `ChartTooltip`.
+- **Accessibility and runtime fixes.** Removed nested `<button>` hydration errors in `StackTrace` and shared one `<Collapsible>` for `aria-controls`. Fixed React controlled/uncontrolled warnings when passing `defaultValue` to `InputOTP`. Changed `InputGroupAddon` to `<div role="group">` so buttons are not nested inside `role="button"`. Fixed blank date pickers on first open in `AddFieldForm` and `AttrInspector`, duplicate keys in `MapSwitcherShowcase` and `CrsPickerShowcase`, and horizontal overflow on narrow mobile screens in the `Tabs` demo.
+- **Engineering and docs.** Added automated API catalog generation and bilingual docs checks across Biome, Oxlint, TypeScript, and Vitest.
 
 ## [0.0.2] - 2026-08-05
 
-- 初始稳定注册表与 GitHub Pages 文档站部署。
+- Published the initial stable registry and GitHub Pages documentation site.
+
+## [0.0.1] - 2026-08-09
+
+- Published the initial Mapseek UI documentation and registry setup.

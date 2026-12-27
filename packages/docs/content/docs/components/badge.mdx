@@ -9,31 +9,30 @@ showcase: badge
 import { ShowcaseDemo } from "@/components/ShowcaseDemo"
 import { RegistryInstall } from "@/components/RegistryItem"
 
+Badge is a compact marker for state, category, and metadata. Use it for publication status, CRS, format, and error level. Do not use it as a replacement for buttons or full help text.
 
-Badge 是紧凑的状态、分类和元数据标记。它适合数据发布状态、CRS、格式和错误级别，不应替代可点击按钮或完整提示。
-
-## 安装
+## Installation
 
 <RegistryInstall registryName="badge" />
 
-## 导入
+## Import
 
 ```tsx
 import { Badge, badgeVariants } from "@/components/ui/badge"
 ```
 
-## 变体与状态
+## Variants and states
 
-<ShowcaseDemo registryName="badge" demo="overview" title="变体与状态" description="展示六种变体和 GIS 场景状态。" minHeight={250} />
+<ShowcaseDemo registryName="badge" demo="overview" title="Variants and states" description="Shows six variants and GIS status examples." minHeight={250} />
 
-## 导出
+## Exports
 
-`Badge` 导出组件，`badgeVariants` 导出 class-variance-authority 样式函数。组件默认渲染 `span`，可通过 Base UI `render` 机制更换宿主元素。
+`Badge` exports the component and `badgeVariants` exports the class-variance-authority style helper. The component renders a `span` by default and can change host elements through Base UI `render`.
 
-## 状态与行为
+## States and behavior
 
-`variant` 支持 `default`、`secondary`、`destructive`、`outline`、`ghost` 和 `link`。如果 Badge 被渲染为链接，hover 样式会通过 `[a]` 选择器保持一致。
+`variant` supports `default`, `secondary`, `destructive`, `outline`, `ghost`, and `link`. When rendered as a link, hover styles stay aligned through the `[a]` selectors.
 
-## 无障碍
+## Accessibility
 
-状态文本必须自解释，例如使用 “Error” 而不是只显示红色。可点击的 Badge 应渲染为链接或按钮，并提供明确目的。
+State text must explain itself. Use "Error" rather than only a red color. Clickable badges should render as links or buttons with a clear purpose.

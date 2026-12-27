@@ -69,7 +69,7 @@ const labels = {
   },
 }
 
-export function BandStatDemo({ locale = "zh-CN" }: LocalizedDemoProps) {
+export function BandStatDemo({ locale = "en" }: LocalizedDemoProps) {
   const demoLabels = labels[locale]
   const [index, setIndex] = useState(0)
   const bands = createBands(demoLabels)

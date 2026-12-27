@@ -45,7 +45,7 @@ const labels = {
   },
 } as const
 
-export function ChartOverviewDemo({ locale = "zh-CN" }: LocalizedDemoProps) {
+export function ChartOverviewDemo({ locale = "en" }: LocalizedDemoProps) {
   const demoLabels = labels[locale]
   const [activeChart, setActiveChart] = useState<"desktop" | "mobile">("desktop")
 

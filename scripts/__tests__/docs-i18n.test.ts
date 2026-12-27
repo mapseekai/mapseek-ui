@@ -55,14 +55,14 @@ beforeEach(async () => {
 
 afterEach(async () => rm(fixtureRoot, { recursive: true, force: true }))
 
-it("collects Chinese docs and English .en.mdx pairs from content/docs", async () => {
+it("collects English docs and Chinese .zh-CN.mdx pairs from content/docs", async () => {
   await writeFixture("content/docs/components/button.mdx", doc())
-  await writeFixture("content/docs/components/button.en.mdx", doc())
+  await writeFixture("content/docs/components/button.zh-CN.mdx", doc())
 
   const localized = await collectLocalizedDocs(fixtureRoot)
 
-  expect(localized.zh.has("components/button")).toBe(true)
   expect(localized.en.has("components/button")).toBe(true)
+  expect(localized.zh.has("components/button")).toBe(true)
 })
 
 it("keeps guide and index pages paired across locales", async () => {
@@ -95,11 +95,11 @@ it("keeps guide and index pages paired across locales", async () => {
 
 it("reports mismatched Showcase mappings between locales", async () => {
   await writeFixture("content/docs/components/button.mdx", doc("button"))
-  await writeFixture("content/docs/components/button.en.mdx", doc("other"))
+  await writeFixture("content/docs/components/button.zh-CN.mdx", doc("other"))
 
-  const { zh, en } = await collectLocalizedDocs(fixtureRoot)
+  const { en, zh } = await collectLocalizedDocs(fixtureRoot)
 
-  expect(validateDocParity(zh, en)).toContainEqual({
+  expect(validateDocParity(en, zh)).toContainEqual({
     code: "metadata-mismatch",
     item: "components/button",
     detail: "showcase",
@@ -108,7 +108,7 @@ it("reports mismatched Showcase mappings between locales", async () => {
 
 it("prints one issue per line and exits non-zero from the CLI", async () => {
   await writeFixture("content/docs/components/button.mdx", doc("button"))
-  await writeFixture("content/docs/components/button.en.mdx", doc("other"))
+  await writeFixture("content/docs/components/button.zh-CN.mdx", doc("other"))
 
   const result = await runCli(fixtureRoot)
 

@@ -7,7 +7,7 @@ import {
 import { Button } from "@/registry/ui/button"
 import type { LocalizedDemoProps } from "./types"
 
-export function AiConfirmationOverviewDemo({ locale = "zh-CN" }: LocalizedDemoProps) {
+export function AiConfirmationOverviewDemo({ locale = "en" }: LocalizedDemoProps) {
   const isChinese = locale === "zh-CN"
   const [state, setState] = useState<ConfirmationState>({ status: "requested" })
 

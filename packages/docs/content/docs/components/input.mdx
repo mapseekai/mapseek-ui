@@ -9,31 +9,30 @@ showcase: input
 import { ShowcaseDemo } from "@/components/ShowcaseDemo"
 import { RegistryInstall } from "@/components/RegistryItem"
 
+Input is the base single-line text input for names, coordinate systems, file names, and short identifiers. It inherits Base UI Input and applies Mapseek's 32px control rhythm.
 
-Input 是单行文本输入基础组件，用于名称、坐标系、文件名和短标识符。它继承 Base UI Input，同时应用 Mapseek 的 32px 控件节奏。
-
-## 安装
+## Installation
 
 <RegistryInstall registryName="input" />
 
-## 导入
+## Import
 
 ```tsx
 import { Input } from "@/components/ui/input"
 ```
 
-## 用法
+## Usage
 
-<ShowcaseDemo registryName="input" demo="overview" title="输入状态" description="覆盖默认、受控、有值、readOnly、disabled 和 aria-invalid 状态，展示输入边界。" minHeight={440} />
+<ShowcaseDemo registryName="input" demo="overview" title="Input states" description="Covers default, controlled, filled, readOnly, disabled, and aria-invalid states and shows input boundary." minHeight={440} />
 
-## 导出
+## Exports
 
-`input.tsx` 导出 `Input`。组件继承原生 `input` props，可使用 `value/onChange`、`defaultValue`、`readOnly`、`disabled`、`aria-invalid` 和 `type`。
+`input.tsx` exports `Input`. The component inherits native `input` props, including `value/onChange`, `defaultValue`, `readOnly`, `disabled`, `aria-invalid`, and `type`.
 
-## 状态
+## States
 
-受控输入由 `value/onChange` 驱动；只读字段使用 `readOnly` 保留可聚焦和可复制文本；禁用字段仅用于不可交互状态。错误态使用 `aria-invalid`。
+Controlled inputs use `value/onChange`. Read-only fields stay focusable and copyable. Disabled fields are for non-interactive states only. Invalid state uses `aria-invalid`.
 
-## 无障碍
+## Accessibility
 
-每个输入应有 `Label`、`aria-label` 或 `aria-labelledby`。错误说明应和字段就近显示，不要只依赖红色边框。
+Every input needs `Label`, `aria-label`, or `aria-labelledby`. Error copy should render near the field rather than relying on a red border alone.

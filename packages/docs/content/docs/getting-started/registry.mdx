@@ -6,12 +6,11 @@ stability: stable
 showcase: none
 ---
 
+The Mapseek UI documentation site and shadcn registry ship from the same GitHub Pages static build. Pages, guides, and registry JSON files are served from one origin, which simplifies mirroring, internal hosting, and version pinning.
 
-Mapseek UI 的文档站点和 shadcn registry 由同一个 GitHub Pages 静态构建发布。组件页面、指南和 registry JSON 来自同一个公开站点，便于直接使用、离线镜像、内部部署和版本固定。
+## Same-origin JSON paths
 
-## 同域路径
-
-每个可安装条目都有一个同域 JSON：
+Each installable item is published as a static JSON file under `/r/`:
 
 ```text
 https://mapseekai.github.io/mapseek-ui/r/button.json
@@ -19,7 +18,7 @@ https://mapseekai.github.io/mapseek-ui/r/layer-panel.json
 https://mapseekai.github.io/mapseek-ui/r/theme.json
 ```
 
-在 `components.json` 中使用 registry 模板：
+Configure the URL template in `components.json`:
 
 ```json
 {
@@ -29,22 +28,22 @@ https://mapseekai.github.io/mapseek-ui/r/theme.json
 }
 ```
 
-shadcn 会把 `@mapseek/button` 解析为 `https://mapseekai.github.io/mapseek-ui/r/button.json`，把 `@mapseek/layer-panel` 解析为 `https://mapseekai.github.io/mapseek-ui/r/layer-panel.json`。
+shadcn resolves `@mapseek/button` to `https://mapseekai.github.io/mapseek-ui/r/button.json` and `@mapseek/layer-panel` to `https://mapseekai.github.io/mapseek-ui/r/layer-panel.json`.
 
-## 本地和内部部署
+## Local and internal hosting
 
-如果把静态构建部署在公司域名或其他子路径，`components.json` 中需要填写该部署对应的完整 URL 模板；不需要托管搜索服务，也不需要单独的 registry 服务。
+If you host the static build on an internal domain or a custom base path, put that full URL template in `components.json`. The site needs no search backend or separate registry server.
 
-## 检查 JSON
+## Inspect registry JSON
 
-浏览器可以直接打开同域 registry 文件：
+Open any item directly in the browser:
 
 - [Button registry JSON](https://mapseekai.github.io/mapseek-ui/r/button.json)
 - [LayerPanel registry JSON](https://mapseekai.github.io/mapseek-ui/r/layer-panel.json)
 - [Theme registry JSON](https://mapseekai.github.io/mapseek-ui/r/theme.json)
 
-## 下一步
+## Next
 
-- [安装](/getting-started/installation)
-- [组件](/components)
-- [业务组件](/blocks)
+- [Installation](/getting-started/installation)
+- [Components](/components)
+- [Blocks](/blocks)

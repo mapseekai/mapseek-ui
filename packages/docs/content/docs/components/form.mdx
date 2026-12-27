@@ -1,5 +1,5 @@
 ---
-title: "Form 表单"
+title: "Form"
 registryName: form
 category: primitive
 stability: stable
@@ -9,15 +9,15 @@ showcase: form
 import { ShowcaseDemo } from "@/components/ShowcaseDemo"
 import { RegistryInstall } from "@/components/RegistryItem"
 
-基于 React Hook Form 的可访问表单字段组合。
+Accessible form field composition built on React Hook Form.
 
-## 安装
+## Installation
 
 <RegistryInstall registryName="form" />
 
-## 示例
+## Example
 
-<ShowcaseDemo registryName="form" demo="overview" title="Form 表单" description="组合字段、说明和校验错误来构建表单。" />
+<ShowcaseDemo registryName="form" demo="overview" title="Form" description="Compose fields, descriptions, and validation errors into a form." />
 
 ```tsx
 import { useForm } from "react-hook-form"
@@ -39,10 +39,10 @@ const form = useForm({ defaultValues: { datasetName: "" } })
     <FormField
       control={form.control}
       name="datasetName"
-      rules={{ required: "请输入数据集名称。" }}
+      rules={{ required: "Enter a dataset name." }}
       render={({ field }) => (
         <FormItem>
-          <FormLabel>数据集名称</FormLabel>
+          <FormLabel>Dataset name</FormLabel>
           <FormControl>
             <Input {...field} />
           </FormControl>

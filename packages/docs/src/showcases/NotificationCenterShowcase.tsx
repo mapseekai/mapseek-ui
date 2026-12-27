@@ -137,7 +137,7 @@ const labels = {
 
 type Mode = "items" | "loading" | "error" | "empty"
 
-export function NotificationCenterDemo({ locale = "zh-CN" }: LocalizedDemoProps) {
+export function NotificationCenterDemo({ locale = "en" }: LocalizedDemoProps) {
   const demoLabels = labels[locale]
   const [mode, setMode] = useState<Mode>("items")
   const [items, setItems] = useState<NotificationCenterItem[]>([...demoLabels.items])

@@ -9,13 +9,13 @@ showcase: card-tabs
 import { ShowcaseDemo } from "@/components/ShowcaseDemo"
 import { RegistryInstall } from "@/components/RegistryItem"
 
-Card Tabs 将标签列表和内容收进同一个<span className="whitespace-nowrap">带边框的容器</span>，适合概览卡片、资源分组和<span className="whitespace-nowrap">侧向详情导航</span>。
+Card Tabs places the tab list and content in one bordered container for summary cards, resource groups, and vertical detail navigation.
 
-## 安装
+## Installation
 
 <RegistryInstall registryName="card-tabs" />
 
-## 导入
+## Import
 
 ```tsx
 import {
@@ -26,18 +26,18 @@ import {
 } from "@/components/ui/card-tabs"
 ```
 
-## 用法
+## Usage
 
-<ShowcaseDemo registryName="card-tabs" demo="overview" title="受控与纵向 Card Tabs" description="展示与标准 Tabs 一致的选中态、受控横向标签页与纵向侧栏标签页。" minHeight={620} />
+<ShowcaseDemo registryName="card-tabs" demo="overview" title="Controlled and vertical Card Tabs" description="Shows active trigger styling aligned with standard Tabs across controlled horizontal and vertical layouts." minHeight={620} />
 
-## 导出
+## Exports
 
-`card-tabs.tsx` 导出 `CardTabs`、`CardTabsList`、`CardTabsTrigger` 和 `CardTabsContent`。
+`card-tabs.tsx` exports `CardTabs`, `CardTabsList`, `CardTabsTrigger`, and `CardTabsContent`.
 
-## 状态
+## States
 
-使用 `defaultValue` 创建非受控状态，或通过 `value/onValueChange` 控制选中项。标签列表沿用标准 Tabs 的选中态样式，并与内容区通过容器分割线自然衔接，支持横向与纵向布局。内容区可放置任意 React 内容。
+Use `defaultValue` for uncontrolled state or `value/onValueChange` for controlled selection. The tab list matches standard Tabs active styling inside a bordered card container with a divider separating it from the content area in both horizontal and vertical orientations. The content area accepts arbitrary React content.
 
-## 无障碍
+## Accessibility
 
-组件使用标准 tab/tabpanel 语义，支持方向键导航、Enter/Space 激活和 disabled trigger。键盘焦点与标准 Tabs 保持一致，不会额外改变卡片边界。
+The component uses standard tab/tabpanel semantics with arrow-key navigation, Enter/Space activation, and disabled triggers. Keyboard focus matches standard Tabs without shifting the card boundary.

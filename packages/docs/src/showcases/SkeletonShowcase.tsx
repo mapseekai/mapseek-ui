@@ -12,7 +12,7 @@ const labels = {
   },
 } as const
 
-export function SkeletonOverviewDemo({ locale = "zh-CN" }: LocalizedDemoProps) {
+export function SkeletonOverviewDemo({ locale = "en" }: LocalizedDemoProps) {
   const demoLabels = labels[locale]
   return (
     <div className="grid w-full max-w-sm gap-8">

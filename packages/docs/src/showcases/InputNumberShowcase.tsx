@@ -34,7 +34,7 @@ const labels = {
   },
 }
 
-export function InputNumberOverviewDemo({ locale = "zh-CN" }: LocalizedDemoProps) {
+export function InputNumberOverviewDemo({ locale = "en" }: LocalizedDemoProps) {
   const demoLabels = labels[locale]
   const [distance, setDistance] = useState<number | null>(12)
   const [opacity, setOpacity] = useState<number | null>(40)

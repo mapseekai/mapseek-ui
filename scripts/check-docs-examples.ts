@@ -50,13 +50,13 @@ export async function validateExampleCoverage(
   const registryNames = new Set(catalog.map((item) => item.name))
 
   for (const item of componentCatalog.filter((item) => requiredRegistryDocs.has(item.name))) {
-    const zhDocs = docsForRegistryName(zh, item.name)
     const enDocs = docsForRegistryName(en, item.name)
-    if (zhDocs.length !== 1)
-      addIssue(issues, seenIssues, { code: "registry-doc-count", item: item.name, detail: "zh" })
+    const zhDocs = docsForRegistryName(zh, item.name)
     if (enDocs.length !== 1)
       addIssue(issues, seenIssues, { code: "registry-doc-count", item: item.name, detail: "en" })
-    for (const doc of [...zhDocs, ...enDocs]) {
+    if (zhDocs.length !== 1)
+      addIssue(issues, seenIssues, { code: "registry-doc-count", item: item.name, detail: "zh" })
+    for (const doc of [...enDocs, ...zhDocs]) {
       const requiredDoc = requiredRegistryDocs.get(item.name)
       if (requiredDoc && doc.metadata.category !== requiredDoc.category)
         addIssue(issues, seenIssues, {
@@ -67,7 +67,7 @@ export async function validateExampleCoverage(
     }
   }
 
-  for (const doc of [...zh.values(), ...en.values()]) {
+  for (const doc of [...en.values(), ...zh.values()]) {
     if (isGuideDoc(doc)) continue
     const { registryName, showcase } = doc.metadata
     if (!registryNames.has(registryName))

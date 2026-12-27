@@ -119,7 +119,7 @@ function MapFrame({
   )
 }
 
-export function MapSwitcherDemo({ locale = "zh-CN" }: LocalizedDemoProps) {
+export function MapSwitcherDemo({ locale = "en" }: LocalizedDemoProps) {
   const demoLabels = labels[locale]
   const [iconActive, setIconActive] = useState("road")
   const [imageActive, setImageActive] = useState("road")

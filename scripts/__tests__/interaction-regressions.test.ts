@@ -119,7 +119,12 @@ beforeAll(async () => {
   const address = httpServer.address()
   if (!address || typeof address === "string") throw new Error("Missing HTTP test server port")
   baseUrl = `http://127.0.0.1:${address.port}/`
-  browser = await chromium.launch({ headless: true })
+  browser = await chromium.launch({
+    headless: true,
+    ...(process.env.PLAYWRIGHT_BROWSER_CHANNEL
+      ? { channel: process.env.PLAYWRIGHT_BROWSER_CHANNEL }
+      : {}),
+  })
 }, 60_000)
 
 beforeEach(async () => {
@@ -228,8 +233,8 @@ async function failFirstImport(component: string, path: string) {
 }
 
 it.each([
-  ["add-field-form", "日期"],
-  ["attr-inspector", "读写 edit"],
+  ["add-field-form", "Date"],
+  ["attr-inspector", "Editable"],
 ])("keeps the edited date in %s when the calendar recovers", async (name, option) => {
   await failFirstImport(name, "registry/ui/calendar.tsx")
   await page.getByText(option, { exact: true }).click()
@@ -283,13 +288,16 @@ it("keeps edited NoData and the original colormap when cancelling after retry", 
     "raster-style-panel",
     "registry/blocks/raster-style-panel/CustomColormapDialog.tsx",
   )
-  const noDataInput = page.getByRole("textbox", { name: "自定义无数据值" })
+  const noDataInput = page.getByRole("textbox", { name: "Custom NoData value" })
   await noDataInput.click()
   await noDataInput.selectText()
   await noDataInput.pressSequentially("-7777")
   await noDataInput.blur()
-  await page.getByText("自定义配色", { exact: true }).click()
-  await page.getByRole("button", { name: "重试" }).click()
+  await page
+    .getByRole("radiogroup", { name: "Colormap" })
+    .getByRole("radio", { name: "Custom", exact: true })
+    .click()
+  await page.getByRole("button", { name: "Retry" }).click()
   await browserExpect(page.getByRole("dialog")).toBeVisible()
   await page.keyboard.press("Escape")
   await browserExpect(page.getByRole("dialog")).toHaveCount(0)
@@ -356,11 +364,11 @@ it("toggles JSON viewer rows on every click without changing their parent or sib
   await browserExpect(versions).toHaveAttribute("aria-expanded", "true")
   await versions.press("Space")
   await browserExpect(versions).toHaveAttribute("aria-expanded", "false")
-  await page.getByRole("button", { name: "全部收起", exact: true }).click()
+  await page.getByRole("button", { name: "Collapse all", exact: true }).click()
   await browserExpect(properties).toHaveAttribute("aria-expanded", "false")
   await properties.click()
   await browserExpect(properties).toHaveAttribute("aria-expanded", "true")
-  await page.getByRole("button", { name: "全部展开", exact: true }).click()
+  await page.getByRole("button", { name: "Expand all", exact: true }).click()
   await browserExpect(versions).toHaveAttribute("aria-expanded", "true")
 }, 30_000)
 

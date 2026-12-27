@@ -2,6 +2,16 @@
 
 本项目通过 GitHub Pages 与 shadcn Registry 分发，版本号与 Git Tag 对应。
 
+## [0.1.6] - 2026-12-27
+
+### 新增
+
+- **Query Builder** 新增可组合查询构建器基础组件（`QueryBuilder`、`QueryBuilderGroup`、`QueryBuilderRuleList`、`QueryBuilderRule`、`QueryBuilderConnector`、`QueryBuilderCombinator`、`QueryBuilderNegate`、`QueryBuilderField`、`QueryBuilderOperator`、`QueryBuilderValue`、`QueryBuilderAddRule`、`QueryBuilderAddGroup`、`QueryBuilderRemove`），内置前端记录匹配（`matchesQuery`）与多方言参数化 SQL 生成（`formatQuery`），基于 Base UI、Popover 与 Select 对齐 Mapseek UI 规范，并同步补齐第三方归属声明、双语文档、Showcase 示例与单元测试。
+
+### 修复
+
+- **AI Attachments & Attachment** 修复 `AI Attachments` 覆写底层 `data-slot` 导致卡片内边距丢失、列表项尺寸不匹配与误触发整卡悬停高亮的问题，并修复 `Attachment` 垂直模式下缩略图宽度被水平尺寸类覆盖的问题。
+
 ## [0.1.5] - 2026-12-26
 
 ### 新增
